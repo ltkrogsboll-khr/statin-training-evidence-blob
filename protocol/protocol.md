@@ -259,7 +259,8 @@ direction or significance, and results are never summarised by counting studies.
    fit for a review without a frozen protocol.
 5. **Contacting the 2017 PROSPERO team** (CRD42017058744).
 6. **Audit sample (6.4):** whether to do one, and at which stages.
-7. **Repository visibility** from day one, or private until the pipeline runs end to end.
+7. ~~Repository visibility~~ **Decided 2026-12-19:** public from the first commit, so the protocol's full history is
+   visible before any result exists.
 
 ---
 
