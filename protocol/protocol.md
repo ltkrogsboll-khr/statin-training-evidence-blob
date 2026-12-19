@@ -3,7 +3,7 @@
 **Protocol version 0.2 (draft), 2026-12-19.** The git history of this file is the amendment log.
 
 **Author:** Lasse T. Krogsbøll. The work is done by large-language-model (LLM) agents under the author's supervision;
-the author is responsible for every judgement reported. Anyone may reproduce, fork or extend the review (section 10).
+the author is responsible for every judgement reported. Anyone may reproduce, fork, extend or improve the review (section 10).
 
 ---
 
@@ -27,9 +27,9 @@ This is not a conventional systematic review with a frozen protocol. It is an **
    Others can run their own variants on branches and forks, and those variants are as visible as the main one.
 
 ### Why
-Conventional systematic reviews buy objectivity with time. Double screening, double extraction and a frozen
+Conventional systematic reviews tries to buy objectivity with time. Double screening, double extraction and a frozen
 protocol make each review slow, so few reviews are updated and many questions are covered by one snapshot, or by many
-near-identical snapshots of the same trials. Reviewers are not blank slates: they know the main studies before
+near-identical snapshots of the same trials. Reviewers are not blank slates: they often know the main studies before
 they search. The author group decides the question, the criteria and the analyses, and readers can see those choices
 but not what would have happened under others.
 
@@ -54,26 +54,33 @@ statin alone (Gui 2017, PMID 28436720), statin with placebo without training (Ga
 statin-associated muscle symptoms (Mangone 2024, PMID 38384718). A review registered in 2017 with essentially this
 question (PROSPERO CRD42017058744) completed screening but no publication was found.
 
-### 1.1 Estimand
-The **difference in the training-induced change in VO2max/VO2peak (mL/kg/min) between adults training on a statin and
-adults doing the same training without one**, statin minus comparator. A negative value means a smaller gain with the
-statin.
+### 1.1 What evidence counts, and how it is weighed
+The review does not reduce the claim to one outcome or set a threshold for what size of effect matters. Those choices
+are subjective, and readers will differ on them. People form a view on a claim like this by looking at the totality of
+the evidence and weighing it by quality and other factors they find important. The review's task is to find that
+totality and describe it transparently, so readers can make up their own minds.
 
-The claim is supported if this difference is negative and large enough to matter (section 8); refuted if an
-important attenuation can be ruled out; and unresolved otherwise.
+**Inclusion rule (bearing).** Evidence is included if its result would be expected to differ depending on whether the
+claim is true or false. Mean annual rainfall in Oman would not; a randomised trial of statin vs no statin in people
+doing aerobic training would; a retrospective cohort of statin users and non-users in a training programme would, with
+less weight.
+
+**Weight is described, not decided.** For each piece of evidence the review describes what determines how much it
+should count (for example design, comparison, size, risk of bias, and how directly it addresses the claim). The review
+does not combine these into a verdict on the claim.
 
 ### 1.2 What is fixed and what varies
-| Fixed for the life of the review | Declared default, varied in sensitivity analyses |
+| Fixed for the life of the review | Varied, with every variant reported |
 |---|---|
-| The claim and the estimand (1, 1.1) | Every stage's eligibility details, prompts, models, thresholds and analysis choices (sections 3–7) |
-| The core eligibility frame: adults, statin vs no statin, same aerobic training in both groups, VO2 by gas analysis as primary outcome | Which variants are reported as the main result is fixed in `config/default.yaml` before the stage runs |
+| The claim (1) and the inclusion rule (1.1) | Every stage's eligibility details, prompts, models, thresholds and analysis choices (sections 3–7) |
+| Weight is described, not decided by the reviewers (1.1) | |
 | Randomised and non-randomised evidence are never pooled together | |
 | No vote counting | |
 
-**Declaring defaults before running.** Before a stage is first run on real data, its default configuration is
-committed and pushed, and a timestamped snapshot is archived (Zenodo release or OSF registration) so that the
-timestamp does not depend on git alone. Changing a default after that is allowed, but it is a visible commit with a
-reason, and the result under the original default stays in the report.
+**Provenance, not pre-declaration.** No variant is fixed in advance as the main result. Every run records its full
+configuration (settings, models, prompts) in `config/`, and the git history shows when each was run and what changed.
+The settings a stage first runs with are a starting point, not a claim to be the right ones. Trust comes from
+provenance, traceability and transparency, combined with comprehensiveness, redundancy and variability in methods.
 
 ## 2. Prior knowledge (disclosure)
 Before this protocol the author built an informal collection of human studies of statins and VO2max (PubMed search
@@ -84,34 +91,21 @@ in `prior-knowledge/` so readers can judge its influence.
 That collection is **not** the set of included studies. It is used in one way only: as a **recall benchmark** for the
 search and screening stages (section 6.3). Every study is found, screened and extracted afresh by the pipeline.
 
-## 3. Eligibility (declared defaults)
+## 3. Eligibility
+Any evidence that meets the inclusion rule in 1.1. This includes, among others:
+- randomised trials of statin vs no statin or placebo in people doing aerobic training;
+- non-randomised comparisons of statin users and non-users doing the same training (non-randomised trials,
+  prospective and retrospective cohorts, statin-use subgroups of training trials);
+- statin vs no statin on fitness without a training programme;
+- cross-sectional comparisons of the fitness of statin users and non-users;
+- human studies of skeletal muscle on a statin (for example mitochondrial function, biopsies), without a fitness outcome;
+- animal and cell studies of the proposed mechanism;
+- case reports, and people's own accounts (for example patient forums, athletes' reports).
 
-### 3.1 Participants
-Adults (≥18 years), with or without disease. Athletes included.
+Agents rate bearing as well as eligibility, and their disagreement is reported, so that borderline cases are visible
+rather than settled silently.
 
-### 3.2 Exposure
-Any statin, any dose, taken during the training period, started for the study or taken long-term.
-
-### 3.3 Training
-A structured aerobic programme (continuous, interval, or combined aerobic and resistance) lasting **≥4 weeks**
-*(variant: ≥8 weeks)*, the **same programme in the statin and comparison groups**. Resistance-only training is
-outside this claim.
-
-### 3.4 Comparator
-The same training without a statin: placebo, no treatment, or non-users. Co-interventions only if the same in both
-groups; in factorial designs every pair of arms that differs only by the statin is eligible.
-
-### 3.5 Designs
-| Stream | Designs | Use |
-|---|---|---|
-| **A. Randomised** | Statin vs no statin/placebo, training in both groups (parallel, factorial, crossover) | Primary |
-| **B. Non-randomised** | Users vs non-users completing the same programme: non-randomised trials, cohorts (for example cardiac rehabilitation), statin-use subgroups of training trials | Secondary, never pooled with A *(variant: prospective only)* |
-
-**Excluded:** no training programme; cross-sectional comparisons; uncontrolled before-after studies; statin vs statin
-without a statin-free group; withdrawal studies; animal and cell studies; reviews and commentary without original data.
-Conference abstracts and registry results are eligible and flagged *(variant: excluded)*.
-
-### 3.6 Other limits
+### Other limits
 No restriction on language (machine translation), date or publication status.
 
 ## 4. Outcomes
@@ -122,10 +116,10 @@ No restriction on language (machine translation), date or publication status.
   read as mechanism; (4) tolerability during training (muscle symptoms, CK, dropout, adherence).
 
 ## 5. Pipeline
-Each stage reads the previous stage's output files and writes its own. Every stage has a declared default and a
+Each stage reads the previous stage's output files and writes its own. Every stage has a starting point and a
 list of axes along which it is varied. File formats and paths are in `pipeline/README.md`.
 
-| # | Stage | Output | Default | Varied along |
+| # | Stage | Output | Starting point | Varied along |
 |---|---|---|---|---|
 | 1 | **Search** | records per source and query, with retrieval date | Hand-written strategies for PubMed, CENTRAL, Europe PMC (incl. preprints), ClinicalTrials.gov, WHO ICTRP; Embase/SPORTDiscus if accessible | Query formulations written independently by several models; with/without forward and backward citation searching (OpenAlex) |
 | 2 | **Deduplication** | one row per unique record, with its source rows | DOI/PMID match, then fuzzy title+year | Matching threshold |
@@ -178,12 +172,11 @@ with its sample size, not a correction pass: errors found are reported and then 
 
 ## 7. Built-in sensitivity analysis (the specification space)
 The analysis is run across the combinations of choices below. The result is reported as:
-1. the **default** estimate (the declared defaults);
-2. a **specification curve**: the estimate and its interval under every combination, ordered by size;
-3. a **decomposition** of how much of the spread comes from each axis (for example: does the answer depend more on
+1. a **specification curve**: the estimate and its interval under every combination, ordered by size;
+2. a **decomposition** of how much of the spread comes from each axis (for example: does the answer depend more on
    which model extracted the data, or on which studies were eligible?).
 
-| Axis | Default | Variants |
+| Axis | Starting point | Variants |
 |---|---|---|
 | Screening/eligibility models | all 3 families | each family alone |
 | Prompt phrasing | both | each alone |
@@ -210,10 +203,8 @@ direction or significance, and results are never summarised by counting studies.
 
 ## 8. Interpretation
 - Certainty is graded GRADE-style per stream for the primary outcome.
-- **Threshold of importance:** an attenuation of **1.75 mL/kg/min (0.5 MET)** in the training gain is the smallest
-  effect taken to matter for a person deciding about a statin *(open decision, section 13)*. The interval, and the
-  share of the specification curve beyond it, are read against this threshold: important attenuation likely, unlikely,
-  or not ruled out.
+- **No threshold of importance** is set (1.1). Effect estimates are reported with their uncertainty, and readers judge
+  what size matters to them.
 
 ## 9. Reproducibility
 - **Pinned models.** Every call records provider, model identifier and version, date, full prompt, parameters, input
@@ -241,8 +232,8 @@ direction or significance, and results are never summarised by counting studies.
 
 ## 11. Reporting
 - PRISMA 2020 with the PRISMA-trAIce items for AI use; the flow diagram is generated from the decision files.
-- Report: the default result, the specification curve, the dispersion metrics, external-anchor accuracy and recall,
-  all adjudications and changes to defaults.
+- Report: the specification curve, the dispersion metrics, external-anchor accuracy and recall, all adjudications,
+  and the settings of every run.
 - Planned outputs: a preprint (medRxiv, if accepted; otherwise OSF Preprints) and a blog post.
 
 ## 12. Ethics, funding and competing interests
@@ -250,12 +241,11 @@ direction or significance, and results are never summarised by counting studies.
 - **Competing interests:** no financial conflicts.
 
 ## 13. Open decisions
-1. **Threshold of importance:** 1.75 mL/kg/min (0.5 MET) as placeholder; alternatives 1 mL/kg/min, or a relative
-   threshold (for example a third of the training gain).
-2. **Model families and versions** for the defaults (proposal: one each from Anthropic, OpenAI and Google, plus one
+1. ~~Threshold of importance~~ **Decided 2026-12-19:** none is set; readers judge (1.1).
+2. **Model families and versions** for the first runs (proposal: one each from Anthropic, OpenAI and Google, plus one
    open-weights model as a variant). Budget per stage.
 3. **Embase and SPORTDiscus access.**
-4. **External timestamp:** Zenodo release per declared default, OSF registration, or both. PROSPERO is probably not a
+4. **External archive:** Zenodo DOI per release (section 10), OSF, or both. PROSPERO is probably not a
    fit for a review without a frozen protocol.
 5. **Contacting the 2017 PROSPERO team** (CRD42017058744).
 6. **Audit sample (6.4):** whether to do one, and at which stages.
@@ -271,5 +261,4 @@ direction or significance, and results are never summarised by counting studies.
 `pipeline/06_extract/form.yaml`. To be written before stage 6 runs.
 
 ## Appendix C. Prompts and models
-`prompts/` and `config/default.yaml`. Each prompt is versioned; the default prompt set for a stage is declared before
-the stage runs.
+`prompts/` and `config/`. Each prompt is versioned, and every run records which prompts and models it used.

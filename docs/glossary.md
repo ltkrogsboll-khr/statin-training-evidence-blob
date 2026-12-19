@@ -4,10 +4,12 @@ The same idea often has two names. This table maps them, so clinicians and engin
 
 | Review methods term | ML / engineering term | Meaning here |
 |---|---|---|
-| Claim / review question (PICO) | task specification | the one thing fixed for the life of the review |
+| Claim / review question (PICO) | task specification | fixed for the life of the review, with the inclusion rule |
+| Eligibility criteria | inclusion rule | evidence whose result would differ depending on whether the claim is true or false |
+| Primary outcome | single evaluation metric | deliberately absent: the totality of evidence is described |
 | Estimand | target quantity | difference in training-induced VO2 change, statin minus no statin |
-| Protocol | design doc + config | `protocol/protocol.md` + `config/default.yaml` |
-| Pre-registration | committed, externally timestamped config | defaults archived before a stage runs |
+| Protocol | design doc | `protocol/protocol.md`; run settings in `config/` |
+| Pre-registration | — (replaced) | replaced by provenance: every run records its settings, git shows when |
 | Protocol amendment | config change commit | visible in git history, with a reason |
 | Search strategy | retrieval queries | `pipeline/01_search/` |
 | Deduplication | entity resolution | merging the same paper found in several databases |

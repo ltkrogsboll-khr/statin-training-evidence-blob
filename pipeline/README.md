@@ -13,7 +13,7 @@ Formats will be fixed as each stage is built; the intended shape:
 | 06_extract | `values.csv` | study × arm × outcome × field × pipeline (value, quote, location) |
 | 07_risk_of_bias | `judgements.csv` | study × domain × pipeline (judgement, quote) |
 | 08_synthesis | `estimates.csv`, `spec_curve.csv` | analysis specification |
-| 09_certainty | `certainty.md` | stream × outcome |
+| 09_certainty | `certainty.md` | body of evidence |
 | 10_report | `report.md`, `prisma.svg` | — |
 
 Every model call is logged to `data/raw/<stage>.jsonl` with model, parameters, prompt hash, input hash and raw output,

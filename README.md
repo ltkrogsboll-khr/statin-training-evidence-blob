@@ -12,7 +12,7 @@ with training plus simvastatin 40 mg). No published systematic review answers it
 | | |
 |---|---|
 | **Protocol** | [`protocol/protocol.md`](protocol/protocol.md) (its git history is the amendment log) |
-| **Declared defaults** | [`config/default.yaml`](config/default.yaml) |
+| **Run settings** | [`config/`](config/) |
 | **Pipeline** | [`pipeline/`](pipeline/README.md), one folder per PRISMA stage |
 | **Results** | `data/` (none yet) |
 | **Glossary** | [`docs/glossary.md`](docs/glossary.md): review methods ↔ ML terms |
@@ -21,25 +21,23 @@ with training plus simvastatin 40 mg). No published systematic review answers it
 
 ## For clinicians and review methodologists
 
-**The question (PICO)**
+**What is included.** Any evidence whose result would be expected to differ depending on whether the claim is true or
+false: randomised trials and non-randomised comparisons of training with and without a statin, statin vs no statin
+without training, cross-sectional comparisons, human muscle studies, animal and cell studies, case reports and
+people's own accounts.
 
-| | |
-|---|---|
-| **Population** | Adults, with or without disease |
-| **Intervention** | Any statin, any dose, during an aerobic training programme of ≥4 weeks |
-| **Comparator** | The same training without a statin (placebo, no treatment, or non-users) |
-| **Outcome** | Primary: change in VO2max/VO2peak measured by gas analysis (mL/kg/min). Secondary: estimated exercise capacity, thresholds, mitochondrial markers, tolerability |
-| **Designs** | Stream A: RCTs (primary). Stream B: non-randomised comparisons (secondary). Never pooled together |
-
-**Effect measure:** mean difference in change in VO2 (statin minus comparator). Threshold of importance: 1.75 mL/kg/min
-(0.5 MET), provisional.
+**No primary outcome, no threshold of importance.** Those choices are subjective. The review finds the totality of the
+evidence and describes it, including what determines how much each piece should count, so readers can weigh it and
+make up their own minds.
 
 **Standard methods, run by agents:** PRISMA 2020 (with PRISMA-trAIce for AI use), RoB 2 and ROBINS-I, random-effects
 meta-analysis (REML with Hartung–Knapp–Sidik–Jonkman intervals, prediction intervals), GRADE. No vote counting.
 
 **What is different from a Cochrane-style review:**
-- **No frozen protocol.** The claim and estimand are fixed. Each stage's defaults are committed and archived before the
-  stage runs; later changes are visible commits, and the result under the original default is still reported.
+- **Provenance instead of pre-registration.** The claim and the inclusion rule are fixed. Nothing else is fixed in
+  advance, and no variant is the main result. Every run records its settings, models and prompts, and the git
+  history shows what was run when. Trust comes from provenance, traceability and transparency, combined with
+  comprehensiveness, redundancy and variability in methods.
 - **No human double screening or double extraction.** Several LLM families, prompt phrasings and repeated runs do each
   step independently. Their agreement is measured and reported, as inter-rater agreement would be, and accuracy is
   checked against values extracted by earlier reviews and trial registries.
@@ -66,11 +64,11 @@ whose final output is a meta-analytic estimate. Every LLM step is run as an ense
 | 08 Synthesis | deterministic statistics | — |
 | 09 Certainty | rubric-based judgement | agreement |
 
-**Ensembles, not single runs.** Default: 3 model families × 2 prompt phrasings × 2 runs per item. Dispersion is a
+**Ensembles, not single runs.** Starting point: 3 model families × 2 prompt phrasings × 2 runs per item. Dispersion is a
 first-class output, not noise to be averaged away.
 
-**Methods as hyperparameters.** Every methodological choice lives in config. The headline result comes with a
-specification curve over the grid and a variance decomposition: how much does the answer move with the model, the
+**Methods as hyperparameters.** Every methodological choice lives in config. There is no headline result: results are
+shown as a specification curve over the grid, with a variance decomposition: how much does the answer move with the model, the
 prompt, or the eligibility rule?
 
 **Reproducibility.**
@@ -82,7 +80,7 @@ prompt, or the eligibility rule?
 
 **Running it** *(planned, not implemented yet)*
 ```bash
-python -m pipeline run --config config/default.yaml            # replay from cache
+python -m pipeline run --config config/<run>.yaml               # replay from cache
 python -m pipeline run --config config/my-variant.yaml --stage 03_screen_tiab --no-cache
 ```
 
@@ -91,7 +89,7 @@ python -m pipeline run --config config/my-variant.yaml --stage 03_screen_tiab --
 ## Repository layout
 ```
 protocol/          protocol (git history = amendment log)
-config/            declared defaults (default.yaml) and named variants
+config/            settings of each run
 prompts/           versioned prompts, one file per stage and phrasing
 pipeline/NN_stage/ code for each stage
 data/NN_stage/     output of each stage, committed
