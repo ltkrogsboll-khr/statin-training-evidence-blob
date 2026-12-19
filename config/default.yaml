@@ -1,0 +1,23 @@
+# Declared defaults. A stage's block is filled in, committed and archived BEFORE the stage first runs
+# on real data (protocol 1.2). Later changes are visible commits with a reason.
+review:
+  claim: "Statins blunt the improvement in cardiorespiratory fitness produced by aerobic exercise training."
+  estimand: "Difference in training-induced change in VO2max/VO2peak (mL/kg/min), statin minus no statin"
+  threshold_of_importance_ml_kg_min: 1.75   # open decision (protocol 13.1)
+
+models:            # open decision (protocol 13.2); provider + exact model id + version date
+  families: []     # e.g. [{provider: anthropic, model: ...}, {provider: openai, model: ...}, {provider: google, model: ...}]
+  temperature: null
+
+stages:
+  01_search:        {status: not-declared}
+  02_dedup:         {status: not-declared}
+  03_screen_tiab:   {status: not-declared, prompts: 2, runs: 2, rule: any}
+  04_retrieve:      {status: not-declared}
+  05_eligibility:   {status: not-declared, prompts: 2, runs: 2, rule: majority, min_training_weeks: 4,
+                     stream_b: all, abstracts_and_registry: include}
+  06_extract:       {status: not-declared, runs: 2, consensus: median-of-agreeing, figure_values: include}
+  07_risk_of_bias:  {status: not-declared, tools: {A: RoB2, B: ROBINS-I}, consensus: modal}
+  08_synthesis:     {status: not-declared, model: REML-HKSJ, measure: MD, sd_change_correlation: from-data-else-0.5}
+  09_certainty:     {status: not-declared}
+  10_report:        {status: not-declared}
