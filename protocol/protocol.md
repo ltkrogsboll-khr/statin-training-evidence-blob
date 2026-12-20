@@ -74,8 +74,8 @@ does not combine these into a verdict on the claim.
 |---|---|
 | The claim (1) and the inclusion rule (1.1) | Every stage's eligibility details, prompts, models, thresholds and analysis choices (sections 3–7) |
 | Weight is described, not decided by the reviewers (1.1) | |
-| Randomised and non-randomised evidence are never pooled together | |
-| No vote counting | |
+| Statistics follow best practice and are kept as simple as the question allows: no naive pooling (for example randomised with non-randomised evidence, or single arms across studies), no vote counting, and no tests or models that don't fit the data. Advanced methods only where a simpler one would mislead, explained in plain words | |
+| Meta-analysis is done where the pooled result has a reasonable interpretation: across interventions (statins, doses, training programmes) and populations when that holds, and across different measures of the same phenomenon, but not across different phenomena | |
 
 **Provenance, not pre-declaration.** No variant is fixed in advance as the main result. Every run records its full
 configuration (settings, models, prompts) in `config/`, and the git history shows when each was run and what changed.
@@ -109,11 +109,14 @@ rather than settled silently.
 No restriction on language (machine translation), date or publication status.
 
 ## 4. Outcomes
-- **Primary:** change in VO2max/VO2peak measured by gas analysis (mL/kg/min; L/min if only that is reported).
-- **Secondary:** (1) estimated exercise capacity (METs, workload-estimated VO2, peak power, time to exhaustion),
-  analysed separately; (2) submaximal measures (ventilatory/lactate threshold, VO2 kinetics); (3) skeletal-muscle
-  mitochondrial markers (citrate synthase, respirometry, mitochondrial content, PCr recovery), each separately and
-  read as mechanism; (4) tolerability during training (muscle symptoms, CK, dropout, adherence).
+There is no primary outcome. Any outcome whose result would bear on the claim (1.1) is included and described. Each
+phenomenon is analysed separately; different measures of the same phenomenon may be pooled (1.2). Examples:
+- maximal aerobic capacity measured by gas analysis (VO2max/VO2peak);
+- estimated exercise capacity (METs, workload-estimated VO2, peak power, time to exhaustion), which is a different
+  phenomenon from measured VO2;
+- submaximal measures (ventilatory and lactate thresholds, VO2 kinetics);
+- skeletal-muscle mitochondrial markers (citrate synthase, respirometry, mitochondrial content, PCr recovery);
+- tolerability during training (muscle symptoms, CK, dropout, adherence).
 
 ## 5. Pipeline
 Each stage reads the previous stage's output files and writes its own. Every stage has a starting point and a
@@ -170,6 +173,14 @@ by hand-adding the study.
 The author may audit a random sample of items at a stage, to estimate the error rate. This is a measurement, reported
 with its sample size, not a correction pass: errors found are reported and then fixed by changing the pipeline.
 
+### 6.5 Adversarial challenge
+LLM agents are tasked with finding errors, taking on different roles, at every stage of the pipeline and in the final
+write-up. Examples: an author of studies in the field who is sceptical of this method and looks for faults; an editor
+looking for spin or bias in the interpretation; a methodologist checking the statistics. Roles, prompts and models are
+varied. Every challenge and its answer is logged. The author reads the challenges and judges which are real errors
+and which are not, with a reason for each. Real errors are fixed through the pipeline, not by hand, and all challenges,
+the author's judgements and what came of them are reported.
+
 ## 7. Built-in sensitivity analysis (the specification space)
 The analysis is run across the combinations of choices below. The result is reported as:
 1. a **specification curve**: the estimate and its interval under every combination, ordered by size;
@@ -207,6 +218,11 @@ direction or significance, and results are never summarised by counting studies.
   what size matters to them.
 
 ## 9. Reproducibility
+Reproducibility is key, and it covers the human steps too.
+- **Human judgement is explicit and logged.** A human steers the process and exercises judgement at several stages
+  (for example adjudicating disagreements, judging adversarial challenges, deciding what to run next). Every such
+  judgement is logged with what was decided, why, and what it was based on, so the whole review, including the human
+  steps, can be reproduced and questioned.
 - **Pinned models.** Every call records provider, model identifier and version, date, full prompt, parameters, input
   hash and raw output.
 - **Response cache.** Raw responses are stored (`data/raw/`, JSON Lines) keyed by a hash of model, parameters,
