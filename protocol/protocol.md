@@ -130,7 +130,7 @@ Reproducibility is key, and it covers the human steps too.
   without API access. Running with the cache off is replication, and its differences from the cached run are data on
   model variability. A retired model stays in the record; replacing it is a new setting, not a silent swap.
 - **Full texts** are not committed (copyright). The repository stores identifiers, retrieval source and a hash of the
-  file used.
+  file used. **Titles and abstracts** are committed, as they appear in public databases, so every call can be replayed.
 
 ## 5. Reporting
 Reported following PRISMA 2020 with the PRISMA-trAIce items for AI use. Planned outputs: a preprint and a blog post.
