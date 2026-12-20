@@ -3,7 +3,7 @@
 **Status: design, 2026-12-20. No code yet; not run on real data.**
 
 Decides for each record whether it goes on to full-text eligibility. The question asked of every record is the
-inclusion rule ([README](../../README.md) section 1.1): would its result be expected to differ depending on whether the claim is
+protocol's inclusion rule (section 1.1): would its result be expected to differ depending on whether the claim is
 true or false?
 
 ## Input
@@ -16,7 +16,7 @@ A run is every combination of the first three; the fourth is applied afterwards.
 
 1. **Model.** Provider, model, version and settings (such as temperature). Several model families. Small models
    first; larger ones where the small ones disagree.
-2. **Prompt.** Several prompts, each written by a different model from the README's claim and inclusion rule, so
+2. **Prompt.** Several prompts, each written by a different model from the protocol's claim and inclusion rule, so
    that no single phrasing or framing decides. The claim and rule are inserted unchanged into every prompt. Prompts
    are stored as text files in `prompts/03_screen_tiab/`, with the model and instruction that wrote each one.
 3. **Repeats.** The same model and prompt run several times, so differences between models and prompts can be told
@@ -41,7 +41,7 @@ Each call returns a fixed format:
 - `data/03_screen_tiab/excluded.md`: every excluded record with title, link and the reasons given, readable in the
   browser. A wrongly excluded study does not show up anywhere downstream, so the exclusions are kept easy to browse
   for anyone who knows a study that should be there.
-- `data/raw/03_screen_tiab.jsonl`: every model call (README section 4).
+- `data/raw/03_screen_tiab.jsonl`: every model call (protocol section 4).
 
 ## Cache and reproducibility
 Each call is stored under a fingerprint of model, settings, prompt and record. Re-running replays from the cache

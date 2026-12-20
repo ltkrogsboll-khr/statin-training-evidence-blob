@@ -1,5 +1,5 @@
 # Run settings. Each run records its full settings (models, prompts, parameters) here or in a
-# file of its own; nothing is fixed in advance as the main result (README section 1.2).
+# file of its own; nothing is fixed in advance as the main result (protocol 1.2).
 # Stage settings are added when each stage is designed.
 review:
   claim: "Statins blunt the improvement in cardiorespiratory fitness produced by aerobic exercise training."

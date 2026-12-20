@@ -8,7 +8,7 @@ The same idea often has two names. This table maps them, so clinicians and engin
 | Eligibility criteria | inclusion rule | evidence whose result would differ depending on whether the claim is true or false |
 | Primary outcome | single evaluation metric | deliberately absent: the totality of evidence is described |
 | Estimand | target quantity | difference in training-induced VO2 change, statin minus no statin |
-| Protocol | design doc | `README.md` (git history = amendments); run settings in `config/` |
+| Protocol | design doc | `protocol/protocol.md`; run settings in `config/` |
 | Pre-registration | — (replaced) | replaced by provenance: every run records its settings, git shows when |
 | Protocol amendment | config change commit | visible in git history, with a reason |
 | Search strategy | retrieval queries | `pipeline/01_search/` |
