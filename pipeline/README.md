@@ -1,6 +1,6 @@
 # Pipeline
 
-One folder per stage (protocol section 2); each documents its own methods when it is built. Each stage reads `data/<previous stage>/` and writes `data/<this stage>/`.
+One folder per stage ([README](../README.md) section 2); each documents its own methods when it is built. Each stage reads `data/<previous stage>/` and writes `data/<this stage>/`.
 Formats will be fixed as each stage is built; the intended shape:
 
 | Stage | Main output file | One row per |

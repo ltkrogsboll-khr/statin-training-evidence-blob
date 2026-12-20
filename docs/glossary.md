@@ -8,7 +8,7 @@ The same idea often has two names. This table maps them, so clinicians and engin
 | Eligibility criteria | inclusion rule | evidence whose result would differ depending on whether the claim is true or false |
 | Primary outcome | single evaluation metric | deliberately absent: the totality of evidence is described |
 | Estimand | target quantity | difference in training-induced VO2 change, statin minus no statin |
-| Protocol | design doc | `protocol/protocol.md`; run settings in `config/` |
+| Protocol | design doc | `README.md` (git history = amendments); run settings in `config/` |
 | Pre-registration | — (replaced) | replaced by provenance: every run records its settings, git shows when |
 | Protocol amendment | config change commit | visible in git history, with a reason |
 | Search strategy | retrieval queries | `pipeline/01_search/` |
@@ -20,7 +20,6 @@ The same idea often has two names. This table maps them, so clinicians and engin
 | Inter-rater agreement (κ) | ensemble agreement / dispersion | reported for every stage |
 | Consensus / third reviewer | aggregation rule / adjudicator model | majority, median, or adjudicator agent, then author |
 | Risk of bias (RoB 2, ROBINS-I) | rubric-based judgement | per study, per domain, with quotes |
-| Reference standard | ground truth / external labels | extractions from earlier reviews, registry results |
 | Meta-analysis | weighted aggregation with uncertainty | random effects, REML + HKSJ |
 | Heterogeneity (τ², I²) | between-study variance | how much true effects differ between studies |
 | Prediction interval | range for a new study's effect | not the same as the confidence interval |
