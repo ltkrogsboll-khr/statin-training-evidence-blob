@@ -1,8 +1,8 @@
 # Where the author and the agents disagree
 
-The review is built by the author together with LLM agents, and they don't always agree. When the author decides
+The blob is built by the author together with LLM agents, and they don't always agree. When the author decides
 against an agent's advice on something that matters for the method, both views are written down here, with the
-author's decision. Neither side is assumed to be right; some of these are open questions the review itself may answer.
+author's decision. Neither side is assumed to be right; some of these are open questions the project itself may answer.
 
 Newest entries at the bottom.
 

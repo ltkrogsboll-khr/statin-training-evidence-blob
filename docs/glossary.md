@@ -4,7 +4,7 @@ The same idea often has two names. This table maps them, so clinicians and engin
 
 | Review methods term | ML / engineering term | Meaning here |
 |---|---|---|
-| Claim / review question (PICO) | task specification | fixed for the life of the review, with the inclusion rule |
+| Claim / review question (PICO) | task specification | fixed for the life of the blob, with the inclusion rule |
 | Eligibility criteria | inclusion rule | evidence whose result would differ depending on whether the claim is true or false |
 | Primary outcome | single evaluation metric | deliberately absent: the totality of evidence is described |
 | Estimand | target quantity | difference in training-induced VO2 change, statin minus no statin |

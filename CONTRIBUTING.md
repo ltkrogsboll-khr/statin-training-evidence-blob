@@ -1,6 +1,6 @@
 # Contributing
 
-This review is meant to be forked, rerun and argued with.
+This evidence blob is meant to be forked, rerun and argued with.
 
 ## Ways to contribute
 - **Report an error** (a missed study, a wrong extracted value, a bad judgement): open an issue with the record id and

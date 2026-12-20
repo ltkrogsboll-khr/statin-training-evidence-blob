@@ -1,6 +1,6 @@
 # Run settings. Each run records its full settings (models, prompts, parameters) here or in a
 # file of its own; nothing is fixed in advance as the main result (protocol 1.2).
 # Stage settings are added when each stage is designed.
-review:
+blob:
   claim: "Statins blunt the improvement in cardiorespiratory fitness produced by aerobic exercise training."
   inclusion_rule: "Evidence whose result would be expected to differ depending on whether the claim is true or false."
