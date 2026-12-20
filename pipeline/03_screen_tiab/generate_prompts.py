@@ -121,11 +121,13 @@ def main():
         print(f"Rough cost of the first round incl. checks: ${cost * 3:.2f}. Run with --yes to send.")
         return
 
+    all_jobs = []
     for attempt in range(1, pc["max_attempts"] + 1):
         open_chains = [c for c in chains.values() if c["passed"] is None]
         if not open_chains:
             break
         jobs = {id(c): gen_job(c, attempt) for c in open_chains}
+        all_jobs += jobs.values()
         llm.run_direct([j for j in jobs.values() if not cache.get(j["key"])], cache, pc.get("concurrency", 8))
         checks = {}
         for c in open_chains:
@@ -137,6 +139,7 @@ def main():
                 continue
             att["instructions"] = rec["parsed"]["instructions"]
             checks[id(c)] = check_job(c, attempt, att["instructions"])
+        all_jobs += checks.values()
         llm.run_direct([j for j in checks.values() if not cache.get(j["key"])], cache, pc.get("concurrency", 8))
         for c in open_chains:
             att = c["attempts"][-1]
@@ -179,6 +182,7 @@ def main():
         else:
             manifest["dropped"].append({"id": pid, "attempts": len(c["attempts"]),
                                         "last_problems": c["attempts"][-1].get("problems", []) if c["attempts"] else []})
+    llm.write_log(cache, all_jobs, out_dir / "calls.csv")
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
     print(f"{len(manifest['prompts'])} prompts written to {out_dir}; {len(manifest['dropped'])} dropped.")
 

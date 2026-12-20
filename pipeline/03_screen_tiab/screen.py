@@ -117,6 +117,8 @@ def main():
                         "reason": parsed.get("reason", ""), "quote": parsed.get("quote", ""),
                         "stop_reason": rec["stop_reason"], "served_model": rec["served_model"], "key": j["key"]})
     print(f"wrote {out} ({len(jobs) - missing} rows; {missing} calls not yet answered)")
+    llm.write_log(cache, jobs, out.parent / "calls.csv")
+    print(f"wrote {out.parent / 'calls.csv'} (public trace of the cache)")
 
 
 if __name__ == "__main__":

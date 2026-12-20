@@ -18,5 +18,5 @@ Formats will be fixed as each stage is built; the intended shape:
 | 09_certainty | `certainty.md` | body of evidence |
 | 10_report | `report.md`, `prisma.svg` | — |
 
-Every model call is logged to `data/raw/<stage>.jsonl` with model, parameters, prompt hash, input hash and raw output,
-and is replayed from there on re-runs.
+Every model call is cached in `data/raw/<stage>.jsonl` (full request and response; kept by the author, not committed)
+and replayed from there on re-runs. Each stage commits `calls.csv`, a trace of the cache with one row per call.

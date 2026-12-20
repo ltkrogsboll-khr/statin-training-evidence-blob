@@ -4,3 +4,6 @@
 fulltext/
 __pycache__/
 .venv/
+
+# Model-call caches (full requests and responses) are kept by the author; a public trace is in calls.csv
+data/**/raw/

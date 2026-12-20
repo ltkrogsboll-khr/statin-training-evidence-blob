@@ -1,6 +1,6 @@
 # 03 Screening on title and abstract
 
-**Status, 2026-12-20:** code written; not yet run. A pilot on the scoping collection is set up (below).
+**Status, 2026-12-20:** code written and piloted on the scoping collection (below); not run on real data.
 
 Decides for each record whether it goes on to full-text eligibility. The question asked of every record is the
 protocol's inclusion rule (section 1.1): would its result be expected to differ depending on whether the claim is
@@ -44,10 +44,11 @@ Each call returns a fixed format:
 - `data/03_screen_tiab/excluded.md`: every excluded record with title, link and the reasons given, readable in the
   browser. A wrongly excluded study does not show up anywhere downstream, so the exclusions are kept easy to browse
   for anyone who knows a study that should be there.
-- `data/raw/03_screen_tiab.jsonl`: every model call (protocol section 4).
+- `data/03_screen_tiab/calls.csv`: one row per model call, with its fingerprint (protocol section 4). The calls
+  themselves are in `data/raw/03_screen_tiab.jsonl`, kept by the author.
 
 ## Cache and reproducibility
-Each call is stored under a fingerprint of model, settings, prompt and record. Re-running replays from the cache
+Each call is stored under a fingerprint of model, settings, prompt, record and repeat. Re-running replays from the cache
 and calls no model. Running with the cache off is replication, and its differences are data on model variability.
 
 ## What is reported
@@ -77,7 +78,8 @@ Credentials: the Anthropic SDK reads `ANTHROPIC_API_KEY` or an `ant auth login` 
 `config/pilot-03_screen_tiab.yaml` runs the stage on the pre-protocol scoping collection: 56 records (the 40 in the
 evidence library and the 16 excluded at scoping that have a PMID), built by `pipeline/pilot/build_records.py`. Three
 generators (Haiku 5.5, Sonnet 5.5, Opus 5.5) × six framings, checked by Opus 5.5; screening by Haiku 5.5 only, three
-repeats. It tests the machinery and is not screening for the blob; its output goes to `data/pilot/`.
+repeats. It tests the machinery and is not screening for the blob. Output and a note on the run:
+[`data/pilot/`](../../data/pilot/README.md).
 
 ## Before running on real data
 The settings for the first run (models, prompts, repeats, combining rules) are declared in `config/` and committed

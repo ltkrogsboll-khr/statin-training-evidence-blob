@@ -125,12 +125,18 @@ Reproducibility is key, and it covers the human steps too.
   (for example adjudicating disagreements, judging adversarial challenges, deciding what to run next). Every such
   judgement is logged with what was decided, why, and what it was based on, so the whole blob, including the human
   steps, can be reproduced and questioned.
-- **Every model call is recorded and cached** in `data/raw/<stage>.jsonl`: provider, model and version, date, full
-  prompt, parameters and raw output. Re-running replays the cache, so anyone can reproduce every downstream number
-  without API access. Running with the cache off is replication, and its differences from the cached run are data on
-  model variability. A retired model stays in the record; replacing it is a new setting, not a silent swap.
+- **Every model call is recorded and cached**: provider, model and version, date, full prompt, parameters and raw
+  output. The cache is kept by the author and is available on request. The repository holds the results and a trace of
+  every call (its fingerprint, time, model, outcome and what it was for), so any call can be asked for by its
+  fingerprint. Re-running with the cache replays it and calls no model. Running with the cache off is replication, and
+  its differences from the cached run are data on model variability. A retired model stays in the record; replacing
+  it is a new setting, not a silent swap.
 - **Full texts** are not committed (copyright). The repository stores identifiers, retrieval source and a hash of the
   file used. **Titles and abstracts** are committed, as they appear in public databases, so every call can be replayed.
+- **Extracted data: values, not prose.** Values from a study (numbers, design features, values read from figures) are
+  stored in the project's own structure. The passage a value rests on is kept as a short quote, at most one sentence
+  or table cell, with its location in the paper. Full texts and longer passages are committed only where the paper's
+  licence allows.
 
 ## 5. Reporting
 Reported following PRISMA 2020 with the PRISMA-trAIce items for AI use. Planned outputs: a preprint and a blog post.

@@ -23,7 +23,7 @@ config/            settings of each run
 prompts/           versioned prompts, one folder per stage
 pipeline/NN_stage/ code and methods for each stage
 data/NN_stage/     output of each stage, committed
-data/raw/          cached raw model responses (JSON Lines), committed
+data/raw/          cached model calls (JSON Lines), kept by the author; each stage commits a trace (calls.csv)
 docs/              flow diagram, disagreement log, glossary
 ```
 

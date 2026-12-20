@@ -2,7 +2,9 @@
 
 A call is identified by a fingerprint (sha256) of its full request parameters plus a repeat number.
 The cache is a JSON Lines file; re-running replays from it and calls no model. A call that errors is
-not cached, so the next run tries it again.
+not cached, so the next run tries it again. The cache holds the full requests and responses and is kept
+by the author, not in the repository; write_log() writes the public trace of it (one row per call, with
+its fingerprint), from which any call can be asked for.
 
 Two ways to send what is not cached:
   - direct: many calls at once from here (for small runs and tests)
@@ -67,6 +69,32 @@ class Cache:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+def write_log(cache: "Cache", jobs: list[dict], path: Path) -> None:
+    """Public trace of the cache: one row per call (fingerprint, time, model, outcome, tokens, what it was for),
+    plus the sha256 of the cache file it came from."""
+    import csv
+    digest = hashlib.sha256(cache.path.read_bytes()).hexdigest() if cache.path.exists() else ""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fields = ["key", "created", "mode", "batch_id", "model", "served_model", "effort", "repeat", "stop_reason",
+              "input_tokens", "output_tokens", "meta", "cache_file", "cache_sha256"]
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        for j in jobs:
+            rec = cache.get(j["key"])
+            if not rec:
+                continue
+            u = rec.get("usage") or {}
+            w.writerow({"key": rec["key"], "created": rec["created"], "mode": rec["mode"], "batch_id": rec["batch_id"],
+                        "model": rec["params"]["model"], "served_model": rec["served_model"],
+                        "effort": rec["params"]["output_config"].get("effort"), "repeat": rec["repeat"],
+                        "stop_reason": rec["stop_reason"], "input_tokens": u.get("input_tokens"),
+                        "output_tokens": u.get("output_tokens"),
+                        "meta": json.dumps(rec["meta"], ensure_ascii=False, sort_keys=True),
+                        "cache_file": cache.path.name, "cache_sha256": digest})
 
 
 def _record(job: dict, msg: dict, mode: str, batch_id: str | None = None) -> dict:
