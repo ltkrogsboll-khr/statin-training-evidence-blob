@@ -54,9 +54,9 @@ whose final output is a meta-analytic estimate. Every LLM step is run as an ense
 
 | Stage | ML framing | Evaluation |
 |---|---|---|
-| 01 Search | retrieval (query generation over bibliographic APIs) | recall on a held-out set of known relevant studies |
+| 01 Search | retrieval (query generation over bibliographic APIs) | ensemble agreement across query formulations |
 | 02 Dedup | entity resolution | precision/recall of duplicate links |
-| 03 Title/abstract screening | binary classification, recall-weighted | ensemble agreement (Fleiss κ / Gwet AC1); recall on known set |
+| 03 Title/abstract screening | binary classification, recall-weighted | ensemble agreement (Fleiss κ / Gwet AC1) |
 | 04 Retrieval | document fetching | coverage |
 | 05 Full-text eligibility | classification with cited evidence span | agreement; adjudication rate |
 | 06 Extraction | structured extraction with source spans | per-field exact-match and ICC across ensemble; accuracy vs external extractions; arithmetic re-derivation checks |
@@ -94,7 +94,6 @@ prompts/           versioned prompts, one file per stage and phrasing
 pipeline/NN_stage/ code for each stage
 data/NN_stage/     output of each stage, committed
 data/raw/          cached raw model responses (JSON Lines), committed
-prior-knowledge/   what the author knew before the protocol: disclosure, and the recall test set
 docs/              glossary and notes
 ```
 Full texts are not committed (copyright); the repo stores identifiers and file hashes.

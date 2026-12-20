@@ -21,11 +21,10 @@ The same idea often has two names. This table maps them, so clinicians and engin
 | Consensus / third reviewer | aggregation rule / adjudicator model | majority, median, or adjudicator agent, then author |
 | Risk of bias (RoB 2, ROBINS-I) | rubric-based judgement | per study, per domain, with quotes |
 | Reference standard | ground truth / external labels | extractions from earlier reviews, registry results |
-| Known relevant studies | held-out test set for recall | `prior-knowledge/scoping-collection.csv` |
 | Meta-analysis | weighted aggregation with uncertainty | random effects, REML + HKSJ |
 | Heterogeneity (τ², I²) | between-study variance | how much true effects differ between studies |
 | Prediction interval | range for a new study's effect | not the same as the confidence interval |
-| Sensitivity analysis | ablation / hyperparameter sweep | the specification space in protocol section 7 |
+| Sensitivity analysis | ablation / hyperparameter sweep | choices a reasonable reviewer could make differently, varied across runs |
 | Specification curve (multiverse) | results across the full config grid | every combination, sorted by estimate |
 | Certainty of evidence (GRADE) | calibrated confidence rating | high / moderate / low / very low |
 | Living review | continuously re-run pipeline | scheduled searches, tagged releases |
