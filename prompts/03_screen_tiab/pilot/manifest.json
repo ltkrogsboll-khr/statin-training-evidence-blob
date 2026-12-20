@@ -1,0 +1,138 @@
+{
+ "created": "2026-12-20T20:38:47+00:00",
+ "protocol_hash": "816cfa043fbd",
+ "checker": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "fallbacks": "default"
+ },
+ "prompts": [
+  {
+   "id": "haiku-5-5__direct",
+   "file": "haiku-5-5__direct.md",
+   "generator": "haiku-5-5",
+   "framing": "direct",
+   "attempts": 1
+  },
+  {
+   "id": "haiku-5-5__counterfactual",
+   "file": "haiku-5-5__counterfactual.md",
+   "generator": "haiku-5-5",
+   "framing": "counterfactual",
+   "attempts": 1
+  },
+  {
+   "id": "haiku-5-5__structured",
+   "file": "haiku-5-5__structured.md",
+   "generator": "haiku-5-5",
+   "framing": "structured",
+   "attempts": 3
+  },
+  {
+   "id": "haiku-5-5__both_sides",
+   "file": "haiku-5-5__both_sides.md",
+   "generator": "haiku-5-5",
+   "framing": "both_sides",
+   "attempts": 1
+  },
+  {
+   "id": "haiku-5-5__specialist",
+   "file": "haiku-5-5__specialist.md",
+   "generator": "haiku-5-5",
+   "framing": "specialist",
+   "attempts": 1
+  },
+  {
+   "id": "haiku-5-5__sceptic",
+   "file": "haiku-5-5__sceptic.md",
+   "generator": "haiku-5-5",
+   "framing": "sceptic",
+   "attempts": 1
+  },
+  {
+   "id": "sonnet-5-5__direct",
+   "file": "sonnet-5-5__direct.md",
+   "generator": "sonnet-5-5",
+   "framing": "direct",
+   "attempts": 1
+  },
+  {
+   "id": "sonnet-5-5__counterfactual",
+   "file": "sonnet-5-5__counterfactual.md",
+   "generator": "sonnet-5-5",
+   "framing": "counterfactual",
+   "attempts": 1
+  },
+  {
+   "id": "sonnet-5-5__structured",
+   "file": "sonnet-5-5__structured.md",
+   "generator": "sonnet-5-5",
+   "framing": "structured",
+   "attempts": 1
+  },
+  {
+   "id": "sonnet-5-5__both_sides",
+   "file": "sonnet-5-5__both_sides.md",
+   "generator": "sonnet-5-5",
+   "framing": "both_sides",
+   "attempts": 1
+  },
+  {
+   "id": "sonnet-5-5__specialist",
+   "file": "sonnet-5-5__specialist.md",
+   "generator": "sonnet-5-5",
+   "framing": "specialist",
+   "attempts": 1
+  },
+  {
+   "id": "sonnet-5-5__sceptic",
+   "file": "sonnet-5-5__sceptic.md",
+   "generator": "sonnet-5-5",
+   "framing": "sceptic",
+   "attempts": 1
+  },
+  {
+   "id": "opus-5-5__direct",
+   "file": "opus-5-5__direct.md",
+   "generator": "opus-5-5",
+   "framing": "direct",
+   "attempts": 1
+  },
+  {
+   "id": "opus-5-5__counterfactual",
+   "file": "opus-5-5__counterfactual.md",
+   "generator": "opus-5-5",
+   "framing": "counterfactual",
+   "attempts": 1
+  },
+  {
+   "id": "opus-5-5__structured",
+   "file": "opus-5-5__structured.md",
+   "generator": "opus-5-5",
+   "framing": "structured",
+   "attempts": 1
+  },
+  {
+   "id": "opus-5-5__both_sides",
+   "file": "opus-5-5__both_sides.md",
+   "generator": "opus-5-5",
+   "framing": "both_sides",
+   "attempts": 1
+  },
+  {
+   "id": "opus-5-5__specialist",
+   "file": "opus-5-5__specialist.md",
+   "generator": "opus-5-5",
+   "framing": "specialist",
+   "attempts": 1
+  },
+  {
+   "id": "opus-5-5__sceptic",
+   "file": "opus-5-5__sceptic.md",
+   "generator": "opus-5-5",
+   "framing": "sceptic",
+   "attempts": 1
+  }
+ ],
+ "dropped": []
+}

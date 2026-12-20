@@ -1,0 +1,141 @@
+"""Combine the screening answers for each record under each combining rule, and describe the spread.
+
+Reads decisions.csv (from screen.py); calls no model. Writes:
+  combined.csv  one row per record: answer counts and the decision under each rule
+  excluded.md   records excluded under each rule, with title, link and the reasons given
+  summary.md    counts per rule, and how far the answers spread by framing, generator, prompt and repeat
+
+Usage:
+  python pipeline/03_screen_tiab/combine.py --config config/pilot-03_screen_tiab.yaml
+"""
+
+import argparse
+import csv
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+
+
+def decide(counts: Counter, rule: dict) -> str:
+    n = counts["include"] + counts["unsure"] + counts["exclude"]
+    if n == 0:
+        return "no-answer"
+    hits = sum(counts[d] for d in rule["forward_when"])
+    if rule["threshold"] == "any":
+        return "forward" if hits > 0 else "exclude"
+    if rule["threshold"] == "majority":
+        return "forward" if hits / n > 0.5 else "exclude"
+    raise ValueError(f"unknown threshold {rule['threshold']!r}")
+
+
+def pct(a, b):
+    return f"{100 * a / b:.0f}%" if b else "–"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", required=True, type=Path)
+    a = ap.parse_args()
+    cfg = yaml.safe_load(a.config.read_text())
+    sc = cfg["screening"]
+    rules = cfg["combine"]["rules"]
+    out_dir = ROOT / sc["out_dir"]
+
+    with (ROOT / sc["records"]).open(encoding="utf-8") as f:
+        recs = {r["record_id"]: r for r in csv.DictReader(f)}
+    with (out_dir / "decisions.csv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+
+    per_record = defaultdict(Counter)
+    reasons = defaultdict(list)
+    for r in rows:
+        per_record[r["record_id"]][r["decision"]] += 1
+        if r["decision"] == "exclude":
+            reasons[r["record_id"]].append(r["reason"])
+
+    # combined.csv
+    combined = []
+    for rid, c in per_record.items():
+        row = {"record_id": rid, "pilot_group": recs.get(rid, {}).get("pilot_group", ""),
+               "n": sum(c.values()), "include": c["include"], "unsure": c["unsure"], "exclude": c["exclude"],
+               "no_answer": c["no-answer"]}
+        for rule in rules:
+            row[rule["name"]] = decide(c, rule)
+        combined.append(row)
+    with (out_dir / "combined.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(combined[0].keys()))
+        w.writeheader()
+        w.writerows(combined)
+
+    # excluded.md
+    lines = ["# Excluded at title/abstract screening", "",
+             "Records excluded under each combining rule, with up to three of the reasons the models gave. "
+             "A wrongly excluded study does not show up anywhere later, so this list is where to look for one.", ""]
+    for rule in rules:
+        ex = [r for r in combined if r[rule["name"]] == "exclude"]
+        lines += [f"## Rule: {rule['name']} ({len(ex)} excluded)", "", rule["description"], ""]
+        for r in sorted(ex, key=lambda r: recs.get(r["record_id"], {}).get("title", "")):
+            rec = recs.get(r["record_id"], {})
+            link = f"https://pubmed.ncbi.nlm.nih.gov/{rec['pmid']}/" if rec.get("pmid") else ""
+            lines.append(f"- **{rec.get('title', r['record_id'])}** {link}  ")
+            lines.append(f"  answers: {r['include']} include, {r['unsure']} unsure, {r['exclude']} exclude")
+            for reason in list(dict.fromkeys(reasons[r["record_id"]]))[:3]:
+                lines.append(f"  - {reason}")
+        lines.append("")
+    (out_dir / "excluded.md").write_text("\n".join(lines), encoding="utf-8")
+
+    # summary.md
+    n_rec = len(combined)
+    s = ["# Screening summary", "", f"{n_rec} records, {len(rows)} answers.", "",
+         "## Decisions under each combining rule", "", "| Rule | Forwarded | Excluded |", "|---|---|---|"]
+    for rule in rules:
+        fw = sum(1 for r in combined if r[rule["name"]] == "forward")
+        s.append(f"| {rule['name']} | {fw} | {n_rec - fw} |")
+    changes = [r for r in combined if len({r[rule['name']] for rule in rules}) > 1]
+    s += ["", f"Records whose decision depends on the rule: {len(changes)}.", ""]
+
+    unanimous = sum(1 for c in per_record.values() if len([d for d in ("include", "unsure", "exclude") if c[d]]) == 1)
+    s += ["## Spread of answers", "",
+          f"Records where every answer was the same: {unanimous} of {n_rec} ({pct(unanimous, n_rec)}).", ""]
+
+    def share_table(key, title):
+        t = defaultdict(Counter)
+        for r in rows:
+            t[r[key]][r["decision"]] += 1
+        out = [f"### By {title}", "", f"| {title} | include | unsure | exclude | no answer |", "|---|---|---|---|---|"]
+        for k in sorted(t):
+            c = t[k]
+            n = sum(c.values())
+            out.append(f"| {k} | {pct(c['include'], n)} | {pct(c['unsure'], n)} | {pct(c['exclude'], n)} | {c['no-answer']} |")
+        return out + [""]
+
+    s += share_table("framing", "framing") + share_table("generator", "generator") + share_table("prompt_id", "prompt")
+
+    reps = defaultdict(set)
+    for r in rows:
+        reps[(r["record_id"], r["model_id"], r["prompt_id"])].add(r["decision"])
+    same = sum(1 for v in reps.values() if len(v) == 1)
+    s += ["### Repeats", "", f"Same record, model and prompt: all repeats gave the same answer in {same} of "
+          f"{len(reps)} cases ({pct(same, len(reps))}).", ""]
+
+    groups = sorted({r["pilot_group"] for r in combined if r["pilot_group"]})
+    if groups:
+        s += ["## By pilot group", "", "| Group | Records | " + " | ".join(f"forwarded ({r['name']})" for r in rules) + " |",
+              "|---|---|" + "---|" * len(rules)]
+        for g in groups:
+            gr = [r for r in combined if r["pilot_group"] == g]
+            s.append(f"| {g} | {len(gr)} | " + " | ".join(
+                str(sum(1 for r in gr if r[rule['name']] == "forward")) for rule in rules) + " |")
+        s.append("")
+    (out_dir / "summary.md").write_text("\n".join(s), encoding="utf-8")
+    print(f"wrote combined.csv, excluded.md and summary.md to {out_dir}")
+
+
+if __name__ == "__main__":
+    main()

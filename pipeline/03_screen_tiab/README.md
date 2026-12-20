@@ -1,6 +1,6 @@
 # 03 Screening on title and abstract
 
-**Status: design, 2026-12-20. No code yet; not run on real data.**
+**Status, 2026-12-20:** code written; not yet run. A pilot on the scoping collection is set up (below).
 
 Decides for each record whether it goes on to full-text eligibility. The question asked of every record is the
 protocol's inclusion rule (section 1.1): would its result be expected to differ depending on whether the claim is
@@ -14,11 +14,14 @@ citation searching rather than included as studies.
 ## What is varied
 A run is every combination of the first three; the fourth is applied afterwards.
 
-1. **Model.** Provider, model, version and settings (such as temperature). Several model families. Small models
-   first; larger ones where the small ones disagree.
-2. **Prompt.** Several prompts, each written by a different model from the protocol's claim and inclusion rule, so
-   that no single phrasing or framing decides. The claim and rule are inserted unchanged into every prompt. Prompts
-   are stored as text files in `prompts/03_screen_tiab/`, with the model and instruction that wrote each one.
+1. **Model.** Provider, model, version and effort. Several model families. Small models first; larger ones where
+   the small ones disagree.
+2. **Prompt.** Several generator models each write one prompt per framing (a way of leading the screener to the
+   decision, such as weighing both sides or picturing the claim true and false), from the claim and protocol section
+   1.1. A checker model reads each prompt against the rule and answers pass or fail; it never rewrites. A failed
+   prompt is set aside and the generator writes a fresh one without seeing the failure, up to a set number of
+   attempts. The claim, the rule and the answer format are added by the code word for word, so no prompt can change
+   them. Prompts, rejected attempts and the checker's reasons are stored in `prompts/03_screen_tiab/<run>/`.
 3. **Repeats.** The same model and prompt run several times, so differences between models and prompts can be told
    apart from the noise of one model answering differently each time.
 4. **Combining rule.** How the answers for one record become one decision, for example: forward if any answer says
@@ -57,6 +60,24 @@ No human-labelled validation set is planned. Quality rests on the variation abov
 errors are found downstream, by the author and by readers. Whether that is enough is one of the things this project
 tests: we see how far variation and openness go, and whether systematic human validation turns out to be needed.
 If it does, that is a result, and it is reported.
+
+## Running
+Settings live in `config/` (the pilot: `config/pilot-03_screen_tiab.yaml`). Each script shows the number of calls
+and an estimated cost, and sends nothing without `--yes`.
+
+```bash
+pip install -r requirements.txt
+python pipeline/03_screen_tiab/generate_prompts.py --config config/<run>.yaml   # write and check prompts
+python pipeline/03_screen_tiab/screen.py --config config/<run>.yaml             # screen (--limit N for a few records)
+python pipeline/03_screen_tiab/combine.py --config config/<run>.yaml            # combine and summarise
+```
+Credentials: the Anthropic SDK reads `ANTHROPIC_API_KEY` or an `ant auth login` sign-in.
+
+## Pilot
+`config/pilot-03_screen_tiab.yaml` runs the stage on the pre-protocol scoping collection: 56 records (the 40 in the
+evidence library and the 16 excluded at scoping that have a PMID), built by `pipeline/pilot/build_records.py`. Three
+generators (Haiku 5.5, Sonnet 5.5, Opus 5.5) × six framings, checked by Opus 5.5; screening by Haiku 5.5 only, three
+repeats. It tests the machinery and is not screening for the blob; its output goes to `data/pilot/`.
 
 ## Before running on real data
 The settings for the first run (models, prompts, repeats, combining rules) are declared in `config/` and committed
