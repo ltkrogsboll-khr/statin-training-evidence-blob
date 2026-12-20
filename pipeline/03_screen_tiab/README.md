@@ -54,7 +54,7 @@ and calls no model. Running with the cache off is replication, and its differenc
 
 ## This is an experiment
 No human-labelled validation set is planned. Quality rests on the variation above and on everything being open:
-errors are found downstream, by the author and by readers. Whether that is enough is one of the things this review
+errors are found downstream, by the author and by readers. Whether that is enough is one of the things this project
 tests: we see how far variation and openness go, and whether systematic human validation turns out to be needed.
 If it does, that is a result, and it is reported.
 
