@@ -1,7 +1,7 @@
-"""Write screening prompts from the protocol, and check them.
+"""Write screening prompts from METHODS.md, and check them.
 
 For every generator model x framing, the generator writes the screener's instructions from the claim and
-protocol section 1.1. A checker model reads each one against the rule and answers pass or fail; it never
+METHODS.md section 1.1. A checker model reads each one against the rule and answers pass or fail; it never
 rewrites. A failed prompt is set aside and the same generator writes a fresh one, without seeing the
 failure, up to max_attempts. Rejected prompts and the checker's reasons are kept.
 
@@ -20,7 +20,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from pipeline.lib import llm, protocol  # noqa: E402
+from pipeline.lib import llm, methods  # noqa: E402
 
 GENERATOR_SYSTEM = """You are writing instructions for one step of a systematic collection of evidence that is carried out by language models: screening records (title and abstract) for whether they have a bearing on a claim.
 
@@ -91,7 +91,7 @@ def main():
     a = ap.parse_args()
     cfg = yaml.safe_load(a.config.read_text())
     pc = cfg["prompts"]
-    proto = protocol.load()
+    proto = methods.load()  # the prompts and output fields still say "protocol", so the pilot replays unchanged
     cache = llm.Cache(ROOT / pc["cache"])
     out_dir = ROOT / pc["out_dir"]
     chk = pc["checker"]

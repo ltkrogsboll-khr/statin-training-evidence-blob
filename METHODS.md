@@ -1,13 +1,13 @@
-# Do statins blunt the cardiorespiratory adaptation to aerobic training? Protocol for an open-source evidence blob
+# Do statins blunt the cardiorespiratory adaptation to aerobic training? Methods for an open-source evidence blob
 
-**Protocol version 0.3 (draft), 2026-12-20.** The git history of this file is the amendment log; each reported run is a
+**Version 0.3 (draft), 2026-12-22.** The git history of this file shows every change; each reported run is a
 tagged release.
 
 **Author:** Lasse T. Krogsbøll. The work is done by large-language-model (LLM) agents under the author's supervision;
 the author is responsible for every judgement reported. Anyone may reproduce, fork, extend or improve the blob
 (section 6).
 
-This protocol states only what needs saying before the work starts: the claim, what counts as evidence, and the
+This document states only what needs saying before the work starts: the claim, what counts as evidence, and the
 principles the work follows. Methods are documented next to the code as each stage is built
 (`pipeline/<stage>/README.md`), and git shows how they change.
 
@@ -146,13 +146,13 @@ Reported following PRISMA 2020 with the PRISMA-trAIce items for AI use. Planned 
 - **Repository:** everything lives in this public repository.
 - **Branches and forks:** anyone can run the pipeline with their own configuration, searches, criteria or analyses,
   and propose it by pull request or publish it on their own fork. Variants proposed by others are run and shown
-  alongside the others, labelled as such. See [CONTRIBUTING.md](../CONTRIBUTING.md).
+  alongside the others, labelled as such. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Releases:** each analysis run that is reported is a tagged release, archived with a DOI.
 - **Living updates:** searches are re-run on a schedule and when someone reports a new study.
 - **Issues:** errors in screening, extraction or analysis can be reported by anyone as GitHub issues. Fixes go through
   the pipeline, not by hand-editing outputs.
-- **Licence:** code under MIT ([LICENSE](../LICENSE)); this protocol, prompts, data and results under CC BY 4.0
-  ([LICENSE-content](../LICENSE-content)).
+- **Licence:** code under MIT ([LICENSE](LICENSE)); this document, prompts, data and results under CC BY 4.0
+  ([LICENSE-content](LICENSE-content)).
 
 ## 7. Ethics, funding and competing interests
 - Published data only; no ethics approval needed. No funding.
@@ -161,4 +161,4 @@ Reported following PRISMA 2020 with the PRISMA-trAIce items for AI use. Planned 
 ## 8. Where the author and the agents disagree
 The blob is built by the author together with LLM agents, and they don't always agree. When the author decides
 against an agent's advice on the method, both views and the decision are logged in
-[`docs/disagreements.md`](../docs/disagreements.md).
+[`docs/disagreements.md`](docs/disagreements.md).

@@ -8,9 +8,9 @@ The same idea often has two names. This table maps them, so clinicians and engin
 | Eligibility criteria | inclusion rule | evidence whose result would differ depending on whether the claim is true or false |
 | Primary outcome | single evaluation metric | deliberately absent: the totality of evidence is described |
 | Estimand | target quantity | difference in training-induced VO2 change, statin minus no statin |
-| Protocol | design doc | `protocol/protocol.md`; run settings in `config/` |
+| Methods (in place of a frozen protocol) | design doc | `METHODS.md`; run settings in `config/` |
 | Pre-registration | — (replaced) | replaced by provenance: every run records its settings, git shows when |
-| Protocol amendment | config change commit | visible in git history, with a reason |
+| Change to the methods | config change commit | visible in git history, with a reason |
 | Search strategy | retrieval queries | `pipeline/01_search/` |
 | Deduplication | entity resolution | merging the same paper found in several databases |
 | Title/abstract screening | binary classification, high-recall | first pass on every record |

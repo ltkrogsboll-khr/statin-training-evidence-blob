@@ -1,4 +1,4 @@
-"""Model calls. Every call is recorded and cached (protocol section 4).
+"""Model calls. Every call is recorded and cached (METHODS.md section 4).
 
 A call is identified by a fingerprint (sha256) of its full request parameters plus a repeat number.
 The cache is a JSON Lines file; re-running replays from it and calls no model. A call that errors is

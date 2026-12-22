@@ -1,18 +1,18 @@
-"""Read the fixed parts of the protocol (the claim and the inclusion rule) straight from protocol/protocol.md,
-so the text the models see is always the text of the protocol, never a copy."""
+"""Read the claim and the inclusion rule straight from METHODS.md,
+so the text the models see is always the text of the methods, never a copy."""
 
 import hashlib
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PROTOCOL = ROOT / "protocol" / "protocol.md"
+METHODS = ROOT / "METHODS.md"
 
 
 def _section(text: str, start: str, end: str) -> str:
     m = re.search(re.escape(start) + r"(.*?)(?=" + re.escape(end) + ")", text, flags=re.S)
     if not m:
-        raise ValueError(f"protocol section not found: {start!r}")
+        raise ValueError(f"METHODS.md section not found: {start!r}")
     return m.group(1).strip()
 
 
@@ -22,7 +22,7 @@ def _unwrap(s: str) -> str:
     return "\n\n".join(paras)
 
 
-def load(path: Path = PROTOCOL) -> dict:
+def load(path: Path = METHODS) -> dict:
     text = path.read_text(encoding="utf-8")
     claim_sec = _section(text, "## 1. The claim", "### 1.1")
     m = re.search(r"^> \*\*(.+?)\*\*", claim_sec, flags=re.M)

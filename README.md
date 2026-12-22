@@ -4,11 +4,11 @@ An open-source evidence blob for one claim, built by LLM agents and kept up to d
 
 > **Statins blunt the improvement in cardiorespiratory fitness produced by aerobic exercise training.**
 
-**Status (2026-12-22):** protocol draft v0.3. The scoping references are in; no pipeline stage has run on them yet.
+**Status (2026-12-22):** methods draft v0.3. The scoping references are in; no pipeline stage has run on them yet.
 
 | | |
 |---|---|
-| **Protocol** | [`protocol/protocol.md`](protocol/protocol.md) (git history = amendment log) |
+| **Methods** | [`METHODS.md`](METHODS.md) (the git history shows every change) |
 | **Pipeline** | [`pipeline/`](pipeline/README.md), one folder per PRISMA stage |
 | **Run settings** | [`config/`](config/) |
 | **Results** | `data/` (none yet) |
@@ -19,7 +19,7 @@ An open-source evidence blob for one claim, built by LLM agents and kept up to d
 
 ## Repository layout
 ```
-protocol/          the protocol
+METHODS.md         the claim, what counts as evidence, and how the work is done
 references/        one YAML file per reference
 config/            settings of each run
 prompts/           versioned prompts, one folder per stage

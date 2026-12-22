@@ -3,7 +3,7 @@
 **Status, 2026-12-20:** code written and piloted on the scoping collection (below); not run on real data.
 
 Decides for each record whether it goes on to full-text eligibility. The question asked of every record is the
-protocol's inclusion rule (section 1.1): would its result be expected to differ depending on whether the claim is
+inclusion rule in `METHODS.md` (section 1.1): would its result be expected to differ depending on whether the claim is
 true or false?
 
 ## Input
@@ -17,7 +17,7 @@ A run is every combination of the first three; the fourth is applied afterwards.
 1. **Model.** Provider, model, version and effort. Several model families. Small models first; larger ones where
    the small ones disagree.
 2. **Prompt.** Several generator models each write one prompt per framing (a way of leading the screener to the
-   decision, such as weighing both sides or picturing the claim true and false), from the claim and protocol section
+   decision, such as weighing both sides or picturing the claim true and false), from the claim and `METHODS.md` section
    1.1. A checker model reads each prompt against the rule and answers pass or fail; it never rewrites. A failed
    prompt is set aside and the generator writes a fresh one without seeing the failure, up to a set number of
    attempts. The claim, the rule and the answer format are added by the code word for word, so no prompt can change
@@ -44,7 +44,7 @@ Each call returns a fixed format:
 - `data/03_screen_tiab/excluded.md`: every excluded record with title, link and the reasons given, readable in the
   browser. A wrongly excluded study does not show up anywhere downstream, so the exclusions are kept easy to browse
   for anyone who knows a study that should be there.
-- `data/03_screen_tiab/calls.csv`: one row per model call, with its fingerprint (protocol section 4). The calls
+- `data/03_screen_tiab/calls.csv`: one row per model call, with its fingerprint (`METHODS.md` section 4). The calls
   themselves are in `data/raw/03_screen_tiab.jsonl`, kept by the author.
 
 ## Cache and reproducibility
@@ -75,7 +75,7 @@ python pipeline/03_screen_tiab/combine.py --config config/<run>.yaml            
 Credentials: the Anthropic SDK reads `ANTHROPIC_API_KEY` or an `ant auth login` sign-in.
 
 ## Pilot
-`config/pilot-03_screen_tiab.yaml` runs the stage on the pre-protocol scoping collection: 56 records (the 40 in the
+`config/pilot-03_screen_tiab.yaml` runs the stage on the scoping collection: 56 records (the 40 in the
 evidence library and the 16 excluded at scoping that have a PMID), built by `pipeline/pilot/build_records.py`. Three
 generators (Haiku 5.5, Sonnet 5.5, Opus 5.5) × six framings, checked by Opus 5.5; screening by Haiku 5.5 only, three
 repeats. It tests the machinery and is not screening for the blob. Output and a note on the run:

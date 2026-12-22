@@ -1,10 +1,10 @@
 # Pipeline
 
-One folder per stage (protocol section 2); each documents its own methods when it is built. References live in
+One folder per stage ([`METHODS.md`](../METHODS.md) section 2); each documents its own methods when it is built. References live in
 [`references/`](../references/README.md), one file each. A stage works on the references waiting for it, records the
 result in their files and writes its bulk output, such as individual model answers, to `data/<this stage>/`.
 Shared code is in `lib/`: model calls with their cache (`llm.py`) and the claim and inclusion rule read from the
-protocol (`protocol.py`). `pilot/` holds pilot-only helpers.
+methods (`methods.py`). `pilot/` holds pilot-only helpers.
 Formats will be fixed as each stage is built; the intended shape:
 
 | Stage | Main output file | One row per |

@@ -1,4 +1,4 @@
-"""Build the pilot input: the pre-protocol scoping collection as screening records.
+"""Build the pilot input: the scoping collection as screening records.
 
 Pilot only. The scoping collection is not the review's search; this file exists to
 test the screening machinery on records whose content is known.

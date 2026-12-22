@@ -1,6 +1,6 @@
-# Pilot of title/abstract screening on the pre-protocol scoping collection (56 records).
+# Pilot of title/abstract screening on the scoping collection (56 records).
 # It tests the machinery and is not screening for the review. Output goes to data/pilot/, apart from the stages.
-# The claim and the inclusion rule are read from protocol/protocol.md, not from here.
+# The claim and the inclusion rule are read from METHODS.md, not from here.
 
 prompts:
   out_dir: prompts/03_screen_tiab/pilot

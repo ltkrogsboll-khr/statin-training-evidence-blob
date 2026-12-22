@@ -1,7 +1,7 @@
 """Screen records on title and abstract: every record x model x prompt x repeat.
 
 The system prompt is a checked prompt from generate_prompts.py. The user message is fixed by this code:
-the claim and the inclusion rule word for word (read from the protocol), the record, and the answer format.
+the claim and the inclusion rule word for word (read from METHODS.md), the record, and the answer format.
 Answers come back in a fixed JSON format (decision, reason, quote).
 
 Usage:
@@ -19,7 +19,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from pipeline.lib import llm, protocol  # noqa: E402
+from pipeline.lib import llm, methods  # noqa: E402
 
 ANSWER_SCHEMA = {
     "type": "object",
@@ -62,7 +62,7 @@ def main():
     a = ap.parse_args()
     cfg = yaml.safe_load(a.config.read_text())
     sc = cfg["screening"]
-    proto = protocol.load()
+    proto = methods.load()
     cache = llm.Cache(ROOT / sc["cache"])
     with (ROOT / sc["records"]).open(encoding="utf-8") as f:
         records = list(csv.DictReader(f))
