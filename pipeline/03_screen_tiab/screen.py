@@ -1,62 +1,81 @@
-"""Screen records on title and abstract: every record x model x prompt x repeat.
+"""Screen on title and abstract: every record x model x prompt x repeat.
+
+By default it screens the references waiting for screening (references/) and writes each result to the reference's
+file. A run whose settings name a table of records (the pilots) screens that table and leaves the references alone.
 
 The system prompt is a checked prompt from generate_prompts.py. The user message is fixed by this code:
 the claim and the inclusion rule word for word (read from METHODS.md), the record, and the answer format.
 Answers come back in a fixed JSON format (decision, reason, quote).
 
 Usage:
-  python pipeline/03_screen_tiab/screen.py --config config/pilot-03_screen_tiab.yaml [--limit N] [--yes]
+  python pipeline/03_screen_tiab/screen.py [--config config/default.yaml] [--limit N] [--yes]
 Without --yes it only counts the calls and estimates the cost. --limit N screens only the first N records.
 """
 
 import argparse
 import csv
-import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from pipeline import references  # noqa: E402
 from pipeline.lib import llm, methods  # noqa: E402
-
-ANSWER_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "decision": {"type": "string", "enum": ["include", "exclude", "unsure"]},
-        "reason": {"type": "string"},
-        "quote": {"type": "string"},
-    },
-    "required": ["decision", "reason", "quote"],
-    "additionalProperties": False,
-}
+from pipeline.lib.screening import (ANSWER_SCHEMA, DECISIONS, DEFAULT_CONFIG, decide, deciding_rule,  # noqa: E402
+                                    load_prompts, settings_fingerprint, user_message)
 
 
-def user_message(proto: dict, rec: dict) -> str:
-    abstract = rec["abstract"].strip() or "[No abstract available. Decide on the title alone.]"
-    return (f"Claim:\n{proto['claim']}\n\n"
-            f"Inclusion rule:\n{proto['inclusion_rule']}\n\n"
-            f"Record:\nTitle: {rec['title'].strip()}\nAbstract:\n{abstract}\n\n"
-            "Answer with:\n"
-            "- decision: include, exclude or unsure\n"
-            "- reason: one or two sentences\n"
-            "- quote: the words from the title or abstract your decision rests on, copied exactly")
+
+def waiting_references(settings: str) -> tuple[dict, list[dict]]:
+    """All references, and those waiting for screening as records. One whose abstract hasn't been found yet stays
+    waiting: it is not screened on its title alone."""
+    refs = references.load_all(references.REFS)
+    waiting = [r for r in refs.values() if references.due(r, settings) == "screening"]
+    held = [r for r in waiting if "abstract" not in r]
+    for r in held:
+        print(f"  not screened, abstract not found yet: {r['id']}")
+    return refs, [{"record_id": r["id"], "title": r["title"], "text": references.fingerprint(r),
+                   "abstract": r["abstract"]["text"] if isinstance(r["abstract"], dict) else ""}
+                  for r in waiting if r not in held]
 
 
-def load_prompts(prompt_dir: Path) -> list[dict]:
-    manifest = json.loads((prompt_dir / "manifest.json").read_text())
-    out = []
-    for p in manifest["prompts"]:
-        text = (prompt_dir / p["file"]).read_text(encoding="utf-8")
-        _, front, body = text.split("---\n", 2)
-        out.append({**p, "front": yaml.safe_load(front), "instructions": body.strip()})
-    return out
+def record_results(refs: dict, records: list[dict], jobs: list[dict], cache, cfg: dict, settings: str) -> None:
+    """Write each decision to its reference's file. A reference missing an answer keeps waiting."""
+    rule = deciding_rule(cfg)
+    counts, incomplete = {}, set()
+    for j in jobs:
+        rid, model = j["meta"]["record_id"], j["meta"]["model_id"]
+        rec = cache.get(j["key"])
+        if not rec:
+            incomplete.add(rid)
+            continue
+        d = (rec["parsed"] or {}).get("decision", "no-answer")
+        counts.setdefault(rid, {}).setdefault(model, Counter())[d] += 1
+    done = Counter()
+    for r in records:
+        rid = r["record_id"]
+        outcome = decide(counts.get(rid, {}), rule) if rid not in incomplete else "no-answer"
+        done[outcome] += 1
+        if outcome == "no-answer":
+            continue
+        ref = refs[rid]
+        ref["steps"] = {**ref.get("steps", {}), "screening": {
+            "outcome": outcome, "date": references.today(), "by": "screener", "reason": rule["description"],
+            "counts": {m: {d: c[d] for d in (*DECISIONS, "no-answer") if d != "no-answer" or c[d]}
+                       for m, c in counts[rid].items()},
+            "text": r["text"], "settings": settings}}
+        ref["steps"] = {k: ref["steps"][k] for k in references.STEPS if k in ref["steps"]}
+        references.save(ref, references.REFS)
+    print(f"written to the reference files: {done['forward']} forward, {done['exclude']} exclude; "
+          f"{done['no-answer']} still waiting for answers")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", required=True, type=Path)
+    ap.add_argument("--config", default=DEFAULT_CONFIG, type=Path)
     ap.add_argument("--limit", type=int, help="screen only the first N records")
     ap.add_argument("--yes", action="store_true", help="send what is not cached")
     a = ap.parse_args()
@@ -64,8 +83,18 @@ def main():
     sc = cfg["screening"]
     proto = methods.load()
     cache = llm.Cache(ROOT / sc["cache"])
-    with (ROOT / sc["records"]).open(encoding="utf-8") as f:
-        records = list(csv.DictReader(f))
+    from_refs = "records" not in sc
+    if from_refs:
+        settings = settings_fingerprint(cfg)
+        if settings != settings_fingerprint(yaml.safe_load(DEFAULT_CONFIG.read_text())):
+            raise SystemExit("Only config/default.yaml writes to the reference files. Give other runs a table of records.")
+        refs, records = waiting_references(settings)
+        if not records:
+            print("No references to screen.")
+            return
+    else:
+        with (ROOT / sc["records"]).open(encoding="utf-8") as f:
+            records = list(csv.DictReader(f))
     if a.limit:
         records = records[:a.limit]
     prompts = load_prompts(ROOT / cfg["prompts"]["out_dir"])
@@ -103,10 +132,19 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     fields = ["record_id", "model_id", "prompt_id", "generator", "framing", "repeat",
               "decision", "reason", "quote", "stop_reason", "served_model", "key"]
+    old = []
+    if from_refs:  # answers pile up over time; each row says which text and settings it belongs to
+        fields += ["text", "settings"]
+        now = {(j["key"], settings) for j in jobs if cache.get(j["key"])}
+        if out.exists():
+            with out.open(encoding="utf-8") as f:
+                old = [r for r in csv.DictReader(f) if (r["key"], r["settings"]) not in now]
+    extra = {r["record_id"]: {"text": r["text"], "settings": settings} for r in records} if from_refs else {}
     missing = 0
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
+        w.writerows(old)
         for j in jobs:
             rec = cache.get(j["key"])
             if not rec:
@@ -115,10 +153,13 @@ def main():
             parsed = rec["parsed"] or {}
             w.writerow({**j["meta"], "decision": parsed.get("decision", "no-answer"),
                         "reason": parsed.get("reason", ""), "quote": parsed.get("quote", ""),
-                        "stop_reason": rec["stop_reason"], "served_model": rec["served_model"], "key": j["key"]})
+                        "stop_reason": rec["stop_reason"], "served_model": rec["served_model"], "key": j["key"],
+                        **extra.get(j["meta"]["record_id"], {})})
     print(f"wrote {out} ({len(jobs) - missing} rows; {missing} calls not yet answered)")
-    llm.write_log(cache, jobs, out.parent / "calls.csv")
+    llm.write_log(cache, jobs, out.parent / "calls.csv", keep=from_refs)
     print(f"wrote {out.parent / 'calls.csv'} (public trace of the cache)")
+    if from_refs:
+        record_results(refs, records, jobs, cache, cfg, settings)
 
 
 if __name__ == "__main__":

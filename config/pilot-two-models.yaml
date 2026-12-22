@@ -1,0 +1,46 @@
+# Second pilot of title/abstract screening: GPT-6 Luna next to Haiku 5.5 on the same 56 records and 18 prompts.
+# It uses the screening settings of config/default.yaml. Haiku's answers are the first repeat of the first pilot
+# (config/pilot-03_screen_tiab.yaml), replayed from its cache.
+
+prompts:
+  out_dir: prompts/03_screen_tiab/pilot
+
+screening:
+  records: data/pilot/records.csv
+  cache: data/pilot/raw/03_screen_tiab.jsonl
+  batch_state: data/pilot/raw/03_screen_tiab_batches.json
+  out_dir: data/pilot/03_screen_tiab_two_models
+  mode: batch            # batch (half price) or direct
+  concurrency: 16        # direct mode only
+  max_tokens: 8000
+  est_output_tokens: 800 # for the cost estimate; includes thinking
+  repeats: 1             # the pilot showed repeats vary least; the 18 prompts give the variation
+  models:
+    - {id: haiku-5-5, model: claude-haiku-5-5, effort: medium}
+    - {id: gpt-6-luna, model: gpt-6-luna, effort: medium}
+
+combine:
+  decides: either_model  # the rule whose result counts; the others are shown for comparison
+  rules:
+    - name: either_model
+      description: Each model decides by the majority of its own answers (include or unsure); forward if either model says so.
+      forward_when: [include, unsure]
+      threshold: majority
+      per_model: either
+    - name: both_models
+      description: Each model decides by the majority of its own answers (include or unsure); forward only if both say so.
+      forward_when: [include, unsure]
+      threshold: majority
+      per_model: both
+    - name: any
+      description: Forward if any answer is include or unsure.
+      forward_when: [include, unsure]
+      threshold: any
+    - name: majority
+      description: Forward if more than half of all answers are include or unsure.
+      forward_when: [include, unsure]
+      threshold: majority
+    - name: include_majority
+      description: Forward if more than half of all answers are include.
+      forward_when: [include]
+      threshold: majority

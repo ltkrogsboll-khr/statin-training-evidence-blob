@@ -8,30 +8,62 @@ its fingerprint), from which any call can be asked for.
 
 Two ways to send what is not cached:
   - direct: many calls at once from here (for small runs and tests)
-  - batch:  the Message Batches API (half price; for full runs)
+  - batch:  the provider's batch API (half price; for full runs)
+
+Two providers: models named gpt-* go to OpenAI, all others to Anthropic. The OpenAI key is read from
+OPENAI_API_KEY or, on a Mac, from the Keychain item "openai-evidence-blob". It is never printed or stored.
 """
 
 import asyncio
 import hashlib
 import json
+import os
+import subprocess
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 import anthropic
+import openai
 
-# $ per million tokens (input, output), Anthropic list prices as of Nov 2026. Used only for cost estimates.
+# $ per million tokens (input, output), list prices as of Dec 2026. Used only for cost estimates.
 PRICES = {
     "claude-haiku-5-5": (0.10, 0.50),
     "claude-haiku-4-5-20251001": (1.00, 5.00),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-opus-5-5": (4.00, 20.00),
+    "gpt-6-luna": (0.10, 0.50),
 }
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
 
+def is_openai(params: dict) -> bool:
+    return params["model"].startswith("gpt-")
+
+
+def openai_client(cls):
+    key = os.environ.get("OPENAI_API_KEY")
+    if not key and sys.platform == "darwin":
+        key = subprocess.run(["security", "find-generic-password", "-s", "openai-evidence-blob", "-w"],
+                             capture_output=True, text=True).stdout.strip()
+    if not key:
+        raise SystemExit("No OpenAI key found: set OPENAI_API_KEY or save it in the Keychain (openai-evidence-blob).")
+    return cls(api_key=key, max_retries=6)
+
+
 def build_params(model: str, system: str, user: str, schema: dict, effort: str,
                  max_tokens: int = 8000, fallbacks: str | None = None) -> dict:
+    if is_openai({"model": model}):
+        return {
+            "model": model,
+            "max_output_tokens": max_tokens,
+            "instructions": system,
+            "input": user,
+            "reasoning": {"effort": effort},
+            "text": {"format": {"type": "json_schema", "name": "answer", "strict": True, "schema": schema}},
+            "store": False,
+        }
     p = {
         "model": model,
         "max_tokens": max_tokens,
@@ -71,18 +103,24 @@ class Cache:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
-def write_log(cache: "Cache", jobs: list[dict], path: Path) -> None:
+def write_log(cache: "Cache", jobs: list[dict], path: Path, keep: bool = False) -> None:
     """Public trace of the cache: one row per call (fingerprint, time, model, outcome, tokens, what it was for),
-    plus the sha256 of the cache file it came from."""
+    plus the sha256 of the cache file it came from. With keep, rows already in the file for other calls stay."""
     import csv
     digest = hashlib.sha256(cache.path.read_bytes()).hexdigest() if cache.path.exists() else ""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fields = ["key", "created", "mode", "batch_id", "model", "served_model", "effort", "repeat", "stop_reason",
               "input_tokens", "output_tokens", "meta", "cache_file", "cache_sha256"]
+    old = []
+    if keep and path.exists():
+        now = {j["key"] for j in jobs if cache.get(j["key"])}
+        with path.open(encoding="utf-8") as f:
+            old = [r for r in csv.DictReader(f) if r["key"] not in now]
     with path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
+        w.writerows(old)
         for j in jobs:
             rec = cache.get(j["key"])
             if not rec:
@@ -90,7 +128,7 @@ def write_log(cache: "Cache", jobs: list[dict], path: Path) -> None:
             u = rec.get("usage") or {}
             w.writerow({"key": rec["key"], "created": rec["created"], "mode": rec["mode"], "batch_id": rec["batch_id"],
                         "model": rec["params"]["model"], "served_model": rec["served_model"],
-                        "effort": rec["params"]["output_config"].get("effort"), "repeat": rec["repeat"],
+                        "effort": (rec["params"].get("output_config") or rec["params"].get("reasoning")).get("effort"), "repeat": rec["repeat"],
                         "stop_reason": rec["stop_reason"], "input_tokens": u.get("input_tokens"),
                         "output_tokens": u.get("output_tokens"),
                         "meta": json.dumps(rec["meta"], ensure_ascii=False, sort_keys=True),
@@ -98,10 +136,22 @@ def write_log(cache: "Cache", jobs: list[dict], path: Path) -> None:
 
 
 def _record(job: dict, msg: dict, mode: str, batch_id: str | None = None) -> dict:
-    stop = msg.get("stop_reason")
     parsed = None
-    if stop not in ("refusal", "max_tokens"):
+    if is_openai(job["params"]):
+        parts = [c for o in msg.get("output", []) if o.get("type") == "message" for c in o.get("content", [])]
+        details = msg.get("incomplete_details")
+        if any(c.get("type") == "refusal" for c in parts):
+            stop = "refusal"
+        else:
+            stop = msg.get("status") if not details else details.get("reason")  # completed, max_output_tokens, ...
+        usable = stop == "completed"
+        text = next((c.get("text") for c in parts if c.get("type") == "output_text"), None)
+    else:
+        details = msg.get("stop_details")
+        stop = msg.get("stop_reason")
+        usable = stop not in ("refusal", "max_tokens")
         text = next((b.get("text") for b in msg.get("content", []) if b.get("type") == "text"), None)
+    if usable:
         try:
             parsed = json.loads(text) if text else None
         except json.JSONDecodeError:
@@ -116,7 +166,7 @@ def _record(job: dict, msg: dict, mode: str, batch_id: str | None = None) -> dic
         "params": job["params"],
         "served_model": msg.get("model"),
         "stop_reason": stop,
-        "stop_details": msg.get("stop_details"),
+        "stop_details": details,
         "usage": msg.get("usage"),
         "parsed": parsed,
         "response": msg,
@@ -132,7 +182,11 @@ def estimate_cost(jobs: list[dict], out_tokens: int, batch: bool) -> tuple[float
     by_model: dict[str, list[float]] = {}
     for j in jobs:
         p = j["params"]
-        chars = len(p["system"]) + sum(len(m["content"]) for m in p["messages"]) + len(json.dumps(p["output_config"]))
+        if is_openai(p):
+            chars = len(p["instructions"]) + len(p["input"]) + len(json.dumps(p["text"]))
+        else:
+            chars = (len(p["system"]) + sum(len(m["content"]) for m in p["messages"])
+                     + len(json.dumps(p["output_config"])))
         tin, tout = chars / 3.5, out_tokens
         pin, pout = PRICES.get(p["model"], (float("nan"), float("nan")))
         cost = (tin * pin + tout * pout) / 1e6 * (0.5 if batch else 1.0)
@@ -145,7 +199,11 @@ def estimate_cost(jobs: list[dict], out_tokens: int, batch: bool) -> tuple[float
 # ---------------------------------------------------------------- direct
 
 async def _run_direct(jobs: list[dict], cache: Cache, concurrency: int) -> int:
-    client = anthropic.AsyncAnthropic(max_retries=6)
+    client = oai = None
+    if any(not is_openai(j["params"]) for j in jobs):
+        client = anthropic.AsyncAnthropic(max_retries=6)
+    if any(is_openai(j["params"]) for j in jobs):
+        oai = openai_client(openai.AsyncOpenAI)
     sem = asyncio.Semaphore(concurrency)
     done = failed = 0
 
@@ -154,11 +212,14 @@ async def _run_direct(jobs: list[dict], cache: Cache, concurrency: int) -> int:
         async with sem:
             p = dict(job["params"])
             try:
-                if "betas" in p:
+                if is_openai(p):
+                    msg = await oai.responses.create(**p)
+                elif "betas" in p:
                     msg = await client.beta.messages.create(**p)
                 else:
                     msg = await client.messages.create(**p)
-            except (anthropic.APIStatusError, anthropic.APIConnectionError) as e:
+            except (anthropic.APIStatusError, anthropic.APIConnectionError,
+                    openai.APIStatusError, openai.APIConnectionError) as e:
                 failed += 1
                 print(f"  error ({type(e).__name__}) on {job['meta']}: {getattr(e, 'message', e)}")
                 return
@@ -178,52 +239,116 @@ def run_direct(jobs: list[dict], cache: Cache, concurrency: int = 16) -> int:
 
 # ---------------------------------------------------------------- batch
 
+class _AnthropicBatches:
+    def __init__(self):
+        self.client = anthropic.Anthropic(max_retries=6)
+
+    def submit(self, jobs):
+        return self.client.messages.batches.create(
+            requests=[{"custom_id": j["key"], "params": j["params"]} for j in jobs]).id
+
+    def progress(self, batch_id):
+        """None when finished, otherwise a line about how far it is."""
+        b = self.client.messages.batches.retrieve(batch_id)
+        c = b.request_counts
+        return None if b.processing_status == "ended" else f"processing {c.processing}, succeeded {c.succeeded}"
+
+    def results(self, batch_id):
+        """(key, message or None, what went wrong) for each request."""
+        for res in self.client.messages.batches.results(batch_id):
+            ok = res.result.type == "succeeded"
+            yield res.custom_id, res.result.message.to_dict() if ok else None, res.result.type
+
+
+class _OpenAIBatches:
+    def __init__(self):
+        self.client = openai_client(openai.OpenAI)
+
+    def submit(self, jobs):
+        lines = "\n".join(json.dumps({"custom_id": j["key"], "method": "POST", "url": "/v1/responses",
+                                      "body": j["params"]}, ensure_ascii=False) for j in jobs)
+        f = self.client.files.create(file=("batch.jsonl", lines.encode("utf-8")), purpose="batch")
+        return self.client.batches.create(input_file_id=f.id, endpoint="/v1/responses", completion_window="24h").id
+
+    def progress(self, batch_id):
+        b = self.client.batches.retrieve(batch_id)
+        if b.status in ("completed", "failed", "expired", "cancelled"):
+            return None
+        c = b.request_counts
+        return f"{b.status}, succeeded {c.completed} of {c.total}" if c else b.status
+
+    def results(self, batch_id):
+        b = self.client.batches.retrieve(batch_id)
+        if b.status == "failed":
+            why = "; ".join(e.message or "" for e in (b.errors.data or [])) if b.errors else "no reason given"
+            print(f"  {batch_id} failed: {why}")
+        for file_id in (b.output_file_id, b.error_file_id):
+            if not file_id:
+                continue
+            for line in self.client.files.content(file_id).text.splitlines():
+                if line.strip():
+                    r = json.loads(line)
+                    resp = r.get("response") or {}
+                    ok = resp.get("status_code") == 200
+                    err = r.get("error") or (resp.get("body") or {}).get("error") or {}
+                    yield r["custom_id"], resp["body"] if ok else None, err.get("message") or "error"
+
+
+BATCHES = {"anthropic": _AnthropicBatches, "openai": _OpenAIBatches}
+
+
 def run_batch(jobs: list[dict], cache: Cache, state_path: Path, chunk: int = 10000, poll_s: int = 30) -> int:
-    """Send jobs through the Message Batches API and wait for the results.
+    """Send jobs through the providers' batch APIs and wait for the results.
 
     Submitted batch ids are kept in state_path, so an interrupted run picks its batches up again
-    instead of paying for them twice. Returns the number of requests that did not succeed."""
+    instead of paying for them twice. Returns the number of jobs left without an answer."""
     if any("fallbacks" in j["params"] for j in jobs):
         raise ValueError("the Batches API does not accept fallbacks; run these jobs in direct mode")
-    client = anthropic.Anthropic(max_retries=6)
+    apis = {}
+
+    def api(name):
+        if name not in apis:
+            apis[name] = BATCHES[name]()
+        return apis[name]
+
     state_path = Path(state_path)
     state = json.loads(state_path.read_text()) if state_path.exists() else {"batches": []}
     by_key = {j["key"]: j for j in jobs}
 
-    # submit what is not already in a submitted, unfinished-or-uncollected batch
+    # submit what is not already in a submitted, uncollected batch; one model per batch
     pending_keys = set()
     for b in state["batches"]:
         if not b.get("collected"):
             pending_keys.update(b["keys"])
-    to_send = [j for j in jobs if j["key"] not in pending_keys]
-    for i in range(0, len(to_send), chunk):
-        part = to_send[i:i + chunk]
-        batch = client.messages.batches.create(
-            requests=[{"custom_id": j["key"], "params": j["params"]} for j in part])
-        state["batches"].append({"id": batch.id, "keys": [j["key"] for j in part], "collected": False})
-        state_path.parent.mkdir(parents=True, exist_ok=True)
-        state_path.write_text(json.dumps(state, indent=1))
-        print(f"  submitted batch {batch.id} ({len(part)} requests)")
+    by_model: dict[str, list[dict]] = {}
+    for j in jobs:
+        if j["key"] not in pending_keys:
+            by_model.setdefault(j["params"]["model"], []).append(j)
+    for model, to_send in by_model.items():
+        name = "openai" if is_openai({"model": model}) else "anthropic"
+        for i in range(0, len(to_send), chunk):
+            part = to_send[i:i + chunk]
+            batch_id = api(name).submit(part)
+            state["batches"].append({"id": batch_id, "provider": name, "keys": [j["key"] for j in part],
+                                     "collected": False})
+            state_path.parent.mkdir(parents=True, exist_ok=True)
+            state_path.write_text(json.dumps(state, indent=1))
+            print(f"  submitted batch {batch_id} ({model}, {len(part)} requests)", flush=True)
 
-    not_ok = 0
     for b in state["batches"]:
-        if b.get("collected"):
+        # a batch with none of these jobs belongs to another run that shares the cache; that run collects it
+        if b.get("collected") or not any(k in by_key for k in b["keys"]):
             continue
-        while True:
-            info = client.messages.batches.retrieve(b["id"])
-            if info.processing_status == "ended":
-                break
-            c = info.request_counts
-            print(f"  {b['id']}: {info.processing_status}, processing {c.processing}, succeeded {c.succeeded}")
+        a = api(b.get("provider", "anthropic"))
+        while (progress := a.progress(b["id"])) is not None:
+            print(f"  {b['id']}: {progress}", flush=True)
             time.sleep(poll_s)
-        for res in client.messages.batches.results(b["id"]):
-            job = by_key.get(res.custom_id)
-            if res.result.type == "succeeded":
-                if job and not cache.get(job["key"]):
-                    cache.put(_record(job, res.result.message.to_dict(), "batch", b["id"]))
-            else:
-                not_ok += 1
-                print(f"  {res.result.type}: {job['meta'] if job else res.custom_id}")
+        for key, msg, problem in a.results(b["id"]):
+            job = by_key.get(key)
+            if msg is None:
+                print(f"  {problem}: {job['meta'] if job else key}")
+            elif job and not cache.get(key):
+                cache.put(_record(job, msg, "batch", b["id"]))
         b["collected"] = True
         state_path.write_text(json.dumps(state, indent=1))
-    return not_ok
+    return sum(1 for j in jobs if not cache.get(j["key"]))

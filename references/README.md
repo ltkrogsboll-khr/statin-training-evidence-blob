@@ -11,7 +11,7 @@ never do.
 | `title`, `authors`, `year`, `journal` | as in the source |
 | `abstract` | the best version only, with its source and date. `"none"` = it has no abstract; field missing = not found yet |
 | `found_by` | one line per route: date, `database` or `other`, and how. The first line is how it came in; later lines are where it turned up again |
-| `steps` | the latest result of each step: outcome, date, by whom or what, reason |
+| `steps` | the latest result of each step: outcome, date, by whom or what, reason. Screening also has each model's answer counts |
 | `study` | shared by all reports of one study |
 
 | Step | Outcomes |
@@ -22,5 +22,6 @@ never do.
 
 - **Best abstract:** PubMed's if it has the paper, otherwise the publisher's.
 - **Skipping a step** is allowed with a reason, and shows in the flow diagram.
-- **Due again:** if the title or abstract changes, the reference is waiting for screening again.
+- **Due again:** if the title, the abstract or the screening settings change, the reference is waiting for screening
+  again. A decision recorded by hand stands until the text changes.
 - **History:** git keeps every earlier version of a file.

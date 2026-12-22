@@ -1,21 +1,24 @@
 # 03 Screening on title and abstract
 
-**Status, 2026-12-20:** code written and piloted on the scoping collection (below); not run on real data.
+**Status, 2026-12-22:** connected to the reference files, with Haiku 5.5 and GPT-6 Luna. Haiku is piloted (below), Luna
+is not. Not run on the references yet.
 
 Decides for each record whether it goes on to full-text eligibility. The question asked of every record is the
 inclusion rule in `METHODS.md` (section 1.1): would its result be expected to differ depending on whether the claim is
 true or false?
 
 ## Input
-`data/02_dedup/unique.csv`: one row per unique record, from every source (databases and other sources alike).
-The model sees title and abstract. Reviews are screened like any other record; at eligibility they are routed to
+The references waiting for screening ([`references/`](../../references/README.md)), whether one or thousands, from every
+source alike. A reference waits until it is screened, and again if its title, its abstract or the screening settings
+change. The model sees title and abstract. If the abstract hasn't been found yet the reference is held back; if it has
+none, the title is screened alone. Reviews are screened like any other record; at eligibility they are routed to
 citation searching rather than included as studies.
 
 ## What is varied
 A run is every combination of the first three; the fourth is applied afterwards.
 
-1. **Model.** Provider, model, version and effort. Several model families. Small models first; larger ones where
-   the small ones disagree.
+1. **Model.** Provider, model, version and effort. Several model families, starting with one small model from
+   each of two companies.
 2. **Prompt.** Several generator models each write one prompt per framing (a way of leading the screener to the
    decision, such as weighing both sides or picturing the claim true and false), from the claim and `METHODS.md` section
    1.1. A checker model reads each prompt against the rule and answers pass or fail; it never rewrites. A failed
@@ -25,8 +28,10 @@ A run is every combination of the first three; the fourth is applied afterwards.
 3. **Repeats.** The same model and prompt run several times, so differences between models and prompts can be told
    apart from the noise of one model answering differently each time.
 4. **Combining rule.** How the answers for one record become one decision, for example: forward if any answer says
-   include or unsure; forward if most do. Applied to stored answers, with no new model calls. Results are shown under
-   each rule.
+   include or unsure; forward if most do. Applied to stored answers, with no new model calls. One rule decides, and
+   results are shown under the others too. The deciding rule is `either_model`: each model goes by the majority of its
+   own answers, and one model is enough to send a record on. Pooling the answers would hide a disagreement between the
+   models, and wrongly sending a record on only costs a look at the next stage, while wrongly excluding it loses it.
 
 ## One answer
 Each call returns a fixed format:
@@ -38,7 +43,10 @@ Each call returns a fixed format:
 | `quote` | the words in the title or abstract the decision rests on |
 
 ## Output
-- `data/03_screen_tiab/decisions.csv`: one row per record × model × prompt × repeat (decision, reason, quote).
+- The reference's own file: the decision, how many answers of each kind each model gave, and fingerprints of the text
+  and the settings.
+- `data/03_screen_tiab/decisions.csv`: one row per record × model × prompt × repeat (decision, reason, quote),
+  with the fingerprints. Rows from earlier texts and settings stay.
 - `data/03_screen_tiab/combined.csv`: one row per record × combining rule (decision, share of answers for each
   option).
 - `data/03_screen_tiab/excluded.md`: every excluded record with title, link and the reasons given, readable in the
@@ -63,16 +71,20 @@ tests: we see how far variation and openness go, and whether systematic human va
 If it does, that is a result, and it is reported.
 
 ## Running
-Settings live in `config/` (the pilot: `config/pilot-03_screen_tiab.yaml`). Each script shows the number of calls
+Settings live in `config/default.yaml`; the pilots have their own files. Each script shows the number of calls
 and an estimated cost, and sends nothing without `--yes`.
 
 ```bash
 pip install -r requirements.txt
-python pipeline/03_screen_tiab/generate_prompts.py --config config/<run>.yaml   # write and check prompts
-python pipeline/03_screen_tiab/screen.py --config config/<run>.yaml             # screen (--limit N for a few records)
-python pipeline/03_screen_tiab/combine.py --config config/<run>.yaml            # combine and summarise
+python pipeline/03_screen_tiab/screen.py       # screen what is waiting (--limit N for a few)
+python pipeline/03_screen_tiab/combine.py      # summarise, and list the exclusions
+python pipeline/references.py flow             # redraw the flow diagram
 ```
-Credentials: the Anthropic SDK reads `ANTHROPIC_API_KEY` or an `ant auth login` sign-in.
+`--config config/<pilot>.yaml` runs a pilot on its own table of records and leaves the references alone.
+`generate_prompts.py` writes and checks new prompts; the current ones are the pilot's.
+
+Credentials: Anthropic from `ANTHROPIC_API_KEY` or an `ant auth login` sign-in; OpenAI from `OPENAI_API_KEY` or, on a
+Mac, the Keychain item `openai-evidence-blob`.
 
 ## Pilot
 `config/pilot-03_screen_tiab.yaml` runs the stage on the scoping collection: 56 records (the 40 in the
@@ -81,6 +93,8 @@ generators (Haiku 5.5, Sonnet 5.5, Opus 5.5) × six framings, checked by Opus 5.
 repeats. It tests the machinery and is not screening for the blob. Output and a note on the run:
 [`data/pilot/`](../../data/pilot/README.md).
 
+`config/pilot-two-models.yaml` adds GPT-6 Luna on the same records and prompts, to compare with Haiku. Not run yet.
+
 ## Before running on real data
-The settings for the first run (models, prompts, repeats, combining rules) are declared in `config/` and committed
-before the run.
+The settings for the first run (models, prompts, repeats, combining rules) are declared in `config/default.yaml` and
+committed before the run.

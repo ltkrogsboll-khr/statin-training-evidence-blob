@@ -32,6 +32,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from pipeline.lib import screening  # noqa: E402
+
 REFS = ROOT / "references"
 FLOW = ROOT / "docs" / "prisma-flow.md"
 
@@ -153,6 +156,9 @@ def problems(ref, stem: str) -> list:
             out.append(f"{name}: {s['outcome']} needs a reason")
         elif name == "screening" and s["outcome"] != "skipped" and not s.get("text"):
             out.append("screening: needs the fingerprint of the text screened (use the record command)")
+        elif "counts" in s and not (isinstance(s["counts"], dict) and all(
+                isinstance(c, dict) and all(isinstance(n, int) for n in c.values()) for c in s["counts"].values())):
+            out.append(f"{name}: counts must be numbers for each model")
     return out
 
 
@@ -164,8 +170,9 @@ def fingerprint(ref: dict) -> str:
     return hashlib.sha256(" ".join(f"{ref['title']} {text}".split()).encode()).hexdigest()[:12]
 
 
-def due(ref: dict):
-    """The step this reference is waiting for, or None if it is finished."""
+def due(ref: dict, settings: str):
+    """The step this reference is waiting for, or None if it is finished. settings is the fingerprint of the current
+    screening settings; a decision recorded by hand has none and stands until the text changes."""
     steps = ref.get("steps", {})
     for name in STEPS:
         s = steps.get(name)
@@ -173,6 +180,8 @@ def due(ref: dict):
             return name
         if name == "screening" and s["outcome"] != "skipped" and s["text"] != fingerprint(ref):
             return name  # title or abstract changed since it was screened
+        if name == "screening" and "settings" in s and s["settings"] != settings:
+            return name  # screened with other settings
         if (name, s["outcome"]) in STOPS:
             return None
     return None
@@ -345,9 +354,9 @@ def cmd_record(a, folder):
     for b in before:
         if b not in steps:
             raise SystemExit(f"{b} has not been done. Record it first, or record it as skipped with a reason.")
-    waiting = due(ref)
+    waiting = due(ref, screening.current_settings())
     if waiting in before:
-        raise SystemExit(f"{waiting} is due again because the title or abstract changed.")
+        raise SystemExit(f"{waiting} is due again because the text or the settings changed.")
     if any((b, steps[b]["outcome"]) in STOPS for b in before):
         raise SystemExit(f"{a.id} stopped at an earlier step.")
     s = {"outcome": a.outcome, "date": today(), "by": a.by}
@@ -364,15 +373,15 @@ def cmd_record(a, folder):
 
 
 def cmd_due(a, folder):
-    refs = load_all(folder)
+    refs, settings = load_all(folder), screening.current_settings()
     for step in STEPS:
-        ids = [r for r in refs.values() if due(r) == step]
+        ids = [r for r in refs.values() if due(r, settings) == step]
         print(f"{step}: {len(ids)} waiting")
         if a.list:
             for r in ids:
                 print(f"  {r['id']}  {r['title'][:80]}")
     no_abs = sum(1 for r in refs.values() if "abstract" not in r)
-    print(f"finished: {sum(1 for r in refs.values() if due(r) is None)}")
+    print(f"finished: {sum(1 for r in refs.values() if due(r, settings) is None)}")
     print(f"abstract not found yet: {no_abs}")
 
 
@@ -402,12 +411,13 @@ def cmd_check(a, folder):
 def count(refs: dict) -> dict:
     c = Counter()
     reasons, studies = Counter(), set()
+    settings = screening.current_settings()
     for r in refs.values():
         c["total"] += 1
         c["first_" + r["found_by"][0]["kind"]] += 1
         for f in r["found_by"][1:]:
             c["again_" + f["kind"]] += 1
-        waiting = due(r)
+        waiting = due(r, settings)
         steps = r.get("steps", {})
         for name in STEPS:
             if waiting == name:
