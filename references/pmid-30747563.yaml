@@ -1,0 +1,34 @@
+id: "pmid-30747563"
+pmid: "30747563"
+doi: "10.1123/japa.2018-0305"
+title: "The Effects of Statins on Physical Activity or Physical Fitness Among Adults: A Systematic Review and Meta-Analysis\
+  \ of Randomized Controlled Trials."
+authors:
+  - "Gadowski A"
+  - "Owen AJ"
+  - "Curtis A"
+  - "Nanayakkara N"
+  - "Heritier S"
+  - "Misso M"
+  - "Zoungas S"
+year: "2019"
+journal: "J Aging Phys Act"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-22"
+  text: >-
+    This review examines the effects of statins on physical activity and/or fitness, as statins can have adverse
+    muscle effects. A search was done of MEDLINE, Embase, and EBMR databases up to July 2018 for randomized controlled
+    trials comparing statin with placebo or control, measuring physical activity and/or fitness in adults. Sixteen
+    randomized controlled trials (total participants [N] = 2,944) were included, 6 randomized controlled trials
+    contributed data for meta-analysis. Random effects meta-analysis examined differences in physical fitness, maximal
+    exercise time (in seconds) in exercise testing, and maximal heart rate (in beats per minute) between statins
+    and control. No significant difference between statin and control for maximal heart rate (mean difference =
+    2.8 beats per minute, 95% confidence interval [-7.4, 13.0]; p = .59) nor exercise time (mean difference = 82.8
+    s, 95% confidence interval [-31.9, 197.4]; p = .516) were seen. There were insufficient studies reporting habitual
+    physical activity to perform a meta-analysis. This review found no evidence for an effect of statins on physical
+    activity or fitness, but data availability is limited.
+found_by:
+  - date: "2026-12-19"
+    kind: "other"
+    how: "Scoping collection, before the protocol"

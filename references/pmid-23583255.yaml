@@ -1,0 +1,50 @@
+id: "pmid-23583255"
+pmid: "23583255"
+doi: "10.1016/j.jacc.2013.02.074"
+title: "Simvastatin impairs exercise training adaptations."
+authors:
+  - "Mikus CR"
+  - "Boyle LJ"
+  - "Borengasser SJ"
+  - "Oberlin DJ"
+  - "Naples SP"
+  - "Fletcher J"
+  - "Meers GM"
+  - "Ruebel M"
+  - "Laughlin MH"
+  - "Dellsperger KC"
+  - "Fadel PJ"
+  - "Thyfault JP"
+year: "2013"
+journal: "J Am Coll Cardiol"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-22"
+  text: >-
+    OBJECTIVES: This study sought to determine if simvastatin impairs exercise training adaptations.
+
+    BACKGROUND: Statins are commonly prescribed in combination with therapeutic lifestyle changes, including exercise,
+    to reduce cardiovascular disease risk in patients with metabolic syndrome. Statin use has been linked to skeletal
+    muscle myopathy and impaired mitochondrial function, but it is unclear whether statin use alters adaptations
+    to exercise training.
+
+    METHODS: This study examined the effects of simvastatin on changes in cardiorespiratory fitness and skeletal
+    muscle mitochondrial content in response to aerobic exercise training. Sedentary overweight or obese adults
+    with at least 2 metabolic syndrome risk factors (defined according to National Cholesterol Education Panel Adult
+    Treatment Panel III criteria) were randomized to 12 weeks of aerobic exercise training or to exercise in combination
+    with simvastatin (40 mg/day). The primary outcomes were cardiorespiratory fitness and skeletal muscle (vastus
+    lateralis) mitochondrial content (citrate synthase enzyme activity).
+
+    RESULTS: Thirty-seven participants (exercise plus statins: n = 18; exercise only: n = 19) completed the study.
+    Cardiorespiratory fitness increased by 10% (p < 0.05) in response to exercise training alone, but was blunted
+    by the addition of simvastatin resulting in only a 1.5% increase (p < 0.005 for group by time interaction).
+    Similarly, skeletal muscle citrate synthase activity increased by 13% in the exercise-only group (p < 0.05),
+    but decreased by 4.5% in the simvastatin-plus-exercise group (p < 0.05 for group-by-time interaction).
+
+    CONCLUSIONS: Simvastatin attenuates increases in cardiorespiratory fitness and skeletal muscle mitochondrial
+    content when combined with exercise training in overweight or obese patients at risk of the metabolic syndrome.
+    (Exercise, Statins, and the Metabolic Syndrome; NCT01700530).
+found_by:
+  - date: "2026-12-19"
+    kind: "other"
+    how: "Scoping collection, before the protocol"

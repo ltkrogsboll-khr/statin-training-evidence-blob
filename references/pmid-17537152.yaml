@@ -1,0 +1,39 @@
+id: "pmid-17537152"
+pmid: "17537152"
+doi: "10.1111/j.1365-2362.2007.01805.x"
+title: "Atorvastatin therapy improves exercise oxygen uptake kinetics in post-myocardial infarction patients."
+authors:
+  - "Guazzi M"
+  - "Tumminello G"
+  - "Reina G"
+  - "Vicenzi M"
+  - "Guazzi MD"
+year: "2007"
+journal: "Eur J Clin Invest"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-22"
+  text: >-
+    BACKGROUND: Statins represent a modern mainstay of the drug treatment of coronary artery disease and acute coronary
+    syndromes. Reduced aerobic work performance and slowed VO(2) kinetics are established features of the clinical
+    picture of post-myocardial infarction (MI) patients. We tested the hypothesis that statin therapy improves VO(2)
+    exercise performance in normocholesterolaemic post-MI patients.
+
+    MATERIALS AND METHODS: According to a double-blinded, randomized, crossover and placebo-controlled study design,
+    in 18 patients with uncomplicated recent (3 days) MI we investigated the effects of atorvastatin (20 mg day(-1))
+    on gas exchange kinetics by calculating VO(2) effective time constant (tau) during a 50-watt constant workload
+    exercise, brachial artery flow-mediated dilatation (FMD) as an index of endothelial function, left ventricular
+    function (echocardiography) and C-reactive protein (CRP, as an index of inflammation). Atorvastatin or placebo
+    was given for 3 months each.
+
+    RESULTS: Atorvastatin therapy significantly improved exercise VO(2) tau and FMD, and reduced CRP levels. We
+    did not observe changes in cardiac contractile function and relaxation properties during all study periods in
+    either group.
+
+    CONCLUSIONS: In post-MI patients exercise performance is a potential additional target of benefits related to
+    statin therapy. Endothelial function improvement is very likely implicated in this newly described therapeutic
+    property.
+found_by:
+  - date: "2026-12-19"
+    kind: "other"
+    how: "Scoping collection, before the protocol"

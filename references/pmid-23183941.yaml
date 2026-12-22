@@ -1,0 +1,46 @@
+id: "pmid-23183941"
+pmid: "23183941"
+doi: "10.1161/circulationaha.112.136101"
+title: "Effect of statins on skeletal muscle function."
+authors:
+  - "Parker BA"
+  - "Capizzi JA"
+  - "Grimaldi AS"
+  - "Clarkson PM"
+  - "Cole SM"
+  - "Keadle J"
+  - "Chipkin S"
+  - "Pescatello LS"
+  - "Simpson K"
+  - "White CM"
+  - "Thompson PD"
+year: "2013"
+journal: "Circulation"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-22"
+  text: >-
+    BACKGROUND: Many clinicians believe that statins cause muscle pain, but this has not been observed in clinical
+    trials, and the effect of statins on muscle performance has not been carefully studied.
+
+    METHODS AND RESULTS: The Effect of Statins on Skeletal Muscle Function and Performance (STOMP) study assessed
+    symptoms and measured creatine kinase, exercise capacity, and muscle strength before and after atorvastatin
+    80 mg or placebo was administered for 6 months to 420 healthy, statin-naive subjects. No individual creatine
+    kinase value exceeded 10 times normal, but average creatine kinase increased 20.8±141.1 U/L (P<0.0001) with
+    atorvastatin. There were no significant changes in several measures of muscle strength or exercise capacity
+    with atorvastatin, but more atorvastatin than placebo subjects developed myalgia (19 versus 10; P=0.05). Myalgic
+    subjects on atorvastatin or placebo had decreased muscle strength in 5 of 14 and 4 of 14 variables, respectively
+    (P=0.69).
+
+    CONCLUSIONS: These results indicate that high-dose atorvastatin for 6 months does not decrease average muscle
+    strength or exercise performance in healthy, previously untreated subjects. Nevertheless, this blinded, controlled
+    trial confirms the undocumented impression that statins increase muscle complaints. Atorvastatin also increased
+    average creatine kinase, suggesting that statins produce mild muscle injury even among asymptomatic subjects.
+    This increase in creatine kinase should prompt studies examining the effects of more prolonged, high-dose statin
+    treatment on muscular performance.
+
+    CLINICAL TRIAL REGISTRATION: URL: http://www.clinicaltrials.gov. Unique identifier: NCT00609063.
+found_by:
+  - date: "2026-12-19"
+    kind: "other"
+    how: "Scoping collection, before the protocol"

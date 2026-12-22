@@ -1,0 +1,21 @@
+id: "pmid-32783612"
+pmid: "32783612"
+doi: "10.1152/physiol.00013.2020"
+title: "Exercise-Pharmacology Interactions: Metformin, Statins, and Healthspan."
+authors:
+  - "Miller BF"
+  - "Thyfault JP"
+year: "2020"
+journal: "Physiology (Bethesda)"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-22"
+  text: >-
+    There is an increased focus on treatments to extend the healthspan. There is solid evidence that exercise extends
+    the healthspan, but other treatments, such as metformin and statins, are also gaining traction. If metformin
+    and statins will be used to prolong healthspan, we must understand their effects in those free of disease and
+    in combination with exercise.
+found_by:
+  - date: "2026-12-19"
+    kind: "other"
+    how: "Scoping collection, before the protocol"

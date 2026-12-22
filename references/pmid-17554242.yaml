@@ -1,0 +1,30 @@
+id: "pmid-17554242"
+pmid: "17554242"
+doi: "10.1038/sj.clpt.6100264"
+title: "Effect of atorvastatin on energy expenditure and skeletal muscle oxidative metabolism at rest and during\
+  \ exercise."
+authors:
+  - "Chung J"
+  - "Brass EP"
+  - "Ulrich RG"
+  - "Hiatt WR"
+year: "2008"
+journal: "Clin Pharmacol Ther"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-22"
+  text: >-
+    Statins are associated with adverse effects in skeletal muscle. This study tested the hypothesis that atorvastatin
+    would increase the respiratory exchange ratio (RER) at rest and during exercise. Twenty-eight healthy subjects
+    (mean age 52 years) were enrolled in a double-blind, placebo-controlled, randomized study of the effects of
+    atorvastatin (40 mg/day) on whole body energetics over 8 weeks. Ventilatory gas exchange measurements, at rest
+    and during bicycle ergometry, were used to assess muscle oxidative metabolism. Thirteen subjects from each treatment
+    arm completed the study. Eight weeks of atorvastatin lowered plasma low-density lipoprotein cholesterol concentration
+    but had no effect on resting or submaximal energy expenditure, RER, or calculated fatty acid oxidation rates.
+    Atorvastatin did not affect maximal exercise oxygen consumption or the anaerobic threshold. Eight weeks of atorvastatin
+    therapy was not associated with alterations in substrate oxidation, or muscle oxidative function at rest, or
+    during exercise in healthy adults.
+found_by:
+  - date: "2026-12-19"
+    kind: "other"
+    how: "Scoping collection, before the protocol"

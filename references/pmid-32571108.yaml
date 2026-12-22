@@ -1,0 +1,41 @@
+id: "pmid-32571108"
+pmid: "32571108"
+doi: "10.1080/14740338.2020.1786533"
+title: "The effects of atorvastatin and rosuvastatin on exercise tolerance in patients with coronary heart disease."
+authors:
+  - "Liu D"
+  - "Shen T"
+  - "Ren C"
+  - "Xu S"
+  - "Zhou L"
+  - "Bai J"
+  - "Li N"
+  - "Zhao W"
+  - "Gao W"
+year: "2020"
+journal: "Expert Opin Drug Saf"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-22"
+  text: >-
+    OBJECTIVES: This study was aimed to analyze the effects of atorvastatin and rosuvastatin and different lipid-lowering
+    intensity treatments on exercise tolerance in patients with coronary heart disease (CHD).
+
+    METHODS: A retrospective analysis was conducted in 549 patients with CHD who underwent cardiopulmonary exercise
+    testing (CPET) from February 2014 to August 2018. The CPET results of patients taking different types and doses
+    of statins were compared from baseline to follow-up.
+
+    RESULTS: No significant difference was found in baseline VO2peak between the rosuvastatin group and the atorvastatin
+    group. The VO2peak growth of the rosuvastatin group was significantly greater than that of the atorvastatin
+    group after treatment [1.52 ± 4.03 ml/kg/min vs 0.90 ml/kg/min (-1.60, 3.45), p = 0.018]. Multivariate analysis
+    showed that atorvastatin was a negative independent influencing factor of ΔVO2peak (B = -0.665, SE = 0.321,
+    t = -2.070, p = 0.039, 95% CI: - 1.295~-0.034). There was no significant difference between the median intensity
+    and high-intensity lipid-lowering groups in parameters of CPET.
+
+    CONCLUSIONS: The exercise tolerance improvement was more considerable for patients with CHD taking rosuvastatin
+    compared with those taking atorvastatin. The lipid-lowering intensity of statins was not independently associated
+    with changes in exercise tolerance in patients with CHD.
+found_by:
+  - date: "2026-12-19"
+    kind: "other"
+    how: "Scoping collection, before the protocol"

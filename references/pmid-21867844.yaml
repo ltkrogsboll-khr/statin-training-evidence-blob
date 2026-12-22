@@ -1,0 +1,53 @@
+id: "pmid-21867844"
+pmid: "21867844"
+doi: "10.1016/j.jacc.2011.04.034"
+title: "Low-density lipoprotein lowering does not improve calf muscle perfusion, energetics, or exercise performance\
+  \ in peripheral arterial disease."
+authors:
+  - "West AM"
+  - "Anderson JD"
+  - "Epstein FH"
+  - "Meyer CH"
+  - "Wang H"
+  - "Hagspiel KD"
+  - "Berr SS"
+  - "Harthun NL"
+  - "Weltman AL"
+  - "Dimaria JM"
+  - "Hunter JR"
+  - "Christopher JM"
+  - "Kramer CM"
+year: "2011"
+journal: "J Am Coll Cardiol"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-22"
+  text: >-
+    OBJECTIVES: We hypothesized that low-density lipoprotein (LDL) reduction regardless of mechanism would improve
+    calf muscle perfusion, energetics, or walking performance in peripheral arterial disease (PAD) as measured by
+    magnetic resonance imaging and magnetic resonance spectroscopy.
+
+    BACKGROUND: Statins improve cardiovascular outcome in PAD, and some studies suggest improved walking performance.
+
+    METHODS: Sixty-eight patients with mild to moderate symptomatic PAD (age 65 ± 11 years; ankle-brachial index
+    [ABI] 0.69 ± 0.14) were studied at baseline and annually for 2 years after beginning simvastatin 40 mg (n =
+    20) or simvastatin 40 mg/ezetimibe 10 mg (n = 18) if statin naïve, or ezetimibe 10 mg (n = 30) if taking a statin.
+    Phosphocreatine recovery time was measured by (31)P magnetic resonance spectroscopy immediately after symptom-limited
+    calf exercise on a 1.5-T scanner. Calf perfusion was measured using first-pass contrast-enhanced magnetic resonance
+    imaging with 0.1 mM/kg gadolinium at peak exercise. Gadolinium-enhanced magnetic resonance angiography was graded.
+    A 6-min walk and a standardized graded Skinner-Gardner exercise treadmill test with peak Vo(2) were performed.
+    A repeated-measures model compared changes over time.
+
+    RESULTS: LDL reduction from baseline to year 2 was greater in the simvastatin 40 mg/ezetimibe 10 mg group (116
+    ± 42 mg/dl to 56 ± 21 mg/dl) than in the simvastatin 40 mg group (129 ± 40 mg/dl to 90 ± 30 mg/dl, p < 0.01).
+    LDL also decreased in the ezetimibe 10 mg group (102 ± 28 mg/dl to 79 ± 27 mg/dl, p < 0.01). Despite this, there
+    was no difference in perfusion, metabolism, or exercise parameters between groups or over time. Resting ABI
+    did improve over time in the ezetimibe 10 mg group and the entire study group of patients.
+
+    CONCLUSIONS: Despite effective LDL reduction in PAD, neither tissue perfusion, metabolism, nor exercise parameters
+    improved, although rest ABI did. Thus, LDL lowering does not improve calf muscle physiology or functional capacity
+    in PAD. (Comprehensive Magnetic Resonance of Peripheral Arterial Disease; NCT00587678).
+found_by:
+  - date: "2026-12-19"
+    kind: "other"
+    how: "Scoping collection, before the protocol"

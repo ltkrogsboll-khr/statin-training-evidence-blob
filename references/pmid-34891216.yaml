@@ -1,0 +1,50 @@
+id: "pmid-34891216"
+pmid: "34891216"
+doi: "10.1113/jp281475"
+title: "The effect of 8 weeks of physical training on muscle performance and maximal fat oxidation rates in patients\
+  \ treated with simvastatin and coenzyme Q10 supplementation."
+authors:
+  - "Kuhlman AB"
+  - "Mikkelsen LB"
+  - "Regnersgaard S"
+  - "Heinrichsen S"
+  - "Nielsen FH"
+  - "Frandsen J"
+  - "Orlando P"
+  - "Silvestri S"
+  - "Larsen S"
+  - "Helge JW"
+  - "Dela F"
+year: "2022"
+journal: "J Physiol"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-22"
+  text: >-
+    Statins are prescribed for the treatment of elevated cholesterol, but they may negatively affect metabolism,
+    muscle performance, and the response to training. Coenzyme Q10 (CoQ10) supplementation may alleviate these effects.
+    Combined simvastatin and CoQ10 treatment during physical training has never been tested. We studied the response
+    to 8 weeks training (maximal oxygen uptake ( V̇O2max${\dot{V}_{{{\rm{O}}_{\rm{2}}}{\rm{max}}}}$ ), fat oxidation
+    (MFO), the workload at which MFO occurred, and muscle strength) in statin naive dyslipidaemic patients who received
+    simvastatin (40 mg/day) with (S + Q, n = 9) or without (S + Pl, n = 10) CoQ10 supplementation (2 × 200 mg/day)
+    or placebo (Pl + Pl, n = 7) in a randomized, double-blind placebo-controlled study. V̇O2max${\dot{V}_{{{\rm{O}}_{\rm{2}}}{\rm{max}}}}$
+    and maximal workload increased with training (main effect of time, P < 0.05). MFO increased from 0.29 ± 0.10,
+    0.26 ± 0.10, and 0.38 ± 0.09 to 0.42 ± 0.09, 0.38 ± 0.10 and 0.48 ± 0.16 g/min in S + Q, S + Pl, and Pl + Pl,
+    respectively (main effect of time, P = 0.0013). The workload at MFO increased from 75 ± 25, 56 ± 23, and 72
+    ± 17 to 106 ± 25, 84 ± 13 and 102 ± 31 W in S + Q, S + Pl, and Pl + Pl, respectively (main effect of time, P
+    < 0.0001). Maximal voluntary contraction and rate of force development were unchanged. Exercise improved aerobic
+    physical capacity and simvastatin with or without CoQ10 supplementation did not inhibit this adaptation. The
+    similar increases in MFO and in the workload at which MFO occurred in response to training shows that the ability
+    to adapt substrate selection and oxidation rates is preserved with simvastatin treatment, despite the potential
+    negative impact of simvastatin at the mitochondrial level. CoQ10 supplementation does not augment this adaptation.
+    KEY POINTS: Simvastatins are prescribed for treatment of elevated cholesterol, but they may negatively affect
+    metabolism, muscle performance and the response to training. Coenzyme Q10 (CoQ10) supplementation may alleviate
+    some of these effects. We found that simvastatin treatment does not negatively affect training-induced adaptations
+    of substrate oxidation during exercise. Likewise, maximal oxygen uptake increases with physical training also
+    in patients in treatment with simvastatin. CoQ10 supplementation in simvastatin-treated patients presents no
+    advantage in the adaptations to physical training Simvastatin treatment decreases plasma concentrations of total
+    CoQ10, but this can be alleviated by simultaneous supplementation with CoQ10.
+found_by:
+  - date: "2026-12-19"
+    kind: "other"
+    how: "Scoping collection, before the protocol"

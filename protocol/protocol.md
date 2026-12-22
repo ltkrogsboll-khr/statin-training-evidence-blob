@@ -101,10 +101,11 @@ possible others. Others might weight them differently, and they should add a bra
   methods.
 
 ## 2. How the work is done
-The pipeline follows the PRISMA stages. Each stage reads the previous stage's output files and writes its own; its
-methods, starting settings and what is varied are documented in its folder under `pipeline/` when it is built. Where
-agents disagree beyond what a stage tolerates, an adjudicator agent proposes a resolution with quotes from the source,
-and the author decides what remains.
+The pipeline follows the PRISMA stages, but not as a single pass: a reference can be added at any time, and each stage
+works on the references waiting for it. A reference may skip a stage if a reason is given, and the flow diagram shows
+it. Each stage's methods, starting settings and what is varied are documented in its folder under `pipeline/` when it
+is built. Where agents disagree beyond what a stage tolerates, an adjudicator agent proposes a resolution with quotes
+from the source, and the author decides what remains.
 
 ## 3. Quality control without manual re-checking
 People do not routinely re-check agent output. This is an experiment: the project tests how far redundancy, measured

@@ -1,0 +1,32 @@
+id: "pmid-27428007"
+pmid: "27428007"
+doi: "10.1097/hco.0000000000000317"
+title: "An update on the relationship between statins and physical activity."
+authors:
+  - "Panza GA"
+  - "Taylor BA"
+  - "Thompson PD"
+year: "2016"
+journal: "Curr Opin Cardiol"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-22"
+  text: >-
+    PURPOSE OF REVIEW: This review examined studies published within the last 16 months that investigated the relationship
+    between statins and physical activity.
+
+    RECENT FINDINGS: These recent studies suggest that statins do not adversely affect cardiorespiratory fitness,
+    muscle strength, athletic performance, or physical activity adherence. One recent study comparing patients with
+    statin-associated myalgia and nonstatin-using controls did report that statins are associated with a slowing
+    of time to peak power output, increased abdominal adiposity, and insulin resistance. Statin users also had different
+    muscle gene expression than controls, but conclusions are limited by the design of that study.
+
+    SUMMARY: Previous reports suggest that statin-associated muscle symptoms such as myalgia, cramps, and weakness
+    occur more frequently in physically active individuals, but the recent studies we reviewed do not provide additional
+    support for this possibility. Well-designed clinical trials are needed to determine whether different statins
+    or statin doses evoke statin-associated muscle symptoms or muscle damage that may reduce cardiorespiratory fitness
+    and adherence to physical activity.
+found_by:
+  - date: "2026-12-19"
+    kind: "other"
+    how: "Scoping collection, before the protocol"

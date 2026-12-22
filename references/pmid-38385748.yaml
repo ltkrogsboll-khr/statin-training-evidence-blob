@@ -1,0 +1,40 @@
+id: "pmid-38385748"
+pmid: "38385748"
+doi: "10.1172/jci.insight.174125"
+title: "High-dose atorvastatin therapy progressively decreases skeletal muscle mitochondrial respiratory capacity\
+  \ in humans."
+authors:
+  - "Ryan TE"
+  - "Torres MJ"
+  - "Lin CT"
+  - "Clark AH"
+  - "Brophy PM"
+  - "Smith CA"
+  - "Smith CD"
+  - "Morris EM"
+  - "Thyfault JP"
+  - "Neufer PD"
+year: "2024"
+journal: "JCI Insight"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-22"
+  text: >-
+    BACKGROUNDWhile the benefits of statin therapy on atherosclerotic cardiovascular disease are clear, patients
+    often experience mild to moderate skeletal myopathic symptoms, the mechanism for which is unknown. This study
+    investigated the potential effect of high-dose atorvastatin therapy on skeletal muscle mitochondrial function
+    and whole-body aerobic capacity in humans.METHODSEight overweight (BMI, 31.9 ± 2.0) but otherwise healthy sedentary
+    adults (4 females, 4 males) were studied before (day 0) and 14, 28, and 56 days after initiating atorvastatin
+    (80 mg/d) therapy.RESULTSMaximal ADP-stimulated respiration, measured in permeabilized fiber bundles from muscle
+    biopsies taken at each time point, declined gradually over the course of atorvastatin treatment, resulting in
+    > 30% loss of skeletal muscle mitochondrial oxidative phosphorylation capacity by day 56. Indices of in vivo
+    muscle oxidative capacity (via near-infrared spectroscopy) decreased by 23% to 45%. In whole muscle homogenates
+    from day 0 biopsies, atorvastatin inhibited complex III activity at midmicromolar concentrations, whereas complex
+    IV activity was inhibited at low nanomolar concentrations.CONCLUSIONThese findings demonstrate that high-dose
+    atorvastatin treatment elicits a striking progressive decline in skeletal muscle mitochondrial respiratory capacity,
+    highlighting the need for longer-term dose-response studies in different patient populations to thoroughly define
+    the effect of statin therapy on skeletal muscle health.FUNDINGNIH R01 AR071263.
+found_by:
+  - date: "2026-12-19"
+    kind: "other"
+    how: "Scoping collection, before the protocol"
