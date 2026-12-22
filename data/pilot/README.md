@@ -13,12 +13,20 @@
 - **Screening:** Haiku 5.5 only, effort medium, 18 prompts × 3 repeats = 3,024 calls by batch. All answered; no
   refusals or cut-off answers. Cost $0.53.
 
+![The pilot run: fan out, then back in](figures/fan.svg)
+
+*Drawn by [`figures/fan.py`](figures/fan.py) from the run's files.*
+
 ## What it showed
 Results: [`03_screen_tiab/summary.md`](03_screen_tiab/summary.md), [`excluded.md`](03_screen_tiab/excluded.md),
 [`decisions.csv`](03_screen_tiab/decisions.csv) and [`combined.csv`](03_screen_tiab/combined.csv).
-- Repeats of the same record and prompt agreed in 91% of cases.
+- Changing the framing or the generator changes an answer about two and a half times as often as asking the same
+  prompt again (15.7% and 14.9% of pairs, against 6.4% for repeats), and it is the same ~30 borderline records each
+  time. Table: [where the variation comes from](03_screen_tiab/summary.md#where-the-variation-comes-from), also in
+  [`variation.csv`](03_screen_tiab/variation.csv).
 - Answers split on the borderline records (fat oxidation on a statin, coenzyme Q10 in statin users, a single walk on
   beta-blockers and statins, position papers whose abstracts report no findings), and the reasons given are specific.
+  Figure: [answers per record](figures/strip.svg), drawn by [`figures/strip.py`](figures/strip.py).
 - Nearly every record was forwarded, including the records excluded at scoping under its narrower VO2max scope.
 - The sample has no clear negatives, so the pilot does not show whether screening separates relevant from irrelevant
   records. A real search returns mostly irrelevant records.

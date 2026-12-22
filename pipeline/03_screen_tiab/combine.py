@@ -124,6 +124,56 @@ def main():
     s += ["### Repeats", "", f"Same record, model and prompt: all repeats gave the same answer in {same} of "
           f"{len(reps)} cases ({pct(same, len(reps))}).", ""]
 
+    # Variation by dimension: compare answers that differ in one thing only.
+    dims = ["repeat", "framing", "generator", "model_id"]
+    labels = {"repeat": "Repeat (same prompt and model)", "framing": "Framing (same generator)",
+              "generator": "Generator (same framing)", "model_id": "Screening model"}
+    var_rows = []
+    for dim in dims:
+        levels = sorted({r[dim] for r in rows})
+        if len(levels) < 2:
+            var_rows.append({"dimension": dim, "label": labels[dim], "levels": len(levels), "pairs": 0,
+                             "pairs_answer_differs": "", "pairs_forward_differs": "", "records_affected": ""})
+            continue
+        groups_ = defaultdict(list)
+        for r in rows:
+            groups_[tuple(r[d] for d in ["record_id"] + dims if d != dim)].append(r["decision"])
+        pairs = diff3 = diff2 = 0
+        affected = set()
+        for key, ds in groups_.items():
+            for i in range(len(ds)):
+                for j in range(i + 1, len(ds)):
+                    pairs += 1
+                    if ds[i] != ds[j]:
+                        diff3 += 1
+                        affected.add(key[0])
+                    if (ds[i] == "exclude") != (ds[j] == "exclude"):
+                        diff2 += 1
+        var_rows.append({"dimension": dim, "label": labels[dim], "levels": len(levels), "pairs": pairs,
+                         "pairs_answer_differs": round(diff3 / pairs, 4), "pairs_forward_differs": round(diff2 / pairs, 4),
+                         "records_affected": len(affected)})
+    var_rows.append({"dimension": "combining_rule", "label": "Combining rule", "levels": len(rules), "pairs": "",
+                     "pairs_answer_differs": "", "pairs_forward_differs": "", "records_affected": len(changes)})
+    with (out_dir / "variation.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(var_rows[0].keys()))
+        w.writeheader()
+        w.writerows(var_rows)
+    s += ["## Where the variation comes from", "",
+          "Answers compared in pairs that differ in one thing only. Repeats are the noise floor: what one prompt and "
+          "model do when asked again. \"Forward vs exclude\" counts only disagreements that would change whether a "
+          "record goes on (include and unsure both go on).", "",
+          f"| What changes | Levels | Answer differs (include / unsure / exclude) | Forward vs exclude differs | "
+          f"Records affected (of {n_rec}) |", "|---|---|---|---|---|"]
+    for v in var_rows:
+        if v["dimension"] == "combining_rule":
+            s.append(f"| {v['label']} | {v['levels']} | – | – | {v['records_affected']} change decision |")
+        elif v["pairs"] == 0:
+            s.append(f"| {v['label']} | {v['levels']} (fixed) | – | – | – |")
+        else:
+            s.append(f"| {v['label']} | {v['levels']} | {100 * v['pairs_answer_differs']:.1f}% of {v['pairs']} pairs | "
+                     f"{100 * v['pairs_forward_differs']:.1f}% | {v['records_affected']} |")
+    s.append("")
+
     groups = sorted({r["pilot_group"] for r in combined if r["pilot_group"]})
     if groups:
         s += ["## By pilot group", "", "| Group | Records | " + " | ".join(f"forwarded ({r['name']})" for r in rules) + " |",

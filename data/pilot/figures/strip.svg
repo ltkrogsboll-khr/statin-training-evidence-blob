@@ -1,0 +1,183 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1050 972' font-family='system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif'>
+<rect width='1050' height='972' fill='#ffffff'/>
+<text x='20' y='34' font-size='20' fill='#26323d' text-anchor='start' font-weight='600'>Where the answers agree, and where they split</text>
+<text x='20' y='56' font-size='13' fill='#6b7783' text-anchor='start' font-weight='normal'>One bar per record: 54 answers each (18 prompts × 3 repeats, Haiku 5.5), sorted from unanimous to most contested.</text>
+<rect x='20' y='72' width='12' height='12' rx='2' fill='#257de0'/>
+<text x='38' y='82' font-size='12' fill='#26323d' text-anchor='start' font-weight='normal'>include</text>
+<rect x='110' y='72' width='12' height='12' rx='2' fill='#c4c4c4'/>
+<text x='128' y='82' font-size='12' fill='#26323d' text-anchor='start' font-weight='normal'>unsure</text>
+<rect x='200' y='72' width='12' height='12' rx='2' fill='#ec4647'/>
+<text x='218' y='82' font-size='12' fill='#26323d' text-anchor='start' font-weight='normal'>exclude</text>
+<text x='296' y='82' font-size='12' fill='#6b7783' text-anchor='start' font-weight='normal'>○ excluded at scoping (narrower VO2max scope)</text>
+<line x1='450.0' y1='112' x2='450.0' y2='914' stroke='#e3e7eb'/>
+<text x='450.0' y='108' font-size='11' fill='#6b7783' text-anchor='middle' font-weight='normal'>0</text>
+<line x1='623.3333333333334' y1='112' x2='623.3333333333334' y2='914' stroke='#e3e7eb'/>
+<text x='623.3333333333334' y='108' font-size='11' fill='#6b7783' text-anchor='middle' font-weight='normal'>18</text>
+<line x1='796.6666666666667' y1='112' x2='796.6666666666667' y2='914' stroke='#e3e7eb'/>
+<text x='796.6666666666667' y='108' font-size='11' fill='#6b7783' text-anchor='middle' font-weight='normal'>36</text>
+<line x1='970.0' y1='112' x2='970.0' y2='914' stroke='#e3e7eb'/>
+<text x='970.0' y='108' font-size='11' fill='#6b7783' text-anchor='middle' font-weight='normal'>54</text>
+<text x='978' y='108' font-size='11' fill='#6b7783' text-anchor='start' font-weight='normal'>answers</text>
+<text x='440' y='127' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>An update on the relationship between statins and physical acti…</text>
+<rect x='450.0' y='118' width='520.0' height='11' fill='#257de0' rx='1.5'><title>An update on the relationship between statins and physical activity: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='141' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Association of statins with peak oxygen consumption in 4,941 ad…</text>
+<rect x='450.0' y='132' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Association of statins with peak oxygen consumption in 4,941 adults: A cross-sectional study: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='155' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ Atorvastatin increases exercise leg blood flow in healthy adults.</text>
+<rect x='450.0' y='146' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Atorvastatin increases exercise leg blood flow in healthy adults.: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='169' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Effect of atorvastatin on energy expenditure and skeletal muscl…</text>
+<rect x='450.0' y='160' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Effect of atorvastatin on energy expenditure and skeletal muscle oxidative metabolism at rest and during exercise: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='183' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Effect of statins on skeletal muscle function</text>
+<rect x='450.0' y='174' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Effect of statins on skeletal muscle function: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='197' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Effects of Exercise Training and Statin Use in People Living wi…</text>
+<rect x='450.0' y='188' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Effects of Exercise Training and Statin Use in People Living with Human Immunodeficiency Virus with Dyslipidemia: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='211' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Effects of Statins on Fat Oxidation Improvements After Aerobic…</text>
+<rect x='450.0' y='202' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Effects of Statins on Fat Oxidation Improvements After Aerobic Exercise Training: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='225' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Exercise Training Adaptations in Metabolic Syndrome Individuals…</text>
+<rect x='450.0' y='216' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Exercise Training Adaptations in Metabolic Syndrome Individuals on Chronic Statin Treatment: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='239' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>High-dose atorvastatin therapy progressively decreases skeletal…</text>
+<rect x='450.0' y='230' width='520.0' height='11' fill='#257de0' rx='1.5'><title>High-dose atorvastatin therapy progressively decreases skeletal muscle mitochondrial respiratory capacity in humans: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='253' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>High-dose statin use does not impair aerobic capacity or skelet…</text>
+<rect x='450.0' y='244' width='520.0' height='11' fill='#257de0' rx='1.5'><title>High-dose statin use does not impair aerobic capacity or skeletal muscle function in older adults: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='267' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Impact of statin use on cardiorespiratory fitness in multi-raci…</text>
+<rect x='450.0' y='258' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Impact of statin use on cardiorespiratory fitness in multi-racial men and women: The Henry Ford Exercise Testing (FIT) Project: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='281' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Investigating the combined effects of statins and exercise on s…</text>
+<rect x='450.0' y='272' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Investigating the combined effects of statins and exercise on skeletal muscle mitochondrial content and function, cardiorespiratory fitness and quality of life in individuals with dyslipidaemia: protocol for a randomised placebo-controlled trial: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='295' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Moderate Intensity Exercise Training Improves Skeletal Muscle P…</text>
+<rect x='450.0' y='286' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Moderate Intensity Exercise Training Improves Skeletal Muscle Performance in Symptomatic and Asymptomatic Statin Users: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='309' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ Sex Patterns of Statin Therapy and Multicomponent Exercise Trai…</text>
+<rect x='450.0' y='300' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Sex Patterns of Statin Therapy and Multicomponent Exercise Training on Cardiorespiratory Fitness in Older Adults with Dyslipidemia: A 24-Month Cohort Study.: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='323' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Simvastatin impairs exercise training adaptations</text>
+<rect x='450.0' y='314' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Simvastatin impairs exercise training adaptations: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='337' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Statin therapy does not attenuate exercise training response in…</text>
+<rect x='450.0' y='328' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Statin therapy does not attenuate exercise training response in cardiac rehabilitation: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='351' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Statins Affect Skeletal Muscle Performance: Evidence for Distur…</text>
+<rect x='450.0' y='342' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Statins Affect Skeletal Muscle Performance: Evidence for Disturbances in Energy Metabolism: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='365' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Statins and Exercise Training Response in Heart Failure Patient…</text>
+<rect x='450.0' y='356' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Statins and Exercise Training Response in Heart Failure Patients: Insights From HF-ACTION: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='379' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Stress responses after treatment of hypercholesterolaemia with…</text>
+<rect x='450.0' y='370' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Stress responses after treatment of hypercholesterolaemia with simvastatin: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='393' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>The Effects of Statins on Physical Activity or Physical Fitness…</text>
+<rect x='450.0' y='384' width='520.0' height='11' fill='#257de0' rx='1.5'><title>The Effects of Statins on Physical Activity or Physical Fitness Among Adults: A Systematic Review and Meta-Analysis of Randomized Controlled Trials: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='407' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>The Role of Exercise in Statin-Associated Muscle Symptoms Outco…</text>
+<rect x='450.0' y='398' width='520.0' height='11' fill='#257de0' rx='1.5'><title>The Role of Exercise in Statin-Associated Muscle Symptoms Outcomes: A Systematic Review and Meta-Analysis of Randomized Controlled Trials: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='421' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>The effect of 8 weeks of physical training on muscle performanc…</text>
+<rect x='450.0' y='412' width='520.0' height='11' fill='#257de0' rx='1.5'><title>The effect of 8 weeks of physical training on muscle performance and maximal fat oxidation rates in patients treated with simvastatin and coenzyme Q10 supplementation: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='435' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>The effects of statin medications on aerobic exercise capacity…</text>
+<rect x='450.0' y='426' width='520.0' height='11' fill='#257de0' rx='1.5'><title>The effects of statin medications on aerobic exercise capacity and training adaptations: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='449' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>The impact of statin therapy and aerobic exercise training on s…</text>
+<rect x='450.0' y='440' width='520.0' height='11' fill='#257de0' rx='1.5'><title>The impact of statin therapy and aerobic exercise training on skeletal muscle and whole-body aerobic capacity: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='463' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>The impact of statins on physical activity and exercise capacit…</text>
+<rect x='450.0' y='454' width='520.0' height='11' fill='#257de0' rx='1.5'><title>The impact of statins on physical activity and exercise capacity: an overview of the evidence, mechanisms, and recommendations: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='477' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Vitamin D supplementation improves simvastatin-mediated decline…</text>
+<rect x='450.0' y='468' width='520.0' height='11' fill='#257de0' rx='1.5'><title>Vitamin D supplementation improves simvastatin-mediated decline in exercise performance: A randomized double-blind placebo-controlled study: 54 include, 0 unsure, 0 exclude</title></rect>
+<text x='440' y='491' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Aerobic Exercise Performance and Muscle Strength in Statin User…</text>
+<rect x='450.0' y='482' width='508.4' height='11' fill='#257de0' rx='1.5'><title>Aerobic Exercise Performance and Muscle Strength in Statin Users-The LIFESTAT Study: 53 include, 1 unsure, 0 exclude</title></rect>
+<rect x='960.4' y='482' width='9.6' height='11' fill='#c4c4c4' rx='1.5'><title>Aerobic Exercise Performance and Muscle Strength in Statin Users-The LIFESTAT Study: 53 include, 1 unsure, 0 exclude</title></rect>
+<text x='440' y='505' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Effect of mild endurance exercise training and pravastatin on p…</text>
+<rect x='450.0' y='496' width='508.4' height='11' fill='#257de0' rx='1.5'><title>Effect of mild endurance exercise training and pravastatin on peripheral vasodilatation of forearm resistance vessels in patients with coronary artery disease: 53 include, 1 unsure, 0 exclude</title></rect>
+<rect x='960.4' y='496' width='9.6' height='11' fill='#c4c4c4' rx='1.5'><title>Effect of mild endurance exercise training and pravastatin on peripheral vasodilatation of forearm resistance vessels in patients with coronary artery disease: 53 include, 1 unsure, 0 exclude</title></rect>
+<text x='440' y='519' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Efficacy and safety of statins and exercise combination therapy…</text>
+<rect x='450.0' y='510' width='508.4' height='11' fill='#257de0' rx='1.5'><title>Efficacy and safety of statins and exercise combination therapy compared to statin monotherapy in patients with dyslipidaemia: A systematic review and meta-analysis: 53 include, 1 unsure, 0 exclude</title></rect>
+<rect x='960.4' y='510' width='9.6' height='11' fill='#c4c4c4' rx='1.5'><title>Efficacy and safety of statins and exercise combination therapy compared to statin monotherapy in patients with dyslipidaemia: A systematic review and meta-analysis: 53 include, 1 unsure, 0 exclude</title></rect>
+<text x='440' y='533' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Statins are related to impaired exercise capacity in males but…</text>
+<rect x='450.0' y='524' width='508.4' height='11' fill='#257de0' rx='1.5'><title>Statins are related to impaired exercise capacity in males but not females: 53 include, 1 unsure, 0 exclude</title></rect>
+<rect x='960.4' y='524' width='9.6' height='11' fill='#c4c4c4' rx='1.5'><title>Statins are related to impaired exercise capacity in males but not females: 53 include, 1 unsure, 0 exclude</title></rect>
+<text x='440' y='547' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Short-term cessation of statin therapy does not alter aerobic e…</text>
+<rect x='450.0' y='538' width='498.7' height='11' fill='#257de0' rx='1.5'><title>Short-term cessation of statin therapy does not alter aerobic exercise performance in physically active middle-aged adults: 52 include, 2 unsure, 0 exclude</title></rect>
+<rect x='950.7' y='538' width='19.3' height='11' fill='#c4c4c4' rx='1.5'><title>Short-term cessation of statin therapy does not alter aerobic exercise performance in physically active middle-aged adults: 52 include, 2 unsure, 0 exclude</title></rect>
+<text x='440' y='561' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>The effect of statin medication on exercise capacity</text>
+<rect x='450.0' y='552' width='498.7' height='11' fill='#257de0' rx='1.5'><title>The effect of statin medication on exercise capacity: 52 include, 2 unsure, 0 exclude</title></rect>
+<rect x='950.7' y='552' width='19.3' height='11' fill='#c4c4c4' rx='1.5'><title>The effect of statin medication on exercise capacity: 52 include, 2 unsure, 0 exclude</title></rect>
+<text x='440' y='575' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>The effects of statins on exercise and physical activity</text>
+<rect x='450.0' y='566' width='498.7' height='11' fill='#257de0' rx='1.5'><title>The effects of statins on exercise and physical activity: 52 include, 2 unsure, 0 exclude</title></rect>
+<rect x='950.7' y='566' width='19.3' height='11' fill='#c4c4c4' rx='1.5'><title>The effects of statins on exercise and physical activity: 52 include, 2 unsure, 0 exclude</title></rect>
+<text x='440' y='589' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>The effects of atorvastatin and rosuvastatin on exercise tolera…</text>
+<rect x='450.0' y='580' width='479.5' height='11' fill='#257de0' rx='1.5'><title>The effects of atorvastatin and rosuvastatin on exercise tolerance in patients with coronary heart disease: 50 include, 2 unsure, 2 exclude</title></rect>
+<rect x='931.5' y='580' width='17.3' height='11' fill='#c4c4c4' rx='1.5'><title>The effects of atorvastatin and rosuvastatin on exercise tolerance in patients with coronary heart disease: 50 include, 2 unsure, 2 exclude</title></rect>
+<rect x='950.7' y='580' width='19.3' height='11' fill='#ec4647' rx='1.5'><title>The effects of atorvastatin and rosuvastatin on exercise tolerance in patients with coronary heart disease: 50 include, 2 unsure, 2 exclude</title></rect>
+<text x='440' y='603' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>[Effect of atorvastatin on exercise tolerance in patients with…</text>
+<rect x='450.0' y='594' width='479.5' height='11' fill='#257de0' rx='1.5'><title>[Effect of atorvastatin on exercise tolerance in patients with diastolic dysfunction and exercise-induced hypertension]: 50 include, 1 unsure, 3 exclude</title></rect>
+<rect x='931.5' y='594' width='7.6' height='11' fill='#c4c4c4' rx='1.5'><title>[Effect of atorvastatin on exercise tolerance in patients with diastolic dysfunction and exercise-induced hypertension]: 50 include, 1 unsure, 3 exclude</title></rect>
+<rect x='941.1' y='594' width='28.9' height='11' fill='#ec4647' rx='1.5'><title>[Effect of atorvastatin on exercise tolerance in patients with diastolic dysfunction and exercise-induced hypertension]: 50 include, 1 unsure, 3 exclude</title></rect>
+<text x='440' y='617' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Atorvastatin therapy improves exercise oxygen uptake kinetics i…</text>
+<rect x='450.0' y='608' width='469.9' height='11' fill='#257de0' rx='1.5'><title>Atorvastatin therapy improves exercise oxygen uptake kinetics in post-myocardial infarction patients: 49 include, 3 unsure, 2 exclude</title></rect>
+<rect x='921.9' y='608' width='26.9' height='11' fill='#c4c4c4' rx='1.5'><title>Atorvastatin therapy improves exercise oxygen uptake kinetics in post-myocardial infarction patients: 49 include, 3 unsure, 2 exclude</title></rect>
+<rect x='950.7' y='608' width='19.3' height='11' fill='#ec4647' rx='1.5'><title>Atorvastatin therapy improves exercise oxygen uptake kinetics in post-myocardial infarction patients: 49 include, 3 unsure, 2 exclude</title></rect>
+<text x='440' y='631' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ Lovastatin increases exercise-induced skeletal muscle injury.</text>
+<rect x='450.0' y='622' width='469.9' height='11' fill='#257de0' rx='1.5'><title>Lovastatin increases exercise-induced skeletal muscle injury.: 49 include, 2 unsure, 3 exclude</title></rect>
+<rect x='921.9' y='622' width='17.3' height='11' fill='#c4c4c4' rx='1.5'><title>Lovastatin increases exercise-induced skeletal muscle injury.: 49 include, 2 unsure, 3 exclude</title></rect>
+<rect x='941.1' y='622' width='28.9' height='11' fill='#ec4647' rx='1.5'><title>Lovastatin increases exercise-induced skeletal muscle injury.: 49 include, 2 unsure, 3 exclude</title></rect>
+<text x='440' y='645' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ Statin therapy depresses fat metabolism in older individuals.</text>
+<rect x='450.0' y='636' width='460.2' height='11' fill='#257de0' rx='1.5'><title>Statin therapy depresses fat metabolism in older individuals.: 48 include, 6 unsure, 0 exclude</title></rect>
+<rect x='912.2' y='636' width='57.8' height='11' fill='#c4c4c4' rx='1.5'><title>Statin therapy depresses fat metabolism in older individuals.: 48 include, 6 unsure, 0 exclude</title></rect>
+<text x='440' y='659' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ Rosuvastatin combined with regular exercise preserves coenzyme…</text>
+<rect x='450.0' y='650' width='450.6' height='11' fill='#257de0' rx='1.5'><title>Rosuvastatin combined with regular exercise preserves coenzyme Q10 levels associated with a significant increase in high-density lipoprotein cholesterol in patients with coronary artery disease.: 47 include, 7 unsure, 0 exclude</title></rect>
+<rect x='902.6' y='650' width='67.4' height='11' fill='#c4c4c4' rx='1.5'><title>Rosuvastatin combined with regular exercise preserves coenzyme Q10 levels associated with a significant increase in high-density lipoprotein cholesterol in patients with coronary artery disease.: 47 include, 7 unsure, 0 exclude</title></rect>
+<text x='440' y='673' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Statin myotoxicity is associated with changes in the cardiopulm…</text>
+<rect x='450.0' y='664' width='450.6' height='11' fill='#257de0' rx='1.5'><title>Statin myotoxicity is associated with changes in the cardiopulmonary function: 47 include, 7 unsure, 0 exclude</title></rect>
+<rect x='902.6' y='664' width='67.4' height='11' fill='#c4c4c4' rx='1.5'><title>Statin myotoxicity is associated with changes in the cardiopulmonary function: 47 include, 7 unsure, 0 exclude</title></rect>
+<text x='440' y='687' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ Changes in ubiquitin proteasome pathway gene expression in skel…</text>
+<rect x='450.0' y='678' width='431.3' height='11' fill='#257de0' rx='1.5'><title>Changes in ubiquitin proteasome pathway gene expression in skeletal muscle with exercise and statins.: 45 include, 9 unsure, 0 exclude</title></rect>
+<rect x='883.3' y='678' width='86.7' height='11' fill='#c4c4c4' rx='1.5'><title>Changes in ubiquitin proteasome pathway gene expression in skeletal muscle with exercise and statins.: 45 include, 9 unsure, 0 exclude</title></rect>
+<text x='440' y='701' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ Effect of fluvastatin in combination with moderate endurance tr…</text>
+<rect x='450.0' y='692' width='431.3' height='11' fill='#257de0' rx='1.5'><title>Effect of fluvastatin in combination with moderate endurance training on parameters of lipid metabolism.: 45 include, 9 unsure, 0 exclude</title></rect>
+<rect x='883.3' y='692' width='86.7' height='11' fill='#c4c4c4' rx='1.5'><title>Effect of fluvastatin in combination with moderate endurance training on parameters of lipid metabolism.: 45 include, 9 unsure, 0 exclude</title></rect>
+<text x='440' y='715' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>The effects of 2 weeks of statin treatment on mitochondrial res…</text>
+<rect x='450.0' y='706' width='421.7' height='11' fill='#257de0' rx='1.5'><title>The effects of 2 weeks of statin treatment on mitochondrial respiratory capacity in middle-aged males: the LIFESTAT study: 44 include, 9 unsure, 1 exclude</title></rect>
+<rect x='873.7' y='706' width='84.7' height='11' fill='#c4c4c4' rx='1.5'><title>The effects of 2 weeks of statin treatment on mitochondrial respiratory capacity in middle-aged males: the LIFESTAT study: 44 include, 9 unsure, 1 exclude</title></rect>
+<rect x='960.4' y='706' width='9.6' height='11' fill='#ec4647' rx='1.5'><title>The effects of 2 weeks of statin treatment on mitochondrial respiratory capacity in middle-aged males: the LIFESTAT study: 44 include, 9 unsure, 1 exclude</title></rect>
+<text x='440' y='729' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ Skeletal muscle ultrastructure and function in statin-tolerant…</text>
+<rect x='450.0' y='720' width='421.7' height='11' fill='#257de0' rx='1.5'><title>Skeletal muscle ultrastructure and function in statin-tolerant individuals.: 44 include, 6 unsure, 4 exclude</title></rect>
+<rect x='873.7' y='720' width='55.8' height='11' fill='#c4c4c4' rx='1.5'><title>Skeletal muscle ultrastructure and function in statin-tolerant individuals.: 44 include, 6 unsure, 4 exclude</title></rect>
+<rect x='931.5' y='720' width='38.5' height='11' fill='#ec4647' rx='1.5'><title>Skeletal muscle ultrastructure and function in statin-tolerant individuals.: 44 include, 6 unsure, 4 exclude</title></rect>
+<text x='440' y='743' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Low-density lipoprotein lowering does not improve calf muscle p…</text>
+<rect x='450.0' y='734' width='383.2' height='11' fill='#257de0' rx='1.5'><title>Low-density lipoprotein lowering does not improve calf muscle perfusion, energetics, or exercise performance in peripheral arterial disease: 40 include, 13 unsure, 1 exclude</title></rect>
+<rect x='835.2' y='734' width='123.2' height='11' fill='#c4c4c4' rx='1.5'><title>Low-density lipoprotein lowering does not improve calf muscle perfusion, energetics, or exercise performance in peripheral arterial disease: 40 include, 13 unsure, 1 exclude</title></rect>
+<rect x='960.4' y='734' width='9.6' height='11' fill='#ec4647' rx='1.5'><title>Low-density lipoprotein lowering does not improve calf muscle perfusion, energetics, or exercise performance in peripheral arterial disease: 40 include, 13 unsure, 1 exclude</title></rect>
+<text x='440' y='757' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ Combination treatment of rosuvastatin or atorvastatin, with reg…</text>
+<rect x='450.0' y='748' width='363.9' height='11' fill='#257de0' rx='1.5'><title>Combination treatment of rosuvastatin or atorvastatin, with regular exercise improves arterial wall stiffness in patients with coronary artery disease.: 38 include, 13 unsure, 3 exclude</title></rect>
+<rect x='815.9' y='748' width='123.2' height='11' fill='#c4c4c4' rx='1.5'><title>Combination treatment of rosuvastatin or atorvastatin, with regular exercise improves arterial wall stiffness in patients with coronary artery disease.: 38 include, 13 unsure, 3 exclude</title></rect>
+<rect x='941.1' y='748' width='28.9' height='11' fill='#ec4647' rx='1.5'><title>Combination treatment of rosuvastatin or atorvastatin, with regular exercise improves arterial wall stiffness in patients with coronary artery disease.: 38 include, 13 unsure, 3 exclude</title></rect>
+<text x='440' y='771' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ The impact of a short course of three lipid lowering drugs on f…</text>
+<rect x='450.0' y='762' width='354.3' height='11' fill='#257de0' rx='1.5'><title>The impact of a short course of three lipid lowering drugs on fat oxidation during exercise in healthy volunteers.: 37 include, 15 unsure, 2 exclude</title></rect>
+<rect x='806.3' y='762' width='142.4' height='11' fill='#c4c4c4' rx='1.5'><title>The impact of a short course of three lipid lowering drugs on fat oxidation during exercise in healthy volunteers.: 37 include, 15 unsure, 2 exclude</title></rect>
+<rect x='950.7' y='762' width='19.3' height='11' fill='#ec4647' rx='1.5'><title>The impact of a short course of three lipid lowering drugs on fat oxidation during exercise in healthy volunteers.: 37 include, 15 unsure, 2 exclude</title></rect>
+<text x='440' y='785' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ Lovastatin use and muscle damage in healthy volunteers undergoi…</text>
+<rect x='450.0' y='776' width='344.7' height='11' fill='#257de0' rx='1.5'><title>Lovastatin use and muscle damage in healthy volunteers undergoing eccentric muscle exercise.: 36 include, 17 unsure, 1 exclude</title></rect>
+<rect x='796.7' y='776' width='161.7' height='11' fill='#c4c4c4' rx='1.5'><title>Lovastatin use and muscle damage in healthy volunteers undergoing eccentric muscle exercise.: 36 include, 17 unsure, 1 exclude</title></rect>
+<rect x='960.4' y='776' width='9.6' height='11' fill='#ec4647' rx='1.5'><title>Lovastatin use and muscle damage in healthy volunteers undergoing eccentric muscle exercise.: 36 include, 17 unsure, 1 exclude</title></rect>
+<text x='440' y='799' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ Increases in creatine kinase with atorvastatin treatment are no…</text>
+<rect x='450.0' y='790' width='325.4' height='11' fill='#257de0' rx='1.5'><title>Increases in creatine kinase with atorvastatin treatment are not associated with decreases in muscular performance.: 34 include, 10 unsure, 10 exclude</title></rect>
+<rect x='777.4' y='790' width='94.3' height='11' fill='#c4c4c4' rx='1.5'><title>Increases in creatine kinase with atorvastatin treatment are not associated with decreases in muscular performance.: 34 include, 10 unsure, 10 exclude</title></rect>
+<rect x='873.7' y='790' width='96.3' height='11' fill='#ec4647' rx='1.5'><title>Increases in creatine kinase with atorvastatin treatment are not associated with decreases in muscular performance.: 34 include, 10 unsure, 10 exclude</title></rect>
+<text x='440' y='813' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ The Effect of Atorvastatin on Habitual Physical Activity among…</text>
+<rect x='450.0' y='804' width='306.1' height='11' fill='#257de0' rx='1.5'><title>The Effect of Atorvastatin on Habitual Physical Activity among Healthy Adults.: 32 include, 17 unsure, 5 exclude</title></rect>
+<rect x='758.1' y='804' width='161.7' height='11' fill='#c4c4c4' rx='1.5'><title>The Effect of Atorvastatin on Habitual Physical Activity among Healthy Adults.: 32 include, 17 unsure, 5 exclude</title></rect>
+<rect x='921.9' y='804' width='48.1' height='11' fill='#ec4647' rx='1.5'><title>The Effect of Atorvastatin on Habitual Physical Activity among Healthy Adults.: 32 include, 17 unsure, 5 exclude</title></rect>
+<text x='440' y='827' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>A randomized trial of coenzyme Q10 in patients with confirmed s…</text>
+<rect x='450.0' y='818' width='286.9' height='11' fill='#257de0' rx='1.5'><title>A randomized trial of coenzyme Q10 in patients with confirmed statin myopathy: 30 include, 6 unsure, 18 exclude</title></rect>
+<rect x='738.9' y='818' width='55.8' height='11' fill='#c4c4c4' rx='1.5'><title>A randomized trial of coenzyme Q10 in patients with confirmed statin myopathy: 30 include, 6 unsure, 18 exclude</title></rect>
+<rect x='796.7' y='818' width='173.3' height='11' fill='#ec4647' rx='1.5'><title>A randomized trial of coenzyme Q10 in patients with confirmed statin myopathy: 30 include, 6 unsure, 18 exclude</title></rect>
+<text x='440' y='841' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ Statin therapy depresses total body fat oxidation in the absenc…</text>
+<rect x='450.0' y='832' width='229.1' height='11' fill='#257de0' rx='1.5'><title>Statin therapy depresses total body fat oxidation in the absence of genetic limitations to fat oxidation.: 24 include, 5 unsure, 25 exclude</title></rect>
+<rect x='681.1' y='832' width='46.1' height='11' fill='#c4c4c4' rx='1.5'><title>Statin therapy depresses total body fat oxidation in the absence of genetic limitations to fat oxidation.: 24 include, 5 unsure, 25 exclude</title></rect>
+<rect x='729.3' y='832' width='240.7' height='11' fill='#ec4647' rx='1.5'><title>Statin therapy depresses total body fat oxidation in the absence of genetic limitations to fat oxidation.: 24 include, 5 unsure, 25 exclude</title></rect>
+<text x='440' y='855' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ Impact of coenzyme Q-10 on parameters of cardiorespiratory fitn…</text>
+<rect x='450.0' y='846' width='200.2' height='11' fill='#257de0' rx='1.5'><title>Impact of coenzyme Q-10 on parameters of cardiorespiratory fitness and muscle performance in older athletes taking statins.: 21 include, 24 unsure, 9 exclude</title></rect>
+<rect x='652.2' y='846' width='229.1' height='11' fill='#c4c4c4' rx='1.5'><title>Impact of coenzyme Q-10 on parameters of cardiorespiratory fitness and muscle performance in older athletes taking statins.: 21 include, 24 unsure, 9 exclude</title></rect>
+<rect x='883.3' y='846' width='86.7' height='11' fill='#ec4647' rx='1.5'><title>Impact of coenzyme Q-10 on parameters of cardiorespiratory fitness and muscle performance in older athletes taking statins.: 21 include, 24 unsure, 9 exclude</title></rect>
+<text x='440' y='869' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>○ The effects of combined treatment with beta 1-selective recepto…</text>
+<rect x='450.0' y='860' width='190.6' height='11' fill='#257de0' rx='1.5'><title>The effects of combined treatment with beta 1-selective receptor antagonists and lipid-lowering drugs on fat metabolism and measures of fatigue during moderate intensity exercise: a placebo-controlled study in healthy subjects.: 20 include, 29 unsure, 5 exclude</title></rect>
+<rect x='642.6' y='860' width='277.3' height='11' fill='#c4c4c4' rx='1.5'><title>The effects of combined treatment with beta 1-selective receptor antagonists and lipid-lowering drugs on fat metabolism and measures of fatigue during moderate intensity exercise: a placebo-controlled study in healthy subjects.: 20 include, 29 unsure, 5 exclude</title></rect>
+<rect x='921.9' y='860' width='48.1' height='11' fill='#ec4647' rx='1.5'><title>The effects of combined treatment with beta 1-selective receptor antagonists and lipid-lowering drugs on fat metabolism and measures of fatigue during moderate intensity exercise: a placebo-controlled study in healthy subjects.: 20 include, 29 unsure, 5 exclude</title></rect>
+<text x='440' y='883' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Exercise-Pharmacology Interactions: Metformin, Statins, and Hea…</text>
+<rect x='450.0' y='874' width='36.5' height='11' fill='#257de0' rx='1.5'><title>Exercise-Pharmacology Interactions: Metformin, Statins, and Healthspan: 4 include, 50 unsure, 0 exclude</title></rect>
+<rect x='488.5' y='874' width='481.5' height='11' fill='#c4c4c4' rx='1.5'><title>Exercise-Pharmacology Interactions: Metformin, Statins, and Healthspan: 4 include, 50 unsure, 0 exclude</title></rect>
+<text x='440' y='897' font-size='10.5' fill='#26323d' text-anchor='end' font-weight='normal'>Statin therapy in athletes and patients performing regular inte…</text>
+<rect x='450.0' y='888' width='26.9' height='11' fill='#257de0' rx='1.5'><title>Statin therapy in athletes and patients performing regular intense exercise - Position paper from the International Lipid Expert Panel (ILEP): 3 include, 45 unsure, 6 exclude</title></rect>
+<rect x='478.9' y='888' width='431.3' height='11' fill='#c4c4c4' rx='1.5'><title>Statin therapy in athletes and patients performing regular intense exercise - Position paper from the International Lipid Expert Panel (ILEP): 3 include, 45 unsure, 6 exclude</title></rect>
+<rect x='912.2' y='888' width='57.8' height='11' fill='#ec4647' rx='1.5'><title>Statin therapy in athletes and patients performing regular intense exercise - Position paper from the International Lipid Expert Panel (ILEP): 3 include, 45 unsure, 6 exclude</title></rect>
+<line x1='710.0' y1='112' x2='710.0' y2='902' stroke='#26323d' stroke-dasharray='3 3' stroke-width='1'/>
+<text x='710.0' y='920' font-size='11.5' fill='#6b7783' text-anchor='middle' font-weight='normal'>Half the answers. Under the rule &quot;most say include&quot;, the 5 records whose blue stops</text>
+<text x='710.0' y='936' font-size='11.5' fill='#6b7783' text-anchor='middle' font-weight='normal'>short of this line are excluded; under the two looser rules every record goes on.</text>
+</svg>

@@ -62,6 +62,18 @@ Records where every answer was the same: 26 of 56 (46%).
 
 Same record, model and prompt: all repeats gave the same answer in 913 of 1008 cases (91%).
 
+## Where the variation comes from
+
+Answers compared in pairs that differ in one thing only. Repeats are the noise floor: what one prompt and model do when asked again. "Forward vs exclude" counts only disagreements that would change whether a record goes on (include and unsure both go on).
+
+| What changes | Levels | Answer differs (include / unsure / exclude) | Forward vs exclude differs | Records affected (of 56) |
+|---|---|---|---|---|
+| Repeat (same prompt and model) | 3 | 6.4% of 3024 pairs | 1.7% | 28 |
+| Framing (same generator) | 6 | 15.7% of 7560 pairs | 5.2% | 30 |
+| Generator (same framing) | 3 | 14.9% of 3024 pairs | 5.0% | 30 |
+| Screening model | 1 (fixed) | – | – | – |
+| Combining rule | 3 | – | – | 5 change decision |
+
 ## By pilot group
 
 | Group | Records | forwarded (any) | forwarded (majority) | forwarded (include_majority) |
