@@ -1,6 +1,6 @@
 # Do statins blunt the cardiorespiratory adaptation to aerobic training? Methods for an open-source evidence blob
 
-**Version 0.3 (draft), 2026-12-22.** The git history of this file shows every change; each reported run is a
+**Version 0.3 (draft), 2026-12-23.** The git history of this file shows every change; each reported run is a
 tagged release.
 
 **Author:** Lasse T. Krogsbøll. The work is done by large-language-model (LLM) agents under the author's supervision;
@@ -18,15 +18,20 @@ principles the work follows. Methods are documented next to the code as each sta
 This is not a systematic review. It is an **open-source evidence blob**: the evidence bearing on one claim, collected,
 extracted and described in a public repository, with analyses of it on branches. It keeps the systematic search and
 the PRISMA order of a systematic review, but not the frozen protocol, the single answer or the claim to objectivity.
+
+**The main work is finding and collecting the evidence and presenting it as data that is easy to work with.** That
+work ends with the description of each study's quality. Tables, analyses and conclusions are made from the data: by the
+author, and by anyone else with their own agents, who may choose other outcomes, measures and weights.
+
 In the general sense, a blob is a lump of everything that bears on the claim, with no verdict attached; in the
 computing sense, it is stored data that tools can read, version and build on. Both apply.
 
 It follows five principles:
 
 1. **One claim is fixed** (section 1). Everything else is a pipeline that takes the claim forward one step at a time,
-   in PRISMA order: search, deduplication, screening, full-text eligibility, extraction, risk of bias, synthesis.
+   in PRISMA order: search, deduplication, screening, full-text eligibility, extraction, risk of bias.
 2. **Every method is code and configuration**, and every intermediate result is a file in a public repository: search
-   results, screening decisions, the list of included studies, full extraction sheets, risk-of-bias judgements,
+   results, screening decisions, the list of included studies, full extraction sheets, risk-of-bias descriptions,
    analysis tables, and the raw output of every model call.
 3. **The work is done by LLM agents.** Quality is not assured by people re-checking agent output. It is assured by
    **redundancy and measured dispersion**: each step is run by several model families, with several prompt phrasings
@@ -87,6 +92,7 @@ will arrive at their own conclusion, weighting the various pieces of evidence su
 possible others. Others might weight them differently, and they should add a branch with their take.
 
 ### 1.2 Principles for the analysis
+These guide the author's own analyses.
 - **Statistics follow best practice and are kept as simple as the question allows:** no naive pooling (for example
   randomised with non-randomised evidence, or single arms across studies), no vote counting, and no tests or models
   that don't fit the data. Advanced methods only where a simpler one would mislead, explained in plain words.
@@ -94,6 +100,8 @@ possible others. Others might weight them differently, and they should add a bra
   doses, training programmes) and populations when that holds, and across different measures of the same phenomenon,
   but not across different phenomena (for example, estimated exercise capacity from treadmill time is a different
   phenomenon from VO2 measured by gas analysis).
+- **All sensible variants are run.** When a result can be expressed in several ways (for example percent change or
+  ml/kg/min), every way that makes sense is analysed, to see whether the conclusion changes.
 - **Provenance, not pre-declaration.** No variant is fixed in advance as the main result. Every run records its full
   configuration (settings, models, prompts) in `config/`, and the git history shows when each was run and what
   changed. The settings a stage first runs with are a starting point, not a claim to be the right ones. Trust comes
@@ -107,8 +115,8 @@ it. Every stage works on the best text available, so a study is not left out bec
 include at screening counts as included on its abstract, marked as such, until the full text is assessed. What rests on
 an abstract alone is always shown as such, because abstracts leave out much and tend to report the striking results.
 Each stage's methods, starting settings and what is varied are documented in its folder under `pipeline/` when it
-is built. Where agents disagree beyond what a stage tolerates, an adjudicator agent proposes a resolution with quotes
-from the source, and the author decides what remains.
+is built. Where agents disagree beyond what a stage tolerates, an adjudicator agent proposes a resolution that
+points to the place in the source, and the author decides what remains.
 
 ## 3. Quality control without manual re-checking
 People do not routinely re-check agent output. This is an experiment: the project tests how far redundancy, measured
@@ -120,8 +128,8 @@ result and is reported. Instead of re-checking, the pipeline measures how reliab
   the pipeline and in the final write-up. Examples: an author of studies in the field who is sceptical of this method
   and looks for faults; an editor looking for spin or bias in the interpretation; a methodologist checking the
   statistics. Roles, prompts and models are varied. Every challenge and its answer is logged. The author reads the
-  challenges and judges which are real errors and which are not, with a reason for each. Real errors are fixed through
-  the pipeline, not by hand, and all challenges, the author's judgements and what came of them are reported.
+  challenges and judges which are real errors and which are not, with a reason for each. Real errors are corrected
+  as described in section 6, and all challenges, the author's judgements and what came of them are reported.
 
 ## 4. Reproducibility
 Reproducibility is key, and it covers the human steps too.
@@ -135,12 +143,15 @@ Reproducibility is key, and it covers the human steps too.
   fingerprint. Re-running with the cache replays it and calls no model. Running with the cache off is replication, and
   its differences from the cached run are data on model variability. A retired model stays in the record; replacing
   it is a new setting, not a silent swap.
-- **Full texts** are not committed (copyright). The repository stores identifiers, retrieval source and a hash of the
-  file used. **Titles and abstracts** are committed, as they appear in public databases, so every call can be replayed.
+- **Full texts** are never committed, whatever their licence: the repository is not for sharing articles. It stores
+  identifiers, retrieval source and a hash of the file used. **Titles and abstracts** are committed, as they appear in
+  public databases, so every call can be replayed.
 - **Extracted data: values, not prose.** Values from a study (numbers, design features, values read from figures) are
-  stored in the project's own structure. The passage a value rests on is kept as a short quote, at most one sentence
-  or table cell, with its location in the paper. Full texts and longer passages are committed only where the paper's
-  licence allows.
+  stored in the project's own structure, each with its location in the paper. Values calculated from them without
+  assumptions (for example a standard deviation from a standard error) are stored separately, with the formula and the
+  values used; anything that needs an assumption belongs in an analysis. Judgements are published with a reason in the
+  agent's own words. The agents quote the passages they rely on; quotes from full texts stay in the author's cache,
+  and code checks that none has slipped into a published field.
 
 ## 5. Reporting
 Reported following PRISMA 2020 with the PRISMA-trAIce items for AI use. Planned outputs: a preprint and a blog post.
@@ -150,10 +161,12 @@ Reported following PRISMA 2020 with the PRISMA-trAIce items for AI use. Planned 
 - **Branches and forks:** anyone can run the pipeline with their own configuration, searches, criteria or analyses,
   and propose it by pull request or publish it on their own fork. Variants proposed by others are run and shown
   alongside the others, labelled as such. See [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Releases:** each analysis run that is reported is a tagged release, archived with a DOI.
+- **Releases:** each version of the data or an analysis that is reported is a tagged release, archived with a DOI.
 - **Living updates:** searches are re-run on a schedule and when someone reports a new study.
-- **Issues:** errors in screening, extraction or analysis can be reported by anyone as GitHub issues. Fixes go through
-  the pipeline, not by hand-editing outputs.
+- **Corrections:** anyone can correct a value by pull request, giving the reason and where in the paper it is found.
+  The correction takes precedence and the original value stays visible. Errors that recur across studies are fixed in
+  the pipeline, and the stage is re-run. Screening decisions and risk-of-bias descriptions can be challenged the same
+  way; the author decides those, with a logged reason. Errors can also be reported as GitHub issues.
 - **Licence:** code under MIT ([LICENSE](LICENSE)); this document, prompts, data and results under CC BY 4.0
   ([LICENSE-content](LICENSE-content)).
 

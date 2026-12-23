@@ -1,0 +1,10 @@
+id,reference,arm,outcome,outcome_shared,time,field,value,unit,spread,spread_type,n,source,location,conflict,note,by,formula,from
+pmid-23583255-131-sd,pmid-23583255,exercise,VO2peak per kg,VO2max,before,mean,26.9,ml/kg/min,8.1,SD,18,calculated,,,"read off the figure, approximate",derive.py,SD = SE x sqrt(n),pmid-23583255-131
+pmid-23583255-132-sd,pmid-23583255,exercise,VO2peak per kg,VO2max,after,mean,29.6,ml/kg/min,9.3,SD,18,calculated,,,"read off the figure, approximate",derive.py,SD = SE x sqrt(n),pmid-23583255-132
+pmid-23583255-133-sd,pmid-23583255,exercise + simvastatin,VO2peak per kg,VO2max,before,mean,26.2,ml/kg/min,6.1,SD,19,calculated,,,"read off the figure, approximate",derive.py,SD = SE x sqrt(n),pmid-23583255-133
+pmid-23583255-134-sd,pmid-23583255,exercise + simvastatin,VO2peak per kg,VO2max,after,mean,26.5,ml/kg/min,6.1,SD,19,calculated,,,"read off the figure, approximate",derive.py,SD = SE x sqrt(n),pmid-23583255-134
+pmid-23583255-135-sd,pmid-23583255,exercise,VO2peak per kg,VO2max,change,mean,2.6,ml/kg/min,3.4,SD,18,calculated,,,"read off the figure, approximate",derive.py,SD = SE x sqrt(n),pmid-23583255-135
+pmid-23583255-136-sd,pmid-23583255,exercise + simvastatin,VO2peak per kg,VO2max,change,mean,0.4,ml/kg/min,1.3,SD,19,calculated,,,"read off the figure, approximate",derive.py,SD = SE x sqrt(n),pmid-23583255-136
+pmid-23583255-137-sd,pmid-23583255,exercise,citrate synthase activity,citrate synthase activity,before,mean,100,nmol/min/ug protein,25,SD,17,calculated,,,"read off the figure, approximate",derive.py,SD = SE x sqrt(n),pmid-23583255-137
+pmid-23583255-138-sd,pmid-23583255,exercise,citrate synthase activity,citrate synthase activity,after,mean,113,nmol/min/ug protein,16,SD,17,calculated,,,"read off the figure, approximate",derive.py,SD = SE x sqrt(n),pmid-23583255-138
+pmid-23583255-141-sd,pmid-23583255,exercise,citrate synthase activity,citrate synthase activity,change,mean,13,nmol/min/ug protein,23,SD,17,calculated,,,"read off the figure, approximate",derive.py,SD = SE x sqrt(n),pmid-23583255-141

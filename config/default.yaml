@@ -53,3 +53,37 @@ combine:
       description: Forward if more than half of all answers are include.
       forward_when: [include]
       threshold: majority
+
+# 06 and 07: what is specific to this claim. The general part is in the README of each stage. Draft, not yet run.
+quality_guide:
+  tags:                    # one set per comparison; the general tags are in pipeline/06_extract/README.md
+    tag_training: [all groups trained, some groups trained, none trained]
+  look_for:                # by domain (pipeline/07_risk_of_bias/README.md)
+    randomisation:
+      - Fitness, age and sex at the start, by group.
+    confounding:
+      - Why people were on a statin or not, such as heart disease, cholesterol or side effects.
+      - Whether some were recovering from surgery or an acute event, which can improve fitness by itself.
+      - Statin use has grown over the years, so users and non-users may come from different periods.
+    selection:
+      - Whether statin users had already tolerated the drug, which leaves out those who stopped because of symptoms.
+    classification:
+      - Statin type, dose and duration, and whether use was checked, for example by the fall in cholesterol.
+    deviations:
+      - Training sessions attended and intensity reached, by group.
+      - Whether the statin was taken, and muscle symptoms.
+      - Whether participants knew who got the statin.
+    missing_data:
+      - People who left because of muscle symptoms or could not finish the training.
+    measurement:
+      - VO2max measured by gas analysis, or estimated from treadmill time or workload.
+      - The test depends on effort. Were there criteria for a maximal test, and was peak respiratory exchange ratio similar?
+      - Whether VO2max is per kg body weight, since weight change alone moves it.
+    reporting:
+      - VO2max given in several ways, or only as a conclusion without numbers.
+    can_show:
+      - Whether statin users had been on it before the first fitness test. If so, the baseline already includes any
+        acute effect. If they started together with training, the two effects can't be told apart.
+      - Whether both groups trained. Without training, a study shows an effect on fitness, not on the response to training.
+      - Whether the training raised VO2max in the group without statin. If not, there was no gain to blunt.
+      - Whether the study was large enough to see moderate blunting.

@@ -1,0 +1,321 @@
+id,reference,arm,outcome,outcome_shared,time,field,value,unit,spread,spread_type,n,source,location,conflict,note,by
+pmid-23583255-001,pmid-23583255,all,,,,randomised,yes,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
+pmid-23583255-002,pmid-23583255,all,,,,blinding,not_in_text,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-23583255-003,pmid-23583255,all,,,,comparator,exercise without statin,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
+pmid-23583255-004,pmid-23583255,all,,,,population,sedentary overweight or obese adults with at least 2 metabolic syndrome risk factors,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
+pmid-23583255-005,pmid-23583255,all,,,,training,aerobic,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
+pmid-23583255-006,pmid-23583255,all,,,,duration,12,weeks,,,,abstract,"Abstract, methods",,,claude-opus-5-6
+pmid-23583255-007,pmid-23583255,exercise + simvastatin,,,,statin,simvastatin,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
+pmid-23583255-008,pmid-23583255,exercise,,,,statin,none,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
+pmid-23583255-009,pmid-23583255,exercise + simvastatin,,,,dose,40,mg/day,,,,abstract,"Abstract, methods",,,claude-opus-5-6
+pmid-23583255-010,pmid-23583255,all,,,,primary_outcome,cardiorespiratory fitness; citrate synthase activity,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
+pmid-23583255-011,pmid-23583255,all,,,,n_completed,37,participants,,,,abstract,"Abstract, results",,,claude-opus-5-6
+pmid-23583255-012,pmid-23583255,exercise + simvastatin,,,,n_completed,18,participants,,,,abstract,"Abstract, results",group sizes,full text gives 19,claude-opus-5-6
+pmid-23583255-013,pmid-23583255,exercise,,,,n_completed,19,participants,,,,abstract,"Abstract, results",group sizes,full text gives 18,claude-opus-5-6
+pmid-23583255-014,pmid-23583255,exercise,cardiorespiratory fitness,VO2max,change,change_pct,10,%,,,,abstract,"Abstract, results",,measure and spread not in the abstract,claude-opus-5-6
+pmid-23583255-015,pmid-23583255,exercise,cardiorespiratory fitness,VO2max,change,p_within,<0.05,,,,,abstract,"Abstract, results",,full text gives <0.005,claude-opus-5-6
+pmid-23583255-016,pmid-23583255,exercise + simvastatin,cardiorespiratory fitness,VO2max,change,change_pct,1.5,%,,,,abstract,"Abstract, results",,measure and spread not in the abstract,claude-opus-5-6
+pmid-23583255-017,pmid-23583255,exercise + simvastatin vs exercise,cardiorespiratory fitness,VO2max,change,p_between,<0.005,,,,,abstract,"Abstract, results",,group by time interaction,claude-opus-5-6
+pmid-23583255-018,pmid-23583255,exercise,citrate synthase activity,citrate synthase activity,change,change_pct,13,%,,,,abstract,"Abstract, results",,,claude-opus-5-6
+pmid-23583255-019,pmid-23583255,exercise,citrate synthase activity,citrate synthase activity,change,p_within,<0.05,,,,,abstract,"Abstract, results",,,claude-opus-5-6
+pmid-23583255-020,pmid-23583255,exercise + simvastatin,citrate synthase activity,citrate synthase activity,change,change_pct,-4.5,%,,,,abstract,"Abstract, results",,,claude-opus-5-6
+pmid-23583255-021,pmid-23583255,exercise + simvastatin vs exercise,citrate synthase activity,citrate synthase activity,change,p_between,<0.05,,,,,abstract,"Abstract, results",,group by time interaction,claude-opus-5-6
+pmid-23583255-022,pmid-23583255,all,,,,randomised,"yes, in blocks, stratified by age, sex and BMI",,,,,text,"Methods, study design",,,claude-opus-5-6
+pmid-23583255-023,pmid-23583255,all,,,,blinding,"open label, no placebo",,,,,text,Discussion,,participants knew their group,claude-opus-5-6
+pmid-23583255-024,pmid-23583255,all,,,,age_range,25 to 59,years,,,,text,"Methods, participants",,,claude-opus-5-6
+pmid-23583255-025,pmid-23583255,all,,,,bmi_range,26 to 39,kg/m2,,,,text,"Methods, participants",,,claude-opus-5-6
+pmid-23583255-026,pmid-23583255,all,,,,prior_statin_use,none,,,,,text,"Results, study participants",,,claude-opus-5-6
+pmid-23583255-027,pmid-23583255,all,,,,training,supervised treadmill walking or jogging,,,,,text,"Methods, study design",,,claude-opus-5-6
+pmid-23583255-028,pmid-23583255,all,,,,training_intensity,60 to 75,% heart rate reserve,,,,text,"Methods, study design",,,claude-opus-5-6
+pmid-23583255-029,pmid-23583255,all,,,,training_frequency,5,sessions/week,,,,text,"Methods, study design",,3 in the first week,claude-opus-5-6
+pmid-23583255-030,pmid-23583255,all,,,,session_length,45,min,,,,text,"Methods, study design",,30 at the start,claude-opus-5-6
+pmid-23583255-031,pmid-23583255,all,,,,duration,12,weeks,,,,text,"Methods, study design",,the text also reads as 2 introductory weeks followed by 12 more,claude-opus-5-6
+pmid-23583255-032,pmid-23583255,exercise + simvastatin,,,,statin,simvastatin,,,,,text,"Methods, study design",,,claude-opus-5-6
+pmid-23583255-033,pmid-23583255,exercise,,,,statin,none,,,,,text,"Methods, study design",,,claude-opus-5-6
+pmid-23583255-034,pmid-23583255,exercise + simvastatin,,,,dose,40,mg/day,,,,text,"Methods, study design",,,claude-opus-5-6
+pmid-23583255-035,pmid-23583255,all,VO2peak per kg,VO2max,,measurement,"gas analysis, ramped treadmill test (Bruce)",,,,,text,"Methods, assessments",,,claude-opus-5-6
+pmid-23583255-036,pmid-23583255,exercise,,,,n_randomised,21,participants,,,,text,"Results, study participants",,,claude-opus-5-6
+pmid-23583255-037,pmid-23583255,exercise + simvastatin,,,,n_randomised,20,participants,,,,text,"Results, study participants",,,claude-opus-5-6
+pmid-23583255-038,pmid-23583255,all,,,,n_completed,37,participants,,,,text,"Results, study participants",,,claude-opus-5-6
+pmid-23583255-039,pmid-23583255,exercise,cardiorespiratory fitness,VO2max,,n_analysed,18,participants,,,,text,"Results, study participants",group sizes,abstract gives 19,claude-opus-5-6
+pmid-23583255-040,pmid-23583255,exercise + simvastatin,cardiorespiratory fitness,VO2max,,n_analysed,19,participants,,,,text,"Results, study participants",group sizes,abstract gives 18,claude-opus-5-6
+pmid-23583255-041,pmid-23583255,exercise,citrate synthase activity,citrate synthase activity,,n_analysed,17,participants,,,,text,"Results, study participants",,,claude-opus-5-6
+pmid-23583255-042,pmid-23583255,exercise + simvastatin,citrate synthase activity,citrate synthase activity,,n_analysed,12,participants,,,,text,"Results, study participants","muscle samples, statin group",methods section gives 13,claude-opus-5-6
+pmid-23583255-043,pmid-23583255,exercise + simvastatin,citrate synthase activity,citrate synthase activity,,n_analysed,13,participants,,,,text,"Methods, assessments","muscle samples, statin group",results section gives 12,claude-opus-5-6
+pmid-23583255-044,pmid-23583255,exercise,,,,training_adherence,95,% of sessions,2,not stated,,text,"Results, adherence",,,claude-opus-5-6
+pmid-23583255-045,pmid-23583255,exercise + simvastatin,,,,training_adherence,95,% of sessions,1,not stated,,text,"Results, adherence",,,claude-opus-5-6
+pmid-23583255-046,pmid-23583255,exercise,VO2peak per kg,VO2max,change,change_pct,10,%,,,,text,"Results, cardiorespiratory fitness",,,claude-opus-5-6
+pmid-23583255-047,pmid-23583255,exercise,VO2peak per kg,VO2max,change,p_within,<0.005,,,,,text,"Results, cardiorespiratory fitness",,abstract gives <0.05,claude-opus-5-6
+pmid-23583255-048,pmid-23583255,exercise + simvastatin,VO2peak per kg,VO2max,change,p_within,not significant,,,,,text,"Results, cardiorespiratory fitness",,,claude-opus-5-6
+pmid-23583255-049,pmid-23583255,exercise + simvastatin vs exercise,VO2peak per kg,VO2max,change,p_between,<0.005,,,,,text,"Results, cardiorespiratory fitness",,,claude-opus-5-6
+pmid-23583255-050,pmid-23583255,exercise + simvastatin vs exercise,VO2peak absolute,VO2max,change,mean,no_number,,,,,text,"Results, cardiorespiratory fitness",,,claude-opus-5-6
+pmid-23583255-051,pmid-23583255,exercise + simvastatin vs exercise,VO2peak absolute,VO2max,change,p_between,<0.005,,,,,text,"Results, cardiorespiratory fitness",,one p-value given for all four measures,claude-opus-5-6
+pmid-23583255-052,pmid-23583255,exercise + simvastatin vs exercise,VO2peak per kg lean mass,VO2max,change,mean,no_number,,,,,text,"Results, cardiorespiratory fitness",,,claude-opus-5-6
+pmid-23583255-053,pmid-23583255,exercise + simvastatin vs exercise,VO2peak per kg lean mass,VO2max,change,p_between,<0.005,,,,,text,"Results, cardiorespiratory fitness",,one p-value given for all four measures,claude-opus-5-6
+pmid-23583255-054,pmid-23583255,exercise + simvastatin vs exercise,treadmill time to exhaustion,treadmill time to exhaustion,change,mean,no_number,,,,,text,"Results, cardiorespiratory fitness",,,claude-opus-5-6
+pmid-23583255-055,pmid-23583255,exercise + simvastatin vs exercise,treadmill time to exhaustion,treadmill time to exhaustion,change,p_between,<0.005,,,,,text,"Results, cardiorespiratory fitness",,one p-value given for all four measures,claude-opus-5-6
+pmid-23583255-056,pmid-23583255,exercise + simvastatin vs exercise,peak workload (METs),peak workload,change,mean,no_number,,,,,text,"Results, cardiorespiratory fitness",,,claude-opus-5-6
+pmid-23583255-057,pmid-23583255,exercise + simvastatin vs exercise,peak workload (METs),peak workload,change,p_between,<0.005,,,,,text,"Results, cardiorespiratory fitness",,one p-value given for all four measures,claude-opus-5-6
+pmid-23583255-058,pmid-23583255,exercise,citrate synthase activity,citrate synthase activity,change,change_pct,13,%,,,,text,"Results, citrate synthase",,,claude-opus-5-6
+pmid-23583255-059,pmid-23583255,exercise,citrate synthase activity,citrate synthase activity,change,p_within,<0.05,,,,,text,"Results, citrate synthase",,,claude-opus-5-6
+pmid-23583255-060,pmid-23583255,exercise + simvastatin,citrate synthase activity,citrate synthase activity,change,change_pct,-4.5,%,,,,text,"Results, citrate synthase",,,claude-opus-5-6
+pmid-23583255-061,pmid-23583255,exercise + simvastatin,citrate synthase activity,citrate synthase activity,change,p_within,not significant,,,,,text,"Results, citrate synthase",,,claude-opus-5-6
+pmid-23583255-062,pmid-23583255,exercise + simvastatin vs exercise,citrate synthase activity,citrate synthase activity,change,p_between,<0.05,,,,,text,"Results, citrate synthase",,,claude-opus-5-6
+pmid-23583255-063,pmid-23583255,exercise,weight,weight,change,p_within,<0.01,,,,,text,"Results, anthropometric outcomes",,Table 1 symbol gives <0.05,claude-opus-5-6
+pmid-23583255-064,pmid-23583255,exercise + simvastatin vs exercise,weight,weight,change,p_between,<0.01,,,,,text,"Results, anthropometric outcomes",,Table 1 symbol gives <0.05,claude-opus-5-6
+pmid-23583255-065,pmid-23583255,exercise,fat mass,fat mass,change,p_within,<0.05,,,,,text,"Results, anthropometric outcomes",,,claude-opus-5-6
+pmid-23583255-066,pmid-23583255,exercise + simvastatin,fat mass,fat mass,change,p_within,0.056,,,,,text,"Results, anthropometric outcomes",,,claude-opus-5-6
+pmid-23583255-067,pmid-23583255,exercise + simvastatin,lean body mass,lean body mass,change,p_within,<0.05,,,,,text,"Results, anthropometric outcomes",,Table 1 symbol gives <0.01,claude-opus-5-6
+pmid-23583255-068,pmid-23583255,exercise + simvastatin vs exercise,lean body mass,lean body mass,change,p_between,<0.05,,,,,text,"Results, anthropometric outcomes",,,claude-opus-5-6
+pmid-23583255-069,pmid-23583255,exercise + simvastatin,total cholesterol,total cholesterol,change,change_pct,-29,%,,,,text,"Results, lipid profiles",,,claude-opus-5-6
+pmid-23583255-070,pmid-23583255,exercise + simvastatin,total cholesterol,total cholesterol,change,p_within,<0.001,,,,,text,"Results, lipid profiles",,,claude-opus-5-6
+pmid-23583255-071,pmid-23583255,exercise + simvastatin vs exercise,total cholesterol,total cholesterol,change,p_between,<0.001,,,,,text,"Results, lipid profiles",,Table 1 symbol gives <0.05,claude-opus-5-6
+pmid-23583255-072,pmid-23583255,exercise + simvastatin,LDL cholesterol,LDL cholesterol,change,change_pct,-38,%,,,,text,"Results, lipid profiles",,,claude-opus-5-6
+pmid-23583255-073,pmid-23583255,exercise + simvastatin,LDL cholesterol,LDL cholesterol,change,p_within,<0.001,,,,,text,"Results, lipid profiles",,,claude-opus-5-6
+pmid-23583255-074,pmid-23583255,exercise + simvastatin vs exercise,LDL cholesterol,LDL cholesterol,change,p_between,<0.001,,,,,text,"Results, lipid profiles",,Table 1 symbol gives <0.05,claude-opus-5-6
+pmid-23583255-075,pmid-23583255,exercise,age,age,before,mean,43.8,years,12.9,SD,18,table,"Table 1, age row",,,claude-opus-5-6
+pmid-23583255-076,pmid-23583255,exercise + simvastatin,age,age,before,mean,42.5,years,9.6,SD,19,table,"Table 1, age row",,,claude-opus-5-6
+pmid-23583255-077,pmid-23583255,exercise,sex,sex,before,n_male,7,participants,,,18,table,"Table 1, sex row",,,claude-opus-5-6
+pmid-23583255-078,pmid-23583255,exercise,sex,sex,before,n_female,11,participants,,,18,table,"Table 1, sex row",,,claude-opus-5-6
+pmid-23583255-079,pmid-23583255,exercise + simvastatin,sex,sex,before,n_male,6,participants,,,19,table,"Table 1, sex row",,,claude-opus-5-6
+pmid-23583255-080,pmid-23583255,exercise + simvastatin,sex,sex,before,n_female,13,participants,,,19,table,"Table 1, sex row",,,claude-opus-5-6
+pmid-23583255-081,pmid-23583255,exercise,weight,weight,before,mean,97.9,kg,18.4,SD,18,table,"Table 1, weight row",,,claude-opus-5-6
+pmid-23583255-082,pmid-23583255,exercise,weight,weight,after,mean,96.23,kg,18.3,SD,18,table,"Table 1, weight row",,,claude-opus-5-6
+pmid-23583255-083,pmid-23583255,exercise + simvastatin vs exercise,weight,weight,change,p_between,<0.05,,,,,table,"Table 1, weight row",,,claude-opus-5-6
+pmid-23583255-084,pmid-23583255,exercise,weight,weight,change,p_within,<0.05,,,,18,table,"Table 1, weight row",,,claude-opus-5-6
+pmid-23583255-085,pmid-23583255,exercise + simvastatin,weight,weight,before,mean,98.2,kg,19.8,SD,19,table,"Table 1, weight row",,,claude-opus-5-6
+pmid-23583255-086,pmid-23583255,exercise + simvastatin,weight,weight,after,mean,98.9,kg,21.4,SD,19,table,"Table 1, weight row",,,claude-opus-5-6
+pmid-23583255-087,pmid-23583255,exercise,BMI,BMI,before,mean,33.9,kg/m2,4.6,SD,18,table,"Table 1, bmi row",,unit printed as kg per m to the power -1,claude-opus-5-6
+pmid-23583255-088,pmid-23583255,exercise,BMI,BMI,after,mean,33.3,kg/m2,4.6,SD,18,table,"Table 1, bmi row",,unit printed as kg per m to the power -1,claude-opus-5-6
+pmid-23583255-089,pmid-23583255,exercise + simvastatin,BMI,BMI,before,mean,33.9,kg/m2,4.6,SD,19,table,"Table 1, bmi row",,unit printed as kg per m to the power -1,claude-opus-5-6
+pmid-23583255-090,pmid-23583255,exercise + simvastatin,BMI,BMI,after,mean,34.2,kg/m2,5.1,SD,19,table,"Table 1, bmi row",,unit printed as kg per m to the power -1,claude-opus-5-6
+pmid-23583255-091,pmid-23583255,exercise,body fat,body fat,before,mean,39.3,%,6.3,SD,18,table,"Table 1, body fat row",,,claude-opus-5-6
+pmid-23583255-092,pmid-23583255,exercise,body fat,body fat,after,mean,38.5,%,6.4,SD,18,table,"Table 1, body fat row",,,claude-opus-5-6
+pmid-23583255-093,pmid-23583255,exercise,body fat,body fat,change,p_within,<0.05,,,,18,table,"Table 1, body fat row",,,claude-opus-5-6
+pmid-23583255-094,pmid-23583255,exercise + simvastatin,body fat,body fat,before,mean,40.3,%,6.5,SD,19,table,"Table 1, body fat row",,,claude-opus-5-6
+pmid-23583255-095,pmid-23583255,exercise + simvastatin,body fat,body fat,after,mean,39.7,%,6.3,SD,19,table,"Table 1, body fat row",,,claude-opus-5-6
+pmid-23583255-096,pmid-23583255,exercise,fat mass,fat mass,before,mean,38.0,kg,8.5,SD,18,table,"Table 1, fat mass row",,,claude-opus-5-6
+pmid-23583255-097,pmid-23583255,exercise,fat mass,fat mass,after,mean,36.6,kg,8.0,SD,18,table,"Table 1, fat mass row",,,claude-opus-5-6
+pmid-23583255-098,pmid-23583255,exercise,fat mass,fat mass,change,p_within,<0.05,,,,18,table,"Table 1, fat mass row",,,claude-opus-5-6
+pmid-23583255-099,pmid-23583255,exercise + simvastatin,fat mass,fat mass,before,mean,39.7,kg,11.6,SD,19,table,"Table 1, fat mass row",,,claude-opus-5-6
+pmid-23583255-100,pmid-23583255,exercise + simvastatin,fat mass,fat mass,after,mean,39.4,kg,11.9,SD,19,table,"Table 1, fat mass row",,,claude-opus-5-6
+pmid-23583255-101,pmid-23583255,exercise,lean body mass,lean body mass,before,mean,58.1,kg,12.6,SD,18,table,"Table 1, lean body mass row",,,claude-opus-5-6
+pmid-23583255-102,pmid-23583255,exercise,lean body mass,lean body mass,after,mean,57.8,kg,13.2,SD,18,table,"Table 1, lean body mass row",,,claude-opus-5-6
+pmid-23583255-103,pmid-23583255,exercise + simvastatin,lean body mass,lean body mass,before,mean,55.5,kg,12.7,SD,19,table,"Table 1, lean body mass row",,,claude-opus-5-6
+pmid-23583255-104,pmid-23583255,exercise + simvastatin,lean body mass,lean body mass,after,mean,56.7,kg,13.6,SD,19,table,"Table 1, lean body mass row",,,claude-opus-5-6
+pmid-23583255-105,pmid-23583255,exercise + simvastatin vs exercise,lean body mass,lean body mass,change,p_between,<0.05,,,,,table,"Table 1, lean body mass row",,,claude-opus-5-6
+pmid-23583255-106,pmid-23583255,exercise + simvastatin,lean body mass,lean body mass,change,p_within,<0.01,,,,19,table,"Table 1, lean body mass row",,,claude-opus-5-6
+pmid-23583255-107,pmid-23583255,exercise,fasting glucose,fasting glucose,before,mean,4.86,mmol/l,0.53,SD,18,table,"Table 1, fasting glucose row",,,claude-opus-5-6
+pmid-23583255-108,pmid-23583255,exercise,fasting glucose,fasting glucose,after,mean,4.80,mmol/l,0.57,SD,18,table,"Table 1, fasting glucose row",,,claude-opus-5-6
+pmid-23583255-109,pmid-23583255,exercise + simvastatin,fasting glucose,fasting glucose,before,mean,4.95,mmol/l,0.35,SD,19,table,"Table 1, fasting glucose row",,,claude-opus-5-6
+pmid-23583255-110,pmid-23583255,exercise + simvastatin,fasting glucose,fasting glucose,after,mean,5.04,mmol/l,0.45,SD,19,table,"Table 1, fasting glucose row",,,claude-opus-5-6
+pmid-23583255-111,pmid-23583255,exercise,triglycerides,triglycerides,before,mean,142.2,mg/dl,91.1,SD,18,table,"Table 1, triacylglycerol row",,,claude-opus-5-6
+pmid-23583255-112,pmid-23583255,exercise,triglycerides,triglycerides,after,mean,127.9,mg/dl,81.4,SD,18,table,"Table 1, triacylglycerol row",,,claude-opus-5-6
+pmid-23583255-113,pmid-23583255,exercise + simvastatin,triglycerides,triglycerides,before,mean,124.4,mg/dl,71.3,SD,19,table,"Table 1, triacylglycerol row",,,claude-opus-5-6
+pmid-23583255-114,pmid-23583255,exercise + simvastatin,triglycerides,triglycerides,after,mean,94.2,mg/dl,45.5,SD,19,table,"Table 1, triacylglycerol row",,,claude-opus-5-6
+pmid-23583255-115,pmid-23583255,exercise,total cholesterol,total cholesterol,before,mean,190.7,mg/dl,50.7,SD,18,table,"Table 1, total cholesterol row",,,claude-opus-5-6
+pmid-23583255-116,pmid-23583255,exercise,total cholesterol,total cholesterol,after,mean,193.3,mg/dl,54.7,SD,18,table,"Table 1, total cholesterol row",,,claude-opus-5-6
+pmid-23583255-117,pmid-23583255,exercise + simvastatin,total cholesterol,total cholesterol,before,mean,203,mg/dl,51.0,SD,19,table,"Table 1, total cholesterol row",,,claude-opus-5-6
+pmid-23583255-118,pmid-23583255,exercise + simvastatin,total cholesterol,total cholesterol,after,mean,144.6,mg/dl,25.8,SD,19,table,"Table 1, total cholesterol row",,,claude-opus-5-6
+pmid-23583255-119,pmid-23583255,exercise + simvastatin vs exercise,total cholesterol,total cholesterol,change,p_between,<0.05,,,,,table,"Table 1, total cholesterol row",,,claude-opus-5-6
+pmid-23583255-120,pmid-23583255,exercise + simvastatin,total cholesterol,total cholesterol,change,p_within,<0.001,,,,19,table,"Table 1, total cholesterol row",,,claude-opus-5-6
+pmid-23583255-121,pmid-23583255,exercise,LDL cholesterol,LDL cholesterol,before,mean,122.7,mg/dl,37.1,SD,18,table,"Table 1, ldl row",,,claude-opus-5-6
+pmid-23583255-122,pmid-23583255,exercise,LDL cholesterol,LDL cholesterol,after,mean,125.6,mg/dl,43.8,SD,18,table,"Table 1, ldl row",,,claude-opus-5-6
+pmid-23583255-123,pmid-23583255,exercise + simvastatin,LDL cholesterol,LDL cholesterol,before,mean,147.9,mg/dl,55.2,SD,19,table,"Table 1, ldl row",,,claude-opus-5-6
+pmid-23583255-124,pmid-23583255,exercise + simvastatin,LDL cholesterol,LDL cholesterol,after,mean,90.9,mg/dl,31.2,SD,19,table,"Table 1, ldl row",,,claude-opus-5-6
+pmid-23583255-125,pmid-23583255,exercise + simvastatin vs exercise,LDL cholesterol,LDL cholesterol,change,p_between,<0.05,,,,,table,"Table 1, ldl row",,,claude-opus-5-6
+pmid-23583255-126,pmid-23583255,exercise + simvastatin,LDL cholesterol,LDL cholesterol,change,p_within,<0.001,,,,19,table,"Table 1, ldl row",,,claude-opus-5-6
+pmid-23583255-127,pmid-23583255,exercise,HDL cholesterol,HDL cholesterol,before,mean,44.2,mg/dl,9.6,SD,18,table,"Table 1, hdl row",,,claude-opus-5-6
+pmid-23583255-128,pmid-23583255,exercise,HDL cholesterol,HDL cholesterol,after,mean,47.11,mg/dl,13.2,SD,18,table,"Table 1, hdl row",,,claude-opus-5-6
+pmid-23583255-129,pmid-23583255,exercise + simvastatin,HDL cholesterol,HDL cholesterol,before,mean,45.8,mg/dl,12.1,SD,19,table,"Table 1, hdl row",,,claude-opus-5-6
+pmid-23583255-130,pmid-23583255,exercise + simvastatin,HDL cholesterol,HDL cholesterol,after,mean,45.6,mg/dl,12.5,SD,19,table,"Table 1, hdl row",,,claude-opus-5-6
+pmid-23583255-131,pmid-23583255,exercise,VO2peak per kg,VO2max,before,mean,26.9,ml/kg/min,1.9,SE,18,figure,Figure 1A,,"read off the figure, approximate",claude-opus-5-6
+pmid-23583255-132,pmid-23583255,exercise,VO2peak per kg,VO2max,after,mean,29.6,ml/kg/min,2.2,SE,18,figure,Figure 1A,,"read off the figure, approximate",claude-opus-5-6
+pmid-23583255-133,pmid-23583255,exercise + simvastatin,VO2peak per kg,VO2max,before,mean,26.2,ml/kg/min,1.4,SE,19,figure,Figure 1A,,"read off the figure, approximate",claude-opus-5-6
+pmid-23583255-134,pmid-23583255,exercise + simvastatin,VO2peak per kg,VO2max,after,mean,26.5,ml/kg/min,1.4,SE,19,figure,Figure 1A,,"read off the figure, approximate",claude-opus-5-6
+pmid-23583255-135,pmid-23583255,exercise,VO2peak per kg,VO2max,change,mean,2.6,ml/kg/min,0.8,SE,18,figure,Figure 1B,,"read off the figure, approximate",claude-opus-5-6
+pmid-23583255-136,pmid-23583255,exercise + simvastatin,VO2peak per kg,VO2max,change,mean,0.4,ml/kg/min,0.3,SE,19,figure,Figure 1B,,"read off the figure, approximate",claude-opus-5-6
+pmid-23583255-137,pmid-23583255,exercise,citrate synthase activity,citrate synthase activity,before,mean,100,nmol/min/ug protein,6,SE,17,figure,Figure 2A,,"read off the figure, approximate",claude-opus-5-6
+pmid-23583255-138,pmid-23583255,exercise,citrate synthase activity,citrate synthase activity,after,mean,113,nmol/min/ug protein,4,SE,17,figure,Figure 2A,,"read off the figure, approximate",claude-opus-5-6
+pmid-23583255-139,pmid-23583255,exercise + simvastatin,citrate synthase activity,citrate synthase activity,before,mean,111,nmol/min/ug protein,5,SE,,figure,Figure 2A,,"read off the figure, approximate; n is 12 or 13, the paper gives both",claude-opus-5-6
+pmid-23583255-140,pmid-23583255,exercise + simvastatin,citrate synthase activity,citrate synthase activity,after,mean,106,nmol/min/ug protein,5,SE,,figure,Figure 2A,,"read off the figure, approximate; n is 12 or 13, the paper gives both",claude-opus-5-6
+pmid-23583255-141,pmid-23583255,exercise,citrate synthase activity,citrate synthase activity,change,mean,13,nmol/min/ug protein,5.5,SE,17,figure,Figure 2B,,"read off the figure, approximate",claude-opus-5-6
+pmid-23583255-142,pmid-23583255,exercise + simvastatin,citrate synthase activity,citrate synthase activity,change,mean,-5.6,nmol/min/ug protein,7.4,SE,,figure,Figure 2B,,"read off the figure, approximate; n is 12 or 13, the paper gives both",claude-opus-5-6
+pmid-23583255-143,pmid-23583255,all,,,,tag_document_type,study,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
+pmid-23583255-144,pmid-23583255,exercise + simvastatin vs exercise,,,,tag_subjects,humans,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
+pmid-23583255-145,pmid-23583255,exercise + simvastatin vs exercise,,,,tag_design,randomised parallel,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
+pmid-23583255-146,pmid-23583255,exercise + simvastatin vs exercise,,,,tag_statin_assignment,randomised,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
+pmid-23583255-147,pmid-23583255,exercise + simvastatin vs exercise,,,,tag_training,all groups trained,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
+pmid-24657681-001,pmid-24657681,all,,,,randomised,no,,,,,text,"Letter, paragraph 9",,,claude-opus-5-6
+pmid-24657681-002,pmid-24657681,all,,,,design,"cohort, data collected prospectively, single centre",,,,,text,"Letter, paragraph 2; Letter, paragraph 9",,,claude-opus-5-6
+pmid-24657681-003,pmid-24657681,all,,,,data_collection_period,January 1996 to July 2013,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
+pmid-24657681-004,pmid-24657681,all,,,,population,"cardiac rehabilitation patients after an acute coronary event, tested at entry and exit",,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
+pmid-24657681-005,pmid-24657681,all,,,,training,cardiac rehabilitation exercise programme,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
+pmid-24657681-006,pmid-24657681,all,,,,training_frequency,3,sessions/week,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
+pmid-24657681-007,pmid-24657681,all,,,,sessions_prescribed,36,sessions,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
+pmid-24657681-008,pmid-24657681,statin,,,,statin,"yes, type not recorded",,,,,text,"Letter, paragraph 9",,type and dose unavailable,claude-opus-5-6
+pmid-24657681-009,pmid-24657681,no statin,,,,statin,none,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
+pmid-24657681-010,pmid-24657681,statin,,,,prior_statin_use,1 month to several years,,,,,text,"Letter, paragraph 9",,,claude-opus-5-6
+pmid-24657681-011,pmid-24657681,all,VO2peak,VO2max,,measurement,gas analysis,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
+pmid-24657681-012,pmid-24657681,all,,,,n_screened,5750,participants,,,,text,"Letter, paragraph 3",,,claude-opus-5-6
+pmid-24657681-013,pmid-24657681,all,,,,n_analysed,1201,participants,,,,text,"Letter, paragraph 3",,,claude-opus-5-6
+pmid-24657681-014,pmid-24657681,statin,,,,n_analysed,968,participants,,,,text,"Letter, paragraph 3",,,claude-opus-5-6
+pmid-24657681-015,pmid-24657681,no statin,,,,n_analysed,233,participants,,,,text,"Letter, paragraph 3",,,claude-opus-5-6
+pmid-24657681-016,pmid-24657681,all,statin use,statin use,1996-1998,percent,56,%,,,,text,"Letter, paragraph 3",,,claude-opus-5-6
+pmid-24657681-017,pmid-24657681,all,statin use,statin use,2003-2005,percent,80,%,,,,text,"Letter, paragraph 3",,,claude-opus-5-6
+pmid-24657681-018,pmid-24657681,all,statin use,statin use,2010-2012,percent,94,%,,,,text,"Letter, paragraph 3",,,claude-opus-5-6
+pmid-24657681-019,pmid-24657681,all,statin use,statin use,1996-2012,p_trend,<0.0001,,,,,text,"Letter, paragraph 3",,,claude-opus-5-6
+pmid-24657681-020,pmid-24657681,statin,sessions attended,sessions attended,,mean,26,sessions,10,SD,968,text,"Letter, paragraph 4",,,claude-opus-5-6
+pmid-24657681-021,pmid-24657681,no statin,sessions attended,sessions attended,,mean,26,sessions,9,SD,233,text,"Letter, paragraph 4",,,claude-opus-5-6
+pmid-24657681-022,pmid-24657681,statin vs no statin,sessions attended,sessions attended,,p_between,0.97,,,,,text,"Letter, paragraph 4",,,claude-opus-5-6
+pmid-24657681-023,pmid-24657681,statin (bypass surgery patients),VO2peak per kg,VO2max,change,mean,4.0,ml/kg/min,3.9,SD,392,text,"Letter, paragraph 5",,,claude-opus-5-6
+pmid-24657681-024,pmid-24657681,no statin (bypass surgery patients),VO2peak per kg,VO2max,change,mean,3.8,ml/kg/min,3.6,SD,122,text,"Letter, paragraph 5",,,claude-opus-5-6
+pmid-24657681-025,pmid-24657681,statin (bypass surgery patients) vs no statin,VO2peak per kg,VO2max,change,p_between,0.74,,,,,text,"Letter, paragraph 5",,,claude-opus-5-6
+pmid-24657681-026,pmid-24657681,statin (men),VO2peak per kg,VO2max,before,mean,20.6,ml/kg/min,6.6,SD,761,text,"Letter, paragraph 6",,,claude-opus-5-6
+pmid-24657681-027,pmid-24657681,statin (men),VO2peak per kg,VO2max,change,change_pct,19.4,%,21.8,SD,761,text,"Letter, paragraph 6",,,claude-opus-5-6
+pmid-24657681-028,pmid-24657681,statin (women),VO2peak per kg,VO2max,before,mean,15.6,ml/kg/min,4.4,SD,207,text,"Letter, paragraph 6",,,claude-opus-5-6
+pmid-24657681-029,pmid-24657681,statin (women),VO2peak per kg,VO2max,change,change_pct,13.1,%,20.8,SD,207,text,"Letter, paragraph 6",,,claude-opus-5-6
+pmid-24657681-030,pmid-24657681,statin (men) vs statin (women),VO2peak per kg,VO2max,before,p_between,<0.0001,,,,,text,"Letter, paragraph 6",,,claude-opus-5-6
+pmid-24657681-031,pmid-24657681,statin (men) vs statin (women),VO2peak per kg,VO2max,change,p_between,<0.0001,,,,,text,"Letter, paragraph 6",,,claude-opus-5-6
+pmid-24657681-032,pmid-24657681,statin,age,age,before,mean,64,years,10,SD,968,table,"Table 1, baseline or index diagnosis, Age row",,,claude-opus-5-6
+pmid-24657681-033,pmid-24657681,no statin,age,age,before,mean,66,years,11,SD,233,table,"Table 1, baseline or index diagnosis, Age row",,,claude-opus-5-6
+pmid-24657681-034,pmid-24657681,statin vs no statin,age,age,before,p_between,<0.01,,,,,table,"Table 1, baseline or index diagnosis, Age row",,,claude-opus-5-6
+pmid-24657681-035,pmid-24657681,statin vs no statin,sex,sex,before,p_between,0.06,,,,,table,"Table 1, sex row",,,claude-opus-5-6
+pmid-24657681-036,pmid-24657681,statin,sex: male,sex,before,count,761,participants,,,968,table,"Table 1, baseline or index diagnosis, Male row",,,claude-opus-5-6
+pmid-24657681-037,pmid-24657681,statin,sex: male,sex,before,percent,79,%,,,968,table,"Table 1, baseline or index diagnosis, Male row",,,claude-opus-5-6
+pmid-24657681-038,pmid-24657681,no statin,sex: male,sex,before,count,170,participants,,,233,table,"Table 1, baseline or index diagnosis, Male row",,,claude-opus-5-6
+pmid-24657681-039,pmid-24657681,no statin,sex: male,sex,before,percent,73,%,,,233,table,"Table 1, baseline or index diagnosis, Male row",,,claude-opus-5-6
+pmid-24657681-040,pmid-24657681,statin,sex: female,sex,before,count,207,participants,,,968,table,"Table 1, baseline or index diagnosis, Female row",,,claude-opus-5-6
+pmid-24657681-041,pmid-24657681,statin,sex: female,sex,before,percent,21,%,,,968,table,"Table 1, baseline or index diagnosis, Female row",,,claude-opus-5-6
+pmid-24657681-042,pmid-24657681,no statin,sex: female,sex,before,count,63,participants,,,233,table,"Table 1, baseline or index diagnosis, Female row",,,claude-opus-5-6
+pmid-24657681-043,pmid-24657681,no statin,sex: female,sex,before,percent,27,%,,,233,table,"Table 1, baseline or index diagnosis, Female row",,,claude-opus-5-6
+pmid-24657681-044,pmid-24657681,statin,time since event,time since event,before,mean,36,days,21,SD,968,table,"Table 1, baseline or index diagnosis, Time since event row",,,claude-opus-5-6
+pmid-24657681-045,pmid-24657681,no statin,time since event,time since event,before,mean,42,days,20,SD,233,table,"Table 1, baseline or index diagnosis, Time since event row",,,claude-opus-5-6
+pmid-24657681-046,pmid-24657681,statin vs no statin,time since event,time since event,before,p_between,<0.0001,,,,,table,"Table 1, baseline or index diagnosis, Time since event row",,,claude-opus-5-6
+pmid-24657681-047,pmid-24657681,statin,weight,weight,before,mean,85,kg,17,SD,968,table,"Table 1, baseline or index diagnosis, Weight row",,,claude-opus-5-6
+pmid-24657681-048,pmid-24657681,no statin,weight,weight,before,mean,82,kg,17,SD,233,table,"Table 1, baseline or index diagnosis, Weight row",,,claude-opus-5-6
+pmid-24657681-049,pmid-24657681,statin vs no statin,weight,weight,before,p_between,<0.01,,,,,table,"Table 1, baseline or index diagnosis, Weight row",,,claude-opus-5-6
+pmid-24657681-050,pmid-24657681,statin,BMI,BMI,before,mean,29.1,kg/m2,5.1,SD,968,table,"Table 1, baseline or index diagnosis, BMI row",,,claude-opus-5-6
+pmid-24657681-051,pmid-24657681,no statin,BMI,BMI,before,mean,27.9,kg/m2,5.0,SD,233,table,"Table 1, baseline or index diagnosis, BMI row",,,claude-opus-5-6
+pmid-24657681-052,pmid-24657681,statin vs no statin,BMI,BMI,before,p_between,0.001,,,,,table,"Table 1, baseline or index diagnosis, BMI row",,,claude-opus-5-6
+pmid-24657681-053,pmid-24657681,statin,VO2peak per kg,VO2max,before,mean,19.5,ml/kg/min,6.5,SD,968,table,"Table 1, baseline or index diagnosis, VO2peak row",,,claude-opus-5-6
+pmid-24657681-054,pmid-24657681,no statin,VO2peak per kg,VO2max,before,mean,18.0,ml/kg/min,6.1,SD,233,table,"Table 1, baseline or index diagnosis, VO2peak row",,,claude-opus-5-6
+pmid-24657681-055,pmid-24657681,statin vs no statin,VO2peak per kg,VO2max,before,p_between,0.001,,,,,table,"Table 1, baseline or index diagnosis, VO2peak row",,,claude-opus-5-6
+pmid-24657681-056,pmid-24657681,statin,peak respiratory exchange ratio,peak respiratory exchange ratio,before,mean,1.09,ratio,0.12,SD,968,table,"Table 1, baseline or index diagnosis, Peak RER row",,,claude-opus-5-6
+pmid-24657681-057,pmid-24657681,no statin,peak respiratory exchange ratio,peak respiratory exchange ratio,before,mean,1.05,ratio,0.11,SD,233,table,"Table 1, baseline or index diagnosis, Peak RER row",,,claude-opus-5-6
+pmid-24657681-058,pmid-24657681,statin vs no statin,peak respiratory exchange ratio,peak respiratory exchange ratio,before,p_between,<0.0001,,,,,table,"Table 1, baseline or index diagnosis, Peak RER row",,,claude-opus-5-6
+pmid-24657681-059,pmid-24657681,statin,handgrip strength,handgrip strength,before,mean,36,kg,11,SD,968,table,"Table 1, baseline or index diagnosis, Handgrip strength row",,,claude-opus-5-6
+pmid-24657681-060,pmid-24657681,no statin,handgrip strength,handgrip strength,before,mean,33,kg,11,SD,233,table,"Table 1, baseline or index diagnosis, Handgrip strength row",,,claude-opus-5-6
+pmid-24657681-061,pmid-24657681,statin vs no statin,handgrip strength,handgrip strength,before,p_between,0.001,,,,,table,"Table 1, baseline or index diagnosis, Handgrip strength row",,,claude-opus-5-6
+pmid-24657681-062,pmid-24657681,statin,SF-36 physical function,SF-36 physical function,before,mean,65,score,26,SD,968,table,"Table 1, baseline or index diagnosis, MOS SF-36 Physical Function subscale score row",,,claude-opus-5-6
+pmid-24657681-063,pmid-24657681,no statin,SF-36 physical function,SF-36 physical function,before,mean,59,score,25,SD,233,table,"Table 1, baseline or index diagnosis, MOS SF-36 Physical Function subscale score row",,,claude-opus-5-6
+pmid-24657681-064,pmid-24657681,statin vs no statin,SF-36 physical function,SF-36 physical function,before,p_between,0.003,,,,,table,"Table 1, baseline or index diagnosis, MOS SF-36 Physical Function subscale score row",,,claude-opus-5-6
+pmid-24657681-065,pmid-24657681,statin,geriatric depression score,geriatric depression score,before,mean,2.8,score,2.8,SD,968,table,"Table 1, baseline or index diagnosis, Geriatric depression score row",,,claude-opus-5-6
+pmid-24657681-066,pmid-24657681,no statin,geriatric depression score,geriatric depression score,before,mean,3.4,score,2.8,SD,233,table,"Table 1, baseline or index diagnosis, Geriatric depression score row",,,claude-opus-5-6
+pmid-24657681-067,pmid-24657681,statin vs no statin,geriatric depression score,geriatric depression score,before,p_between,<0.01,,,,,table,"Table 1, baseline or index diagnosis, Geriatric depression score row",,,claude-opus-5-6
+pmid-24657681-068,pmid-24657681,statin,total cholesterol,total cholesterol,before,mean,161,mg/dl,38,SD,968,table,"Table 1, baseline or index diagnosis, Total cholesterol row",,,claude-opus-5-6
+pmid-24657681-069,pmid-24657681,no statin,total cholesterol,total cholesterol,before,mean,181,mg/dl,42,SD,233,table,"Table 1, baseline or index diagnosis, Total cholesterol row",,,claude-opus-5-6
+pmid-24657681-070,pmid-24657681,statin vs no statin,total cholesterol,total cholesterol,before,p_between,<0.0001,,,,,table,"Table 1, baseline or index diagnosis, Total cholesterol row",,,claude-opus-5-6
+pmid-24657681-071,pmid-24657681,statin,LDL cholesterol,LDL cholesterol,before,mean,91,mg/dl,32,SD,968,table,"Table 1, baseline or index diagnosis, LDL cholesterol row",,,claude-opus-5-6
+pmid-24657681-072,pmid-24657681,no statin,LDL cholesterol,LDL cholesterol,before,mean,107,mg/dl,35,SD,233,table,"Table 1, baseline or index diagnosis, LDL cholesterol row",,,claude-opus-5-6
+pmid-24657681-073,pmid-24657681,statin vs no statin,LDL cholesterol,LDL cholesterol,before,p_between,<0.0001,,,,,table,"Table 1, baseline or index diagnosis, LDL cholesterol row",,,claude-opus-5-6
+pmid-24657681-074,pmid-24657681,statin,index diagnosis: bypass surgery,index diagnosis: bypass surgery,before,count,392,participants,,,968,table,"Table 1, baseline or index diagnosis, CABG row",,,claude-opus-5-6
+pmid-24657681-075,pmid-24657681,statin,index diagnosis: bypass surgery,index diagnosis: bypass surgery,before,percent,41,%,,,968,table,"Table 1, baseline or index diagnosis, CABG row",,,claude-opus-5-6
+pmid-24657681-076,pmid-24657681,no statin,index diagnosis: bypass surgery,index diagnosis: bypass surgery,before,count,122,participants,,,233,table,"Table 1, baseline or index diagnosis, CABG row",,,claude-opus-5-6
+pmid-24657681-077,pmid-24657681,no statin,index diagnosis: bypass surgery,index diagnosis: bypass surgery,before,percent,52,%,,,233,table,"Table 1, baseline or index diagnosis, CABG row",,,claude-opus-5-6
+pmid-24657681-078,pmid-24657681,statin vs no statin,index diagnosis: bypass surgery,index diagnosis: bypass surgery,before,p_between,0.001,,,,,table,"Table 1, baseline or index diagnosis, CABG row",,,claude-opus-5-6
+pmid-24657681-079,pmid-24657681,statin,index diagnosis: myocardial infarction,index diagnosis: myocardial infarction,before,count,312,participants,,,968,table,"Table 1, baseline or index diagnosis, Myocardial infarction row",,,claude-opus-5-6
+pmid-24657681-080,pmid-24657681,statin,index diagnosis: myocardial infarction,index diagnosis: myocardial infarction,before,percent,32,%,,,968,table,"Table 1, baseline or index diagnosis, Myocardial infarction row",,,claude-opus-5-6
+pmid-24657681-081,pmid-24657681,no statin,index diagnosis: myocardial infarction,index diagnosis: myocardial infarction,before,count,64,participants,,,233,table,"Table 1, baseline or index diagnosis, Myocardial infarction row",,,claude-opus-5-6
+pmid-24657681-082,pmid-24657681,no statin,index diagnosis: myocardial infarction,index diagnosis: myocardial infarction,before,percent,28,%,,,233,table,"Table 1, baseline or index diagnosis, Myocardial infarction row",,,claude-opus-5-6
+pmid-24657681-083,pmid-24657681,statin vs no statin,index diagnosis: myocardial infarction,index diagnosis: myocardial infarction,before,p_between,0.16,,,,,table,"Table 1, baseline or index diagnosis, Myocardial infarction row",,,claude-opus-5-6
+pmid-24657681-084,pmid-24657681,statin,index diagnosis: percutaneous coronary intervention,index diagnosis: percutaneous coronary intervention,before,count,250,participants,,,968,table,"Table 1, baseline or index diagnosis, PCI row",,,claude-opus-5-6
+pmid-24657681-085,pmid-24657681,statin,index diagnosis: percutaneous coronary intervention,index diagnosis: percutaneous coronary intervention,before,percent,26,%,,,968,table,"Table 1, baseline or index diagnosis, PCI row",,,claude-opus-5-6
+pmid-24657681-086,pmid-24657681,no statin,index diagnosis: percutaneous coronary intervention,index diagnosis: percutaneous coronary intervention,before,count,37,participants,,,233,table,"Table 1, baseline or index diagnosis, PCI row",,,claude-opus-5-6
+pmid-24657681-087,pmid-24657681,no statin,index diagnosis: percutaneous coronary intervention,index diagnosis: percutaneous coronary intervention,before,percent,16,%,,,233,table,"Table 1, baseline or index diagnosis, PCI row",,,claude-opus-5-6
+pmid-24657681-088,pmid-24657681,statin vs no statin,index diagnosis: percutaneous coronary intervention,index diagnosis: percutaneous coronary intervention,before,p_between,0.001,,,,,table,"Table 1, baseline or index diagnosis, PCI row",,,claude-opus-5-6
+pmid-24657681-089,pmid-24657681,statin,index diagnosis: medical therapy or stable angina,index diagnosis: medical therapy or stable angina,before,count,13,participants,,,968,table,"Table 1, baseline or index diagnosis, Medical therapy/stable angina row",,,claude-opus-5-6
+pmid-24657681-090,pmid-24657681,statin,index diagnosis: medical therapy or stable angina,index diagnosis: medical therapy or stable angina,before,percent,1,%,,,968,table,"Table 1, baseline or index diagnosis, Medical therapy/stable angina row",,,claude-opus-5-6
+pmid-24657681-091,pmid-24657681,no statin,index diagnosis: medical therapy or stable angina,index diagnosis: medical therapy or stable angina,before,count,10,participants,,,233,table,"Table 1, baseline or index diagnosis, Medical therapy/stable angina row",,,claude-opus-5-6
+pmid-24657681-092,pmid-24657681,no statin,index diagnosis: medical therapy or stable angina,index diagnosis: medical therapy or stable angina,before,percent,4,%,,,233,table,"Table 1, baseline or index diagnosis, Medical therapy/stable angina row",,,claude-opus-5-6
+pmid-24657681-093,pmid-24657681,statin vs no statin,index diagnosis: medical therapy or stable angina,index diagnosis: medical therapy or stable angina,before,p_between,<0.01,,,,,table,"Table 1, baseline or index diagnosis, Medical therapy/stable angina row",,,claude-opus-5-6
+pmid-24657681-094,pmid-24657681,statin,weight,weight,change,mean,-1.1,kg,3.9,SD,968,table,"Table 1, exercise-induced changes, Weight row",,,claude-opus-5-6
+pmid-24657681-095,pmid-24657681,statin,weight,weight,change,p_within,<0.01,,,,968,table,"Table 1, exercise-induced changes, Weight row",,,claude-opus-5-6
+pmid-24657681-096,pmid-24657681,no statin,weight,weight,change,mean,-0.7,kg,3.3,SD,233,table,"Table 1, exercise-induced changes, Weight row",,,claude-opus-5-6
+pmid-24657681-097,pmid-24657681,no statin,weight,weight,change,p_within,<0.01,,,,233,table,"Table 1, exercise-induced changes, Weight row",,,claude-opus-5-6
+pmid-24657681-098,pmid-24657681,statin vs no statin,weight,weight,change,p_between,0.16,,,,,table,"Table 1, exercise-induced changes, Weight row",,,claude-opus-5-6
+pmid-24657681-099,pmid-24657681,statin,VO2peak per kg,VO2max,change,mean,3.2,ml/kg/min,3.7,SD,968,table,"Table 1, exercise-induced changes, VO2peak row",,,claude-opus-5-6
+pmid-24657681-100,pmid-24657681,statin,VO2peak per kg,VO2max,change,p_within,<0.01,,,,968,table,"Table 1, exercise-induced changes, VO2peak row",,,claude-opus-5-6
+pmid-24657681-101,pmid-24657681,no statin,VO2peak per kg,VO2max,change,mean,3.1,ml/kg/min,3.7,SD,233,table,"Table 1, exercise-induced changes, VO2peak row",,,claude-opus-5-6
+pmid-24657681-102,pmid-24657681,no statin,VO2peak per kg,VO2max,change,p_within,<0.01,,,,233,table,"Table 1, exercise-induced changes, VO2peak row",,,claude-opus-5-6
+pmid-24657681-103,pmid-24657681,statin vs no statin,VO2peak per kg,VO2max,change,p_between,0.73,,,,,table,"Table 1, exercise-induced changes, VO2peak row",,,claude-opus-5-6
+pmid-24657681-104,pmid-24657681,statin,VO2peak absolute,VO2max,change,mean,0.25,l/min,0.31,SD,968,table,"Table 1, exercise-induced changes, VO2peak row",,,claude-opus-5-6
+pmid-24657681-105,pmid-24657681,statin,VO2peak absolute,VO2max,change,p_within,<0.01,,,,968,table,"Table 1, exercise-induced changes, VO2peak row",,,claude-opus-5-6
+pmid-24657681-106,pmid-24657681,no statin,VO2peak absolute,VO2max,change,mean,0.24,l/min,0.32,SD,233,table,"Table 1, exercise-induced changes, VO2peak row",,,claude-opus-5-6
+pmid-24657681-107,pmid-24657681,no statin,VO2peak absolute,VO2max,change,p_within,<0.01,,,,233,table,"Table 1, exercise-induced changes, VO2peak row",,,claude-opus-5-6
+pmid-24657681-108,pmid-24657681,statin vs no statin,VO2peak absolute,VO2max,change,p_between,0.84,,,,,table,"Table 1, exercise-induced changes, VO2peak row",,,claude-opus-5-6
+pmid-24657681-109,pmid-24657681,statin,handgrip strength,handgrip strength,change,mean,1.7,kg,4.5,SD,968,table,"Table 1, exercise-induced changes, Handgrip strength row",,,claude-opus-5-6
+pmid-24657681-110,pmid-24657681,statin,handgrip strength,handgrip strength,change,p_within,<0.01,,,,968,table,"Table 1, exercise-induced changes, Handgrip strength row",,,claude-opus-5-6
+pmid-24657681-111,pmid-24657681,no statin,handgrip strength,handgrip strength,change,mean,1.3,kg,4.1,SD,233,table,"Table 1, exercise-induced changes, Handgrip strength row",,,claude-opus-5-6
+pmid-24657681-112,pmid-24657681,no statin,handgrip strength,handgrip strength,change,p_within,<0.01,,,,233,table,"Table 1, exercise-induced changes, Handgrip strength row",,,claude-opus-5-6
+pmid-24657681-113,pmid-24657681,statin vs no statin,handgrip strength,handgrip strength,change,p_between,0.27,,,,,table,"Table 1, exercise-induced changes, Handgrip strength row",,,claude-opus-5-6
+pmid-24657681-114,pmid-24657681,statin,SF-36 physical function,SF-36 physical function,change,mean,19,score,23,SD,968,table,"Table 1, exercise-induced changes, MOS SF-36 Physical Function subscale score row",,,claude-opus-5-6
+pmid-24657681-115,pmid-24657681,statin,SF-36 physical function,SF-36 physical function,change,p_within,<0.01,,,,968,table,"Table 1, exercise-induced changes, MOS SF-36 Physical Function subscale score row",,,claude-opus-5-6
+pmid-24657681-116,pmid-24657681,no statin,SF-36 physical function,SF-36 physical function,change,mean,22,score,22,SD,233,table,"Table 1, exercise-induced changes, MOS SF-36 Physical Function subscale score row",,,claude-opus-5-6
+pmid-24657681-117,pmid-24657681,no statin,SF-36 physical function,SF-36 physical function,change,p_within,<0.01,,,,233,table,"Table 1, exercise-induced changes, MOS SF-36 Physical Function subscale score row",,,claude-opus-5-6
+pmid-24657681-118,pmid-24657681,statin vs no statin,SF-36 physical function,SF-36 physical function,change,p_between,0.06,,,,,table,"Table 1, exercise-induced changes, MOS SF-36 Physical Function subscale score row",,,claude-opus-5-6
+pmid-24657681-119,pmid-24657681,statin,geriatric depression score,geriatric depression score,change,mean,-1.2,score,2.4,SD,968,table,"Table 1, exercise-induced changes, Geriatric depression score row",,,claude-opus-5-6
+pmid-24657681-120,pmid-24657681,statin,geriatric depression score,geriatric depression score,change,p_within,<0.01,,,,968,table,"Table 1, exercise-induced changes, Geriatric depression score row",,,claude-opus-5-6
+pmid-24657681-121,pmid-24657681,no statin,geriatric depression score,geriatric depression score,change,mean,-1.5,score,2.4,SD,233,table,"Table 1, exercise-induced changes, Geriatric depression score row",,,claude-opus-5-6
+pmid-24657681-122,pmid-24657681,no statin,geriatric depression score,geriatric depression score,change,p_within,<0.01,,,,233,table,"Table 1, exercise-induced changes, Geriatric depression score row",,,claude-opus-5-6
+pmid-24657681-123,pmid-24657681,statin vs no statin,geriatric depression score,geriatric depression score,change,p_between,0.09,,,,,table,"Table 1, exercise-induced changes, Geriatric depression score row",,,claude-opus-5-6
+pmid-24657681-124,pmid-24657681,all,,,,tag_document_type,study,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
+pmid-24657681-125,pmid-24657681,statin vs no statin,,,,tag_subjects,humans,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
+pmid-24657681-126,pmid-24657681,statin vs no statin,,,,tag_design,cohort,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
+pmid-24657681-127,pmid-24657681,statin vs no statin,,,,tag_statin_assignment,already on it or not,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
+pmid-24657681-128,pmid-24657681,statin vs no statin,,,,tag_training,all groups trained,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
+pmid-34891216-001,pmid-34891216,all,,,,randomised,yes,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-002,pmid-34891216,all,,,,blinding,"double blind, placebo controlled",,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-003,pmid-34891216,all,,,,population,statin-naive patients with dyslipidaemia,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-004,pmid-34891216,all,,,,training,physical training,,,,,abstract,Abstract,,type not in the abstract,claude-opus-5-6
+pmid-34891216-005,pmid-34891216,all,,,,duration,8,weeks,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-006,pmid-34891216,all,,,,training_frequency,not_in_text,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-007,pmid-34891216,simvastatin + CoQ10,,,,statin,simvastatin,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-008,pmid-34891216,simvastatin + CoQ10,,,,dose,40,mg/day,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-009,pmid-34891216,simvastatin + placebo,,,,statin,simvastatin,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-010,pmid-34891216,placebo + placebo,,,,statin,none,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-011,pmid-34891216,simvastatin + placebo,,,,dose,40,mg/day,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-012,pmid-34891216,simvastatin + CoQ10,,,,co_intervention,"CoQ10, 2 x 200 mg/day",,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-013,pmid-34891216,simvastatin + CoQ10,,,,n,9,participants,,,,abstract,Abstract,,randomised or analysed not in the abstract,claude-opus-5-6
+pmid-34891216-014,pmid-34891216,simvastatin + placebo,,,,n,10,participants,,,,abstract,Abstract,,randomised or analysed not in the abstract,claude-opus-5-6
+pmid-34891216-015,pmid-34891216,placebo + placebo,,,,n,7,participants,,,,abstract,Abstract,,randomised or analysed not in the abstract,claude-opus-5-6
+pmid-34891216-016,pmid-34891216,all,VO2max,VO2max,before and after,mean,no_number,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-017,pmid-34891216,all,VO2max,VO2max,change,p_time,<0.05,,,,,abstract,Abstract,,increase; main effect of time across all arms,claude-opus-5-6
+pmid-34891216-018,pmid-34891216,all,maximal workload,peak workload,before and after,mean,no_number,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-019,pmid-34891216,all,maximal workload,peak workload,change,p_time,<0.05,,,,,abstract,Abstract,,increase; main effect of time across all arms,claude-opus-5-6
+pmid-34891216-020,pmid-34891216,simvastatin + CoQ10,maximal fat oxidation,maximal fat oxidation,before,mean,0.29,g/min,0.10,not stated,9,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-021,pmid-34891216,simvastatin + CoQ10,maximal fat oxidation,maximal fat oxidation,after,mean,0.42,g/min,0.09,not stated,9,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-022,pmid-34891216,simvastatin + placebo,maximal fat oxidation,maximal fat oxidation,before,mean,0.26,g/min,0.10,not stated,10,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-023,pmid-34891216,simvastatin + placebo,maximal fat oxidation,maximal fat oxidation,after,mean,0.38,g/min,0.10,not stated,10,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-024,pmid-34891216,placebo + placebo,maximal fat oxidation,maximal fat oxidation,before,mean,0.38,g/min,0.09,not stated,7,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-025,pmid-34891216,placebo + placebo,maximal fat oxidation,maximal fat oxidation,after,mean,0.48,g/min,0.16,not stated,7,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-026,pmid-34891216,all,maximal fat oxidation,maximal fat oxidation,change,p_time,0.0013,,,,,abstract,Abstract,,increase; main effect of time across all arms,claude-opus-5-6
+pmid-34891216-027,pmid-34891216,simvastatin + CoQ10,workload at maximal fat oxidation,workload at maximal fat oxidation,before,mean,75,W,25,not stated,9,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-028,pmid-34891216,simvastatin + CoQ10,workload at maximal fat oxidation,workload at maximal fat oxidation,after,mean,106,W,25,not stated,9,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-029,pmid-34891216,simvastatin + placebo,workload at maximal fat oxidation,workload at maximal fat oxidation,before,mean,56,W,23,not stated,10,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-030,pmid-34891216,simvastatin + placebo,workload at maximal fat oxidation,workload at maximal fat oxidation,after,mean,84,W,13,not stated,10,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-031,pmid-34891216,placebo + placebo,workload at maximal fat oxidation,workload at maximal fat oxidation,before,mean,72,W,17,not stated,7,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-032,pmid-34891216,placebo + placebo,workload at maximal fat oxidation,workload at maximal fat oxidation,after,mean,102,W,31,not stated,7,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-033,pmid-34891216,all,workload at maximal fat oxidation,workload at maximal fat oxidation,change,p_time,<0.0001,,,,,abstract,Abstract,,increase; main effect of time across all arms,claude-opus-5-6
+pmid-34891216-034,pmid-34891216,all,maximal voluntary contraction,maximal voluntary contraction,change,mean,no_number,,,,,abstract,Abstract,,reported as unchanged,claude-opus-5-6
+pmid-34891216-035,pmid-34891216,all,rate of force development,rate of force development,change,mean,no_number,,,,,abstract,Abstract,,reported as unchanged,claude-opus-5-6
+pmid-34891216-036,pmid-34891216,all,VO2max,VO2max,change,p_between,not_in_text,,,,,abstract,Abstract,,"abstract states simvastatin did not inhibit the adaptation, without a test",claude-opus-5-6
+pmid-34891216-037,pmid-34891216,all,,,,tag_document_type,study,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-038,pmid-34891216,simvastatin + placebo vs placebo + placebo,,,,tag_subjects,humans,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-039,pmid-34891216,simvastatin + placebo vs placebo + placebo,,,,tag_design,randomised parallel,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-040,pmid-34891216,simvastatin + placebo vs placebo + placebo,,,,tag_statin_assignment,randomised,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-041,pmid-34891216,simvastatin + placebo vs placebo + placebo,,,,tag_training,all groups trained,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-042,pmid-34891216,simvastatin + CoQ10 vs placebo + placebo,,,,tag_subjects,humans,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-043,pmid-34891216,simvastatin + CoQ10 vs placebo + placebo,,,,tag_design,randomised parallel,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-044,pmid-34891216,simvastatin + CoQ10 vs placebo + placebo,,,,tag_statin_assignment,randomised,,,,,abstract,Abstract,,,claude-opus-5-6
+pmid-34891216-045,pmid-34891216,simvastatin + CoQ10 vs placebo + placebo,,,,tag_training,all groups trained,,,,,abstract,Abstract,,,claude-opus-5-6

@@ -4,7 +4,9 @@ An open-source evidence blob for one claim, built by LLM agents and kept up to d
 
 > **Statins blunt the improvement in cardiorespiratory fitness produced by aerobic exercise training.**
 
-**Status (2026-12-22):** methods draft v0.3. The scoping references are in; no pipeline stage has run on them yet.
+It delivers the evidence as data that you, or your agent, can build your own tables and analyses from.
+
+**Status (2026-12-23):** methods draft v0.3. The scoping references are in; no pipeline stage has run on them yet.
 
 | | |
 |---|---|
