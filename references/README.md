@@ -16,11 +16,13 @@ never do.
 
 | Step | Outcomes |
 |---|---|
-| `screening` | `forward`, `exclude`, `skipped` |
+| `screening` | `include`, `unresolved`, `exclude`, `skipped` |
 | `fulltext` | `retrieved`, `not_retrieved`, `skipped` |
 | `eligibility` | `include`, `exclude`, `review` (used for citation searching) |
 
 - **Best abstract:** PubMed's if it has the paper, otherwise the publisher's.
+- **Included** means `include` at eligibility or, until that is decided, at screening. The first rests on the full text
+  if it was retrieved, the second on the abstract. Recording a full text makes eligibility due again.
 - **Skipping a step** is allowed with a reason, and shows in the flow diagram.
 - **Due again:** if the title, the abstract or the screening settings change, the reference is waiting for screening
   again. A decision recorded by hand stands until the text changes.

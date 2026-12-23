@@ -21,7 +21,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from pipeline import references  # noqa: E402
-from pipeline.lib.screening import DECISIONS, DEFAULT_CONFIG, decide, settings_fingerprint  # noqa: E402
+from pipeline.lib.screening import DECISIONS, DEFAULT_CONFIG, decide, outcome, settings_fingerprint  # noqa: E402
 
 
 def pct(a, b):
@@ -68,6 +68,9 @@ def main():
                "no_answer": c["no-answer"]}
         for rule in rules:
             row[rule["name"]] = decide(per_model[rid], rule)
+        if "clear_include" in cfg["combine"]:
+            ab = recs[rid].get("abstract")
+            row["outcome"] = outcome(per_model[rid], cfg, bool(ab) and ab != "none")
         if len(models) > 1:  # include/unsure/exclude for each model
             for m in models:
                 row[f"answers_{m}"] = "/".join(str(per_model[rid][m][d]) for d in DECISIONS)
@@ -103,6 +106,22 @@ def main():
         s.append(f"| {rule['name']} | {fw} | {n_rec - fw} |")
     changes = [r for r in combined if len({r[rule['name']] for rule in rules}) > 1]
     s += ["", f"Records whose decision depends on the rule: {len(changes)}.", ""]
+
+    if "clear_include" in cfg["combine"]:
+        n_out = Counter(r["outcome"] for r in combined)
+        s += ["## Outcome", "", f"Sent on by the rule `{cfg['combine']['decides']}`, and included if clear: "
+              + cfg["combine"]["clear_include"]["description"], "",
+              "| Outcome | Records |", "|---|---|"]
+        s += [f"| {o} | {n_out[o]} |" for o in ("include", "unresolved", "exclude")] + [""]
+        open_ = sorted((r for r in combined if r["outcome"] == "unresolved"), key=lambda r: (r["include"], r["record_id"]))
+        if open_:
+            s += ["### Unresolved", "", "Answers are include / unsure / exclude.", "",
+                  "| Record | " + " | ".join(models) + " |", "|---|" + "---|" * len(models)]
+            for r in open_:
+                title = recs[r["record_id"]]["title"].replace("|", "\\|")
+                s.append(f"| {title} ({r['record_id']}) | " + " | ".join(
+                    " / ".join(str(per_model[r["record_id"]][m][d]) for d in DECISIONS) for m in models) + " |")
+            s.append("")
 
     unanimous = sum(1 for c in per_record.values() if len([d for d in ("include", "unsure", "exclude") if c[d]]) == 1)
     s += ["## Spread of answers", "",

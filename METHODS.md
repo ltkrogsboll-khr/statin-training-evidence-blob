@@ -103,7 +103,10 @@ possible others. Others might weight them differently, and they should add a bra
 ## 2. How the work is done
 The pipeline follows the PRISMA stages, but not as a single pass: a reference can be added at any time, and each stage
 works on the references waiting for it. A reference may skip a stage if a reason is given, and the flow diagram shows
-it. Each stage's methods, starting settings and what is varied are documented in its folder under `pipeline/` when it
+it. Every stage works on the best text available, so a study is not left out because its full text is missing: a clear
+include at screening counts as included on its abstract, marked as such, until the full text is assessed. What rests on
+an abstract alone is always shown as such, because abstracts leave out much and tend to report the striking results.
+Each stage's methods, starting settings and what is varied are documented in its folder under `pipeline/` when it
 is built. Where agents disagree beyond what a stage tolerates, an adjudicator agent proposes a resolution with quotes
 from the source, and the author decides what remains.
 

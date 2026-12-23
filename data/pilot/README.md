@@ -40,3 +40,17 @@ These were not varied and could be:
 One passed prompt is worth watching: Opus 5.5's sceptic prompt says to exclude records where "neither statins …
 nor exercise or fitness responses are meaningfully involved", which read literally is looser than the rule. It was
 kept; in this pilot it excluded 2% of answers, in line with the others.
+
+## Second pilot: two models
+**Submitted 2026-12-22, collected 2026-12-23.** GPT-6 Luna on the same 56 records and 18 prompts, once each (1,008 answers, $0.13), next to
+Haiku's first repeat. Settings: [`config/pilot-two-models.yaml`](../../config/pilot-two-models.yaml). Results:
+[`summary.md`](03_screen_tiab_two_models/summary.md), [`decisions.csv`](03_screen_tiab_two_models/decisions.csv) and
+[`combined.csv`](03_screen_tiab_two_models/combined.csv).
+- 47 records are clear includes, 9 are [unresolved](03_screen_tiab_two_models/summary.md#unresolved) and none is
+  excluded. One of the 9 is unresolved only because it has no abstract.
+- The models show doubt differently: Haiku answers unsure (11%, Luna 3%), Luna excludes (7%, Haiku 3%).
+- Changing the model changes an answer about as often as changing the prompt (16% of pairs, against 14% for framing and
+  13% for generator). Luna was asked once per prompt, so its own noise is not known.
+- The models' majorities point opposite ways on one record, lovastatin and muscle damage after a single bout of
+  exercise: Haiku sends it on, Luna excludes it.
+- This sample has no clear negatives either, so rejection of irrelevant records is still untested.

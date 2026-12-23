@@ -24,8 +24,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from pipeline import references  # noqa: E402
 from pipeline.lib import llm, methods  # noqa: E402
-from pipeline.lib.screening import (ANSWER_SCHEMA, DECISIONS, DEFAULT_CONFIG, decide, deciding_rule,  # noqa: E402
-                                    load_prompts, settings_fingerprint, user_message)
+from pipeline.lib.screening import (ANSWER_SCHEMA, DECISIONS, DEFAULT_CONFIG, deciding_rule, load_prompts,  # noqa: E402
+                                    outcome, settings_fingerprint, user_message)
 
 
 
@@ -44,7 +44,9 @@ def waiting_references(settings: str) -> tuple[dict, list[dict]]:
 
 def record_results(refs: dict, records: list[dict], jobs: list[dict], cache, cfg: dict, settings: str) -> None:
     """Write each decision to its reference's file. A reference missing an answer keeps waiting."""
-    rule = deciding_rule(cfg)
+    why = {"include": cfg["combine"]["clear_include"]["description"],
+           "unresolved": "Sent on, but not a clear include.",
+           "exclude": f"Not sent on by the rule: {deciding_rule(cfg)['description']}"}
     counts, incomplete = {}, set()
     for j in jobs:
         rid, model = j["meta"]["record_id"], j["meta"]["model_id"]
@@ -57,19 +59,20 @@ def record_results(refs: dict, records: list[dict], jobs: list[dict], cache, cfg
     done = Counter()
     for r in records:
         rid = r["record_id"]
-        outcome = decide(counts.get(rid, {}), rule) if rid not in incomplete else "no-answer"
-        done[outcome] += 1
-        if outcome == "no-answer":
+        result = outcome(counts.get(rid, {}), cfg, bool(r["abstract"])) if rid not in incomplete else "no-answer"
+        done[result] += 1
+        if result == "no-answer":
             continue
         ref = refs[rid]
         ref["steps"] = {**ref.get("steps", {}), "screening": {
-            "outcome": outcome, "date": references.today(), "by": "screener", "reason": rule["description"],
+            "outcome": result, "date": references.today(), "by": "screener", "reason": why[result],
             "counts": {m: {d: c[d] for d in (*DECISIONS, "no-answer") if d != "no-answer" or c[d]}
                        for m, c in counts[rid].items()},
             "text": r["text"], "settings": settings}}
         ref["steps"] = {k: ref["steps"][k] for k in references.STEPS if k in ref["steps"]}
         references.save(ref, references.REFS)
-    print(f"written to the reference files: {done['forward']} forward, {done['exclude']} exclude; "
+    print(f"written to the reference files: {done['include']} include, {done['unresolved']} unresolved, "
+          f"{done['exclude']} exclude; "
           f"{done['no-answer']} still waiting for answers")
 
 

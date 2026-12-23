@@ -61,12 +61,23 @@ def settings_fingerprint(cfg: dict) -> str:
         "schema": ANSWER_SCHEMA,
         "prompts": {p["id"]: p["instructions"] for p in load_prompts(ROOT / cfg["prompts"]["out_dir"])},
         "models": sc["models"], "repeats": sc["repeats"], "max_tokens": sc["max_tokens"], "rule": rule,
+        "clear_include": {k: v for k, v in cfg["combine"]["clear_include"].items() if k != "description"},
     }
     return hashlib.sha256(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
 
 
 def current_settings() -> str:
     return settings_fingerprint(yaml.safe_load(DEFAULT_CONFIG.read_text()))
+
+
+def outcome(per_model: dict, cfg: dict, has_abstract: bool) -> str:
+    """The result of screening: include, unresolved, exclude or no-answer. The deciding rule sends a record on; it is
+    included if the clear_include rule holds too. A title alone is not enough to include."""
+    sent_on = decide(per_model, deciding_rule(cfg))
+    if sent_on != "forward":
+        return sent_on
+    clear = has_abstract and decide(per_model, cfg["combine"]["clear_include"]) == "forward"
+    return "include" if clear else "unresolved"
 
 
 def decide(per_model: dict, rule: dict) -> str:

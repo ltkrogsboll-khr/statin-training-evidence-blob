@@ -24,7 +24,12 @@ screening:
     - {id: gpt-6-luna, model: gpt-6-luna, effort: medium}
 
 combine:
-  decides: either_model  # the rule whose result counts; the others are shown for comparison
+  decides: either_model  # the rule that sends a record on; the others are shown for comparison
+  clear_include:         # a record sent on is included if this holds too, otherwise unresolved
+    description: More than half of each model's own answers are include.
+    forward_when: [include]
+    threshold: majority
+    per_model: both
   rules:
     - name: either_model
       description: Each model decides by the majority of its own answers (include or unsure); forward if either model says so.

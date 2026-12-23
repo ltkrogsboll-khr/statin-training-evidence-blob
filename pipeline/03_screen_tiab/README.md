@@ -1,18 +1,18 @@
 # 03 Screening on title and abstract
 
-**Status, 2026-12-22:** connected to the reference files, with Haiku 5.5 and GPT-6 Luna. Haiku is piloted (below), Luna
-is not. Not run on the references yet.
+**Status, 2026-12-23:** connected to the reference files, with Haiku 5.5 and GPT-6 Luna, both piloted (below). Not run on
+the references yet.
 
-Decides for each record whether it goes on to full-text eligibility. The question asked of every record is the
-inclusion rule in `METHODS.md` (section 1.1): would its result be expected to differ depending on whether the claim is
-true or false?
+Decides for each record whether it is included on its abstract, unresolved or excluded. Full text is sought for the
+first two. The question asked of every record is the inclusion rule in `METHODS.md` (section 1.1): would its result be
+expected to differ depending on whether the claim is true or false?
 
 ## Input
 The references waiting for screening ([`references/`](../../references/README.md)), whether one or thousands, from every
 source alike. A reference waits until it is screened, and again if its title, its abstract or the screening settings
 change. The model sees title and abstract. If the abstract hasn't been found yet the reference is held back; if it has
 none, the title is screened alone. Reviews are screened like any other record; at eligibility they are routed to
-citation searching rather than included as studies.
+citation searching rather than included as studies. Until then, a review that is a clear include counts as included.
 
 ## What is varied
 A run is every combination of the first three; the fourth is applied afterwards.
@@ -33,6 +33,16 @@ A run is every combination of the first three; the fourth is applied afterwards.
    own answers, and one model is enough to send a record on. Pooling the answers would hide a disagreement between the
    models, and wrongly sending a record on only costs a look at the next stage, while wrongly excluding it loses it.
 
+## Outcome
+| Outcome | When |
+|---|---|
+| `include` | sent on by the deciding rule, and more than half of **each** model's answers are include |
+| `unresolved` | sent on, but not a clear include; or the title was screened alone |
+| `exclude` | not sent on |
+
+The screener answers the inclusion rule itself, so a clear include is an inclusion, resting on the abstract. The full
+text can overturn it, and settles the unresolved ones.
+
 ## One answer
 Each call returns a fixed format:
 
@@ -47,8 +57,9 @@ Each call returns a fixed format:
   and the settings.
 - `data/03_screen_tiab/decisions.csv`: one row per record × model × prompt × repeat (decision, reason, quote),
   with the fingerprints. Rows from earlier texts and settings stay.
-- `data/03_screen_tiab/combined.csv`: one row per record × combining rule (decision, share of answers for each
-  option).
+- `data/03_screen_tiab/combined.csv`: one row per record (answer counts, the decision under each combining rule, and
+  the outcome).
+- `data/03_screen_tiab/summary.md`: counts per outcome and rule, the unresolved records, and the spread of answers.
 - `data/03_screen_tiab/excluded.md`: every excluded record with title, link and the reasons given, readable in the
   browser. A wrongly excluded study does not show up anywhere downstream, so the exclusions are kept easy to browse
   for anyone who knows a study that should be there.
@@ -62,7 +73,7 @@ and calls no model. Running with the cache off is replication, and its differenc
 ## What is reported
 - How far the answers spread, per record and overall, by model, prompt and repeat.
 - How many records each combining rule forwards, and which records change with the rule.
-- The flow-diagram counts (records screened, excluded, forwarded).
+- The flow-diagram counts (records screened, included on the abstract, unresolved, excluded).
 
 ## This is an experiment
 No human-labelled validation set is planned. Quality rests on the variation above and on everything being open:
@@ -93,7 +104,19 @@ generators (Haiku 5.5, Sonnet 5.5, Opus 5.5) × six framings, checked by Opus 5.
 repeats. It tests the machinery and is not screening for the blob. Output and a note on the run:
 [`data/pilot/`](../../data/pilot/README.md).
 
-`config/pilot-two-models.yaml` adds GPT-6 Luna on the same records and prompts, to compare with Haiku. Not run yet.
+`config/pilot-two-models.yaml` adds GPT-6 Luna on the same records and prompts, to compare with Haiku: 47 clear
+includes, 9 unresolved, none excluded.
+
+## What may need adjusting
+The inclusion rule, the cut-off for a clear include, the models, the prompts and the number of repeats are a first
+version, and we expect to change some of them as results come in. Open points so far:
+- Rejection of irrelevant records is untested; the pilots had almost none.
+- Reviews and protocols are not told apart from studies, so they can count as included.
+- A title alone is never a clear include, even when the models agree.
+- The models use "unsure" differently, so one cut-off may not suit both, or a new model.
+
+Changing the rule, the cut-off, the models, the prompts or the repeats makes the references screened before the change
+due again, and git shows what changed.
 
 ## Before running on real data
 The settings for the first run (models, prompts, repeats, combining rules) are declared in `config/default.yaml` and

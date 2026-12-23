@@ -1,4 +1,4 @@
-# PRISMA flow as of 2026-12-22
+# PRISMA flow as of 2026-12-23
 
 Drawn by `python pipeline/references.py flow` from the files in [`references/`](../references/). Don't edit by hand.
 
@@ -9,30 +9,30 @@ flowchart TB
   ALL["<b>References</b><br/>40"]
   SW["Awaiting screening<br/>40"]
   SX["Excluded at screening<br/>0"]
-  FT["<b>Full text sought</b><br/>0<br/>of these, skipped screening: 0"]
-  FW["Awaiting full text<br/>0"]
-  FX["Full text not retrieved<br/>0"]
-  EL["<b>Ready for eligibility</b><br/>0<br/>of these, without full text: 0"]
-  EW["Awaiting eligibility<br/>0"]
+  ON["<b>Sent on</b><br/>0<br/>clear includes: 0<br/>unresolved: 0<br/>skipped screening: 0"]
+  AB["<b>On the abstract for now</b><br/>0<br/>awaiting full text: 0<br/>full text not retrieved: 0<br/>awaiting eligibility: 0"]
+  EL["<b>Assessed for eligibility</b><br/>0"]
+  UN["Unresolved<br/>0"]
   EX["Excluded at eligibility<br/>0"]
   RV["Reviews, used for<br/>citation searching<br/>0"]
-  IN["<b>Included</b><br/>studies: 0<br/>reports: 0"]
+  IN["<b>Included</b><br/>studies: 0<br/>reports: 0<br/>on the abstract: 0<br/>on the full text: 0"]
 
   DB --> ALL
   OT --> ALL
   ALL --> SW
   ALL --> SX
-  ALL --> FT
-  FT --> FW
-  FT --> FX
-  FT --> EL
-  EL --> EW
+  ALL --> ON
+  ON --> AB
+  ON --> EL
+  AB --> UN
+  AB --> IN
+  EL --> IN
   EL --> EX
   EL --> RV
-  EL --> IN
 ```
 
 ## Reading it
 - Each reference is counted once, where it was first found. "Found again" is what PRISMA calls duplicates.
-- The boxes below each bold box add up to it. "Awaiting" boxes are work not done yet.
-- Several reports can be one study.
+- "Awaiting" is work not done yet.
+- A clear include counts as included on its abstract until its full text has been assessed.
+- Several reports can be one study. Reports not yet linked to a study count as one each.

@@ -6,7 +6,7 @@ Everything here is code; models never write to the files.
   python pipeline/references.py add --pmid 23583255 --how "Reference list of Mangone 2024"
   python pipeline/references.py add --doi 10.1000/xyz --how "Tip from a reader"
   python pipeline/references.py add --title "A blog post" --url https://... --how "Found by hand"
-  python pipeline/references.py record pmid-23583255 screening forward --by "Lasse" --reason "..."
+  python pipeline/references.py record pmid-23583255 screening include --by "Lasse" --reason "..."
   python pipeline/references.py due        what each reference is waiting for
   python pipeline/references.py check      is every file in the right format?
   python pipeline/references.py flow       redraw docs/prisma-flow.md
@@ -40,7 +40,7 @@ FLOW = ROOT / "docs" / "prisma-flow.md"
 
 # The steps in order, with the outcomes each can have.
 STEPS = {
-    "screening": ("forward", "exclude", "skipped"),
+    "screening": ("include", "unresolved", "exclude", "skipped"),
     "fulltext": ("retrieved", "not_retrieved", "skipped"),
     "eligibility": ("include", "exclude", "review"),
 }
@@ -365,6 +365,8 @@ def cmd_record(a, folder):
     if a.step == "screening" and a.outcome != "skipped":
         s["text"] = fingerprint(ref)
     steps[a.step] = s
+    if a.step == "fulltext":
+        steps.pop("eligibility", None)  # decided on another text, so it is due again
     ref["steps"] = {k: steps[k] for k in STEPS if k in steps}
     if a.study:
         ref["study"] = a.study
@@ -408,7 +410,19 @@ def cmd_check(a, folder):
 
 
 # ------------------------------------------------------------------ the flow diagram
-def count(refs: dict) -> dict:
+def standing(ref: dict, settings: str) -> tuple:
+    """Where a reference stands now, and what that rests on: (included, unresolved, excluded, review or waiting;
+    abstract or full text). Screening counts until eligibility has been decided."""
+    steps = ref.get("steps", {})
+    if due(ref, settings) == "screening":
+        return "waiting", None
+    if "eligibility" in steps:
+        basis = "full text" if steps["fulltext"]["outcome"] == "retrieved" else "abstract"
+        return {"include": "included", "exclude": "excluded", "review": "review"}[steps["eligibility"]["outcome"]], basis
+    return {"include": "included", "exclude": "excluded"}.get(steps["screening"]["outcome"], "unresolved"), "abstract"
+
+
+def count(refs: dict) -> tuple:
     c = Counter()
     reasons, studies = Counter(), set()
     settings = screening.current_settings()
@@ -417,6 +431,11 @@ def count(refs: dict) -> dict:
         c["first_" + r["found_by"][0]["kind"]] += 1
         for f in r["found_by"][1:]:
             c["again_" + f["kind"]] += 1
+        status, basis = standing(r, settings)
+        if status == "included":
+            c["included"] += 1
+            c["included on " + basis] += 1
+            studies.add(r.get("study") or r["id"])
         waiting = due(r, settings)
         steps = r.get("steps", {})
         for name in STEPS:
@@ -427,10 +446,10 @@ def count(refs: dict) -> dict:
             c[f"{name}_{outcome}"] += 1
             if (name, outcome) == ("eligibility", "exclude"):
                 reasons[steps[name]["reason"]] += 1
-            if (name, outcome) == ("eligibility", "include"):
-                studies.add(r.get("study") or r["id"])
             if (name, outcome) in STOPS:
                 break
+        if status == "unresolved":
+            c["unresolved"] += 1
     return dict(c), reasons, len(studies)
 
 
@@ -440,7 +459,7 @@ def flow_markdown(refs: dict) -> str:
     def n(k):
         return counts.get(k, 0)
 
-    to_text = n("screening_forward") + n("screening_skipped")
+    sent_on = n("screening_include") + n("screening_unresolved") + n("screening_skipped")
     assessed = sum(n(f"eligibility_{o}") for o in STEPS["eligibility"])
     why = "".join(f"<br/>{html.escape(r).replace('#', '&#35;')}: {k}" for r, k in reasons.most_common())
     return f"""# PRISMA flow as of {today()}
@@ -454,33 +473,33 @@ flowchart TB
   ALL["<b>References</b><br/>{n('total')}"]
   SW["Awaiting screening<br/>{n('screening_waiting')}"]
   SX["Excluded at screening<br/>{n('screening_exclude')}"]
-  FT["<b>Full text sought</b><br/>{to_text}<br/>of these, skipped screening: {n('screening_skipped')}"]
-  FW["Awaiting full text<br/>{n('fulltext_waiting')}"]
-  FX["Full text not retrieved<br/>{n('fulltext_not_retrieved')}"]
-  EL["<b>Ready for eligibility</b><br/>{n('fulltext_retrieved') + n('fulltext_skipped')}<br/>of these, without full text: {n('fulltext_skipped')}"]
-  EW["Awaiting eligibility<br/>{n('eligibility_waiting')}"]
+  ON["<b>Sent on</b><br/>{sent_on}<br/>clear includes: {n('screening_include')}<br/>unresolved: {n('screening_unresolved')}<br/>skipped screening: {n('screening_skipped')}"]
+  AB["<b>On the abstract for now</b><br/>{sent_on - assessed}<br/>awaiting full text: {n('fulltext_waiting')}<br/>full text not retrieved: {n('fulltext_not_retrieved')}<br/>awaiting eligibility: {n('eligibility_waiting')}"]
+  EL["<b>Assessed for eligibility</b><br/>{assessed}"]
+  UN["Unresolved<br/>{n('unresolved')}"]
   EX["Excluded at eligibility<br/>{n('eligibility_exclude')}{why}"]
   RV["Reviews, used for<br/>citation searching<br/>{n('eligibility_review')}"]
-  IN["<b>Included</b><br/>studies: {n_studies}<br/>reports: {n('eligibility_include')}"]
+  IN["<b>Included</b><br/>studies: {n_studies}<br/>reports: {n('included')}<br/>on the abstract: {n('included on abstract')}<br/>on the full text: {n('included on full text')}"]
 
   DB --> ALL
   OT --> ALL
   ALL --> SW
   ALL --> SX
-  ALL --> FT
-  FT --> FW
-  FT --> FX
-  FT --> EL
-  EL --> EW
+  ALL --> ON
+  ON --> AB
+  ON --> EL
+  AB --> UN
+  AB --> IN
+  EL --> IN
   EL --> EX
   EL --> RV
-  EL --> IN
 ```
 
 ## Reading it
 - Each reference is counted once, where it was first found. "Found again" is what PRISMA calls duplicates.
-- The boxes below each bold box add up to it. "Awaiting" boxes are work not done yet.
-- Several reports can be one study.
+- "Awaiting" is work not done yet.
+- A clear include counts as included on its abstract until its full text has been assessed.
+- Several reports can be one study. Reports not yet linked to a study count as one each.
 """
 
 
