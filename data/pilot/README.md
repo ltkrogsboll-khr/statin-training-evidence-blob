@@ -46,6 +46,13 @@ kept; in this pilot it excluded 2% of answers, in line with the others.
 Haiku's first repeat. Settings: [`config/pilot-two-models.yaml`](../../config/pilot-two-models.yaml). Results:
 [`summary.md`](03_screen_tiab_two_models/summary.md), [`decisions.csv`](03_screen_tiab_two_models/decisions.csv) and
 [`combined.csv`](03_screen_tiab_two_models/combined.csv).
+
+![The shape of the screening: every record, one panel per model](03_screen_tiab_two_models/screening.svg)
+
+![Close-up of the unresolved records and their nearest neighbours](03_screen_tiab_two_models/screening_closeup.svg)
+
+*Drawn by [`figure.py`](../../pipeline/03_screen_tiab/figure.py) from `combined.csv`.*
+
 - 47 records are clear includes, 9 are [unresolved](03_screen_tiab_two_models/summary.md#unresolved) and none is
   excluded. One of the 9 is unresolved only because it has no abstract.
 - The models show doubt differently: Haiku answers unsure (11%, Luna 3%), Luna excludes (7%, Haiku 3%).

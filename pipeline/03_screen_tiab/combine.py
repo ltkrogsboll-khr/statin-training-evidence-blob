@@ -2,8 +2,8 @@
 
 Reads decisions.csv (from screen.py); calls no model and changes no reference. For the references it covers those
 screened with the current settings and text. Writes:
-  combined.csv  one row per record: answer counts and the decision under each rule
-  excluded.md   records excluded under each rule, with title, link and the reasons given
+  combined.csv  one row per record: title, answer counts (in all and per model), the decision under each rule, outcome
+  excluded.md   records excluded under the deciding rule, with title, link and the reasons given
   summary.md    counts per rule, and how far the answers spread by framing, generator, prompt and repeat
 
 Usage:
@@ -21,7 +21,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from pipeline import references  # noqa: E402
-from pipeline.lib.screening import DECISIONS, DEFAULT_CONFIG, decide, outcome, settings_fingerprint  # noqa: E402
+from pipeline.lib.screening import (  # noqa: E402
+    DECISIONS, DEFAULT_CONFIG, contested, decide, deciding_rule, outcome, settings_fingerprint)
 
 
 def pct(a, b):
@@ -63,17 +64,19 @@ def main():
     # combined.csv
     combined = []
     for rid, c in per_record.items():
-        row = {"record_id": rid, "pilot_group": recs.get(rid, {}).get("pilot_group", ""),
+        ab = recs[rid].get("abstract")
+        has_abstract = bool(ab) and ab != "none"
+        row = {"record_id": rid, "title": recs[rid]["title"], "title_only": "no" if has_abstract else "yes",
+               "pilot_group": recs.get(rid, {}).get("pilot_group", ""),
                "n": sum(c.values()), "include": c["include"], "unsure": c["unsure"], "exclude": c["exclude"],
                "no_answer": c["no-answer"]}
         for rule in rules:
             row[rule["name"]] = decide(per_model[rid], rule)
         if "clear_include" in cfg["combine"]:
-            ab = recs[rid].get("abstract")
-            row["outcome"] = outcome(per_model[rid], cfg, bool(ab) and ab != "none")
-        if len(models) > 1:  # include/unsure/exclude for each model
-            for m in models:
-                row[f"answers_{m}"] = "/".join(str(per_model[rid][m][d]) for d in DECISIONS)
+            row["outcome"] = outcome(per_model[rid], cfg, has_abstract)
+        for m in models:
+            for d in DECISIONS:
+                row[f"{m}_{d}"] = per_model[rid][m][d]
         combined.append(row)
     with (out_dir / "combined.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(combined[0].keys()))
@@ -81,20 +84,35 @@ def main():
         w.writerows(combined)
 
     # excluded.md
+    listed = [deciding_rule(cfg)] if "decides" in cfg["combine"] else rules
     lines = ["# Excluded at title/abstract screening", "",
-             "Records excluded under each combining rule, with up to three of the reasons the models gave. "
-             "A wrongly excluded study does not show up anywhere later, so this list is where to look for one.", ""]
-    for rule in rules:
+             "A wrongly excluded study does not show up anywhere later, so this list is where to look for one. The most "
+             "contested come first. Answers are include / unsure / exclude, followed by up to three of the reasons given "
+             "for excluding.", ""]
+    for rule in listed:
         ex = [r for r in combined if r[rule["name"]] == "exclude"]
+        ex.sort(key=lambda r: (-contested([r[d] for d in DECISIONS]), r["title"]))
+        split = [r for r in ex if r["include"] or r["unsure"]]
+        same = [r for r in ex if not (r["include"] or r["unsure"])]
         lines += [f"## Rule: {rule['name']} ({len(ex)} excluded)", "", rule["description"], ""]
-        for r in sorted(ex, key=lambda r: recs.get(r["record_id"], {}).get("title", "")):
-            rec = recs.get(r["record_id"], {})
+
+        def entry(r):
+            rec = recs[r["record_id"]]
             link = f"https://pubmed.ncbi.nlm.nih.gov/{rec['pmid']}/" if rec.get("pmid") else rec.get("url", "")
-            lines.append(f"- **{rec.get('title', r['record_id'])}** {link}  ")
-            lines.append(f"  answers: {r['include']} include, {r['unsure']} unsure, {r['exclude']} exclude")
-            for reason in list(dict.fromkeys(reasons[r["record_id"]]))[:3]:
-                lines.append(f"  - {reason}")
-        lines.append("")
+            return f"- **{r['title']}** {link}" + (" (title only)" if r["title_only"] == "yes" else "")
+
+        if split:
+            lines += [f"### Some answers differ ({len(split)})", ""]
+            for r in split:
+                counts = "; ".join(f"{m} " + " / ".join(str(r[f"{m}_{d}"]) for d in DECISIONS) for m in models)
+                lines += [entry(r) + "  ", f"  {counts}"]
+                lines += [f"  - {reason}" for reason in list(dict.fromkeys(reasons[r["record_id"]]))[:3]]
+            lines.append("")
+        if same:
+            lines += [f"### Every answer is exclude ({len(same)})", ""]
+            for r in same:
+                lines += [entry(r) + "  ", f"  {reasons[r['record_id']][0]}"]
+            lines.append("")
     (out_dir / "excluded.md").write_text("\n".join(lines), encoding="utf-8")
 
     # summary.md

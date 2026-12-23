@@ -80,6 +80,12 @@ def outcome(per_model: dict, cfg: dict, has_abstract: bool) -> str:
     return "include" if clear else "unresolved"
 
 
+def contested(answers) -> int:
+    """How split a record is: the number of answers that differ from its most common one. Takes the counts of
+    include, unsure and exclude over all models."""
+    return sum(answers) - max(answers)
+
+
 def decide(per_model: dict, rule: dict) -> str:
     """Turn answer counts (one Counter per model) into forward, exclude or no-answer.
 

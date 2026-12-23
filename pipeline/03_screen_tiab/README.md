@@ -57,12 +57,16 @@ Each call returns a fixed format:
   and the settings.
 - `data/03_screen_tiab/decisions.csv`: one row per record × model × prompt × repeat (decision, reason, quote),
   with the fingerprints. Rows from earlier texts and settings stay.
-- `data/03_screen_tiab/combined.csv`: one row per record (answer counts, the decision under each combining rule, and
-  the outcome).
+- `data/03_screen_tiab/combined.csv`: one row per record (title, answer counts in all and per model, the decision
+  under each combining rule, and the outcome). `title_only` marks records screened without an abstract.
 - `data/03_screen_tiab/summary.md`: counts per outcome and rule, the unresolved records, and the spread of answers.
-- `data/03_screen_tiab/excluded.md`: every excluded record with title, link and the reasons given, readable in the
-  browser. A wrongly excluded study does not show up anywhere downstream, so the exclusions are kept easy to browse
-  for anyone who knows a study that should be there.
+- `data/03_screen_tiab/excluded.md`: every record excluded by the deciding rule, with title, link and the reasons given,
+  most contested first, readable in the browser. A wrongly excluded study does not show up anywhere downstream, so the
+  exclusions are kept easy to browse for anyone who knows a study that should be there.
+- `data/03_screen_tiab/screening.svg`: the shape of the screening. Every record is a thin line, by outcome, with one
+  panel per model.
+- `data/03_screen_tiab/screening_closeup.svg`: the unresolved records with titles, and the 10 included and 10 excluded
+  records nearest to them in the same order. Anyone can draw all the excluded ones from `combined.csv` (see Running).
 - `data/03_screen_tiab/calls.csv`: one row per model call, with its fingerprint (`METHODS.md` section 4). The calls
   themselves are in `data/raw/03_screen_tiab.jsonl`, kept by the author.
 
@@ -89,6 +93,7 @@ and an estimated cost, and sends nothing without `--yes`.
 pip install -r requirements.txt
 python pipeline/03_screen_tiab/screen.py       # screen what is waiting (--limit N for a few)
 python pipeline/03_screen_tiab/combine.py      # summarise, and list the exclusions
+python pipeline/03_screen_tiab/figure.py       # draw the results (--outcome exclude for the excluded records)
 python pipeline/references.py flow             # redraw the flow diagram
 ```
 `--config config/<pilot>.yaml` runs a pilot on its own table of records and leaves the references alone.

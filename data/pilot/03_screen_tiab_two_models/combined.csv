@@ -1,57 +1,57 @@
-record_id,pilot_group,n,include,unsure,exclude,no_answer,either_model,both_models,any,majority,include_majority,outcome,answers_haiku-5-5,answers_gpt-6-luna
-pmid-29040646,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-34794683,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-16079640,scoping-kept,36,28,0,8,0,forward,forward,forward,forward,forward,include,18/0/0,10/0/8
-pmid-36394519,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-28246888,scoping-kept,36,33,3,0,0,forward,forward,forward,forward,forward,include,15/3/0,18/0/0
-pmid-28617869,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-26738560,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-17554242,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-30747563,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-17537152,scoping-kept,36,34,1,1,0,forward,forward,forward,forward,forward,include,16/1/1,18/0/0
-pmid-28436720,scoping-kept,36,33,1,2,0,forward,forward,forward,forward,forward,include,17/1/0,16/0/2
-pmid-32087236,scoping-kept,36,11,16,9,0,forward,forward,forward,forward,exclude,unresolved,1/15/2,10/1/7
-pmid-27395348,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-34891216,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-32571108,scoping-kept,36,28,2,6,0,forward,forward,forward,forward,forward,include,16/1/1,12/1/5
-pmid-38384718,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-23583255,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-32783612,scoping-kept,36,4,32,0,0,forward,forward,forward,forward,exclude,unresolved,1/17/0,3/15/0
-mohammad-2017-effect-statin-medication,scoping-kept,36,35,1,0,0,forward,forward,forward,forward,forward,unresolved,17/1/0,18/0/0
-pmid-31875915,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-31210648,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-25012079,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-39149614,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-28807461,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-12959299,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-27428007,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-23183941,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-15488882,scoping-kept,36,33,3,0,0,forward,forward,forward,forward,forward,include,15/3/0,18/0/0
-pmid-26126054,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-24657681,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-38385748,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-32248287,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-28233459,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-40473295,scoping-kept,36,34,0,2,0,forward,forward,forward,forward,forward,include,18/0/0,16/0/2
-pmid-34590057,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-25545331,scoping-kept,36,27,2,7,0,forward,forward,forward,forward,forward,include,10/2/6,17/0/1
-pmid-19424852,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-21867844,scoping-kept,36,28,4,4,0,forward,forward,forward,forward,forward,include,14/4/0,14/0/4
-pmid-24998653,scoping-kept,36,35,0,1,0,forward,forward,forward,forward,forward,include,17/0/1,18/0/0
-pmid-31834252,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-2006566,scoping-excluded,36,21,5,10,0,forward,exclude,forward,forward,forward,unresolved,14/4/0,7/1/10
-pmid-9322808,scoping-excluded,36,33,1,2,0,forward,forward,forward,forward,forward,include,16/1/1,17/0/1
-pmid-16224050,scoping-excluded,36,29,6,1,0,forward,forward,forward,forward,forward,include,14/4/0,15/2/1
-pmid-23958263,scoping-excluded,36,28,3,5,0,forward,forward,forward,forward,forward,include,11/3/4,17/0/1
-pmid-42347439,scoping-excluded,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-23306418,scoping-excluded,36,16,10,10,0,forward,forward,forward,forward,exclude,unresolved,7/9/2,9/1/8
-pmid-21458815,scoping-excluded,36,25,3,8,0,forward,forward,forward,forward,forward,unresolved,17/1/0,8/2/8
-pmid-22829944,scoping-excluded,36,27,5,4,0,forward,forward,forward,forward,forward,include,13/4/1,14/1/3
-pmid-10368879,scoping-excluded,36,32,3,1,0,forward,forward,forward,forward,forward,include,16/2/0,16/1/1
-pmid-22661624,scoping-excluded,36,33,3,0,0,forward,forward,forward,forward,forward,include,15/3/0,18/0/0
-pmid-17410478,scoping-excluded,36,21,5,10,0,forward,forward,forward,forward,forward,unresolved,7/3/8,14/2/2
-pmid-8497434,scoping-excluded,36,30,4,2,0,forward,forward,forward,forward,forward,include,13/4/1,17/0/1
-pmid-9088584,scoping-excluded,36,23,11,2,0,forward,forward,forward,forward,forward,unresolved,6/11/1,17/0/1
-pmid-22018642,scoping-excluded,36,36,0,0,0,forward,forward,forward,forward,forward,include,18/0/0,18/0/0
-pmid-26197031,scoping-excluded,36,21,7,8,0,forward,forward,forward,forward,forward,unresolved,9/7/2,12/0/6
-pmid-26059690,scoping-excluded,36,30,4,2,0,forward,forward,forward,forward,forward,include,13/4/1,17/0/1
+record_id,title,title_only,pilot_group,n,include,unsure,exclude,no_answer,either_model,both_models,any,majority,include_majority,outcome,haiku-5-5_include,haiku-5-5_unsure,haiku-5-5_exclude,gpt-6-luna_include,gpt-6-luna_unsure,gpt-6-luna_exclude
+pmid-29040646,Statins Affect Skeletal Muscle Performance: Evidence for Disturbances in Energy Metabolism,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-34794683,Moderate Intensity Exercise Training Improves Skeletal Muscle Performance in Symptomatic and Asymptomatic Statin Users,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-16079640,Effect of mild endurance exercise training and pravastatin on peripheral vasodilatation of forearm resistance vessels in patients with coronary artery disease,no,scoping-kept,36,28,0,8,0,forward,forward,forward,forward,forward,include,18,0,0,10,0,8
+pmid-36394519,Effects of Statins on Fat Oxidation Improvements After Aerobic Exercise Training,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-28246888,The effects of 2 weeks of statin treatment on mitochondrial respiratory capacity in middle-aged males: the LIFESTAT study,no,scoping-kept,36,33,3,0,0,forward,forward,forward,forward,forward,include,15,3,0,18,0,0
+pmid-28617869,Statins are related to impaired exercise capacity in males but not females,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-26738560,Short-term cessation of statin therapy does not alter aerobic exercise performance in physically active middle-aged adults,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-17554242,Effect of atorvastatin on energy expenditure and skeletal muscle oxidative metabolism at rest and during exercise,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-30747563,The Effects of Statins on Physical Activity or Physical Fitness Among Adults: A Systematic Review and Meta-Analysis of Randomized Controlled Trials,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-17537152,Atorvastatin therapy improves exercise oxygen uptake kinetics in post-myocardial infarction patients,no,scoping-kept,36,34,1,1,0,forward,forward,forward,forward,forward,include,16,1,1,18,0,0
+pmid-28436720,Efficacy and safety of statins and exercise combination therapy compared to statin monotherapy in patients with dyslipidaemia: A systematic review and meta-analysis,no,scoping-kept,36,33,1,2,0,forward,forward,forward,forward,forward,include,17,1,0,16,0,2
+pmid-32087236,Statin therapy in athletes and patients performing regular intense exercise - Position paper from the International Lipid Expert Panel (ILEP),no,scoping-kept,36,11,16,9,0,forward,forward,forward,forward,exclude,unresolved,1,15,2,10,1,7
+pmid-27395348,Statins and Exercise Training Response in Heart Failure Patients: Insights From HF-ACTION,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-34891216,The effect of 8 weeks of physical training on muscle performance and maximal fat oxidation rates in patients treated with simvastatin and coenzyme Q10 supplementation,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-32571108,The effects of atorvastatin and rosuvastatin on exercise tolerance in patients with coronary heart disease,no,scoping-kept,36,28,2,6,0,forward,forward,forward,forward,forward,include,16,1,1,12,1,5
+pmid-38384718,The Role of Exercise in Statin-Associated Muscle Symptoms Outcomes: A Systematic Review and Meta-Analysis of Randomized Controlled Trials,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-23583255,Simvastatin impairs exercise training adaptations,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-32783612,"Exercise-Pharmacology Interactions: Metformin, Statins, and Healthspan",no,scoping-kept,36,4,32,0,0,forward,forward,forward,forward,exclude,unresolved,1,17,0,3,15,0
+mohammad-2017-effect-statin-medication,The effect of statin medication on exercise capacity,yes,scoping-kept,36,35,1,0,0,forward,forward,forward,forward,forward,unresolved,17,1,0,18,0,0
+pmid-31875915,Exercise Training Adaptations in Metabolic Syndrome Individuals on Chronic Statin Treatment,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-31210648,Aerobic Exercise Performance and Muscle Strength in Statin Users-The LIFESTAT Study,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-25012079,The effects of statin medications on aerobic exercise capacity and training adaptations,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-39149614,"Association of statins with peak oxygen consumption in 4,941 adults: A cross-sectional study",no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-28807461,The effects of statins on exercise and physical activity,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-12959299,Stress responses after treatment of hypercholesterolaemia with simvastatin,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-27428007,An update on the relationship between statins and physical activity,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-23183941,Effect of statins on skeletal muscle function,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-15488882,Statin myotoxicity is associated with changes in the cardiopulmonary function,no,scoping-kept,36,33,3,0,0,forward,forward,forward,forward,forward,include,15,3,0,18,0,0
+pmid-26126054,Impact of statin use on cardiorespiratory fitness in multi-racial men and women: The Henry Ford Exercise Testing (FIT) Project,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-24657681,Statin therapy does not attenuate exercise training response in cardiac rehabilitation,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-38385748,High-dose atorvastatin therapy progressively decreases skeletal muscle mitochondrial respiratory capacity in humans,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-32248287,"The impact of statins on physical activity and exercise capacity: an overview of the evidence, mechanisms, and recommendations",no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-28233459,Vitamin D supplementation improves simvastatin-mediated decline in exercise performance: A randomized double-blind placebo-controlled study,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-40473295,"Investigating the combined effects of statins and exercise on skeletal muscle mitochondrial content and function, cardiorespiratory fitness and quality of life in individuals with dyslipidaemia: protocol for a randomised placebo-controlled trial",no,scoping-kept,36,34,0,2,0,forward,forward,forward,forward,forward,include,18,0,0,16,0,2
+pmid-34590057,The impact of statin therapy and aerobic exercise training on skeletal muscle and whole-body aerobic capacity,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-25545331,A randomized trial of coenzyme Q10 in patients with confirmed statin myopathy,no,scoping-kept,36,27,2,7,0,forward,forward,forward,forward,forward,include,10,2,6,17,0,1
+pmid-19424852,High-dose statin use does not impair aerobic capacity or skeletal muscle function in older adults,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-21867844,"Low-density lipoprotein lowering does not improve calf muscle perfusion, energetics, or exercise performance in peripheral arterial disease",no,scoping-kept,36,28,4,4,0,forward,forward,forward,forward,forward,include,14,4,0,14,0,4
+pmid-24998653,[Effect of atorvastatin on exercise tolerance in patients with diastolic dysfunction and exercise-induced hypertension],no,scoping-kept,36,35,0,1,0,forward,forward,forward,forward,forward,include,17,0,1,18,0,0
+pmid-31834252,Effects of Exercise Training and Statin Use in People Living with Human Immunodeficiency Virus with Dyslipidemia,no,scoping-kept,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-2006566,Lovastatin use and muscle damage in healthy volunteers undergoing eccentric muscle exercise.,no,scoping-excluded,36,21,5,10,0,forward,exclude,forward,forward,forward,unresolved,14,4,0,7,1,10
+pmid-9322808,Lovastatin increases exercise-induced skeletal muscle injury.,no,scoping-excluded,36,33,1,2,0,forward,forward,forward,forward,forward,include,16,1,1,17,0,1
+pmid-16224050,Changes in ubiquitin proteasome pathway gene expression in skeletal muscle with exercise and statins.,no,scoping-excluded,36,29,6,1,0,forward,forward,forward,forward,forward,include,14,4,0,15,2,1
+pmid-23958263,Increases in creatine kinase with atorvastatin treatment are not associated with decreases in muscular performance.,no,scoping-excluded,36,28,3,5,0,forward,forward,forward,forward,forward,include,11,3,4,17,0,1
+pmid-42347439,Sex Patterns of Statin Therapy and Multicomponent Exercise Training on Cardiorespiratory Fitness in Older Adults with Dyslipidemia: A 24-Month Cohort Study.,no,scoping-excluded,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-23306418,Impact of coenzyme Q-10 on parameters of cardiorespiratory fitness and muscle performance in older athletes taking statins.,no,scoping-excluded,36,16,10,10,0,forward,forward,forward,forward,exclude,unresolved,7,9,2,9,1,8
+pmid-21458815,Rosuvastatin combined with regular exercise preserves coenzyme Q10 levels associated with a significant increase in high-density lipoprotein cholesterol in patients with coronary artery disease.,no,scoping-excluded,36,25,3,8,0,forward,forward,forward,forward,forward,unresolved,17,1,0,8,2,8
+pmid-22829944,"Combination treatment of rosuvastatin or atorvastatin, with regular exercise improves arterial wall stiffness in patients with coronary artery disease.",no,scoping-excluded,36,27,5,4,0,forward,forward,forward,forward,forward,include,13,4,1,14,1,3
+pmid-10368879,Effect of fluvastatin in combination with moderate endurance training on parameters of lipid metabolism.,no,scoping-excluded,36,32,3,1,0,forward,forward,forward,forward,forward,include,16,2,0,16,1,1
+pmid-22661624,Statin therapy depresses fat metabolism in older individuals.,no,scoping-excluded,36,33,3,0,0,forward,forward,forward,forward,forward,include,15,3,0,18,0,0
+pmid-17410478,Statin therapy depresses total body fat oxidation in the absence of genetic limitations to fat oxidation.,no,scoping-excluded,36,21,5,10,0,forward,forward,forward,forward,forward,unresolved,7,3,8,14,2,2
+pmid-8497434,The impact of a short course of three lipid lowering drugs on fat oxidation during exercise in healthy volunteers.,no,scoping-excluded,36,30,4,2,0,forward,forward,forward,forward,forward,include,13,4,1,17,0,1
+pmid-9088584,The effects of combined treatment with beta 1-selective receptor antagonists and lipid-lowering drugs on fat metabolism and measures of fatigue during moderate intensity exercise: a placebo-controlled study in healthy subjects.,no,scoping-excluded,36,23,11,2,0,forward,forward,forward,forward,forward,unresolved,6,11,1,17,0,1
+pmid-22018642,Atorvastatin increases exercise leg blood flow in healthy adults.,no,scoping-excluded,36,36,0,0,0,forward,forward,forward,forward,forward,include,18,0,0,18,0,0
+pmid-26197031,The Effect of Atorvastatin on Habitual Physical Activity among Healthy Adults.,no,scoping-excluded,36,21,7,8,0,forward,forward,forward,forward,forward,unresolved,9,7,2,12,0,6
+pmid-26059690,Skeletal muscle ultrastructure and function in statin-tolerant individuals.,no,scoping-excluded,36,30,4,2,0,forward,forward,forward,forward,forward,include,13,4,1,17,0,1
