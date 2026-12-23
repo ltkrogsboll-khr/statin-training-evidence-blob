@@ -16,3 +16,10 @@ system. It suggested comparing results with independent data (for example, the t
 values other reviewers extracted) as a cheap outside check, and noted that without one the review can't measure
 whether human validation is needed, only wait for errors to be found.
 *Decision:* no outside reference. Revisit if readers or later stages turn up errors.
+
+**2. Quotes from full texts (2026-12-23).**
+*Author:* don't publish them. Extraction will mostly be right, anyone who disputes a value probably has the paper and
+can correct it, and the repository should not become a place for sharing articles.
+*Agent (Claude):* agreed for numbers, where a location is enough. For descriptions that rest on wording, a short quote
+would let readers without access to a paywalled paper check them.
+*Decision:* no quotes from full texts. Locations and reasons are public; quotes stay in the author's cache.
