@@ -33,6 +33,7 @@ PRICES = {
     "claude-haiku-4-5-20251001": (1.00, 5.00),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-opus-5-5": (4.00, 20.00),
+    "claude-opus-5-6": (4.00, 20.00),
     "gpt-6-luna": (0.10, 0.50),
 }
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
@@ -149,7 +150,7 @@ def _record(job: dict, msg: dict, mode: str, batch_id: str | None = None) -> dic
     else:
         details = msg.get("stop_details")
         stop = msg.get("stop_reason")
-        usable = stop not in ("refusal", "max_tokens")
+        usable = stop not in ("refusal", "max_tokens", "schema_enforcement_failed")
         text = next((b.get("text") for b in msg.get("content", []) if b.get("type") == "text"), None)
     if usable:
         try:

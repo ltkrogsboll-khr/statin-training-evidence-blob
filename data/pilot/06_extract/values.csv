@@ -1,7 +1,5 @@
 id,reference,arm,outcome,outcome_shared,time,field,value,unit,spread,spread_type,n,source,location,conflict,note,by
-pmid-23583255-001,pmid-23583255,all,,,,randomised,yes,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
 pmid-23583255-002,pmid-23583255,all,,,,blinding,not_in_text,,,,,abstract,Abstract,,,claude-opus-5-6
-pmid-23583255-003,pmid-23583255,all,,,,comparator,exercise without statin,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
 pmid-23583255-004,pmid-23583255,all,,,,population,sedentary overweight or obese adults with at least 2 metabolic syndrome risk factors,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
 pmid-23583255-005,pmid-23583255,all,,,,training,aerobic,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
 pmid-23583255-006,pmid-23583255,all,,,,duration,12,weeks,,,,abstract,"Abstract, methods",,,claude-opus-5-6
@@ -20,11 +18,10 @@ pmid-23583255-018,pmid-23583255,exercise,citrate synthase activity,citrate synth
 pmid-23583255-019,pmid-23583255,exercise,citrate synthase activity,citrate synthase activity,change,p_within,<0.05,,,,,abstract,"Abstract, results",,,claude-opus-5-6
 pmid-23583255-020,pmid-23583255,exercise + simvastatin,citrate synthase activity,citrate synthase activity,change,change_pct,-4.5,%,,,,abstract,"Abstract, results",,,claude-opus-5-6
 pmid-23583255-021,pmid-23583255,exercise + simvastatin vs exercise,citrate synthase activity,citrate synthase activity,change,p_between,<0.05,,,,,abstract,"Abstract, results",,group by time interaction,claude-opus-5-6
-pmid-23583255-022,pmid-23583255,all,,,,randomised,"yes, in blocks, stratified by age, sex and BMI",,,,,text,"Methods, study design",,,claude-opus-5-6
 pmid-23583255-023,pmid-23583255,all,,,,blinding,"open label, no placebo",,,,,text,Discussion,,participants knew their group,claude-opus-5-6
-pmid-23583255-024,pmid-23583255,all,,,,age_range,25 to 59,years,,,,text,"Methods, participants",,,claude-opus-5-6
-pmid-23583255-025,pmid-23583255,all,,,,bmi_range,26 to 39,kg/m2,,,,text,"Methods, participants",,,claude-opus-5-6
-pmid-23583255-026,pmid-23583255,all,,,,prior_statin_use,none,,,,,text,"Results, study participants",,,claude-opus-5-6
+pmid-23583255-024,pmid-23583255,all,age,age,before,range,25 to 59,years,,,,text,"Methods, participants",,,claude-opus-5-6
+pmid-23583255-025,pmid-23583255,all,BMI,BMI,before,range,26 to 39,kg/m2,,,,text,"Methods, participants",,,claude-opus-5-6
+pmid-23583255-026,pmid-23583255,all,,,,statin_duration,none,,,,,text,"Results, study participants",,,claude-opus-5-6
 pmid-23583255-027,pmid-23583255,all,,,,training,supervised treadmill walking or jogging,,,,,text,"Methods, study design",,,claude-opus-5-6
 pmid-23583255-028,pmid-23583255,all,,,,training_intensity,60 to 75,% heart rate reserve,,,,text,"Methods, study design",,,claude-opus-5-6
 pmid-23583255-029,pmid-23583255,all,,,,training_frequency,5,sessions/week,,,,text,"Methods, study design",,3 in the first week,claude-opus-5-6
@@ -75,10 +72,10 @@ pmid-23583255-073,pmid-23583255,exercise + simvastatin,LDL cholesterol,LDL chole
 pmid-23583255-074,pmid-23583255,exercise + simvastatin vs exercise,LDL cholesterol,LDL cholesterol,change,p_between,<0.001,,,,,text,"Results, lipid profiles",,Table 1 symbol gives <0.05,claude-opus-5-6
 pmid-23583255-075,pmid-23583255,exercise,age,age,before,mean,43.8,years,12.9,SD,18,table,"Table 1, age row",,,claude-opus-5-6
 pmid-23583255-076,pmid-23583255,exercise + simvastatin,age,age,before,mean,42.5,years,9.6,SD,19,table,"Table 1, age row",,,claude-opus-5-6
-pmid-23583255-077,pmid-23583255,exercise,sex,sex,before,n_male,7,participants,,,18,table,"Table 1, sex row",,,claude-opus-5-6
-pmid-23583255-078,pmid-23583255,exercise,sex,sex,before,n_female,11,participants,,,18,table,"Table 1, sex row",,,claude-opus-5-6
-pmid-23583255-079,pmid-23583255,exercise + simvastatin,sex,sex,before,n_male,6,participants,,,19,table,"Table 1, sex row",,,claude-opus-5-6
-pmid-23583255-080,pmid-23583255,exercise + simvastatin,sex,sex,before,n_female,13,participants,,,19,table,"Table 1, sex row",,,claude-opus-5-6
+pmid-23583255-077,pmid-23583255,exercise,sex: male,sex,before,count,7,participants,,,18,table,"Table 1, sex row",,,claude-opus-5-6
+pmid-23583255-078,pmid-23583255,exercise,sex: female,sex,before,count,11,participants,,,18,table,"Table 1, sex row",,,claude-opus-5-6
+pmid-23583255-079,pmid-23583255,exercise + simvastatin,sex: male,sex,before,count,6,participants,,,19,table,"Table 1, sex row",,,claude-opus-5-6
+pmid-23583255-080,pmid-23583255,exercise + simvastatin,sex: female,sex,before,count,13,participants,,,19,table,"Table 1, sex row",,,claude-opus-5-6
 pmid-23583255-081,pmid-23583255,exercise,weight,weight,before,mean,97.9,kg,18.4,SD,18,table,"Table 1, weight row",,,claude-opus-5-6
 pmid-23583255-082,pmid-23583255,exercise,weight,weight,after,mean,96.23,kg,18.3,SD,18,table,"Table 1, weight row",,,claude-opus-5-6
 pmid-23583255-083,pmid-23583255,exercise + simvastatin vs exercise,weight,weight,change,p_between,<0.05,,,,,table,"Table 1, weight row",,,claude-opus-5-6
@@ -146,8 +143,7 @@ pmid-23583255-144,pmid-23583255,exercise + simvastatin vs exercise,,,,tag_subjec
 pmid-23583255-145,pmid-23583255,exercise + simvastatin vs exercise,,,,tag_design,randomised parallel,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
 pmid-23583255-146,pmid-23583255,exercise + simvastatin vs exercise,,,,tag_statin_assignment,randomised,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
 pmid-23583255-147,pmid-23583255,exercise + simvastatin vs exercise,,,,tag_training,all groups trained,,,,,abstract,"Abstract, methods",,,claude-opus-5-6
-pmid-24657681-001,pmid-24657681,all,,,,randomised,no,,,,,text,"Letter, paragraph 9",,,claude-opus-5-6
-pmid-24657681-002,pmid-24657681,all,,,,design,"cohort, data collected prospectively, single centre",,,,,text,"Letter, paragraph 2; Letter, paragraph 9",,,claude-opus-5-6
+pmid-24657681-002,pmid-24657681,all,,,,other,"cohort, data collected prospectively, single centre",,,,,text,"Letter, paragraph 2; Letter, paragraph 9",,design; not covered by the tags,claude-opus-5-6
 pmid-24657681-003,pmid-24657681,all,,,,data_collection_period,January 1996 to July 2013,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
 pmid-24657681-004,pmid-24657681,all,,,,population,"cardiac rehabilitation patients after an acute coronary event, tested at entry and exit",,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
 pmid-24657681-005,pmid-24657681,all,,,,training,cardiac rehabilitation exercise programme,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
@@ -155,7 +151,7 @@ pmid-24657681-006,pmid-24657681,all,,,,training_frequency,3,sessions/week,,,,tex
 pmid-24657681-007,pmid-24657681,all,,,,sessions_prescribed,36,sessions,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
 pmid-24657681-008,pmid-24657681,statin,,,,statin,"yes, type not recorded",,,,,text,"Letter, paragraph 9",,type and dose unavailable,claude-opus-5-6
 pmid-24657681-009,pmid-24657681,no statin,,,,statin,none,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
-pmid-24657681-010,pmid-24657681,statin,,,,prior_statin_use,1 month to several years,,,,,text,"Letter, paragraph 9",,,claude-opus-5-6
+pmid-24657681-010,pmid-24657681,statin,,,,statin_duration,1 month to several years,,,,,text,"Letter, paragraph 9",,,claude-opus-5-6
 pmid-24657681-011,pmid-24657681,all,VO2peak,VO2max,,measurement,gas analysis,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
 pmid-24657681-012,pmid-24657681,all,,,,n_screened,5750,participants,,,,text,"Letter, paragraph 3",,,claude-opus-5-6
 pmid-24657681-013,pmid-24657681,all,,,,n_analysed,1201,participants,,,,text,"Letter, paragraph 3",,,claude-opus-5-6
@@ -274,7 +270,6 @@ pmid-24657681-125,pmid-24657681,statin vs no statin,,,,tag_subjects,humans,,,,,t
 pmid-24657681-126,pmid-24657681,statin vs no statin,,,,tag_design,cohort,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
 pmid-24657681-127,pmid-24657681,statin vs no statin,,,,tag_statin_assignment,already on it or not,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
 pmid-24657681-128,pmid-24657681,statin vs no statin,,,,tag_training,all groups trained,,,,,text,"Letter, paragraph 2",,,claude-opus-5-6
-pmid-34891216-001,pmid-34891216,all,,,,randomised,yes,,,,,abstract,Abstract,,,claude-opus-5-6
 pmid-34891216-002,pmid-34891216,all,,,,blinding,"double blind, placebo controlled",,,,,abstract,Abstract,,,claude-opus-5-6
 pmid-34891216-003,pmid-34891216,all,,,,population,statin-naive patients with dyslipidaemia,,,,,abstract,Abstract,,,claude-opus-5-6
 pmid-34891216-004,pmid-34891216,all,,,,training,physical training,,,,,abstract,Abstract,,type not in the abstract,claude-opus-5-6

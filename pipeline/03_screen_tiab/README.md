@@ -109,8 +109,8 @@ generators (Haiku 5.5, Sonnet 5.5, Opus 5.5) × six framings, checked by Opus 5.
 repeats. It tests the machinery and is not screening for the blob. Output and a note on the run:
 [`data/pilot/`](../../data/pilot/README.md).
 
-`config/pilot-two-models.yaml` adds GPT-6 Luna on the same records and prompts, to compare with Haiku: 47 clear
-includes, 9 unresolved, none excluded.
+`config/pilot-two-models.yaml` adds GPT-6 Luna on the same records and prompts, to compare with Haiku: 45 clear
+includes, 11 unresolved, none excluded ([corrected](../../data/pilot/README.md#second-pilot-two-models)).
 
 ## What may need adjusting
 The inclusion rule, the cut-off for a clear include, the models, the prompts and the number of repeats are a first
