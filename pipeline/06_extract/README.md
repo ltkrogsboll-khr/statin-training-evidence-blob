@@ -1,7 +1,8 @@
 # 06 Extraction
 
 **Status, 2026-12-25:** draft of the value format, tried on three papers, and pilots on abstracts
-([below](#pilot-on-abstracts)). The approach for abstracts is chosen; the stage itself is not built.
+([below](#pilot-on-abstracts)). Extraction from abstracts is built but not yet run; full texts are
+not built.
 
 The draft is in [`data/pilot/06_extract/`](../../data/pilot/06_extract/): 315 values taken out by Claude Opus 5.6 in one
 session, to test the format. They are not extraction for the blob. The papers: Mikus 2013 (abstract and full text),
@@ -11,6 +12,20 @@ Rengo 2014 (a letter without an abstract) and Kuhlman 2022 (abstract only).
 Claude Opus 5.6 reads each abstract once, with the definitions below. Settings: `extraction` in
 [`config/default.yaml`](../../config/default.yaml). How full texts are read is not settled.
 
+```bash
+python pipeline/06_extract/extract_abstracts.py          # shows the number of calls and the cost, sends nothing
+python pipeline/06_extract/extract_abstracts.py --yes
+```
+
+- **Which references:** those that screening has sent on, unless eligibility has excluded them. A reference is read again if
+  its text, the definitions, the prompt or the model changes. If one is excluded later, its rows stay, so check its file in
+  [`references/`](../../references/) before using them.
+- **What comes out,** in `data/06_extract/`: `values.csv`, `checks.csv` and `calls.csv`. In `values.csv`, `location` holds the
+  words in the abstract that the row rests on, and an `a` in the `id` means abstract.
+- **What the code checks:** the quote is in the abstract, the numbers in `value` and `spread` are in the quote, and a tag has an
+  allowed value. Rows that fail stay in `values.csv` and are listed in `checks.csv`. An answer without rows is asked for
+  once more, then listed.
+
 - **Why:** in the [pilot of three approaches](../../data/pilot/README.md#pilot-three-approaches-to-extraction) it was right
   most often, and a second reading agreed with the first on 99% of the items. Many cheap readings found the same numbers
   but were weaker on what the numbers are and on the design tags.
@@ -18,8 +33,6 @@ Claude Opus 5.6 reads each abstract once, with the definitions below. Settings: 
 - **Cost:** about $0.07 per abstract in batches.
 - **What it lacks:** with one answer per abstract there is no spread to show which values are uncertain. The pilots give
   that for the method, not for each value. Readings by other models can be added later without redoing this one.
-- **Checked by code,** when the stage is built: each quote is in the abstract, each number is in its quote, and no answer
-  is empty.
 
 ## One row per value: `values.csv`
 | Column | Content |
