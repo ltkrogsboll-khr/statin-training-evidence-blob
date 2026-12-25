@@ -19,7 +19,7 @@ Rengo 2014 (a letter without an abstract) and Kuhlman 2022 (abstract only).
 | `field` | what the value is, from the [list below](#names-for-field) |
 | `value`, `unit` | as reported; nothing is calculated or converted here |
 | `spread`, `spread_type` | the spread reported with the value; the type is `SD`, `SE`, `CI95`, `IQR` or `range` only if the text says so, otherwise `not stated`. A bare `±` or bare brackets do not say |
-| `n` | number of participants behind the value, if clear |
+| `n` | number of participants behind the value, only if the text gives it with that value. Otherwise empty, also when the size of the group is known: that has its own row, and code can look it up |
 | `origin` | `own` for this paper's own facts and results, `cited` for a number it quotes from another study |
 | `source` | `abstract`, `text`, `table`, `figure` or `supplement` |
 | `location` | where in the source |
@@ -39,6 +39,9 @@ Rengo 2014 (a letter without an abstract) and Kuhlman 2022 (abstract only).
 - A fall gets a minus sign, also when only a word says so, or when the direction is given earlier in the sentence: "fell
   by 7%" is `-7`. In `A vs B`, a minus sign means
   that A is lower.
+- **One statement about several groups is one row:** "no difference between the three groups" gets `arm` = `A vs B vs C`,
+  not a row per pair. A pair gets its own row only if the text gives a result for that pair. Each outcome still gets its
+  own row.
 - Values read off a figure have `source = figure` and are approximate.
 - `not_in_text`: looked for, not in the text we have. `no_number`: the paper reports the result but gives no number.
 - Every group in a study has a `statin` row, with `none` for a group that got no statin. That tells code which group is which.
@@ -114,7 +117,8 @@ Measures how much agents differ when they extract from the same abstract. It tes
 the blob. Settings, with the abstracts and why each was chosen, and what it showed:
 - Iteration 1: [settings](../../config/pilot-06_extract.yaml),
   [results](../../data/pilot/README.md#pilot-extraction-from-abstracts-iteration-1)
-- Iteration 2, with the definitions above: [settings](../../config/pilot-06_extract-2.yaml),
+- Iteration 2, with the definitions above except the rules for `n` and for one statement about several groups, which came
+  out of it: [settings](../../config/pilot-06_extract-2.yaml),
   [results](../../data/pilot/README.md#pilot-extraction-from-abstracts-iteration-2)
 
 How it works:
