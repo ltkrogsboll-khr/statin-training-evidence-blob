@@ -20,8 +20,10 @@ extracted and described in a public repository, with analyses of it on branches.
 the PRISMA order of a systematic review, but not the frozen protocol, the single answer or the claim to objectivity.
 
 **The main work is finding and collecting the evidence and presenting it as data that is easy to work with.** That
-work ends with the description of each study's quality. Tables, analyses and conclusions are made from the data: by the
-author, and by anyone else with their own agents, who may choose other outcomes, measures and weights.
+work ends with the description of each study's quality, which is not rated
+([why](pipeline/07_risk_of_bias/README.md#why-descriptions-and-not-ratings)). Tables, analyses and conclusions are made
+from the data: by the author, and by anyone else with their own agents, who may choose other outcomes, measures and
+weights.
 
 In the general sense, a blob is a lump of everything that bears on the claim, with no verdict attached; in the
 computing sense, it is stored data that tools can read, version and build on. Both apply.

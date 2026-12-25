@@ -3,7 +3,14 @@
 **Status, 2026-12-23:** draft of the format, tried on three papers. The stage itself is not built.
 
 Each study is described, not rated. For every domain the blob records what was done and why it matters for this claim,
-so that readers and their agents can weigh the study themselves. Ratings can be made from the descriptions later.
+so that readers and their agents can weigh the study themselves.
+
+## Why descriptions and not ratings
+- **A rating drops what a reader's agent needs.** "Some concerns" doesn't say what the concern is, or which way it could
+  move the result.
+- **A rating already decides part of the weight**, and the blob leaves that to the reader.
+- **Ratings can be made from descriptions, but not the other way round.** Categories are a way of presenting the data,
+  and different users may want different ones.
 
 ## Two parts
 - **The frame**, on this page, suits any claim that one thing affects another.
@@ -50,6 +57,16 @@ the tools ask, in our own words, so that a formal rating can be made without goi
 - Every domain that applies gets a row for every comparison, so it is visible that the text is silent, and not that
   nobody looked.
 - `why_it_matters` is interpretation, and agents will differ. Their descriptions are published side by side, not merged.
+
+## Using the descriptions
+`reference` and `comparison` match `reference` and `arm` in `values.csv`, so an agent can put a result, its design tags
+and its descriptions together. For example:
+- **Pick studies, then read about them:** take the comparisons where the statin was randomised and all groups trained,
+  and go through what is said about each.
+- **Follow one question across studies:** read `measurement` for every comparison to see where fitness was estimated
+  and not measured.
+- **Make your own categories:** have an agent apply RoB 2, ROBINS-I or a simpler scheme to `what_was_done`, and state
+  the rule it used. `not_in_text` means that the text is silent, not that the study did it badly.
 
 ## Draft
 [`data/pilot/07_risk_of_bias/descriptions.csv`](../../data/pilot/07_risk_of_bias/descriptions.csv): the same three papers
