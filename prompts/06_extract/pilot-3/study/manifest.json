@@ -1,0 +1,23 @@
+{
+ "created": "2026-12-25T07:55:32+00:00",
+ "task_hash": "4dac47090f02",
+ "checker": {
+  "model": "claude-opus-5-6",
+  "effort": "high"
+ },
+ "prompts": [
+  {
+   "id": "gpt-6-luna",
+   "file": "gpt-6-luna.md",
+   "attempts": 1
+  },
+  {
+   "id": "opus-5-6",
+   "file": "opus-5-6.md",
+   "attempts": 1
+  }
+ ],
+ "dropped": [
+  "haiku-5-5"
+ ]
+}

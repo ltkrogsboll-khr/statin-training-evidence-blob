@@ -29,16 +29,18 @@ def load_records(ex: dict) -> list[dict]:
     return [recs[i] for i in ex["only"]]
 
 
-def build_jobs(cfg: dict) -> list[dict]:
-    ex, prompt_dir = cfg["extraction"], ROOT / cfg["prompts"]["out_dir"]
+def load_prompts(defs: dict, prompt_dir: Path, step: str = "whole") -> dict[str, str]:
     manifest = json.loads((prompt_dir / "manifest.json").read_text())
-    defs = extraction.definitions()
-    blank = extraction.user_message(defs, {"title": "[the title]", "abstract": "[the abstract]"})
-    if hashlib.sha256(blank.encode()).hexdigest()[:12] != manifest["task_hash"]:
+    if hashlib.sha256(extraction.blank_message(defs, step).encode()).hexdigest()[:12] != manifest["task_hash"]:
         raise SystemExit("The definitions have changed since the prompts were written. Run generate_prompts.py again.")
+    return {p["id"]: (prompt_dir / p["file"]).read_text(encoding="utf-8").split("---\n", 2)[2].strip()
+            for p in manifest["prompts"]}
+
+
+def build_jobs(cfg: dict) -> list[dict]:
+    ex, defs = cfg["extraction"], extraction.definitions()
     schema, jobs = extraction.schema(defs), []
-    prompts = {p["id"]: (prompt_dir / p["file"]).read_text(encoding="utf-8").split("---\n", 2)[2].strip()
-               for p in manifest["prompts"]}
+    prompts = load_prompts(defs, ROOT / cfg["prompts"]["out_dir"])
     for rec in load_records(ex):
         user = extraction.user_message(defs, rec)
         for m in ex["models"]:
@@ -50,6 +52,27 @@ def build_jobs(cfg: dict) -> list[dict]:
     return jobs
 
 
+def send(jobs: list[dict], cache: llm.Cache, ex: dict, yes: bool) -> float:
+    """Show what is not cached and what it costs and, with yes, send it. Returns the estimated cost of what was not sent."""
+    mode = {m["id"]: m.get("mode", ex["mode"]) for m in ex["models"]}
+    todo = [j for j in jobs if not cache.get(j["key"])]
+    print(f"{len(jobs)} calls; {len(jobs) - len(todo)} cached, {len(todo)} to send.")
+    cost, by_mode = 0, {}
+    for how in ("direct", "batch"):
+        by_mode[how] = [j for j in todo if mode[j["meta"]["model_id"]] == how]
+        subtotal, per_model = llm.estimate_cost(by_mode[how], ex["est_output_tokens"], how == "batch")
+        cost += subtotal
+        for model, (n, c) in per_model.items():
+            print(f"  {model}: {n} calls, about ${c:.2f} ({how})")
+    if not todo or not yes:
+        return cost
+    failed = llm.run_direct(by_mode["direct"], cache, ex["concurrency"])
+    if by_mode["batch"]:
+        failed += llm.run_batch(by_mode["batch"], cache, ROOT / ex["batch_state"])
+    print(f"sent; {failed} did not succeed (not cached, will be retried on the next run)")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True, type=Path)
@@ -58,24 +81,10 @@ def main():
     cfg = yaml.safe_load(a.config.read_text())
     ex = cfg["extraction"]
     cache, jobs = llm.Cache(ROOT / ex["cache"]), build_jobs(cfg)
-    mode = {m["id"]: m.get("mode", ex["mode"]) for m in ex["models"]}
-    todo = [j for j in jobs if not cache.get(j["key"])]
-    print(f"{len(jobs)} calls; {len(jobs) - len(todo)} cached, {len(todo)} to send.")
-    cost, send = 0, {}
-    for how in ("direct", "batch"):
-        send[how] = [j for j in todo if mode[j["meta"]["model_id"]] == how]
-        subtotal, per_model = llm.estimate_cost(send[how], ex["est_output_tokens"], how == "batch")
-        cost += subtotal
-        for model, (n, c) in per_model.items():
-            print(f"  {model}: {n} calls, about ${c:.2f} ({how})")
-    if todo and not a.yes:
+    cost = send(jobs, cache, ex, a.yes)
+    if cost:
         print(f"Estimated cost about ${cost:.2f}. Run with --yes to send.")
         return
-    if todo:
-        failed = llm.run_direct(send["direct"], cache, ex["concurrency"])
-        if send["batch"]:
-            failed += llm.run_batch(send["batch"], cache, ROOT / ex["batch_state"])
-        print(f"sent; {failed} did not succeed (not cached, will be retried on the next run)")
 
     out = ROOT / ex["out_dir"]
     out.mkdir(parents=True, exist_ok=True)

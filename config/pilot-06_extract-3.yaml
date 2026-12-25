@@ -1,0 +1,39 @@
+# Pilot of three approaches to extraction, on abstracts drawn at random. Not extraction for the blob.
+# The definitions are read from pipeline/06_extract/README.md, not from here. Run with approaches.py.
+
+prompts:
+  out_dir: prompts/06_extract/pilot-3
+  steps: [whole, study, results]   # a set of prompts for the whole task, and one for each step of the split task
+  cache: data/pilot/raw/06_prompts-3.jsonl
+  max_attempts: 5
+  max_tokens: 16000
+  concurrency: 4
+  generators:            # each writes one prompt per set
+    - {id: haiku-5-5,  model: claude-haiku-5-5, effort: medium}
+    - {id: gpt-6-luna, model: gpt-6-luna,       effort: medium}
+    - {id: opus-5-6,   model: claude-opus-5-6,  effort: medium}
+  checker:               # pass or fail only, never rewrites
+    {model: claude-opus-5-6, effort: high}
+
+extraction:
+  records: data/pilot/records.csv
+  # Drawn from the 37 records that have an abstract and were not in iteration 1 or 2:
+  # sorted(random.Random(20261225).sample(sorted(ids), 15))
+  only: [pmid-10368879, pmid-15488882, pmid-17410478, pmid-19424852, pmid-21458815,
+         pmid-21867844, pmid-22661624, pmid-22829944, pmid-23306418, pmid-24998653,
+         pmid-25012079, pmid-26059690, pmid-29040646, pmid-32571108, pmid-38384718]
+  cache: data/pilot/raw/06_extract-3.jsonl
+  batch_state: data/pilot/raw/06_extract-3_batches.json
+  out_dir: data/pilot/06_extract_approaches
+  mode: batch            # batch (half price) or direct; a model can have its own
+  concurrency: 16        # direct mode only
+  max_tokens: 40000
+  est_output_tokens: 7000 # for the cost estimate; includes thinking
+  models:
+    - {id: haiku-5-5,  model: claude-haiku-5-5, effort: medium}
+    - {id: gpt-6-luna, model: gpt-6-luna,       effort: medium, mode: direct}  # its batches took 4 to 9 hours
+    - {id: opus-5-6,   model: claude-opus-5-6,  effort: medium}
+  approaches:            # readings are shared equally by the models and the prompts that passed
+    - {id: one-strong,  steps: [whole],          models: [opus-5-6],              prompts: [opus-5-6], readings: 2}
+    - {id: many-cheap,  steps: [whole],          models: [haiku-5-5, gpt-6-luna], prompts: [haiku-5-5, gpt-6-luna, opus-5-6], readings: 12}
+    - {id: cheap-split, steps: [study, results], models: [haiku-5-5, gpt-6-luna], prompts: [haiku-5-5, gpt-6-luna, opus-5-6], readings: 12}

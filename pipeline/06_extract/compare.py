@@ -58,17 +58,27 @@ def said(rows: list[dict], aspect: str) -> frozenset:
     return frozenset(how(r) for r in rows)
 
 
-def same_groups(a: dict, b: dict, shared: list[int]) -> dict[int, bool]:
-    """Whether two answers put each shared number in the same group, whatever they call it: each group name in one
-    answer is matched to the name the other answer uses most often for the same numbers."""
-    pairs = defaultdict(Counter)
-    for p in shared:
+def match_groups(a: dict, b: dict) -> dict[str, str]:
+    """Which group name in one answer is which name in another, by the numbers they share. One name matches one name, the
+    strongest pairs first, so two groups are never taken for the same one."""
+    pairs = Counter()
+    for p in sorted(a.keys() & b.keys()):
         A, B = said(a[p], "group"), said(b[p], "group")
         for g in A:
             for h in B:
-                pairs[g][h] += 1 / (len(A) * len(B))
-    match = {g: c.most_common(1)[0][0] for g, c in pairs.items()}
-    return {p: {match[g] for g in said(a[p], "group")} == said(b[p], "group") for p in shared}
+                pairs[g, h] += 1 / (len(A) * len(B))
+    match, taken = {}, set()
+    for g, h in sorted(pairs, key=lambda k: (-round(pairs[k], 6), k[0] != k[1], k)):
+        if g not in match and h not in taken:
+            match[g] = h
+            taken.add(h)
+    return match
+
+
+def same_groups(a: dict, b: dict, shared: list[int]) -> dict[int, bool]:
+    """Whether two answers put each shared number in the same group, whatever they call it."""
+    match = match_groups(a, b)
+    return {p: {match.get(g) for g in said(a[p], "group")} == said(b[p], "group") for p in shared}
 
 
 def pct(a: float, b: float) -> str:

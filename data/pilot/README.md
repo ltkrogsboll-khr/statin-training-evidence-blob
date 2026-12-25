@@ -86,7 +86,7 @@ Results: [`summary.md`](06_extract_abstracts/summary.md), every number in every 
 below that are not in the summary come from [`findings.py`](06_extract_abstracts/findings.py).
 
 - **The numbers are found; naming and classifying vary.** Two answers from different models find 90% of the same numbers
-  and agree on the group for 95% of them, but use the same shared outcome name for 53%.
+  and agree on the group for 93% of them (corrected from 95% on 2026-12-25), but use the same shared outcome name for 53%.
 - **The model matters more than the prompt.** Of the 132 result numbers that at least a third of the answers found, Opus
   found all, Haiku 98.6% and Luna 96.0%. For Opus, changing the prompt changed little more than asking again. Luna did
   worse with the long prompt written by Opus (93.2%) than with its own short one (98.5%).
@@ -167,3 +167,58 @@ Share right, by [`check.py`](../../pipeline/06_extract/check.py). Iteration 1 is
 
 ## What was decided
 - **OpenAI's calls are sent directly**, not in batches: Luna's batches took four to nine hours, Anthropic's under four minutes.
+
+# Pilot: three approaches to extraction
+**Run 2026-12-25.** Can cheap models do the work if there are many readings, or if the task is split? Settings:
+[`config/pilot-06_extract-3.yaml`](../../config/pilot-06_extract-3.yaml).
+
+## What ran
+- **Input:** 15 abstracts drawn at random from the 37 in the scoping collection that had not been used.
+- **One strong reader:** Opus 5.6, the whole task, 2 readings.
+- **Many cheap readings:** Haiku 5.5 and GPT-6 Luna, the whole task, 12 readings.
+- **Many cheap readings, split task:** the same models, 12 readings of each step: first the study, its groups and design
+  tags, then the results, given the list of groups. Both steps see the whole abstract.
+- **Prompts:** 8 of 9 passed the check. Haiku failed 12 of 14 attempts, most often by telling the reader to skip spreads
+  without a named type, and never passed for the first step, which therefore had two prompts.
+  [`prompts/06_extract/pilot-3/`](../../prompts/06_extract/pilot-3/).
+- All 570 calls gave a usable answer. Cost $3.09, and $1.02 for the prompts.
+
+## What it showed
+Results: [`approaches.md`](06_extract_approaches/approaches.md),
+[`disagreements.csv`](06_extract_approaches/disagreements.csv) and
+[`consensus.csv`](06_extract_approaches/consensus.csv). Iterations 1 and 2 were looked at in the same way
+([1](06_extract_abstracts/approaches.md), [2](06_extract_abstracts-2/approaches.md)).
+
+Claude Opus 5.6 read every place where the approaches differed against the abstract, with the names of the approaches
+hidden. Of 89 differences, 42 had one right answer under the definitions; for the rest, more than one answer was
+acceptable, most often about the time. [`verdicts.csv`](06_extract_approaches/verdicts.csv), other figures from
+[`findings.py`](06_extract_approaches/findings.py).
+
+| | One strong reader | Many cheap | Many cheap, split |
+|---|---|---|---|
+| Cost per abstract | $0.139 ($0.070 per reading) | $0.029 | $0.038 |
+| Right in the 24 settled differences about numbers | 19 | 13 | 6 |
+| Right in the 18 settled differences about design tags | 17 | 4 | 0 |
+| Items all readings agree on | 99% | 54% | 60% |
+
+- **All three got the same numbers.** Where two approaches had found the same number, its value was always the same.
+  They differed on what the numbers were called and on the design tags.
+- **Design tags are the weak spot of the cheap models.** They wrote `not_in_text` where no training was mentioned, gave
+  tags to reviews, and overlooked that a group had started the statin in the study.
+- **Splitting the task did not help.** The readings agreed more with each other but were right less often. One mistake in the
+  first step carried over: the same controls, on and off statins, were listed as two groups.
+- **Agreement between cheap readings is a useful sign.** Where all 12 agreed, the answer was the same as Opus's for 564 of
+  567 items. Of the 11 settled differences about numbers that many-cheap did not get right, all 12 readings agreed in 2, both
+  a cited number that was left out.
+- **A second reading by Opus added little,** since it agreed with itself on 99% of the items.
+- **Fields close to risk of bias** (blinding, registration, primary outcome, numbers of people, adherence) were too few to
+  conclude from. One thing to watch: in the split task, some readings named a primary outcome in 11 abstracts, though only
+  two state one.
+
+## What it does not show
+- The verdicts are by the same model as the strong reader, using definitions it helped to write. Hiding the names does not
+  remove that. Two verdicts were added or corrected after the names were shown, and one more after a fault in the
+  comparison was fixed; `verdicts.csv` says which.
+- Mistakes that all approaches make don't show up as differences.
+- Results given only in words were not compared.
+- Full texts may give another picture.

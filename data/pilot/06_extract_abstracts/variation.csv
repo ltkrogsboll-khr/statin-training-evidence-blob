@@ -1,4 +1,4 @@
 What changes,Pairs,"Numbers found by both, of those found by either",Same value,Same field,Same group,"Same group, any name",Same time,Same outcome_shared,Same spread,"Fields without a number filled in by both, of either",Same design tags
-Repeat (same model and prompt),108,93%,100%,93%,78%,97%,93%,78%,99%,77%,89%
-Prompt (same model),216,92%,100%,92%,75%,97%,88%,70%,99%,71%,85%
-Model (same prompt),216,90%,100%,88%,63%,95%,80%,53%,99%,62%,80%
+Repeat (same model and prompt),108,93%,100%,93%,78%,96%,93%,78%,99%,77%,89%
+Prompt (same model),216,92%,100%,92%,75%,95%,88%,70%,99%,71%,85%
+Model (same prompt),216,90%,100%,88%,63%,93%,80%,53%,99%,62%,80%

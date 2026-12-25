@@ -1,0 +1,116 @@
+reference,place,context,approach_1,approach_2,about,said_1,said_2,share_1,share_2
+pmid-34891216,786,", n = 9) or without (S + Pl, n = 10) CoQ10 supplementation (2 × 200 mg/day) or placebo (Pl + Pl, n =",one-strong,many-cheap,field,co_intervention,(tie),1.00,0.42
+pmid-34891216,991,"raining (main effect of time, P < 0.05). MFO increased from 0.29 ± 0.10, 0.26 ± 0.10, and 0.38 ± 0.0",one-strong,many-cheap,spread type,not stated,(tie),1.00,0.50
+pmid-34891216,1004," effect of time, P < 0.05). MFO increased from 0.29 ± 0.10, 0.26 ± 0.10, and 0.38 ± 0.09 to 0.42 ± 0",one-strong,many-cheap,spread type,not stated,(tie),1.00,0.50
+pmid-34891216,1036,"increased from 0.29 ± 0.10, 0.26 ± 0.10, and 0.38 ± 0.09 to 0.42 ± 0.09, 0.38 ± 0.10 and 0.48 ± 0.16",one-strong,many-cheap,spread type,not stated,(tie),1.00,0.50
+pmid-34891216,1065,".26 ± 0.10, and 0.38 ± 0.09 to 0.42 ± 0.09, 0.38 ± 0.10 and 0.48 ± 0.16 g/min in S + Q, S + Pl, and ",one-strong,many-cheap,spread type,not stated,(tie),1.00,0.50
+pmid-34891216,1197,"ct of time, P = 0.0013). The workload at MFO increased from 75 ± 25, 56 ± 23, and 72 ± 17 to 106 ± 2",one-strong,many-cheap,spread type,not stated,(tie),1.00,0.50
+pmid-34891216,1206,"e, P = 0.0013). The workload at MFO increased from 75 ± 25, 56 ± 23, and 72 ± 17 to 106 ± 25, 84 ± 1",one-strong,many-cheap,spread type,not stated,(tie),1.00,0.50
+pmid-34891216,1219,"). The workload at MFO increased from 75 ± 25, 56 ± 23, and 72 ± 17 to 106 ± 25, 84 ± 13 and 102 ± 3",one-strong,many-cheap,spread type,not stated,(tie),1.00,0.50
+pmid-34891216,1230,"load at MFO increased from 75 ± 25, 56 ± 23, and 72 ± 17 to 106 ± 25, 84 ± 13 and 102 ± 31 W in S + ",one-strong,many-cheap,spread type,not stated,(tie),1.00,0.50
+pmid-34891216,1240,"O increased from 75 ± 25, 56 ± 23, and 72 ± 17 to 106 ± 25, 84 ± 13 and 102 ± 31 W in S + Q, S + Pl,",one-strong,many-cheap,spread type,not stated,(tie),1.00,0.50
+pmid-34891216,1252,"from 75 ± 25, 56 ± 23, and 72 ± 17 to 106 ± 25, 84 ± 13 and 102 ± 31 W in S + Q, S + Pl, and Pl + Pl",one-strong,many-cheap,spread type,not stated,(tie),1.00,0.50
+pmid-27395348,764,y of life and aerobic capacity (peak oxygen consumption and 6-min walk distance) from baseline to 3 ,one-strong,many-cheap,found,1.00,0.42,,
+pmid-27395348,802,xygen consumption and 6-min walk distance) from baseline to 3 months. We also assessed for a treatme,one-strong,many-cheap,field,other,duration,0.50,0.33
+pmid-27395348,1101,"ariates. Results: Of 2,331 patients in the HF-ACTION trial, 1,353 (58%) were prescribed statins at b",one-strong,many-cheap,field,(tie),count,0.33,0.58
+pmid-27395348,1101,"ariates. Results: Of 2,331 patients in the HF-ACTION trial, 1,353 (58%) were prescribed statins at b",one-strong,many-cheap,group,(tie),statins,0.33,1.00
+pmid-27395348,1101,"ariates. Results: Of 2,331 patients in the HF-ACTION trial, 1,353 (58%) were prescribed statins at b",one-strong,many-cheap,time,before,baseline,1.00,0.58
+pmid-27395348,1108,". Results: Of 2,331 patients in the HF-ACTION trial, 1,353 (58%) were prescribed statins at baseline",one-strong,many-cheap,group,all,statins,1.00,0.92
+pmid-27395348,1108,". Results: Of 2,331 patients in the HF-ACTION trial, 1,353 (58%) were prescribed statins at baseline",one-strong,many-cheap,time,before,baseline,1.00,0.58
+pmid-27395348,1564,tin type and ET response for these endpoints (all p values >0.05). Conclusions: In a large chronic H,one-strong,many-cheap,group,atorvastatin vs pravastatin vs simvastatin / no statins vs statins,(tie),1.00,0.42
+pmid-34590057,682,"ek exercise randomized control trial in older adults (age = 67 ± 5 yrs.), a subset of which were on ",one-strong,many-cheap,time,before,,1.00,0.83
+pmid-9088584,530,"s a randomized crossover design, each subject completing 5, 90 min walks at 50% of predetermined max",one-strong,many-cheap,field,session_length,(tie),1.00,0.33
+pmid-9088584,619,"ermined maximal oxygen uptake (VO2 max), one following each 3 day treatment period with either: aten",one-strong,many-cheap,field,other / statin_duration,duration,0.67,0.50
+pmid-9088584,619,"ermined maximal oxygen uptake (VO2 max), one following each 3 day treatment period with either: aten",one-strong,many-cheap,group,all / atenolol + fluvastatin / metoprolol cr + fluvastatin,all,0.50,0.67
+pmid-9088584,687,"eatment period with either: atenolol 100 mg and bezafibrate 400 mg, atenolol 100 mg and fluvastatin ",one-strong,many-cheap,field,co_intervention,dose,0.83,0.42
+pmid-9088584,771,"and fluvastatin 40 mg, metoprolol CR 100 mg and bezafibrate 400 mg, metoprolol CR 100 mg and fluvast",one-strong,many-cheap,field,co_intervention,dose,0.83,0.42
+pmid-9088584,1053,"wing 90 min of exercise FFA levels were as follows: placebo 573 mumol l-1 (105-1041), metoprolol CR ",one-strong,many-cheap,time,after 90 min of exercise,(tie),1.00,0.50
+pmid-9088584,1053,"wing 90 min of exercise FFA levels were as follows: placebo 573 mumol l-1 (105-1041), metoprolol CR ",one-strong,many-cheap,spread type,not stated,range,1.00,0.75
+pmid-9088584,1107,"acebo 573 mumol l-1 (105-1041), metoprolol CR + fluvastatin 277 mumol l-1 (0-647), metoprolol CR + b",one-strong,many-cheap,time,after 90 min of exercise,after,1.00,0.50
+pmid-9088584,1107,"acebo 573 mumol l-1 (105-1041), metoprolol CR + fluvastatin 277 mumol l-1 (0-647), metoprolol CR + b",one-strong,many-cheap,spread type,not stated,range,1.00,0.67
+pmid-9088584,1158,"vastatin 277 mumol l-1 (0-647), metoprolol CR + bezafibrate 182 mumol l-1 (0-396), atenolol + fluvas",one-strong,many-cheap,time,after 90 min of exercise,after,1.00,0.50
+pmid-9088584,1158,"vastatin 277 mumol l-1 (0-647), metoprolol CR + bezafibrate 182 mumol l-1 (0-396), atenolol + fluvas",one-strong,many-cheap,spread type,not stated,range,1.00,0.67
+pmid-9088584,1204,"+ bezafibrate 182 mumol l-1 (0-396), atenolol + fluvastatin 211 mumol l-1 (0-511), and atenolol + be",one-strong,many-cheap,time,after 90 min of exercise,after,1.00,0.50
+pmid-9088584,1204,"+ bezafibrate 182 mumol l-1 (0-396), atenolol + fluvastatin 211 mumol l-1 (0-511), and atenolol + be",one-strong,many-cheap,spread type,not stated,range,1.00,0.67
+pmid-9088584,1254,"uvastatin 211 mumol l-1 (0-511), and atenolol + bezafibrate 123 mumol l-1 (0-352). Total fat oxidati",one-strong,many-cheap,time,after 90 min of exercise,after,1.00,0.50
+pmid-9088584,1254,"uvastatin 211 mumol l-1 (0-511), and atenolol + bezafibrate 123 mumol l-1 (0-352). Total fat oxidati",one-strong,many-cheap,spread type,not stated,range,1.00,0.67
+pmid-9088584,1376," also reduced on all treatments in comparison with placebo: 38.1% (2-74), compared with 29.1% (0-61)",one-strong,many-cheap,spread type,not stated,range,1.00,0.75
+pmid-9088584,1404,"nts in comparison with placebo: 38.1% (2-74), compared with 29.1% (0-61) on metoprolol CR + fluvasta",one-strong,many-cheap,spread type,not stated,range,1.00,0.75
+pmid-9088584,1459,"with 29.1% (0-61) on metoprolol CR + fluvastatin, P = 0.02, 26.2% (2-51) on metoprolol CR + bezafibr",one-strong,many-cheap,spread type,not stated,range,1.00,0.75
+pmid-9088584,1515,"02, 26.2% (2-51) on metoprolol CR + bezafibrate, P = 0.002, 25.5% (3-48) on atenolol + fluvastatin, ",one-strong,many-cheap,spread type,not stated,range,1.00,0.75
+pmid-9088584,1570,"002, 25.5% (3-48) on atenolol + fluvastatin, P = 0.009, and 22.8% (0-47) on atenolol + bezafibrate t",one-strong,many-cheap,spread type,not stated,range,1.00,0.75
+pmid-9088584,1809,"of exercise, plasma ammonia levels were as follows: placebo 37 mumol l-1 (0-84), metoprolol CR + flu",one-strong,many-cheap,time,after 90 min of exercise,(tie),1.00,0.50
+pmid-9088584,1809,"of exercise, plasma ammonia levels were as follows: placebo 37 mumol l-1 (0-84), metoprolol CR + flu",one-strong,many-cheap,spread type,not stated,range,1.00,0.75
+pmid-9088584,1858,"s: placebo 37 mumol l-1 (0-84), metoprolol CR + fluvastatin 56 mumol l-1 (2-110), metoprolol CR + be",one-strong,many-cheap,time,after 90 min of exercise,(tie),1.00,0.50
+pmid-9088584,1858,"s: placebo 37 mumol l-1 (0-84), metoprolol CR + fluvastatin 56 mumol l-1 (2-110), metoprolol CR + be",one-strong,many-cheap,spread type,not stated,range,1.00,0.75
+pmid-9088584,1908,"uvastatin 56 mumol l-1 (2-110), metoprolol CR + bezafibrate 79 mumol l-1 (0-167), atenolol + fluvast",one-strong,many-cheap,time,after 90 min of exercise,(tie),1.00,0.50
+pmid-9088584,1908,"uvastatin 56 mumol l-1 (2-110), metoprolol CR + bezafibrate 79 mumol l-1 (0-167), atenolol + fluvast",one-strong,many-cheap,spread type,not stated,range,1.00,0.75
+pmid-9088584,1953," + bezafibrate 79 mumol l-1 (0-167), atenolol + fluvastatin 90 mumol l-1 (10-170), and atenolol + be",one-strong,many-cheap,time,after 90 min of exercise,after,1.00,0.50
+pmid-9088584,1953," + bezafibrate 79 mumol l-1 (0-167), atenolol + fluvastatin 90 mumol l-1 (10-170), and atenolol + be",one-strong,many-cheap,spread type,not stated,range,1.00,0.67
+pmid-9088584,2003,"uvastatin 90 mumol l-1 (10-170), and atenolol + bezafibrate 100 mumol l-1 26-174). In comparison wit",one-strong,many-cheap,time,after 90 min of exercise,(tie),1.00,0.50
+pmid-9088584,2003,"uvastatin 90 mumol l-1 (10-170), and atenolol + bezafibrate 100 mumol l-1 26-174). In comparison wit",one-strong,many-cheap,spread type,not stated,range,1.00,0.75
+pmid-28617869,433,in the general population. Methods: Cross-sectional data of two independent cohorts of the Study of ,one-strong,many-cheap,found,1.00,0.33,,
+pmid-26738560,471,s: Physically active middle-aged adults on statin therapy >=6 mo (n = 16; 58 ± 10 y) or not taking l,one-strong,many-cheap,time,before,,0.67,1.00
+pmid-26738560,485,active middle-aged adults on statin therapy >=6 mo (n = 16; 58 ± 10 y) or not taking lipid-lowering ,one-strong,many-cheap,time,before,,1.00,0.75
+pmid-26738560,485,active middle-aged adults on statin therapy >=6 mo (n = 16; 58 ± 10 y) or not taking lipid-lowering ,one-strong,many-cheap,spread type,not stated,SD,1.00,0.67
+pmid-26738560,557,r not taking lipid-lowering medications (controls) (n = 19; 51 ± 9 y) completed a peak oxygen consum,one-strong,many-cheap,time,before,,1.00,0.75
+pmid-26738560,557,r not taking lipid-lowering medications (controls) (n = 19; 51 ± 9 y) completed a peak oxygen consum,one-strong,many-cheap,spread type,not stated,SD,1.00,0.67
+pmid-26738560,705, cycle ergometer 2-7 d apart. Tests were repeated following 1 mo of statin cessation or a 1 mo perio,one-strong,many-cheap,field,other,duration,1.00,0.33
+pmid-26738560,735,Tests were repeated following 1 mo of statin cessation or a 1 mo period for controls. Questionnaires,one-strong,many-cheap,field,other,duration,1.00,0.42
+pmid-26738560,1001,se was similar between groups (p>=0.13). The lower VO2peak (37.3 ± 9.0 vs. 43.1 ± 4.9 ml/kg/min; p =,one-strong,many-cheap,time,before,,1.00,0.50
+pmid-26738560,1001,se was similar between groups (p>=0.13). The lower VO2peak (37.3 ± 9.0 vs. 43.1 ± 4.9 ml/kg/min; p =,one-strong,many-cheap,spread type,not stated,SD,1.00,0.67
+pmid-26738560,1016,between groups (p>=0.13). The lower VO2peak (37.3 ± 9.0 vs. 43.1 ± 4.9 ml/kg/min; p = 0.02) and time,one-strong,many-cheap,time,before,,1.00,0.50
+pmid-26738560,1016,between groups (p>=0.13). The lower VO2peak (37.3 ± 9.0 vs. 43.1 ± 4.9 ml/kg/min; p = 0.02) and time,one-strong,many-cheap,spread type,not stated,SD,1.00,0.67
+pmid-26738560,1042,The lower VO2peak (37.3 ± 9.0 vs. 43.1 ± 4.9 ml/kg/min; p = 0.02) and time to exhaustion (21.9 ± 4.4,one-strong,many-cheap,time,before,,1.00,0.50
+pmid-26738560,1072,vs. 43.1 ± 4.9 ml/kg/min; p = 0.02) and time to exhaustion (21.9 ± 4.4 vs. 26.0 ± 6.3 min; p = 0.04),one-strong,many-cheap,time,before,,1.00,0.50
+pmid-26738560,1072,vs. 43.1 ± 4.9 ml/kg/min; p = 0.02) and time to exhaustion (21.9 ± 4.4 vs. 26.0 ± 6.3 min; p = 0.04),one-strong,many-cheap,spread type,not stated,SD,1.00,0.67
+pmid-26738560,1087,ml/kg/min; p = 0.02) and time to exhaustion (21.9 ± 4.4 vs. 26.0 ± 6.3 min; p = 0.04) in statin user,one-strong,many-cheap,time,before,,1.00,0.50
+pmid-26738560,1087,ml/kg/min; p = 0.02) and time to exhaustion (21.9 ± 4.4 vs. 26.0 ± 6.3 min; p = 0.04) in statin user,one-strong,many-cheap,spread type,not stated,SD,1.00,0.67
+pmid-26738560,1107, and time to exhaustion (21.9 ± 4.4 vs. 26.0 ± 6.3 min; p = 0.04) in statin users versus controls di,one-strong,many-cheap,time,before,,1.00,0.50
+pmid-26738560,1191,rsus controls did not persist after controlling for age (p>=0.08). Aerobic exercise performance did ,one-strong,many-cheap,time,before,,1.00,0.50
+pmid-28233459,452,tus (T2DM). Methods: Vitamin D-deficient T2DM patients aged 25-50 years performed moderate intensity,one-strong,many-cheap,field,(tie),range,0.50,0.42
+pmid-28233459,452,tus (T2DM). Methods: Vitamin D-deficient T2DM patients aged 25-50 years performed moderate intensity,one-strong,many-cheap,time,before,,0.50,0.67
+pmid-28233459,657,"daily plus vitamin D 60 000 units once weekly, or vitamin D 60 000 units once weekly. The primary ou",one-strong,many-cheap,field,co_intervention,dose,1.00,0.42
+pmid-39149614,811,"nactive according to self-report of physical activity. From 33,804 CPET, 4,941 participants (76 % me",one-strong,many-cheap,field,n_screened,other,1.00,0.83
+pmid-39149614,824,"ding to self-report of physical activity. From 33,804 CPET, 4,941 participants (76 % men, age 42 ± 1",one-strong,many-cheap,field,n_analysed,(tie),0.67,0.50
+pmid-39149614,858,"tivity. From 33,804 CPET, 4,941 participants (76 % men, age 42 ± 13 years; and 24 % women, age 41 ± ",one-strong,many-cheap,spread type,not stated,SD,1.00,0.67
+pmid-39149614,893,"ticipants (76 % men, age 42 ± 13 years; and 24 % women, age 41 ± 13 years) were included in the stud",one-strong,many-cheap,spread type,not stated,SD,1.00,0.67
+pmid-39149614,1065," were associated with a significant reduction in VO2 peak (-4.2 [-4.8, -3.5] mL/kg/min, p < 0.01) af",one-strong,many-cheap,group,no statins vs statins,(tie),1.00,0.50
+pmid-39149614,1065," were associated with a significant reduction in VO2 peak (-4.2 [-4.8, -3.5] mL/kg/min, p < 0.01) af",one-strong,many-cheap,spread type,not stated,CI95,1.00,0.58
+pmid-39149614,1097,"ant reduction in VO2 peak (-4.2 [-4.8, -3.5] mL/kg/min, p < 0.01) after adjusting for age, sex, use ",one-strong,many-cheap,group,no statins vs statins,(tie),1.00,0.50
+pmid-39149614,1357,igher weekly physical activity volume (150 to 300 min/week: 3.2 [2.7; 3.7] mL/kg/min; 301 to 600 min,one-strong,many-cheap,spread type,not stated,(tie),1.00,0.50
+pmid-39149614,1404,00 min/week: 3.2 [2.7; 3.7] mL/kg/min; 301 to 600 min/week: 4.5 [3.7; 5.3] mL/kg/min; and > 600 min/,one-strong,many-cheap,spread type,not stated,(tie),1.00,0.50
+pmid-39149614,1450,"600 min/week: 4.5 [3.7; 5.3] mL/kg/min; and > 600 min/week: 6.9 [5.4; 8.4] mL/kg/min, all p < 0.01).",one-strong,many-cheap,spread type,not stated,(tie),1.00,0.50
+pmid-36394519,790,f the workload-fat oxidation curve were assessed before and 48 hours after training in an overnight ,one-strong,many-cheap,found,0.83,0.33,,
+pmid-36394519,1092,"013). Before training, FOMAX in the statin group was lower (0.19 ± 0.08 vs 0.23 ± 0.07 g.min-1; P = ",one-strong,many-cheap,spread type,not stated,SD,1.00,0.83
+pmid-36394519,1107,"aining, FOMAX in the statin group was lower (0.19 ± 0.08 vs 0.23 ± 0.07 g.min-1; P = .023) and took ",one-strong,many-cheap,spread type,not stated,SD,1.00,0.75
+pmid-36394519,1174,0.07 g.min-1; P = .023) and took place at a lower workload (33 ± 21 vs 37 ± 19 W; P = .015) than in ,one-strong,many-cheap,spread type,not stated,SD,1.00,0.83
+pmid-36394519,1185,1; P = .023) and took place at a lower workload (33 ± 21 vs 37 ± 19 W; P = .015) than in the control,one-strong,many-cheap,spread type,not stated,SD,1.00,0.83
+pmid-36394519,1290,"p. After training, FOMAX improved similarly in both groups (0.06 ± 0.08; 95% CI, 0.03-0.08 g.min-1 a",one-strong,many-cheap,spread type,CI95 / not stated,(tie),0.67,0.42
+pmid-36394519,1333," in both groups (0.06 ± 0.08; 95% CI, 0.03-0.08 g.min-1 and 0.05 ± 0.09; 95% CI, 0.03-0.07 g.min-1, ",one-strong,many-cheap,spread type,CI95 / not stated,(tie),0.67,0.42
+pmid-36394519,1423," g.min-1, for statin and control groups, respectively; (P < .001). Still, after training, FOMAX occu",one-strong,many-cheap,field,p_time,p_within,1.00,0.75
+pmid-36394519,1423," g.min-1, for statin and control groups, respectively; (P < .001). Still, after training, FOMAX occu",one-strong,many-cheap,group,all,control / statin,1.00,0.58
+pmid-36394519,1513,FOMAX occurred at a 28% lower workload in the statin group (38 ± 26 vs 53 ± 32 W; P = .048). The V˙O,one-strong,many-cheap,spread type,not stated,SD,1.00,0.83
+pmid-36394519,1524,red at a 28% lower workload in the statin group (38 ± 26 vs 53 ± 32 W; P = .048). The V˙O2-workload ,one-strong,many-cheap,spread type,not stated,SD,1.00,0.83
+pmid-27428007,142,iew: This review examined studies published within the last 16 months that investigated the relation,one-strong,many-cheap,field,data_collection_period,other,1.00,0.50
+pmid-27428007,407,"ngth, athletic performance, or physical activity adherence. One recent study comparing patients with",one-strong,many-cheap,found,0.50,0.00,,
+pmid-27395348,,,one-strong,many-cheap,tag_design: cohort,1.00,0.42,,
+pmid-34590057,,,one-strong,many-cheap,tag_design: cohort,0.83,0.00,,
+pmid-34590057,,,one-strong,many-cheap,tag_design: cross-sectional,1.00,0.25,,
+pmid-34590057,,,one-strong,many-cheap,tag_statin_assignment: assigned without randomisation,0.83,0.17,,
+pmid-34590057,,,one-strong,many-cheap,tag_statin_assignment: no comparison without statin,0.00,0.58,,
+pmid-34590057,,,one-strong,many-cheap,tag_training: all groups trained,0.83,0.00,,
+pmid-9088584,,,one-strong,many-cheap,tag_training: all groups trained,0.00,0.83,,
+pmid-9088584,,,one-strong,many-cheap,tag_training: none trained,1.00,0.17,,
+pmid-28617869,,,one-strong,many-cheap,tag_training: none trained,1.00,0.42,,
+pmid-28617869,,,one-strong,many-cheap,tag_training: not_in_text,0.00,0.58,,
+pmid-26738560,,,one-strong,many-cheap,tag_design: non-randomised trial,1.00,0.50,,
+pmid-26738560,,,one-strong,many-cheap,tag_training: all groups trained,0.33,1.00,,
+pmid-26738560,,,one-strong,many-cheap,tag_training: none trained,0.67,0.00,,
+pmid-28233459,,,one-strong,many-cheap,tag_statin_assignment: no comparison without statin,1.00,0.08,,
+pmid-39149614,,,one-strong,many-cheap,tag_statin_assignment: not_in_text,0.67,0.00,,
+pmid-39149614,,,one-strong,many-cheap,tag_training: none trained,1.00,0.33,,
+pmid-39149614,,,one-strong,many-cheap,tag_training: not_in_text,0.00,0.67,,
+pmid-36394519,,,one-strong,many-cheap,tag_design: non-randomised trial,0.83,0.33,,
+pmid-36394519,,,one-strong,many-cheap,tag_design: not_in_text,0.00,0.58,,
+pmid-27428007,,,one-strong,many-cheap,tag_statin_assignment: not_in_text,0.83,0.17,,

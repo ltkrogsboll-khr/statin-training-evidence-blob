@@ -6,6 +6,7 @@ without seeing the failure, up to max_attempts. Neither model is told the claim.
 
 Usage:
   python pipeline/06_extract/generate_prompts.py --config config/pilot-06_extract.yaml [--yes]
+If the settings list `steps`, a set of prompts is written for each, in a folder of its own.
 Without --yes it only shows what would be sent and what it would cost.
 """
 
@@ -13,6 +14,7 @@ import argparse
 import hashlib
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -44,6 +46,8 @@ Fail if any of these hold:
 
 Pass otherwise, even if you would have written them differently."""
 
+STEP_NOTE = "\n\nThe work is split in two steps. These instructions are for one of them, as the message says."
+
 GEN_SCHEMA = {"type": "object", "properties": {"instructions": {"type": "string"}}, "required": ["instructions"],
               "additionalProperties": False}
 CHECK_SCHEMA = {"type": "object", "required": ["verdict", "problems", "comment"], "additionalProperties": False,
@@ -64,29 +68,36 @@ def main():
     ap.add_argument("--yes", action="store_true", help="send what is not cached")
     a = ap.parse_args()
     pc = yaml.safe_load(a.config.read_text())["prompts"]
-    chk = pc["checker"]
-    cache, out_dir = llm.Cache(ROOT / pc["cache"]), ROOT / pc["out_dir"]
-    # what the extractor will receive, without a paper in it
-    task = extraction.user_message(extraction.definitions(), {"title": "[the title]", "abstract": "[the abstract]"})
+    cache = llm.Cache(ROOT / pc["cache"])
+    if "steps" not in pc:
+        write_set(pc, cache, "whole", ROOT / pc["out_dir"], a.yes)
+        return
+    with ThreadPoolExecutor() as pool:
+        list(pool.map(lambda s: write_set(pc, cache, s, ROOT / pc["out_dir"] / s, a.yes), pc["steps"]))
+
+
+def write_set(pc: dict, cache: llm.Cache, step: str, out_dir: Path, send: bool) -> None:
+    chk, note = pc["checker"], "" if step == "whole" else STEP_NOTE
+    task = extraction.blank_message(extraction.definitions(), step)
     task_hash = hashlib.sha256(task.encode()).hexdigest()[:12]
     shown = f"The message the extractor receives with each paper:\n<message>\n{task}\n</message>"
 
     def gen_job(g, attempt):
-        return llm.make_job(llm.build_params(g["model"], GENERATOR_SYSTEM, shown, GEN_SCHEMA, g["effort"],
+        return llm.make_job(llm.build_params(g["model"], GENERATOR_SYSTEM + note, shown, GEN_SCHEMA, g["effort"],
                                              pc["max_tokens"]),
                             attempt, {"step": "generate", "generator": g["id"], "attempt": attempt})
 
     def check_job(g, attempt, text):
         user = f"{shown}\n\nThe instructions to check:\n<instructions>\n{text}\n</instructions>"
-        return llm.make_job(llm.build_params(chk["model"], CHECKER_SYSTEM, user, CHECK_SCHEMA, chk["effort"],
+        return llm.make_job(llm.build_params(chk["model"], CHECKER_SYSTEM + note, user, CHECK_SCHEMA, chk["effort"],
                                              pc["max_tokens"]),
                             0, {"step": "check", "generator": g["id"], "attempt": attempt})
 
-    if not a.yes:
+    if not send:
         first = [gen_job(g, 1) for g in pc["generators"]]
         checks = [check_job(g, 1, "x" * 5000) for g in pc["generators"]]
         cost, _ = llm.estimate_cost(first + checks, 3000, batch=False)
-        print(f"{len(first)} prompts to write, each checked by {chk['model']}, up to {pc['max_attempts']} attempts each. "
+        print(f"{step}: {len(first)} prompts to write, each checked by {chk['model']}, up to {pc['max_attempts']} attempts each. "
               f"First round about ${cost:.2f}. Run with --yes to send.")
         return
 
@@ -113,7 +124,7 @@ def main():
                      "served_by": written[gid]["served_model"], "attempt": attempt, "checker": chk["model"],
                      "verdict": verdict["verdict"], "problems": verdict["problems"],
                      "checker_comment": verdict["comment"], "task_hash": task_hash}
-            print(f"{gid} attempt {attempt}: {verdict['verdict']}")
+            print(f"{step}, {gid} attempt {attempt}: {verdict['verdict']}")
             if verdict["verdict"] == "pass":
                 write_prompt(out_dir / f"{gid}.md", front, text)
                 passed[gid] = attempt

@@ -1,0 +1,102 @@
+reference,place,context,approach_1,approach_2,about,said_1,said_2,share_1,share_2
+pmid-23583255,886,anel Adult Treatment Panel III criteria) were randomized to 12 weeks of aerobic exercise training or,one-strong,many-cheap,group,exercise only / exercise plus statins,all,1.00,1.00
+pmid-23583255,1637,creased by 4.5% in the simvastatin-plus-exercise group (p < 0.05 for group-by-time interaction). Con,one-strong,many-cheap,field,p_between,(tie),1.00,0.50
+pmid-23583255,1637,creased by 4.5% in the simvastatin-plus-exercise group (p < 0.05 for group-by-time interaction). Con,one-strong,many-cheap,group,exercise only vs exercise plus statins,(tie),1.00,0.50
+pmid-34891216,786,", n = 9) or without (S + Pl, n = 10) CoQ10 supplementation (2 × 200 mg/day) or placebo (Pl + Pl, n =",one-strong,many-cheap,found,1.00,0.25,,
+pmid-27395348,535," of 2,331 patients with chronic HF with ejection fraction <=35% who were randomized to usual care wi",one-strong,many-cheap,found,1.00,0.25,,
+pmid-27395348,764,y of life and aerobic capacity (peak oxygen consumption and 6-min walk distance) from baseline to 3 ,one-strong,many-cheap,found,0.50,0.00,,
+pmid-27395348,1101,"ariates. Results: Of 2,331 patients in the HF-ACTION trial, 1,353 (58%) were prescribed statins at b",one-strong,many-cheap,group,all,statin,1.00,0.75
+pmid-27395348,1108,". Results: Of 2,331 patients in the HF-ACTION trial, 1,353 (58%) were prescribed statins at baseline",one-strong,many-cheap,group,all,(tie),1.00,0.50
+pmid-27395348,1108,". Results: Of 2,331 patients in the HF-ACTION trial, 1,353 (58%) were prescribed statins at baseline",one-strong,many-cheap,time,before,(tie),1.00,0.50
+pmid-34590057,617,etal muscle and whole body) was measured before and after a 12-week exercise randomized control tria,one-strong,many-cheap,group,ex,study2 all,1.00,0.50
+pmid-34590057,682,"ek exercise randomized control trial in older adults (age = 67 ± 5 yrs.), a subset of which were on ",one-strong,many-cheap,time,before,single,1.00,0.75
+pmid-34590057,894,rom the phosphocreatine recovery rate constant (kPCr) using 31P Magnetic Resonance Spectroscopy. Who,one-strong,many-cheap,found,1.00,0.25,,
+pmid-9088584,619,"ermined maximal oxygen uptake (VO2 max), one following each 3 day treatment period with either: aten",one-strong,many-cheap,field,(tie),statin_duration,0.50,0.50
+pmid-9088584,619,"ermined maximal oxygen uptake (VO2 max), one following each 3 day treatment period with either: aten",one-strong,many-cheap,group,(tie),all,0.50,0.50
+pmid-9088584,980," reduced on all treatments, in comparison with placebo, P = 0.0001. Following 90 min of exercise FFA",one-strong,many-cheap,group,atenolol + bezafibrate vs placebo / atenolol + fluvastatin vs placebo / metoprolol cr + bezafibrate vs placebo / metoprolol cr + fluvastatin vs placebo,all treatments vs placebo,1.00,0.75
+pmid-9088584,1053,"wing 90 min of exercise FFA levels were as follows: placebo 573 mumol l-1 (105-1041), metoprolol CR ",one-strong,many-cheap,time,following 90 min of exercise,after 90 min of exercise,1.00,0.50
+pmid-9088584,1107,"acebo 573 mumol l-1 (105-1041), metoprolol CR + fluvastatin 277 mumol l-1 (0-647), metoprolol CR + b",one-strong,many-cheap,time,following 90 min of exercise,after 90 min of exercise,1.00,0.50
+pmid-9088584,1158,"vastatin 277 mumol l-1 (0-647), metoprolol CR + bezafibrate 182 mumol l-1 (0-396), atenolol + fluvas",one-strong,many-cheap,time,following 90 min of exercise,after 90 min of exercise,1.00,0.50
+pmid-9088584,1204,"+ bezafibrate 182 mumol l-1 (0-396), atenolol + fluvastatin 211 mumol l-1 (0-511), and atenolol + be",one-strong,many-cheap,time,following 90 min of exercise,after 90 min of exercise,1.00,0.50
+pmid-9088584,1254,"uvastatin 211 mumol l-1 (0-511), and atenolol + bezafibrate 123 mumol l-1 (0-352). Total fat oxidati",one-strong,many-cheap,time,following 90 min of exercise,after 90 min of exercise,1.00,0.50
+pmid-28617869,433,in the general population. Methods: Cross-sectional data of two independent cohorts of the Study of ,one-strong,many-cheap,found,1.00,0.25,,
+pmid-26738560,471,s: Physically active middle-aged adults on statin therapy >=6 mo (n = 16; 58 ± 10 y) or not taking l,one-strong,many-cheap,field,(tie),statin_duration,0.50,1.00
+pmid-26738560,471,s: Physically active middle-aged adults on statin therapy >=6 mo (n = 16; 58 ± 10 y) or not taking l,one-strong,many-cheap,group,(tie),statin users,0.50,1.00
+pmid-26738560,471,s: Physically active middle-aged adults on statin therapy >=6 mo (n = 16; 58 ± 10 y) or not taking l,one-strong,many-cheap,time,,(tie),1.00,0.50
+pmid-26738560,481,lly active middle-aged adults on statin therapy >=6 mo (n = 16; 58 ± 10 y) or not taking lipid-lower,one-strong,many-cheap,time,,(tie),1.00,0.50
+pmid-26738560,485,active middle-aged adults on statin therapy >=6 mo (n = 16; 58 ± 10 y) or not taking lipid-lowering ,one-strong,many-cheap,time,before,(tie),1.00,0.50
+pmid-26738560,553,y) or not taking lipid-lowering medications (controls) (n = 19; 51 ± 9 y) completed a peak oxygen co,one-strong,many-cheap,time,,(tie),1.00,0.50
+pmid-26738560,557,r not taking lipid-lowering medications (controls) (n = 19; 51 ± 9 y) completed a peak oxygen consum,one-strong,many-cheap,time,before,(tie),1.00,0.50
+pmid-26738560,662, (VO2peak) and time to exhaustion test on a cycle ergometer 2-7 d apart. Tests were repeated followi,one-strong,many-cheap,found,1.00,0.25,,
+pmid-26738560,705, cycle ergometer 2-7 d apart. Tests were repeated following 1 mo of statin cessation or a 1 mo perio,one-strong,many-cheap,field,follow_up / other,(tie),1.00,0.25
+pmid-26738560,735,Tests were repeated following 1 mo of statin cessation or a 1 mo period for controls. Questionnaires,one-strong,many-cheap,field,follow_up,(tie),1.00,0.25
+pmid-26738560,975,cipation in aerobic exercise was similar between groups (p>=0.13). The lower VO2peak (37.3 ± 9.0 vs.,one-strong,many-cheap,time,before,(tie),1.00,0.50
+pmid-28233459,452,tus (T2DM). Methods: Vitamin D-deficient T2DM patients aged 25-50 years performed moderate intensity,one-strong,many-cheap,field,(tie),population,0.50,0.50
+pmid-28233459,452,tus (T2DM). Methods: Vitamin D-deficient T2DM patients aged 25-50 years performed moderate intensity,one-strong,many-cheap,time,(tie),,0.50,0.50
+pmid-28233459,566,"ise for 12 weeks and were randomized to receive simvastatin 40 mg daily, simvastatin 40 mg daily plu",one-strong,many-cheap,found,1.00,0.25,,
+pmid-28233459,618,"astatin 40 mg daily, simvastatin 40 mg daily plus vitamin D 60 000 units once weekly, or vitamin D 6",one-strong,many-cheap,found,1.00,0.25,,
+pmid-28233459,657,"daily plus vitamin D 60 000 units once weekly, or vitamin D 60 000 units once weekly. The primary ou",one-strong,many-cheap,found,1.00,0.00,,
+pmid-28233459,1032,orespiratory fitness decreased by 8.4% (P < 0.05) following 12 weeks of simvastatin therapy. Vitamin,one-strong,many-cheap,group,simvastatin,(tie),1.00,0.25
+pmid-39149614,811,"nactive according to self-report of physical activity. From 33,804 CPET, 4,941 participants (76 % me",one-strong,many-cheap,field,n_screened,n,1.00,0.50
+pmid-39149614,1065," were associated with a significant reduction in VO2 peak (-4.2 [-4.8, -3.5] mL/kg/min, p < 0.01) af",one-strong,many-cheap,group,no statin vs statin,(tie),1.00,0.50
+pmid-39149614,1097,"ant reduction in VO2 peak (-4.2 [-4.8, -3.5] mL/kg/min, p < 0.01) after adjusting for age, sex, use ",one-strong,many-cheap,group,no statin vs statin,(tie),1.00,0.50
+pmid-36394519,524,"r chronically medicated with statins (ie, statin group; n = 46) or statin naive (ie, control group; ",one-strong,many-cheap,field,n_completed,n,1.00,0.75
+pmid-36394519,568,"atin group; n = 46) or statin naive (ie, control group; n = 60) completed a 16-week supervised high-",one-strong,many-cheap,field,n_completed,n,1.00,0.75
+pmid-36394519,790,f the workload-fat oxidation curve were assessed before and 48 hours after training in an overnight ,one-strong,many-cheap,found,1.00,0.00,,
+pmid-36394519,1020,"as larger in the control than in the statin group (19.4% vs 12.6%; P = .013). Before training, FOMAX",one-strong,many-cheap,spread type,none,(tie),1.00,0.25
+pmid-30747563,341," was done of MEDLINE, Embase, and EBMR databases up to July 2018 for randomized controlled trials co",one-strong,many-cheap,found,1.00,0.25,,
+pmid-30747563,923,"tatin and control for maximal heart rate (mean difference = 2.8 beats per minute, 95% confidence int",one-strong,many-cheap,time,after,,1.00,0.75
+pmid-30747563,987,"beats per minute, 95% confidence interval [-7.4, 13.0]; p = .59) nor exercise time (mean difference ",one-strong,many-cheap,time,after,,1.00,0.75
+pmid-30747563,1029,"[-7.4, 13.0]; p = .59) nor exercise time (mean difference = 82.8 s, 95% confidence interval [-31.9, ",one-strong,many-cheap,time,after,,1.00,0.75
+pmid-30747563,1081,"rence = 82.8 s, 95% confidence interval [-31.9, 197.4]; p = .516) were seen. There were insufficient",one-strong,many-cheap,time,after,,1.00,0.75
+pmid-40473295,299," trial Introduction: Dyslipidaemia, affecting approximately 39% of adults worldwide, is a major risk",one-strong,many-cheap,found,1.00,0.00,,
+pmid-40473295,1453,s. Methods And Analysis: A total of 100 women and men (aged 40-65 years) diagnosed with dyslipidaemi,one-strong,many-cheap,field,population / range,population,1.00,0.50
+pmid-40473295,1453,s. Methods And Analysis: A total of 100 women and men (aged 40-65 years) diagnosed with dyslipidaemi,one-strong,many-cheap,time, / before,,1.00,0.50
+pmid-40473295,1674,ntrolled trial. Participants will be randomised into one of four groups using a block randomisation ,one-strong,many-cheap,found,0.50,0.00,,
+pmid-40473295,2423, ethical approval from the Faroe Islands Ethical Committee (2024-10) and adheres to the Declaration ,one-strong,many-cheap,found,1.00,0.25,,
+pmid-31210648,1036,nd data showed a prevalence of statin-associated myalgia in 19% of responders using statins. The exp,one-strong,many-cheap,group,survey responders using statins,survey,1.00,0.75
+pmid-42347439,134,diorespiratory Fitness in Older Adults with Dyslipidemia: A 24-Month Cohort Study. Statins' effects ,one-strong,many-cheap,found,0.50,0.00,,
+pmid-42347439,484,"ntions: (i) multicomponent exercise training (MEX; n = 298; 74% females), (ii) daily statin monother",one-strong,many-cheap,time,before,(tie),1.00,0.50
+pmid-42347439,542,"; 74% females), (ii) daily statin monotherapy (ST; n = 178; 65% females), or (iii) combined treatmen",one-strong,many-cheap,time,before,(tie),1.00,0.50
+pmid-42347439,651,"atins and multicomponent exercise training (STMEX; n = 505; 79% females). CRF, functional status, an",one-strong,many-cheap,time,before,(tie),1.00,0.50
+pmid-42347439,801,"r 24 months. After follow-up, statin therapy reduced CRF by 4% in women (p < 0.001), but not in men.",one-strong,many-cheap,group,st women,st,1.00,0.50
+pmid-42347439,818,"r follow-up, statin therapy reduced CRF by 4% in women (p < 0.001), but not in men. The statin group",one-strong,many-cheap,group,st women,(tie),1.00,0.50
+pmid-42347439,976,"th sexes. Exercise alone significantly improved CRF (women: 27% vs. men: 21%, p < 0.001) and functio",one-strong,many-cheap,group,mex women,(tie),1.00,0.50
+pmid-42347439,989,"rcise alone significantly improved CRF (women: 27% vs. men: 21%, p < 0.001) and functional status, r",one-strong,many-cheap,group,mex men,(tie),1.00,0.50
+pmid-42347439,998,"ne significantly improved CRF (women: 27% vs. men: 21%, p < 0.001) and functional status, regardless",one-strong,many-cheap,group,mex men vs mex women,(tie),1.00,0.50
+pmid-42347439,1160,"s CRF, whereas men showed an attenuated CRF benefit (women: 27% vs. men: 1%, p < 0.001). Our finding",one-strong,many-cheap,group,stmex women,(tie),1.00,0.50
+pmid-42347439,1173,"s men showed an attenuated CRF benefit (women: 27% vs. men: 1%, p < 0.001). Our findings suggest sex",one-strong,many-cheap,group,stmex men,(tie),1.00,0.50
+pmid-42347439,1181,"owed an attenuated CRF benefit (women: 27% vs. men: 1%, p < 0.001). Our findings suggest sex-specifi",one-strong,many-cheap,group,stmex men vs stmex women,(tie),1.00,0.50
+pmid-25545331,572,"120 patients with prior symptoms of statin myalgia using an 8-week randomized, double-blind crossove",one-strong,many-cheap,field,(tie),duration,0.50,0.75
+pmid-25545331,572,"120 patients with prior symptoms of statin myalgia using an 8-week randomized, double-blind crossove",one-strong,many-cheap,group,placebo (crossover) vs simvastatin (crossover),(tie),1.00,0.25
+pmid-25545331,635,"eek randomized, double-blind crossover trial of simvastatin 20 mg/d and placebo. Forty-one subjects ",one-strong,many-cheap,group,(tie),simvastatin (crossover),0.50,0.50
+pmid-25545331,656,e-blind crossover trial of simvastatin 20 mg/d and placebo. Forty-one subjects developed muscle pain,one-strong,many-cheap,field,count / n_randomised,n_randomised,1.00,0.50
+pmid-25545331,656,e-blind crossover trial of simvastatin 20 mg/d and placebo. Forty-one subjects developed muscle pain,one-strong,many-cheap,group,(tie),all,0.50,0.50
+pmid-25545331,656,e-blind crossover trial of simvastatin 20 mg/d and placebo. Forty-one subjects developed muscle pain,one-strong,many-cheap,time, / after,,1.00,0.75
+pmid-25545331,799,were randomized to simvastatin 20 mg/d combined with CoQ10 (600 mg/d ubiquinol) or placebo for 8 wee,one-strong,many-cheap,found,1.00,0.25,,
+pmid-25545331,1284,"ference scores increased with simvastatin therapy (both p < 0.01), irrespective of CoQ10 assignment ",one-strong,many-cheap,field,p_time,p_within,1.00,0.75
+pmid-25545331,1284,"ference scores increased with simvastatin therapy (both p < 0.01), irrespective of CoQ10 assignment ",one-strong,many-cheap,group,(tie),all,0.50,0.75
+pmid-25545331,1444,h or VO2max with simvastatin with or without CoQ10 (all p > 0.10). Marginally more subjects reported,one-strong,many-cheap,group,simvastatin + coq10 / simvastatin + placebo,all,1.00,0.50
+pmid-25545331,1502,> 0.10). Marginally more subjects reported pain with CoQ10 (14 of 20 vs 7 of 18; p = 0.05). There wa,one-strong,many-cheap,time,after,(tie),1.00,0.50
+pmid-25545331,1508,). Marginally more subjects reported pain with CoQ10 (14 of 20 vs 7 of 18; p = 0.05). There was no d,one-strong,many-cheap,found,0.50,0.00,,
+pmid-25545331,1514,ginally more subjects reported pain with CoQ10 (14 of 20 vs 7 of 18; p = 0.05). There was no differe,one-strong,many-cheap,time,after,(tie),1.00,0.50
+pmid-25545331,1519,ly more subjects reported pain with CoQ10 (14 of 20 vs 7 of 18; p = 0.05). There was no difference i,one-strong,many-cheap,found,0.50,0.00,,
+pmid-25545331,1527,subjects reported pain with CoQ10 (14 of 20 vs 7 of 18; p = 0.05). There was no difference in time t,one-strong,many-cheap,time,after,(tie),1.00,0.50
+pmid-25545331,1594,There was no difference in time to pain onset in the CoQ10 (3.0 ± 2.0 weeks) vs. placebo (2.4 ± 2.1 ,one-strong,many-cheap,time,after,single,1.00,0.75
+pmid-25545331,1624,e to pain onset in the CoQ10 (3.0 ± 2.0 weeks) vs. placebo (2.4 ± 2.1 wks) groups (p = 0.55). A simi,one-strong,many-cheap,time,after,single,1.00,0.75
+pmid-25545331,1651,0 (3.0 ± 2.0 weeks) vs. placebo (2.4 ± 2.1 wks) groups (p = 0.55). A similar lack of CoQ10 effect wa,one-strong,many-cheap,time,after,single,1.00,0.75
+pmid-25545331,1705, (p = 0.55). A similar lack of CoQ10 effect was observed in 24 subjects who were then crossed over t,one-strong,many-cheap,group,(tie),all,0.50,0.75
+pmid-25545331,1792,rossed over to the alternative treatment. Conclusions: Only 36% of patients complaining of statin my,one-strong,many-cheap,time,after,single,1.00,0.50
+pmid-34590057,,,one-strong,many-cheap,tag_design: cross-sectional,1.00,0.25,,
+pmid-34590057,,,one-strong,many-cheap,tag_statin_assignment: assigned without randomisation,1.00,0.50,,
+pmid-34590057,,,one-strong,many-cheap,tag_training: all groups trained,1.00,0.50,,
+pmid-28617869,,,one-strong,many-cheap,tag_training: none trained,1.00,0.00,,
+pmid-28617869,,,one-strong,many-cheap,tag_training: not_in_text,0.00,1.00,,
+pmid-26738560,,,one-strong,many-cheap,tag_statin_assignment: assigned without randomisation,1.00,0.00,,
+pmid-39149614,,,one-strong,many-cheap,tag_statin_assignment: already on it or not,1.00,0.50,,
+pmid-39149614,,,one-strong,many-cheap,tag_training: none trained,1.00,0.25,,
+pmid-39149614,,,one-strong,many-cheap,tag_training: not_in_text,0.00,0.75,,
+pmid-25545331,,,one-strong,many-cheap,tag_design: single group before-after,1.00,0.00,,
+pmid-25545331,,,one-strong,many-cheap,tag_statin_assignment: assigned without randomisation,1.00,0.00,,
+pmid-25545331,,,one-strong,many-cheap,tag_statin_assignment: no comparison without statin,0.00,0.75,,
+pmid-25545331,,,one-strong,many-cheap,tag_training: none trained,1.00,0.50,,
