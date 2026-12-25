@@ -58,17 +58,23 @@ def main():
     cfg = yaml.safe_load(a.config.read_text())
     ex = cfg["extraction"]
     cache, jobs = llm.Cache(ROOT / ex["cache"]), build_jobs(cfg)
-    todo, batch = [j for j in jobs if not cache.get(j["key"])], ex["mode"] == "batch"
-    cost, per_model = llm.estimate_cost(todo, ex["est_output_tokens"], batch)
-    print(f"{len(jobs)} calls; {len(jobs) - len(todo)} cached, {len(todo)} to send ({ex['mode']}).")
-    for model, (n, c) in per_model.items():
-        print(f"  {model}: {n} calls, about ${c:.2f}")
+    mode = {m["id"]: m.get("mode", ex["mode"]) for m in ex["models"]}
+    todo = [j for j in jobs if not cache.get(j["key"])]
+    print(f"{len(jobs)} calls; {len(jobs) - len(todo)} cached, {len(todo)} to send.")
+    cost, send = 0, {}
+    for how in ("direct", "batch"):
+        send[how] = [j for j in todo if mode[j["meta"]["model_id"]] == how]
+        subtotal, per_model = llm.estimate_cost(send[how], ex["est_output_tokens"], how == "batch")
+        cost += subtotal
+        for model, (n, c) in per_model.items():
+            print(f"  {model}: {n} calls, about ${c:.2f} ({how})")
     if todo and not a.yes:
         print(f"Estimated cost about ${cost:.2f}. Run with --yes to send.")
         return
     if todo:
-        failed = (llm.run_batch(todo, cache, ROOT / ex["batch_state"]) if batch
-                  else llm.run_direct(todo, cache, ex["concurrency"]))
+        failed = llm.run_direct(send["direct"], cache, ex["concurrency"])
+        if send["batch"]:
+            failed += llm.run_batch(send["batch"], cache, ROOT / ex["batch_state"])
         print(f"sent; {failed} did not succeed (not cached, will be retried on the next run)")
 
     out = ROOT / ex["out_dir"]

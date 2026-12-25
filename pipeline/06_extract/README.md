@@ -1,7 +1,7 @@
 # 06 Extraction
 
-**Status, 2026-12-23:** draft of the value format, tried on three papers, and a pilot on 12 abstracts, run
-on 2026-12-23 ([below](#pilot-on-abstracts)). The stage itself is not built.
+**Status, 2026-12-25:** draft of the value format, tried on three papers, and a pilot on abstracts in two
+iterations ([below](#pilot-on-abstracts)). The stage itself is not built.
 
 The draft is in [`data/pilot/06_extract/`](../../data/pilot/06_extract/): 315 values taken out by Claude Opus 5.6 in one
 session, to test the format. They are not extraction for the blob. The papers: Mikus 2013 (abstract and full text),
@@ -14,12 +14,13 @@ Rengo 2014 (a letter without an abstract) and Kuhlman 2022 (abstract only).
 | `reference` | id of the reference |
 | `arm` | the group, `all`, or a comparison (`A vs B`) |
 | `outcome` | what was measured, close to the paper's wording; empty for facts about the study |
-| `outcome_shared` | the same outcome under one name across the blob, so rows can be compared |
-| `time` | `before`, `after`, `change`, or as reported |
+| `outcome_shared` | the same outcome under one name across the blob, so rows can be compared. Left empty at extraction and filled in by a [later step](#shared-outcome-names) |
+| `time` | `before` (the start of the study or treatment), `after` (the end), `change`, or `single` (measured only once, as in a cross-sectional study). For any other time, the paper's own words, such as `3 months`. Empty for facts about the study |
 | `field` | what the value is, from the [list below](#names-for-field) |
 | `value`, `unit` | as reported; nothing is calculated or converted here |
-| `spread`, `spread_type` | the spread reported with the value; the type is `SD`, `SE`, `CI95`, `IQR`, `range` or `not stated` |
+| `spread`, `spread_type` | the spread reported with the value; the type is `SD`, `SE`, `CI95`, `IQR` or `range` only if the text says so, otherwise `not stated`. A bare `±` or bare brackets do not say |
 | `n` | number of participants behind the value, if clear |
+| `origin` | `own` for this paper's own facts and results, `cited` for a number it quotes from another study |
 | `source` | `abstract`, `text`, `table`, `figure` or `supplement` |
 | `location` | where in the source |
 | `conflict` | a short label shared by rows in one paper that cannot all be true; empty otherwise |
@@ -28,13 +29,19 @@ Rengo 2014 (a letter without an abstract) and Kuhlman 2022 (abstract only).
 
 - Values from the abstract and the full text are separate rows; neither replaces the other. Filtering on
   `source = abstract` gives the abstract-only dataset.
-- A fall gets a minus sign, also when only a word says so: "decreased by 4.5%" is `-4.5`. In `A vs B`, a minus sign means
+- **What gets a row:** what the paper did and what it found, including results given only in words. Not background, aims,
+  hypotheses, explanations, limitations or calls for more research. The conclusion gets a row only for a result that is
+  not given elsewhere.
+- **Other people's results** are the easiest to take for the paper's own, above all in an introduction or discussion. A
+  number from another study gets a row with `origin` = `cited`; a claim without a number gets none.
+- **Reviews:** only facts about the review itself, its pooled results and `tag_document_type`. The studies it describes
+  are extracted from their own papers.
+- A fall gets a minus sign, also when only a word says so, or when the direction is given earlier in the sentence: "fell
+  by 7%" is `-7`. In `A vs B`, a minus sign means
   that A is lower.
 - Values read off a figure have `source = figure` and are approximate.
 - `not_in_text`: looked for, not in the text we have. `no_number`: the paper reports the result but gives no number.
-- Every group has a `statin` row, with `none` for a group that got no statin. That tells code which group is which.
-- `outcome_shared` is a judgement, so agents can disagree on it, and the spread is measured like any other. A vague name
-  in an abstract may be settled by the full text.
+- Every group in a study has a `statin` row, with `none` for a group that got no statin. That tells code which group is which.
 - A conflict is kept, not resolved: all versions stay, and an analysis says which it uses. `p < 0.05` in one place and
   `p < 0.005` in another is not a conflict, since both can be true.
 - Every outcome reported per arm is extracted, not only fitness.
@@ -44,22 +51,31 @@ A closed list, so that agents differ on what a paper says and not on what to cal
 
 | About | `field` |
 |---|---|
-| The study | `population`, `blinding`, `primary_outcome`, `registration`, `data_collection_period` |
-| Statin | `statin`, `dose`, `statin_duration` (how long they had taken it, also before the study), `co_intervention` |
-| Training | `training` (what kind), `duration`, `training_frequency`, `session_length`, `training_intensity`, `sessions_prescribed`, `training_adherence` |
+| The study | `population`, `blinding`, `primary_outcome`, `registration`, `data_collection_period`, `follow_up` (how long people were followed) |
+| Statin | `statin`, `dose` (of the statin), `statin_duration` (how long they took it, before or during the study), `co_intervention` (any other treatment, with its dose) |
+| Training | `training` (what kind), `duration` (of the programme), `training_frequency`, `session_length`, `training_intensity`, `sessions_prescribed`, `training_adherence` |
 | Numbers of people | `n_screened`, `n_randomised`, `n_completed`, `n_analysed`; `n` if the text does not say which; `n_studies` in a review |
 | An outcome or characteristic in one group | `mean`, `median`, `range`, `count`, `percent`, `change_pct`; `measurement` (how it was measured) |
 | Two groups compared | `difference`, `difference_adjusted` (what for goes in `note`), `difference_pct`, `ratio` |
-| p-values | `p_within` (one group, before against after), `p_between` (groups compared; with `time` = `change`, whether they changed differently), `p_time` (all groups together, before against after), `p_trend` |
+| p-values | `p_within` (one group, before against after; one row per group if the text says "both groups"), `p_between` (groups compared; with `time` = `change`, whether they changed differently), `p_time` (a test of all groups pooled, such as a main effect of time), `p_trend` |
 | Anything else | `other`, with what it is in `note` |
 
 - A change in the outcome's own unit is `mean` with `time` = `change`.
-- Characteristics such as age and sex are outcomes too: `count` with outcome `sex: male`.
+- Use `mean` for a group's level unless the text says median. If the text doesn't say what the number is, note that.
+- Characteristics such as age, sex and statin use are outcomes too: `count` with outcome `sex: male`.
 - Many `other` rows of the same kind mean that a name is missing from the list.
 
 ## Design tags
-Rows in `values.csv` with fixed values, for finding subsets of studies. One set per comparison (`arm` is `A vs B`), since
+Rows in `values.csv` with fixed values, for finding subsets of studies. They describe a comparison, not the paper, since
 one study can hold several: a trial that randomised exercise is observational about statins.
+
+- **Which comparisons:** one set for each pair of groups that differ in statin use (or in type or dose of statin) and that
+  the paper compares or gives results for. `arm` is `A vs B`. If one group is compared with itself before and after
+  starting or stopping a statin, that is a comparison too, and `arm` is the group. If a study has none of these, one set
+  for its main comparison.
+- **`tag_design` follows from how people came to be with or without the statin.** If they were already on it or not, it is
+  `cohort` when they were followed over time and `cross-sectional` when they were measured once, whatever else was
+  randomised or given to everyone.
 
 | `field` | Values |
 |---|---|
@@ -83,17 +99,27 @@ deviation from standard error and n.
 | `supplement` | `none found`, `have it`, `exists but missing` or `unknown` |
 | `version` | which version of the full text, for example the author manuscript |
 
+## Shared outcome names
+A step of its own, after extraction, not built yet. An agent that sees one paper can't know what the others call the same
+outcome: in the [pilot](../../data/pilot/README.md#pilot-extraction-from-abstracts-iteration-1) this was what agents
+agreed on least. Here an agent sees every outcome in the blob at once and gives those that are the same one name. It is a
+judgement, so agents can disagree on it, and the spread is measured like any other.
+
 ## Example of use
 [`example_vo2max.md`](../../data/pilot/06_extract/example_vo2max.md) is a table made from the draft by a short script. It
 shows how the data can be used and is not a result.
 
 ## Pilot on abstracts
 Measures how much agents differ when they extract from the same abstract. It tests the method and is not extraction for
-the blob. Settings, with the 12 abstracts and why each was chosen:
-[`config/pilot-06_extract.yaml`](../../config/pilot-06_extract.yaml). What it showed:
-[`data/pilot/`](../../data/pilot/README.md#pilot-extraction-from-abstracts-iteration-1).
+the blob. Settings, with the abstracts and why each was chosen, and what it showed:
+- Iteration 1: [settings](../../config/pilot-06_extract.yaml),
+  [results](../../data/pilot/README.md#pilot-extraction-from-abstracts-iteration-1)
+- Iteration 2, with the definitions above: [settings](../../config/pilot-06_extract-2.yaml),
+  [results](../../data/pilot/README.md#pilot-extraction-from-abstracts-iteration-2)
 
-- **Varied:** three models, three prompts (one written by each model) and two repeats. The definitions above are read
+How it works:
+
+- **Varied:** three models, two repeats and, in iteration 1, three prompts (one written by each model). The definitions above are read
   from this page and sent word for word, so a prompt only says how to go about the work.
 - **Not told the claim:** neither the extractors nor the prompt writers see it, so it can't steer what they find.
 - **Quotes:** every row comes with the words it rests on, copied from the abstract. Code checks that they are there.
@@ -104,9 +130,10 @@ the blob. Settings, with the 12 abstracts and why each was chosen:
 - **Numbers nobody extracted** are listed, since an omission shared by all agents gives no disagreement.
 
 ```bash
-python pipeline/06_extract/generate_prompts.py --config config/pilot-06_extract.yaml   # write and check the prompts
-python pipeline/06_extract/extract.py --config config/pilot-06_extract.yaml            # extract
-python pipeline/06_extract/compare.py --config config/pilot-06_extract.yaml            # compare the answers
+python pipeline/06_extract/generate_prompts.py --config config/pilot-06_extract-2.yaml   # write and check the prompts
+python pipeline/06_extract/extract.py --config config/pilot-06_extract-2.yaml            # extract
+python pipeline/06_extract/compare.py --config config/pilot-06_extract-2.yaml            # compare the answers
+python pipeline/06_extract/check.py --config config/pilot-06_extract-2.yaml              # check them against the right answers
 ```
 The first two show the number of calls and the cost, and send nothing without `--yes`.
 

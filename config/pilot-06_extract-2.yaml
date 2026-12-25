@@ -1,0 +1,51 @@
+# Iteration 2 of the extraction pilot: new definitions, one prompt, the 12 abstracts of iteration 1 and four new ones.
+# Not extraction for the blob. The definitions are read from pipeline/06_extract/README.md, not from here.
+
+prompts:
+  out_dir: prompts/06_extract/pilot-2
+  cache: data/pilot/raw/06_prompts-2.jsonl
+  max_attempts: 5
+  max_tokens: 16000
+  concurrency: 4
+  generators:            # one prompt, since the prompt mattered little for Opus in iteration 1
+    - {id: opus-5-6,   model: claude-opus-5-6,  effort: medium}
+  checker:               # pass or fail only, never rewrites
+    {model: claude-opus-5-6, effort: high}
+
+extraction:
+  records: data/pilot/records.csv
+  only:                  # and why each was chosen
+    - pmid-23583255      # randomised, both groups trained; in the draft
+    - pmid-34891216      # three groups; in the draft
+    - pmid-27395348      # randomised exercise, observational about statins
+    - pmid-34590057      # two studies in one abstract, many numbers
+    - pmid-9088584       # cross-over with five treatments, many numbers
+    - pmid-28617869      # results by sex, with confidence intervals
+    - pmid-26738560      # stopping the statin
+    - pmid-28233459      # every group trained, one group without a statin
+    - pmid-39149614      # adjusted regression estimates
+    - pmid-36394519      # trained statin users and non-users
+    - pmid-30747563      # meta-analysis
+    - pmid-27428007      # narrative review with almost no numbers: do agents make rows up?
+    # new in iteration 2, not read before the definitions were written
+    - pmid-40473295      # a protocol whose introduction quotes another study's number
+    - pmid-31210648      # type of spread named once, at the end
+    - pmid-42347439      # cohort with results by sex
+    - pmid-25545331      # a cross-over followed by a randomised trial
+  cache: data/pilot/raw/06_extract-2.jsonl
+  batch_state: data/pilot/raw/06_extract-2_batches.json
+  out_dir: data/pilot/06_extract_abstracts-2
+  mode: batch            # batch (half price) or direct; a model can have its own
+  concurrency: 8         # direct mode only
+  max_tokens: 40000
+  est_output_tokens: 7000 # for the cost estimate; includes thinking
+  repeats: 2
+  models:
+    - {id: haiku-5-5,  model: claude-haiku-5-5, effort: medium}
+    - {id: gpt-6-luna, model: gpt-6-luna,       effort: medium, mode: direct}  # its batches took 4 to 9 hours
+    - {id: opus-5-6,   model: claude-opus-5-6,  effort: medium}
+
+check:                   # against a list of right answers, next to iteration 1
+  right_answers: data/pilot/06_extract_right_answers.csv
+  before: config/pilot-06_extract.yaml
+  prompt: opus-5-6

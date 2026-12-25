@@ -2,6 +2,7 @@
 never a copy, the answer format, and finding a value's place in the text. Calls no model."""
 
 import re
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
@@ -10,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 README = ROOT / "pipeline" / "06_extract" / "README.md"
 CLAIM_CONFIG = ROOT / "config" / "default.yaml"  # holds the tags only this claim needs
 SPREAD_TYPES = ["none", "SD", "SE", "CI95", "IQR", "range", "not stated"]
-COLUMNS = ["quote", "arm", "outcome", "outcome_shared", "time", "field", "value", "unit", "spread", "spread_type", "n",
+COLUMNS = ["quote", "arm", "outcome", "time", "field", "value", "unit", "spread", "spread_type", "n", "origin",
            "conflict", "note"]
 
 
@@ -32,10 +33,12 @@ def definitions() -> dict:
               if f not in ("note", "time", "change")]
     tag_values = {row[0].strip("`"): [v.strip() for v in re.sub(r"\([^)]*\)", "", row[1]).split(",")]
                   for row in cells(tags)}
-    own = yaml.safe_load(CLAIM_CONFIG.read_text(encoding="utf-8"))["quality_guide"]["tags"]
+    own = yaml.safe_load(CLAIM_CONFIG.read_text(encoding="utf-8"))["quality_guide"]
+    own, meaning = own["tags"], own["tag_meaning"]
     tag_values.update(own)
     tags = tags[:tags.index("Tags only this claim needs")].strip()
     tags += "\n" + "\n".join(f"| `{k}` | {', '.join(v)} |" for k, v in own.items())
+    tags += "\n\n" + "\n".join(f"- `{k}`: {v.strip()}" for k, v in meaning.items())
     return {"text": "\n\n".join([values, names, tags]), "fields": fields, "tags": tag_values}
 
 
@@ -43,6 +46,7 @@ def schema(defs: dict) -> dict:
     props = {c: {"type": "string"} for c in COLUMNS}
     props["field"] = {"type": "string", "enum": defs["fields"] + list(defs["tags"])}
     props["spread_type"] = {"type": "string", "enum": SPREAD_TYPES}
+    props["origin"] = {"type": "string", "enum": ["own", "cited"]}
     return {"type": "object", "required": ["rows"], "additionalProperties": False,
             "properties": {"rows": {"type": "array", "items": {
                 "type": "object", "properties": props, "required": COLUMNS, "additionalProperties": False}}}}
@@ -52,7 +56,8 @@ def user_message(defs: dict, rec: dict) -> str:
     return (f"The definitions of the format:\n\n{defs['text']}\n\n"
             "For this task:\n"
             "- The source is the title and abstract below, and nothing else. Do not use what you may know about the study.\n"
-            "- `id`, `reference`, `source`, `location` and `by` are filled in by code. Leave them out.\n"
+            "- `id`, `reference`, `source`, `location` and `by` are filled in by code, and `outcome_shared` in a later step. "
+            "Leave them out.\n"
             "- Add `quote`: the words the row rests on, copied exactly from the title or abstract. For a number, copy "
             "enough words around it that the quote contains the number and occurs only once.\n"
             "- Write a row only for what the text says. Use `not_in_text` only for a design tag the text doesn't settle.\n"
@@ -70,6 +75,7 @@ NUMBER = re.compile(r"(?<![A-Za-z\d.,])(?:\d{1,3}(?:,\d{3})+|\d{1,3} 000|\d+)?(?
                     + "|".join(sorted(WORDS, key=len, reverse=True)) + r")\b", re.I)
 
 
+@lru_cache(maxsize=None)
 def clean(s: str) -> str:
     """One spelling of spaces, dashes and quotation marks, and no LaTeX, so that a faithful quote is recognised."""
     s = re.sub(r"\$\{.*?\}\$", "", s)
@@ -79,6 +85,7 @@ def clean(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+@lru_cache(maxsize=None)
 def numbers(s: str) -> list[tuple[int, float]]:
     """(place, number) for every number in a cleaned text, without signs."""
     out = []

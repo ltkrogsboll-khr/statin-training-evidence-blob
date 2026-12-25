@@ -1,0 +1,106 @@
+reference,words_or_comparison,number,column,right_answer,why
+pmid-28233459,cardiorespiratory fitness to 0.6%,0.6,value,-0.6,the sentence is about a decline that got smaller
+pmid-34891216,to 0.42 ± 0.09,0.42,spread_type,not stated,the text gives a spread without naming it
+pmid-34590057,pre = 1.34 ± 0.34,1.34,spread_type,not stated,the text gives a spread without naming it
+pmid-26738560,VO2peak (37.3 ± 9.0,37.3,spread_type,not stated,the text gives a spread without naming it
+pmid-26738560,VO2peak (37.3 ± 9.0,37.3,time,before,measured before the month without statin
+pmid-39149614,age 42 ± 13,42,spread_type,not stated,the text gives a spread without naming it
+pmid-39149614,(-4.2 [-4.8,4.2,time,single,cross-sectional
+pmid-36394519,0.19 ± 0.08,0.19,spread_type,not stated,the text gives a spread without naming it
+pmid-9088584,placebo 573,573,spread_type,not stated,brackets without a name; they could be a range or a confidence interval
+pmid-9088584,placebo 573,573,field,mean,a group level; the note should say that the text does not name it
+pmid-28617869,no statin: 2336,2336,time,single,cross-sectional
+pmid-28617869,no statin: 2336,2336,spread_type,CI95,named in the text
+pmid-28233459,plus vitamin D 60 000,60000,field,co_intervention,"a dose, but not of the statin"
+pmid-34891216,(2 × 200 mg/day),2,field,co_intervention,"a dose, but not of the statin"
+pmid-27395348,"trial, 1,353",1353,field,count,"people on a statin, a characteristic of the whole group"
+pmid-27395348,from baseline to 3 months,3,field,follow_up,how long people were followed
+pmid-9088584,each 3 day,3,field,statin_duration,how long each treatment was taken
+pmid-36394519,respectively; (P < .001),0.001,field,p_within,"both groups improved, so one row per group"
+pmid-36394519,both P < .001,0.001,field,p_within,one row per group
+pmid-27395348,statins may attenuate ET response,,row,none,background
+pmid-28617869,Exercise and statins reduce cardiovascular disease,,row,none,background
+pmid-36394519,Statins blunt cardiorespiratory fitness,,row,none,"background, stated as a fact"
+pmid-34891216,CoQ10) supplementation may alleviate these effects,,row,none,background
+pmid-30747563,statins can have adverse muscle effects,,row,none,background
+pmid-27428007,statins do not adversely affect cardiorespiratory fitness,,row,none,a review describing other studies
+pmid-27428007,Well-designed clinical trials are needed,,row,none,a call for more research
+pmid-40473295,approximately 39% of adults worldwide,39,origin,cited,"a number from another study, in the introduction"
+pmid-40473295,(aged 40-65 years),40,field,range,an eligibility range for age
+pmid-40473295,they may counteract the beneficial adaptations,,row,none,background
+pmid-31210648,"aerobic capacity (C, 29 ± 1",29,spread_type,SE,the last line of the results says that all are mean ± SEM
+pmid-31210648,"maximal fat oxidation (C, 247 ± 26",247,spread_type,SE,the last line of the results says that all are mean ± SEM
+pmid-31210648,"aerobic capacity (C, 29 ± 1",29,time,single,cross-sectional
+pmid-31210648,The treatment increases the risk of muscle pain,,row,none,background
+pmid-42347439,reduced CRF by 4%,4,value,-4,a fall
+pmid-42347439,men: 1%,1,value,1,"the text gives a rise, smaller than in women"
+pmid-42347439,remain unclear in older adults,,row,none,background
+pmid-25545331,increased from 1.3 ± 0.4,1.3,spread_type,not stated,the text gives a spread without naming it
+pmid-25545331,to 5.2 ± 2.3,5.2,time,after,the level at the end
+pmid-25545331,CoQ10 (600 mg/d,600,field,co_intervention,"a dose, but not of the statin"
+pmid-25545331,Only 36%,36,field,percent,a result given only in the conclusion
+pmid-25545331,most popular therapy for statin myalgia,,row,none,background
+pmid-23583255,exercise plus statins vs exercise only,,tag_design,randomised parallel,
+pmid-23583255,exercise plus statins vs exercise only,,tag_statin_assignment,randomised,
+pmid-23583255,exercise plus statins vs exercise only,,tag_training,all groups trained,
+pmid-34891216,S + Pl vs Pl + Pl,,tag_design,randomised parallel,
+pmid-34891216,S + Pl vs Pl + Pl,,tag_statin_assignment,randomised,
+pmid-34891216,S + Pl vs Pl + Pl,,tag_training,all groups trained,
+pmid-34891216,S + Q vs Pl + Pl,,tag_design,randomised parallel,S + Q vs S + Pl gets no tags: both took the statin
+pmid-34891216,S + Q vs Pl + Pl,,tag_statin_assignment,randomised,S + Q vs S + Pl gets no tags: both took the statin
+pmid-34891216,S + Q vs Pl + Pl,,tag_training,all groups trained,S + Q vs S + Pl gets no tags: both took the statin
+pmid-27395348,statin vs no statin,,tag_design,cohort,"exercise was randomised, the statin was not"
+pmid-27395348,statin vs no statin,,tag_statin_assignment,already on it or not,"exercise was randomised, the statin was not"
+pmid-27395348,statin vs no statin,,tag_training,some groups trained,"exercise was randomised, the statin was not"
+pmid-34590057,"Study 1, before and after atorvastatin",,tag_design,single group before–after,
+pmid-34590057,"Study 1, before and after atorvastatin",,tag_statin_assignment,assigned without randomisation,
+pmid-34590057,"Study 1, before and after atorvastatin",,tag_training,none trained,
+pmid-34590057,"Study 2, statin users vs non-users at baseline",,tag_design,cross-sectional,compared before training began
+pmid-34590057,"Study 2, statin users vs non-users at baseline",,tag_statin_assignment,already on it or not,compared before training began
+pmid-34590057,"Study 2, statin users vs non-users at baseline",,tag_training,none trained,compared before training began
+pmid-34590057,"Study 2, statin vs no statin in the exercise group",,tag_design,cohort,"exercise was randomised, the statin was not"
+pmid-34590057,"Study 2, statin vs no statin in the exercise group",,tag_statin_assignment,already on it or not,"exercise was randomised, the statin was not"
+pmid-34590057,"Study 2, statin vs no statin in the exercise group",,tag_training,all groups trained,"exercise was randomised, the statin was not"
+pmid-9088584,each fluvastatin combination vs placebo,,tag_design,randomised cross-over,single walks are not training
+pmid-9088584,each fluvastatin combination vs placebo,,tag_statin_assignment,randomised,single walks are not training
+pmid-9088584,each fluvastatin combination vs placebo,,tag_training,none trained,single walks are not training
+pmid-28617869,statin vs no statin,,tag_design,cross-sectional,
+pmid-28617869,statin vs no statin,,tag_statin_assignment,already on it or not,
+pmid-28617869,statin vs no statin,,tag_training,none trained,
+pmid-26738560,statin users vs controls,,tag_design,cohort,usual exercise is not a programme
+pmid-26738560,statin users vs controls,,tag_statin_assignment,already on it or not,usual exercise is not a programme
+pmid-26738560,statin users vs controls,,tag_training,none trained,usual exercise is not a programme
+pmid-26738560,"statin users, before and after stopping",,tag_design,single group before–after,
+pmid-26738560,"statin users, before and after stopping",,tag_statin_assignment,assigned without randomisation,
+pmid-26738560,"statin users, before and after stopping",,tag_training,none trained,
+pmid-28233459,simvastatin vs vitamin D,,tag_design,randomised parallel,
+pmid-28233459,simvastatin vs vitamin D,,tag_statin_assignment,randomised,
+pmid-28233459,simvastatin vs vitamin D,,tag_training,all groups trained,
+pmid-28233459,simvastatin plus vitamin D vs vitamin D,,tag_design,randomised parallel,
+pmid-28233459,simvastatin plus vitamin D vs vitamin D,,tag_statin_assignment,randomised,
+pmid-28233459,simvastatin plus vitamin D vs vitamin D,,tag_training,all groups trained,
+pmid-39149614,statin vs no statin,,tag_design,cross-sectional,usual activity is not a programme
+pmid-39149614,statin vs no statin,,tag_statin_assignment,already on it or not,usual activity is not a programme
+pmid-39149614,statin vs no statin,,tag_training,none trained,usual activity is not a programme
+pmid-36394519,statin vs control,,tag_design,cohort,everyone trained; the statin was not assigned
+pmid-36394519,statin vs control,,tag_statin_assignment,already on it or not,everyone trained; the statin was not assigned
+pmid-36394519,statin vs control,,tag_training,all groups trained,everyone trained; the statin was not assigned
+pmid-40473295,exercise + atorvastatin vs exercise + placebo,,tag_design,randomised parallel,
+pmid-40473295,exercise + atorvastatin vs exercise + placebo,,tag_statin_assignment,randomised,
+pmid-40473295,exercise + atorvastatin vs exercise + placebo,,tag_training,all groups trained,
+pmid-40473295,atorvastatin vs placebo,,tag_design,randomised parallel,
+pmid-40473295,atorvastatin vs placebo,,tag_statin_assignment,randomised,
+pmid-40473295,atorvastatin vs placebo,,tag_training,none trained,
+pmid-40473295,all,,tag_document_type,protocol,
+pmid-31210648,statin users vs control,,tag_design,cross-sectional,
+pmid-31210648,statin users vs control,,tag_statin_assignment,already on it or not,
+pmid-31210648,statin users vs control,,tag_training,none trained,
+pmid-42347439,training with vs without statin,,tag_design,cohort,the text does not say how people came to be in their group
+pmid-42347439,training with vs without statin,,tag_training,all groups trained,the text does not say how people came to be in their group
+pmid-42347439,statin alone vs training alone,,tag_design,cohort,the text does not say how people came to be in their group
+pmid-42347439,statin alone vs training alone,,tag_training,some groups trained,the text does not say how people came to be in their group
+pmid-25545331,"simvastatin vs placebo, first phase",,tag_design,randomised cross-over,CoQ10 vs placebo gets no tags: both groups took the statin
+pmid-25545331,"simvastatin vs placebo, first phase",,tag_statin_assignment,randomised,CoQ10 vs placebo gets no tags: both groups took the statin
+pmid-25545331,"simvastatin vs placebo, first phase",,tag_training,none trained,CoQ10 vs placebo gets no tags: both groups took the statin
+pmid-30747563,all,,tag_document_type,review,no other tags
+pmid-27428007,all,,tag_document_type,review,no other tags

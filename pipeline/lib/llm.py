@@ -36,6 +36,7 @@ PRICES = {
     "claude-opus-5-6": (4.00, 20.00),
     "gpt-6-luna": (0.10, 0.50),
 }
+CALL_TIMEOUT = 180  # seconds before a direct call is given up and tried again
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
 
@@ -202,9 +203,9 @@ def estimate_cost(jobs: list[dict], out_tokens: int, batch: bool) -> tuple[float
 async def _run_direct(jobs: list[dict], cache: Cache, concurrency: int) -> int:
     client = oai = None
     if any(not is_openai(j["params"]) for j in jobs):
-        client = anthropic.AsyncAnthropic(max_retries=6)
+        client = anthropic.AsyncAnthropic(max_retries=6, timeout=CALL_TIMEOUT)
     if any(is_openai(j["params"]) for j in jobs):
-        oai = openai_client(openai.AsyncOpenAI)
+        oai = openai_client(openai.AsyncOpenAI).with_options(timeout=CALL_TIMEOUT)
     sem = asyncio.Semaphore(concurrency)
     done = failed = 0
 

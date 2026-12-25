@@ -28,6 +28,11 @@ STATUSES = ["placed", "ambiguous", "no_number", "not_in_quote", "bad_quote"]
 ASPECTS = ["value", "field", "group", "group, any name", "time", "outcome_shared", "spread"]
 
 
+def aspects(rows: list[dict]) -> list[str]:
+    """What can be compared in this run. The first iteration of the pilot also had outcome_shared."""
+    return [a for a in ASPECTS if a != "outcome_shared" or "outcome_shared" in rows[0]]
+
+
 def norm(s: str) -> str:
     return x.clean(s).lower()
 
@@ -92,6 +97,8 @@ def main():
         for r in csv.DictReader(f):
             r["status"], r["places"] = x.locate(text[r["reference"]], r["quote"], r["value"])
             answers[(r["reference"], r["model_id"], r["prompt_id"], r["repeat"])].append(r)
+    compared = aspects([r for rows in answers.values() for r in rows])
+    named = "outcome_shared" if "outcome_shared" in compared else "outcome"
     found = {}  # answer -> place -> rows
     for k, rows in answers.items():
         found[k] = defaultdict(list)
@@ -112,7 +119,7 @@ def main():
             s["either"] += len(set(A) | set(B))
             s["shared"] += len(shared)
             groups = same_groups(A, B, shared)
-            for aspect in ASPECTS:
+            for aspect in compared:
                 s[aspect] += sum(groups[p] if aspect == "group, any name" else said(A[p], aspect) == said(B[p], aspect)
                                  for p in shared)
             for field in defs["fields"]:
@@ -124,9 +131,9 @@ def main():
                 va, vb = ({norm(r["value"]) for r in answers[k] if r["field"].lower() == tag} for k in (a, b))
                 s["tags"] += 1
                 s["tags same"] += va == vb
-    header = ["What changes", "Pairs", "Numbers found by both, of those found by either", *(f"Same {a}" for a in ASPECTS),
+    header = ["What changes", "Pairs", "Numbers found by both, of those found by either", *(f"Same {a}" for a in compared),
               "Fields without a number filled in by both, of either", "Same design tags"]
-    table = [[name, s["pairs"], pct(s["shared"], s["either"]), *(pct(s[a], s["shared"]) for a in ASPECTS),
+    table = [[name, s["pairs"], pct(s["shared"], s["either"]), *(pct(s[a], s["shared"]) for a in compared),
               pct(s["text both"], s["text either"]), pct(s["tags same"], s["tags"])] for name, s in stats.items()]
     with (out / "variation.csv").open("w", newline="", encoding="utf-8") as f:
         csv.writer(f, lineterminator="\n").writerows([header, *table])
@@ -137,8 +144,7 @@ def main():
         f"{v or '(empty)'} ({n})" for v, n in Counter(norm(r[aspect]) for r in rows).most_common())
     with (out / "places.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["reference", "place", "number", "context", "found_by", "answers", "field", "arm", "time",
-                    "outcome_shared"])
+        w.writerow(["reference", "place", "number", "context", "found_by", "answers", "field", "arm", "time", named])
         for ref in ex["only"]:
             mine = [k for k in answers if k[0] == ref]
             # a number is also used if it is the spread, n, unit or a later number of a value, inside the quoted words
@@ -155,7 +161,7 @@ def main():
                 if not rows and p not in used:
                     missed[ref].append((f"{n:g}", context))
                 w.writerow([ref, p, f"{n:g}", context, sum(p in found[k] for k in mine), len(mine),
-                            *(names(rows, c) for c in ("field", "arm", "time", "outcome_shared"))])
+                            *(names(rows, c) for c in ("field", "arm", "time", named))])
 
     # ---- summary
     allrows = [r for rows in answers.values() for r in rows]
@@ -194,11 +200,11 @@ def main():
                   f"{len(ns) - every - len(missed[ref])} | {len(missed[ref])} |")
     md += ["", "\"By some\" includes numbers used only as a spread or as n.", "",
            "## Names given to the same outcome", "",
-           "`outcome_shared` for numbers that got more than one name, most common first.", ""]
+           f"`{named}` for numbers that got more than one name, most common first.", ""]
     for ref in ex["only"]:
         seen = Counter()
         for p, _ in x.numbers(text[ref]):
-            c = Counter(norm(r["outcome_shared"]) or "(empty)" for k in answers if k[0] == ref for r in found[k].get(p, []))
+            c = Counter(norm(r[named]) or "(empty)" for k in answers if k[0] == ref for r in found[k].get(p, []))
             if len(c) > 1:
                 seen[" / ".join(n for n, _ in c.most_common())] += 1
         if seen:

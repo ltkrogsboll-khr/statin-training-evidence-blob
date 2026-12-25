@@ -58,6 +58,10 @@ combine:
 quality_guide:
   tags:                    # one set per comparison; the general tags are in pipeline/06_extract/README.md
     tag_training: [all groups trained, some groups trained, none trained]
+  tag_meaning:
+    tag_training: >-
+      Trained means a programme of repeated exercise sessions during the study, before the result being compared was
+      measured. Single sessions, exercise tests and people's usual exercise don't count.
   look_for:                # by domain (pipeline/07_risk_of_bias/README.md)
     randomisation:
       - Fitness, age and sex at the start, by group.
