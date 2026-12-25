@@ -1,11 +1,25 @@
 # 06 Extraction
 
-**Status, 2026-12-25:** draft of the value format, tried on three papers, and a pilot on abstracts in two
-iterations ([below](#pilot-on-abstracts)). The stage itself is not built.
+**Status, 2026-12-25:** draft of the value format, tried on three papers, and pilots on abstracts
+([below](#pilot-on-abstracts)). The approach for abstracts is chosen; the stage itself is not built.
 
 The draft is in [`data/pilot/06_extract/`](../../data/pilot/06_extract/): 315 values taken out by Claude Opus 5.6 in one
 session, to test the format. They are not extraction for the blob. The papers: Mikus 2013 (abstract and full text),
 Rengo 2014 (a letter without an abstract) and Kuhlman 2022 (abstract only).
+
+## Approach for abstracts: one call to a strong model
+Claude Opus 5.6 reads each abstract once, with the definitions below. Settings: `extraction` in
+[`config/default.yaml`](../../config/default.yaml). How full texts are read is not settled.
+
+- **Why:** in the [pilot of three approaches](../../data/pilot/README.md#pilot-three-approaches-to-extraction) it was right
+  most often, and a second reading agreed with the first on 99% of the items. Many cheap readings found the same numbers
+  but were weaker on what the numbers are and on the design tags.
+- **Typical errors:** the time a value belongs to, and design tags in reviews.
+- **Cost:** about $0.07 per abstract in batches.
+- **What it lacks:** with one answer per abstract there is no spread to show which values are uncertain. The pilots give
+  that for the method, not for each value. Readings by other models can be added later without redoing this one.
+- **Checked by code,** when the stage is built: each quote is in the abstract, each number is in its quote, and no answer
+  is empty.
 
 ## One row per value: `values.csv`
 | Column | Content |
@@ -120,6 +134,8 @@ the blob. Settings, with the abstracts and why each was chosen, and what it show
 - Iteration 2, with the definitions above except the rules for `n` and for one statement about several groups, which came
   out of it: [settings](../../config/pilot-06_extract-2.yaml),
   [results](../../data/pilot/README.md#pilot-extraction-from-abstracts-iteration-2)
+- Three approaches, with the definitions above: [settings](../../config/pilot-06_extract-3.yaml),
+  [results](../../data/pilot/README.md#pilot-three-approaches-to-extraction)
 
 How it works:
 
@@ -140,6 +156,9 @@ python pipeline/06_extract/compare.py --config config/pilot-06_extract-2.yaml   
 python pipeline/06_extract/check.py --config config/pilot-06_extract-2.yaml              # check them against the right answers
 ```
 The first two show the number of calls and the cost, and send nothing without `--yes`.
+
+`approaches.py` runs several approaches on the same abstracts and `compare_approaches.py` sets them side by side, with
+`config/pilot-06_extract-3.yaml`.
 
 ## Corrections
 A correction ([`METHODS.md`](../../METHODS.md) section 6) is a row of its own in `corrections.csv`, with the same

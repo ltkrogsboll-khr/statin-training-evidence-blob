@@ -131,8 +131,9 @@ where they differ is reported as dispersion.
 People do not routinely re-check agent output. This is an experiment: the project tests how far redundancy, measured
 dispersion and openness go, and whether systematic human validation turns out to be needed. Either answer is a
 result and is reported. Instead of re-checking, the pipeline measures how reliable it is:
-- **Dispersion.** The spread of answers across models, prompts, runs and approaches is stored for every item and reported
-  as a result in itself.
+- **Dispersion.** The spread of answers across models, prompts, runs and approaches is stored for every item that is
+  answered more than once, and reported as a result in itself. A step that asks only once says so, and rests on a pilot
+  that measured the spread.
 - **Adversarial challenge.** LLM agents are tasked with finding errors, taking on different roles, at every stage of
   the pipeline and in the final write-up. Examples: an author of studies in the field who is sceptical of this method
   and looks for faults; an editor looking for spin or bias in the interpretation; a methodologist checking the
