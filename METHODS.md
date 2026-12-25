@@ -36,8 +36,8 @@ It follows five principles:
    results, screening decisions, the list of included studies, full extraction sheets, risk-of-bias descriptions,
    analysis tables, and the raw output of every model call.
 3. **The work is done by LLM agents.** Quality is not assured by people re-checking agent output. It is assured by
-   **redundancy and measured dispersion**: each step is run by several model families, with several prompt phrasings
-   and repeated runs, and the spread of their answers is measured and reported (section 3).
+   **redundancy and measured dispersion**: work is repeated with different models, prompts, runs or whole approaches,
+   as suits the step, and the spread of the answers is measured and reported (section 3).
 4. **Methodological choices are varied, not hidden.** Choices that someone could reasonably make differently are
    parameters of the pipeline, and results are shown across them.
 5. **The blob is never finished.** Searches may be re-run; each run that changes the result is a tagged release.
@@ -120,12 +120,19 @@ Each stage's methods, starting settings and what is varied are documented in its
 is built. Where agents disagree beyond what a stage tolerates, an adjudicator agent proposes a resolution that
 points to the place in the source, and the author decides what remains.
 
+**A stage can have more than one approach.** Two or three ways of doing the same job, for example one strong model
+reading a paper or many readings by cheaper ones, can stand side by side, and none is the official one. They use the same
+definitions and output format, so they can be swapped and compared, and users can choose, improve or add one. The stage's
+folder describes each in the same terms: what it was tested on, how much its answers vary, the errors it tends to make,
+what it costs and what is not known. When several are run on the same references, the results are shown for each, and
+where they differ is reported as dispersion.
+
 ## 3. Quality control without manual re-checking
 People do not routinely re-check agent output. This is an experiment: the project tests how far redundancy, measured
 dispersion and openness go, and whether systematic human validation turns out to be needed. Either answer is a
 result and is reported. Instead of re-checking, the pipeline measures how reliable it is:
-- **Dispersion.** The spread of answers across models, prompts and runs is stored for every item and reported as a
-  result in itself.
+- **Dispersion.** The spread of answers across models, prompts, runs and approaches is stored for every item and reported
+  as a result in itself.
 - **Adversarial challenge.** LLM agents are tasked with finding errors, taking on different roles, at every stage of
   the pipeline and in the final write-up. Examples: an author of studies in the field who is sceptical of this method
   and looks for faults; an editor looking for spin or bias in the interpretation; a methodologist checking the
