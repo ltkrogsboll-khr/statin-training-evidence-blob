@@ -59,7 +59,10 @@ Each call returns a fixed format:
   with the fingerprints. Rows from earlier texts and settings stay.
 - `data/03_screen_tiab/combined.csv`: one row per record (title, answer counts in all and per model, the decision
   under each combining rule, and the outcome). `title_only` marks records screened without an abstract.
-- `data/03_screen_tiab/summary.md`: counts per outcome and rule, the unresolved records, and the spread of answers.
+- `docs/runs/<date>.svg` and `.md`: what one run added, with new and changed references in colour and the rest in
+  grey, and a page that links to each of them.
+- `data/03_screen_tiab/summary.md`: the figure of the latest run, counts per outcome and rule, the unresolved
+  records, and the spread of answers.
 - `data/03_screen_tiab/excluded.md`: every record excluded by the deciding rule, with title, link and the reasons given,
   most contested first, readable in the browser. A wrongly excluded study does not show up anywhere downstream, so the
   exclusions are kept easy to browse for anyone who knows a study that should be there.
@@ -92,6 +95,7 @@ and an estimated cost, and sends nothing without `--yes`.
 ```bash
 pip install -r requirements.txt
 python pipeline/03_screen_tiab/screen.py       # screen what is waiting (--limit N for a few)
+python pipeline/run_figure.py                  # draw what this run added, before committing its results
 python pipeline/03_screen_tiab/combine.py      # summarise, and list the exclusions
 python pipeline/03_screen_tiab/figure.py       # draw the results (--outcome exclude for the excluded records)
 python pipeline/references.py flow             # redraw the flow diagram

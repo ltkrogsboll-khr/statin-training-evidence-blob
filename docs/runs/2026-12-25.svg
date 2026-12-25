@@ -1,0 +1,64 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 556' font-family='system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif'>
+<rect width='1000' height='556' fill='#ffffff'/>
+<text x='20' y='34.0' font-size='20' fill='#26323d' font-weight='600'>What the run of 2026-12-25 added</text>
+<text x='20' y='56.0' font-size='13' fill='#6b7783' font-weight='normal'>40 new references. The first run, so everything is new.</text>
+<rect x='20' y='74' width='12' height='12' rx='2' fill='#257de0'/>
+<text x='38' y='84.0' font-size='12.5' fill='#26323d' font-weight='normal'>new or changed in this run</text>
+<text x='20' y='122.0' font-size='14' fill='#26323d' font-weight='600'>40 new</text>
+<text x='20' y='139.0' font-size='12' fill='#6b7783' font-weight='normal'>Scoping collection, before</text>
+<text x='20' y='154.0' font-size='12' fill='#6b7783' font-weight='normal'>the protocol</text>
+<text x='352' y='122.0' font-size='14' fill='#26323d' font-weight='600'>Included: 34, on the abstract</text>
+<text x='352' y='140.0' font-size='12.5' fill='#26323d' font-weight='normal'>Nugent 1993</text>
+<text x='510' y='140.0' font-size='12.5' fill='#26323d' font-weight='normal'>Ye 2014</text>
+<text x='668' y='140.0' font-size='12.5' fill='#26323d' font-weight='normal'>Singla 2017</text>
+<text x='826' y='140.0' font-size='12.5' fill='#26323d' font-weight='normal'>Slade 2021</text>
+<text x='352' y='157.0' font-size='12.5' fill='#26323d' font-weight='normal'>Phillips 2004</text>
+<text x='510' y='157.0' font-size='12.5' fill='#26323d' font-weight='normal'>Taylor 2015</text>
+<text x='668' y='157.0' font-size='12.5' fill='#26323d' font-weight='normal'>Allard 2018</text>
+<text x='826' y='157.0' font-size='12.5' fill='#26323d' font-weight='normal'>Kuhlman 2022</text>
+<text x='352' y='174.0' font-size='12.5' fill='#26323d' font-weight='normal'>Guazzi 2007</text>
+<text x='510' y='174.0' font-size='12.5' fill='#26323d' font-weight='normal'>Ballard 2016</text>
+<text x='668' y='174.0' font-size='12.5' fill='#26323d' font-weight='normal'>Gadowski 2019</text>
+<text x='826' y='174.0' font-size='12.5' fill='#26323d' font-weight='normal'>Alvarez-Jimenez 2023</text>
+<text x='352' y='191.0' font-size='12.5' fill='#26323d' font-weight='normal'>Chung 2008</text>
+<text x='510' y='191.0' font-size='12.5' fill='#26323d' font-weight='normal'>Kelly 2016</text>
+<text x='668' y='191.0' font-size='12.5' fill='#26323d' font-weight='normal'>Morville 2019</text>
+<text x='826' y='191.0' font-size='12.5' fill='#26323d' font-weight='normal'>Mangone 2024</text>
+<text x='352' y='208.0' font-size='12.5' fill='#26323d' font-weight='normal'>Traustadóttir 2008</text>
+<text x='510' y='208.0' font-size='12.5' fill='#26323d' font-weight='normal'>Panza 2016</text>
+<text x='668' y='208.0' font-size='12.5' fill='#26323d' font-weight='normal'>Liu 2020</text>
+<text x='826' y='208.0' font-size='12.5' fill='#26323d' font-weight='normal'>Novaes 2024</text>
+<text x='352' y='225.0' font-size='12.5' fill='#26323d' font-weight='normal'>West 2011</text>
+<text x='510' y='225.0' font-size='12.5' fill='#26323d' font-weight='normal'>Asping 2017</text>
+<text x='668' y='225.0' font-size='12.5' fill='#26323d' font-weight='normal'>Morales-Palomo 2020</text>
+<text x='826' y='225.0' font-size='12.5' fill='#26323d' font-weight='normal'>Ryan 2024</text>
+<text x='352' y='242.0' font-size='12.5' fill='#26323d' font-weight='normal'>Mikus 2013</text>
+<text x='510' y='242.0' font-size='12.5' fill='#26323d' font-weight='normal'>Bahls 2017</text>
+<text x='668' y='242.0' font-size='12.5' fill='#26323d' font-weight='normal'>Schweitzer 2020</text>
+<text x='826' y='242.0' font-size='12.5' fill='#26323d' font-weight='normal'>Sjúrðarson 2025</text>
+<text x='352' y='259.0' font-size='12.5' fill='#26323d' font-weight='normal'>Parker 2013</text>
+<text x='510' y='259.0' font-size='12.5' fill='#26323d' font-weight='normal'>Gui 2017</text>
+<text x='668' y='259.0' font-size='12.5' fill='#26323d' font-weight='normal'>Zanetti 2020</text>
+<text x='352' y='276.0' font-size='12.5' fill='#26323d' font-weight='normal'>Murlasits 2014</text>
+<text x='510' y='276.0' font-size='12.5' fill='#26323d' font-weight='normal'>Noyes 2017</text>
+<text x='668' y='276.0' font-size='12.5' fill='#26323d' font-weight='normal'>Allard 2021</text>
+<text x='352' y='340.0' font-size='14' fill='#26323d' font-weight='600'>Unresolved: 5 (answers are include / unsure / exclude)</text>
+<text x='352' y='358.0' font-size='12.5' fill='#26323d' font-weight='normal'>Allemann 2005: haiku-5-5 18 / 0 / 0, gpt-6-luna 9 / 0 / 9</text>
+<text x='352' y='375.0' font-size='12.5' fill='#26323d' font-weight='normal'>Rengo 2014: has no abstract, so only the title was read</text>
+<text x='352' y='392.0' font-size='12.5' fill='#26323d' font-weight='normal'>Qureshi 2015: has no abstract, so only the title was read</text>
+<text x='352' y='409.0' font-size='12.5' fill='#26323d' font-weight='normal'>Katsiki 2020: haiku-5-5 2 / 15 / 1, gpt-6-luna 10 / 1 / 7</text>
+<text x='352' y='426.0' font-size='12.5' fill='#26323d' font-weight='normal'>Miller 2020: haiku-5-5 0 / 18 / 0, gpt-6-luna 4 / 13 / 1</text>
+<text x='352' y='458.0' font-size='14' fill='#26323d' font-weight='600'>Excluded: 0</text>
+<text x='352' y='492.0' font-size='14' fill='#26323d' font-weight='600'>Waiting: 1</text>
+<text x='352' y='510.0' font-size='12.5' fill='#26323d' font-weight='normal'>No author 2017: no abstract found yet</text>
+<path fill='#257de0' fill-opacity='.25' d='M220 110.0C275.0 110.0 275.0 110.0 330 110.0v204.0C275.0 314.0 275.0 314.0 220 314.0z'/>
+<rect x='212' y='110.0' width='8' height='204.0' fill='#257de0'/>
+<rect x='330' y='110.0' width='8' height='204.0' fill='#257de0'/>
+<path fill='#257de0' fill-opacity='.25' d='M220 314.0C275.0 314.0 275.0 328.0 330 328.0v30.0C275.0 358.0 275.0 344.0 220 344.0z'/>
+<rect x='212' y='314.0' width='8' height='30.0' fill='#257de0'/>
+<rect x='330' y='328.0' width='8' height='30.0' fill='#257de0'/>
+<path fill='#257de0' fill-opacity='.25' d='M220 344.0C275.0 344.0 275.0 480.0 330 480.0v6.0C275.0 486.0 275.0 350.0 220 350.0z'/>
+<rect x='212' y='344.0' width='8' height='6.0' fill='#257de0'/>
+<rect x='330' y='480.0' width='8' height='6.0' fill='#257de0'/>
+<text x='20' y='538.0' font-size='12' fill='#6b7783' font-weight='normal'>Included means that a study bears on the claim. It says nothing about what the study found.</text>
+</svg>

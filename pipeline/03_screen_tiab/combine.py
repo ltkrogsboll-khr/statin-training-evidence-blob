@@ -4,7 +4,8 @@ Reads decisions.csv (from screen.py); calls no model and changes no reference. F
 screened with the current settings and text. Writes:
   combined.csv  one row per record: title, answer counts (in all and per model), the decision under each rule, outcome
   excluded.md   records excluded under the deciding rule, with title, link and the reasons given
-  summary.md    counts per rule, and how far the answers spread by framing, generator, prompt and repeat
+  summary.md    the figure of the latest run, counts per rule, and how far the answers spread by framing, generator,
+                prompt and repeat
 
 Usage:
   python pipeline/03_screen_tiab/combine.py [--config config/default.yaml]
@@ -117,7 +118,14 @@ def main():
 
     # summary.md
     n_rec = len(combined)
-    s = ["# Screening summary", "", f"{n_rec} records, {len(rows)} answers.", "",
+    s = ["# Screening summary", ""]
+    runs = [] if "records" in sc else sorted((ROOT / "docs" / "runs").glob("*.svg"))
+    if runs:  # what the latest run added (from run_figure.py); not for pilots
+        name = f"../../docs/runs/{runs[-1].stem}"
+        s += [f"[![What the latest run added]({name}.svg)]({name}.md)", "",
+              "The latest run; [its page](" + name + ".md) links to every study in the figure. The rest of this summary "
+              "covers all references screened so far.", ""]
+    s += [f"{n_rec} records, {len(rows)} answers.", "",
          "## Decisions under each combining rule", "", "| Rule | Forwarded | Excluded |", "|---|---|---|"]
     for rule in rules:
         fw = sum(1 for r in combined if r[rule["name"]] == "forward")
