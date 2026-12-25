@@ -1,0 +1,24 @@
+id: "pmid-20977805"
+pmid: "20977805"
+title: "[Statins in COPD--theoretical reflections]."
+authors:
+  - "Hannink JD"
+  - "Heijdra YF"
+year: "2010"
+journal: "Ned Tijdschr Geneeskd"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Systemic inflammation is thought to play a role in the pathogenesis and extrapulmonary manifestations (including
+    cardiovascular disease) of COPD. In addition to cholesterol-lowering properties, statins have anti-inflammatory
+    properties, which may also have positive effects on cardiovascular morbidity and mortality. Therefore, it can
+    be hypothesized that statins may play a role in prevention of COPD progression and the development of extrapulmonary
+    manifestations of COPD. Statins may have positive effects on lung function decline, exacerbation frequency,
+    exercise tolerance and mortality in COPD patients, but the evidence is weak. It is unclear whether these findings
+    are the result of anti-inflammatory properties and/or of cholesterol-lowering properties in patients with (unrecognized)
+    cardiovascular disease.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

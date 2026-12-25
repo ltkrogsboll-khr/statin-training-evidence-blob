@@ -1,0 +1,38 @@
+id: "pmid-31823428"
+pmid: "31823428"
+doi: "10.1002/ptr.6593"
+title: "Astragaloside IV reverses simvastatin-induced skeletal muscle injury by activating the AMPK-PGC-1α signalling\
+  \ pathway."
+authors:
+  - "Jiang B"
+  - "Yang YJ"
+  - "Dang WZ"
+  - "Li H"
+  - "Feng GZ"
+  - "Yu XC"
+  - "Shen XY"
+  - "Hu XG"
+year: "2020"
+journal: "Phytother Res"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    In this study, we investigated the effect of astragaloside IV on skeletal muscle energy metabolism disorder
+    caused by statins and explored the possible mechanisms. High-fat diet-fed apolipoprotein E knockout (ApoE-/-
+    ) mice performed aerobic exercise and were administered simvastatin, simvastatin + trimetazidine, or simvastatin
+    + astragaloside IV by gavage. At the end of treatment, exercise performance was assessed by the hanging grid
+    test, forelimb grip test, and running tolerance test. Moreover, plasma lipid and creatine kinase concentrations
+    were measured. After sacrifice, the gastrocnemius muscle was used to assess muscle morphology, and energy metabolism
+    was evaluated by determining the concentration of lactic acid and the storage capacity of adenosine triphosphate
+    and glycogen. Mitochondrial function was assessed by measuring mitochondrial complex III and citrate synthase
+    activity and membrane potential. In addition, oxidative stress was assessed by determining the level of hydrogen
+    peroxide. Finally, using western blotting and reverse transcription polymerase chain reaction, we explored the
+    mechanism of astragaloside IV in alleviating simvastatin-induced muscle injury. Our results demonstrated that
+    astragaloside IV reversed simvastatin-induced muscle injury without affecting the lipid-lowering effect of simvastatin.
+    Moreover, astragaloside IV promoted the phosphorylation of AMPK and activated PGC-1α, which upregulated the
+    expression of NRF1 to enhance energy metabolism and inhibit skeletal muscle cell apoptosis.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

@@ -1,0 +1,35 @@
+id: "pmid-19186331"
+pmid: "19186331"
+doi: "10.1038/oby.2008.323"
+title: "Effects of pravastatin on obesity, diabetes, and adiponectin in diet-induced obese mice."
+authors:
+  - "Araki K"
+  - "Masaki T"
+  - "Katsuragi I"
+  - "Kakuma T"
+  - "Yoshimatsu H"
+year: "2008"
+journal: "Obesity (Silver Spring)"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    OBJECTIVE: The aim of this study was to investigate the in vivo effects of pravastatin on the development of
+    obesity and diabetes in diet-induced obese (DIO) mice.
+
+    METHODS AND PROCEDURES: We examined food intake, body-weight changes, visceral white adipose tissue (WAT) adiponectin
+    and resistin levels, and energy metabolism.
+
+    RESULTS: Treatment with 100 mg/kg/day pravastatin for 28 days decreased diet-induced weight gain and visceral
+    adiposity. In addition, the weight of the WAT, the triglyceride (TG) contents of the liver and muscles, and
+    the levels of serum insulin improved in the pravastatin-treated DIO mice. Furthermore, pravastatin treatment
+    changed the WAT adiponectin and resistin mRNA expression and serum levels compared with the controls. Finally,
+    pravastatin treatment increased oxygen consumption and decreased the respiratory quotient (RQ).
+
+    DISCUSSION: Pravastatin treatment prevents the development of obesity and diabetes in DIO mice. The prevention
+    of obesity may be mediated by increased oxygen consumption and a decrease in the RQ. These results provide novel
+    insights into the use of pravastatin as a therapeutic tool for metabolic syndromes.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

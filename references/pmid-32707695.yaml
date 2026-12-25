@@ -1,0 +1,41 @@
+id: "pmid-32707695"
+pmid: "32707695"
+doi: "10.3390/jcm9072292"
+title: "Exercise Training Protects against Atorvastatin-Induced Skeletal Muscle Dysfunction and Mitochondrial Dysfunction\
+  \ in the Skeletal Muscle of Rats."
+authors:
+  - "Seo DY"
+  - "Heo JW"
+  - "No MH"
+  - "Yoo SZ"
+  - "Ko JR"
+  - "Park DH"
+  - "Kang JH"
+  - "Kim CJ"
+  - "Jung SJ"
+  - "Han J"
+  - "Kwak HB"
+year: "2020"
+journal: "J Clin Med"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Statins are used to prevent and treat atherosclerotic cardiovascular disease, but they also induce myopathy
+    and mitochondrial dysfunction. Here, we investigated whether exercise training prevents glucose intolerance,
+    muscle impairment, and mitochondrial dysfunction in the skeletal muscles of Wistar rats treated with atorvastatin
+    (5 mg kg-1 day-1) for 12 weeks. The rats were assigned to the following three groups: the control (CON), atorvastatin-treated
+    (ATO), and ATO plus aerobic exercise training groups (ATO+EXE). The ATO+EXE group exhibited higher glucose tolerance
+    and forelimb strength and lower creatine kinase levels than the other groups. Mitochondrial respiratory and
+    Ca2+ retention capacity was significantly lower in the ATO group than in the other groups, but exercise training
+    protected against atorvastatin-induced impairment in both the soleus and white gastrocnemius muscles. The mitochondrial
+    H2O2 emission rate was relatively higher in the ATO group and lower in the ATO+EXE group, in both the soleus
+    and white gastrocnemius muscles, than in the CON group. In the soleus muscle, the Bcl-2, SOD1, SOD2, Akt, and
+    AMPK phosphorylation levels were significantly higher in the ATO+EXE group than in the ATO group. In the white
+    gastrocnemius muscle, the SOD2, Akt, and AMPK phosphorylation levels were significantly higher in the ATO+EXE
+    group than in the ATO group. Therefore, exercise training might regulate atorvastatin-induced muscle damage,
+    muscle fatigue, and mitochondrial dysfunction in the skeletal muscles.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

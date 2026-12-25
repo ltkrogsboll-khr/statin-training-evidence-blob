@@ -1,0 +1,40 @@
+id: "pmid-28207880"
+pmid: "28207880"
+doi: "10.1371/journal.pone.0172551"
+title: "Skeletal muscle metabolic adaptations to endurance exercise training are attainable in mice with simvastatin\
+  \ treatment."
+authors:
+  - "Southern WM"
+  - "Nichenko AS"
+  - "Shill DD"
+  - "Spencer CC"
+  - "Jenkins NT"
+  - "McCully KK"
+  - "Call JA"
+year: "2017"
+journal: "PLoS One"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    We tested the hypothesis that a 6-week regimen of simvastatin would attenuate skeletal muscle adaptation to
+    low-intensity exercise. Male C57BL/6J wildtype mice were subjected to 6-weeks of voluntary wheel running or
+    normal cage activities with or without simvastatin treatment (20 mg/kg/d, n = 7-8 per group). Adaptations in
+    in vivo fatigue resistance were determined by a treadmill running test, and by ankle plantarflexor contractile
+    assessment. The tibialis anterior, gastrocnemius, and plantaris muscles were evaluated for exercised-induced
+    mitochondrial adaptations (i.e., biogenesis, function, autophagy). There was no difference in weekly wheel running
+    distance between control and simvastatin-treated mice (P = 0.51). Trained mice had greater treadmill running
+    distance (296%, P<0.001), and ankle plantarflexor contractile fatigue resistance (9%, P<0.05) compared to sedentary
+    mice, independent of simvastatin treatment. At the cellular level, trained mice had greater mitochondrial biogenesis
+    (e.g., ~2-fold greater PGC1α expression, P<0.05) and mitochondrial content (e.g., 25% greater citrate synthase
+    activity, P<0.05), independent of simvastatin treatment. Mitochondrial autophagy-related protein contents were
+    greater in trained mice (e.g., 40% greater Bnip3, P<0.05), independent of simvastatin treatment. However, Drp1,
+    a marker of mitochondrial fission, was less in simvastatin treated mice, independent of exercise training, and
+    there was a significant interaction between training and statin treatment (P<0.022) for LC3-II protein content,
+    a marker of autophagy flux. These data indicate that whole body and skeletal muscle adaptations to endurance
+    exercise training are attainable with simvastatin treatment, but simvastatin may have side effects on muscle
+    mitochondrial maintenance via autophagy, which could have long-term implications on muscle health.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

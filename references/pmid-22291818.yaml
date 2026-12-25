@@ -1,0 +1,29 @@
+id: "pmid-22291818"
+pmid: "22291818"
+doi: "10.5114/aoms.2011.25548"
+title: "Are patients undergoing treatment of hyperlipidaemia with statins the best candidates for early cardiac\
+  \ rehabilitation?"
+authors:
+  - "Celiński R"
+  - "Grzywa-Celińska A"
+  - "Myśliński W"
+  - "Dybała A"
+  - "Mosiewicz J"
+year: "2011"
+journal: "Arch Med Sci"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    The role of statins in the primary and secondary prevention of cardiovascular events is well known. An important
+    adverse event associated with statin treatment is myopathy; intensive physical effort in patients treated with
+    statins increases the risk of muscle injury/myopathy. In this article we discuss the benefits and risks associated
+    with statin treatment in patients undergoing cardiac rehabilitation after acute coronary syndromes and/or coronary
+    revascularization procedures. In our opinion, the benefits of the secondary prevention of coronary heart disease
+    achieved with statins seem to outweigh the hazards associated with statin therapy. The careful selection of
+    patients for both treatment with statins and the gradual intensification of physical training in the course
+    of cardiac rehabilitation appears to constitute an important element of the therapeutic approach.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

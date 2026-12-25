@@ -1,0 +1,42 @@
+id: "pmid-27769753"
+pmid: "27769753"
+doi: "10.1016/j.hlc.2016.08.005"
+title: "Efficacy and Safety of Statins for Pulmonary Hypertension: A Meta-Analysis of Randomised Controlled Trials."
+authors:
+  - "Zhang Y"
+  - "Zeng W"
+  - "Cheng S"
+  - "Chen Z"
+  - "Xue J"
+  - "Wang Q"
+  - "Ou M"
+  - "Cheng K"
+year: "2017"
+journal: "Heart Lung Circ"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    BACKGROUND: Pulmonary hypertension (PH) is a serious disease, and treatment is a continuing challenge. Some
+    in vitro and in vivo studies identified that statins were effective for PH. However, results of some randomised
+    controlled trials (RCTs) have been controversial. The objective of our study was to clarify whether statins
+    are effective and safe for pulmonary hypertension.
+
+    METHODS: We systematically searched for eligible RCTs from PubMed, EMBASE, Web of Science, and the Cochrane
+    Library during January 2016. Two reviewers independently extracted data. Standard mean differences (SMDs) and
+    weighted mean differences (WMDs) with 95% confidence intervals (CIs) were estimated for continuous data (exercise
+    capacity cardiac, pulmonary arterial pressure (PAP), cardiac index, and low-density lipoprotein (LDL)). Risk
+    ratios (RRs) were estimated for dichotomous data (adverse events and clinical deterioration).
+
+    RESULTS: A total of 496 patients from six RCTs were included. Low-density lipoprotein in the statin group decreased
+    significantly compared with the placebo group (WMD = -22.79; 95% CI: -34.33 ∼ -11.24). However, we did not find
+    a statistically significant effect on exercise capacity (SMD = 0.18; 95% CI: -0.34 - 0.71), PAP (WMD = -3.01;
+    95% CI: -8.68 - 2.65), or CI (WMD = -0.04; 95% CI: -0.15 - 0.23). Additionally, there was no difference between
+    statins and placebo with respect to hepatic injury (RR: 1.12; 95% CI: 0.43 - 2.92), myalgia (RR: 0.81; 95% CI:
+    0.32 - 2.03), or clinical deterioration (RR: 0.98; 95% CI: 0.58 - 1.67).
+
+    CONCLUSIONS: Statin treatment appears to be safe but may have no effect on PH.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

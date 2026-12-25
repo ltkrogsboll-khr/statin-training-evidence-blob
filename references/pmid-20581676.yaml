@@ -1,0 +1,28 @@
+id: "pmid-20581676"
+pmid: "20581676"
+doi: "10.1097/mol.0b013e32833c1edf"
+title: "The effects of statins on skeletal muscle strength and exercise performance."
+authors:
+  - "Krishnan GM"
+  - "Thompson PD"
+year: "2010"
+journal: "Curr Opin Lipidol"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    PURPOSE OF REVIEW: HMG-CoA reductase inhibitors or statins are associated with a variety of muscle side-effects
+    but little is known about the effect of statins on skeletal muscle strength and exercise performance. We performed
+    a literature search to examine these issues.
+
+    RECENT FINDINGS: We identified six studies examining the effect of statins on muscle strength and nine studies
+    examining their effect on exercise tolerance. In general, studies examining both issues were small and used
+    crude measures of strength and exercise performance.
+
+    SUMMARY: There is insufficient data to determine if statins affect muscle strength and exercise performance.
+    There is suggestive evidence that these drugs may reduce muscle strength in older patients and alter energy
+    metabolism during aerobic exercise, both possibilities require further study.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

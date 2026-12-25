@@ -1,0 +1,44 @@
+id: "pmid-20178563"
+pmid: "20178563"
+doi: "10.1186/1476-511x-9-21"
+title: "Influence of co-existing atrial fibrillation on the efficacy of atorvastatin treatment in patients with\
+  \ dilated cardiomyopathy: a pilot study."
+authors:
+  - "Bielecka-Dabrowa A"
+  - "Goch JH"
+  - "Rysz J"
+  - "Maciejewski M"
+  - "Desai R"
+  - "Aronow WS"
+  - "Banach M"
+year: "2010"
+journal: "Lipids Health Dis"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    INTRODUCTION: The aim of the study was to assess the influence of co-existing atrial fibrillation (AF) on inflammatory
+    condition factors, left ventricular function, clinical course and the efficacy of statin treatment of congestive
+    heart failure in the course of dilated cardiomyopathy (DCM).
+
+    MATERIAL AND METHODS: In a prospective, randomized, open-label study, 69 patients with DCM and left ventricular
+    ejection fraction (LVEF) < or =40% were divided into two groups, with and without AF, who were treated according
+    to the recommended standards. 68% of patients from the group with AF and 59% of patients from the group without
+    AF were administered atorvastatin 40 mg daily for 8 weeks and 10 mg for next 4 months. Clinical examination
+    with the assessment of body mass index (BMI) and waist size were followed by routine laboratory tests, measurement
+    of concentration of tumor necrosis factor (TNF-alpha), interleukin-6 (IL-6), and IL-10 in blood plasma, N-terminal
+    pro-brain natriuretic peptide (NT-proBNP) concentration in blood serum, echocardiographic examination, and the
+    assessment of exercise capacity in 6-minute walk test (6-MWT). After six months, morbidity rate and the number
+    of heart failure hospitalizations were also observed.
+
+    RESULTS: In the whole population of patients, a significantly higher concentration of NT-proBNP was observed
+    in the AF group (2669 +/- 2192 vs 1540 +/- 1067, p = 0.02). After statin treatment, in patients with DCM and
+    co-existing AF, higher values of NT-proBNP and IL-6 were observed compared to non-AF patients (1530 +/- 1054
+    vs 1006 +/- 1195, p = 0.04 and (14.16 +/- 13.40 vs 6.74 +/- 5.45, p = 0.02, respectively).
+
+    CONCLUSION: In patients with DCM and co-existing AF, a weaker effect of atorvastatin concerning the reduction
+    of IL-6 and NT-proBNP concentration was observed than in patients without atrial fibrillation.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

@@ -1,0 +1,32 @@
+id: "pmid-33277775"
+pmid: "33277775"
+doi: "10.1111/ijcp.13900"
+title: "Rationale for the use of metformin and exercise to counteract statin-associated side effects."
+authors:
+  - "Haxhi J"
+  - "Thompson PD"
+year: "2021"
+journal: "Int J Clin Pract"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    INTRODUCTION: Statins are the most widely prescribed drugs for lowering low-density lipoprotein cholesterol
+    (LDL-C) and reducing cardiovascular morbidity and mortality. They are usually well-tolerated, but have two main
+    safety concerns: statin-associated muscle symptoms (SAMS) and new-onset type 2 diabetes (NOD).
+
+    METHODS: A PubMed search was carried out using the following key words were used: statins, statin-associated
+    muscle symptoms, statin myalgia, statin-associated diabetes, metformin and statins, exercise and statins.
+
+    RESULTS: Mitochondrial damage and muscle atrophy are likely the central mechanisms producing SAMS, whereas decreased
+    glucose transport, fatty acid oxidation and insulin secretion are likely involved in the development of NOD.
+    Metformin and exercise training share many pathways that could potentially contrast SAMS and NOD. Clinical evidence
+    also supports the combination of statins with metformin and exercise.
+
+    CONCLUSION: This combination appears attractive both from a clinical and an economical viewpoint, since all
+    three therapies are highly cost-effective and their combination could result in diabetes and cardiovascular
+    disease prevention.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

@@ -1,0 +1,45 @@
+id: "pmid-27721534"
+pmid: "27721534"
+doi: "10.4103/0253-7613.190721"
+title: "A prospective, randomized study: Evaluation of the effect of rosuvastatin in patients with chronic obstructive\
+  \ pulmonary disease and pulmonary hypertension."
+authors:
+  - "Chogtu B"
+  - "Kuriachan S"
+  - "Magazine R"
+  - "Shetty KR"
+  - "Kamath A"
+  - "George MM"
+  - "Tripathy A"
+  - "Kumar DM"
+year: "2016"
+journal: "Indian J Pharmacol"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    OBJECTIVES: Statins by their anti-inflammatory and endothelial stabilizing effect can be beneficial in patients
+    with chronic obstructive pulmonary disease (COPD) and pulmonary hypertension (PH). The present study was done
+    to evaluate the effect of rosuvastatin on pulmonary functions and quality of life (QOL) in patients with concomitant
+    COPD and PH.
+
+    MATERIALS AND METHODS: It was a prospective, randomized, double-blind, placebo-controlled, study conducted in
+    patients with COPD and PH. A total of sixty patients were assigned to receive either rosuvastatin 10 mg or placebo
+    once a day in addition to their conventional treatment for 12 weeks. Routine blood investigations, pulmonary
+    functions, echocardiogram, exercise capacity, and QOL using a questionnaire were assessed at the baseline and
+    after 12 weeks.
+
+    RESULTS: In patients of rosuvastatin group, there was a statistically significant increase in peak expiratory
+    flow rate (PEFR) (P = 0.04) but no significant change in other pulmonary functions: Forced vital capacity (FVC),
+    forced expiratory volume at 1 s (FVC, FEV1, FEV1/FVC), and echocardiogram parameters. There was a significant
+    increase in 6-min walk test (6-min walk distance) (P = 0.03) at the end of 12 weeks. On comparing with placebo,
+    rosuvastatin showed a significant reduction (P = 0.045) in COPD exacerbations while adverse effects did not
+    differ.
+
+    CONCLUSION: Statins have a favorable effect on patients with COPD and PH regarding the improvement in PEFR,
+    COPD exacerbations, and exercise capacity. Such effects can be beneficial in these patients and more so in patients
+    with concomitant coronary artery disease or hyperlipidemia where long-term benefits of statins have been established.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

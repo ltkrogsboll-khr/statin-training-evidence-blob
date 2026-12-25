@@ -1,0 +1,33 @@
+id: "pmid-18224432"
+pmid: "18224432"
+doi: "10.1007/s10863-008-9125-2"
+title: "Hepatocyte mitochondrion electron-transport chain alterations in CCl(4) and alcohol induced hepatitis in\
+  \ rats and their correction with simvastatin."
+authors:
+  - "Shiryaeva A"
+  - "Baidyuk E"
+  - "Arkadieva A"
+  - "Okovityy S"
+  - "Morozov V"
+  - "Sakuta G"
+year: "2008"
+journal: "J Bioenerg Biomembr"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    The goal of this study was to examine the state of hepatocyte mitochondrial respiratory chain of rats with toxic
+    hepatitis induced by CCl(4) and ethanol. Oxygen consumption by hepatocytes and mitochondria was determined.
+    Endogenous oxygen consumption by pathological hepatocytes was 1.3-fold higher compared with control. Rotenone
+    resulted in 27% suppression of respiration by pathological hepatocytes whereas 2,4-dinitrophenol produced a
+    1.4-fold increase of respiration. States 3 and 4 of mitochondrial respiration with malate and glutamate were
+    found to be higher as compared to control. State dinitrophenol and state 3 respirations were similar within
+    every group of animals when being tested with malate and glutamate or succinate. Cytochrome c oxidase activity
+    in hepatitis was 1.8-fold higher compared with control. Simvastatin administration resulted in a decrease in
+    hepatocyte endogenous respiration in hepatitis. The presented data lead to the assumption that the increased
+    oxygen consumption by the respiratory chain of pathological mitochondria to be linked mainly with the altered
+    function of complex I.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

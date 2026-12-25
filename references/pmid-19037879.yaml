@@ -1,0 +1,25 @@
+id: "pmid-19037879"
+pmid: "19037879"
+doi: "10.1042/cs20080590"
+title: "Role of pravastatin in pulmonary hypertension in chronic obstructive pulmonary disease."
+authors:
+  - "Corte TJ"
+  - "Wort SJ"
+year: "2009"
+journal: "Clin Sci (Lond)"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    COPD (chronic obstructive pulmonary disease) is a significant health concern as the fourth leading cause of
+    morbidity and mortality in the U.S.A. Although the prevalence of PH (pulmonary hypertension) in COPD is unknown,
+    its presence is a risk factor for mortality. In this comment, we consider the role of PH in COPD and its pathophysiology,
+    with reference to ET-1 (endothelin-1) and cigarette smoke, as well as exercise and nocturnal hypoxia. We also
+    explore potential mechanisms for the observed improvement in exercise tolerance following 6 months of pravastatin
+    treatment in COPD patients with PH as reported by Lee and co-workers in the present issue of Clinical Science,
+    including possible effects upon ET-1 and Rho kinase, or antioxidant effects, which may be particularly relevant
+    in this group of mainly current smokers.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

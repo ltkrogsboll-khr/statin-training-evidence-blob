@@ -1,0 +1,32 @@
+id: "pmid-20956147"
+pmid: "20956147"
+doi: "10.1183/09059180.00005309"
+title: "Pharmacological actions of statins: potential utility in COPD."
+authors:
+  - "Young RP"
+  - "Hopkins R"
+  - "Eaton TE"
+year: "2009"
+journal: "Eur Respir Rev"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Chronic obstructive pulmonary disease (COPD) is characterised by minimally reversible airflow limitation and
+    features of systemic inflammation. Current therapies for COPD have been shown to reduce symptoms and infective
+    exacerbations and to improve quality of life. However, these drugs have little effect on the natural history
+    of the disease (progressive decline in lung function and exercise tolerance) and do not improve mortality. The
+    anti-inflammatory effects of statins on both pulmonary and systemic inflammation through inhibition of guanosine
+    triphosphatase and nuclear factor-κB mediated activation of inflammatory and matrix remodelling pathways could
+    have substantial benefits in patients with COPD due to the following. 1) Inhibition of cytokine production (tumour
+    necrosis factor-α, interleukin (IL)-6 and IL-8) and neutrophil infiltration into the lung; 2) inhibition of
+    the fibrotic activity in the lung leading to small airways fibrosis and irreversible airflow limitation; 3)
+    antioxidant and anti-inflammatory (IL-6 mediated) effects on skeletal muscle; 4) reduced inflammatory response
+    to pulmonary infection; and 5) inhibition of the development (or reversal) of epithelial-mesenchymal transition,
+    a precursor event to lung cancer. This review examines the pleiotropic pharmacological action of statins which
+    inhibit key inflammatory and remodelling pathways in COPD and concludes that statins have considerable potential
+    as adjunct therapy in COPD.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

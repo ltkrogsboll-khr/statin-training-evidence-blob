@@ -1,0 +1,39 @@
+id: "pmid-30137683"
+pmid: "30137683"
+doi: "10.1111/sms.13284"
+title: "Statin combined with exercise training is more effective to improve functional status in dyslipidemic older\
+  \ adults."
+authors:
+  - "Baptista LC"
+  - "Veríssimo MT"
+  - "Martins RA"
+year: "2018"
+journal: "Scand J Med Sci Sports"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    BACKGROUND: Exercise training (EX) and statins are first-line therapies to manage dyslipidemia.
+
+    PURPOSE: This study aims to analyze the effect of EX and statins on functional status and cardiovascular risk
+    (CVR) in dyslipidemic older adults with comorbidities.
+
+    METHODS: Participants (n = 981) underwent one of 3 conditions: (a) multicomponent exercise training (EX; n =
+    298; 74% females); (b) statins (ST; n = 178; 65% females); (c) combined therapy-exercise plus ST therapy (ST+EX;
+    n = 505; 79% females). Functional fitness, anthropometry, hemodynamic and lipid profiles, and were assessed
+    at baseline and after 2-years.
+
+    RESULTS: EX and ST+EX participants improved all the functional status variables, whereas ST participants aggravated
+    all the outcomes. Triglycerides and HDL-cholesterol maintained unchanged and total cholesterol decreased in
+    the three groups, whereas LDL-cholesterol (LDL-C) decreased in EX and ST+EX groups but not in ST group. EX and
+    ST+EX groups decreased body mass index (BMI), systolic and diastolic blood pressure; contrarily, ST group increased
+    these variables.
+
+    CONCLUSION: Statins combined with exercise training or exercise alone are more effective to improve functional
+    status, to manage cholesterol levels and overall cardiovascular risk factors in dyslipidemic older adults with
+    comorbidities than ST alone. Furthermore, current results suggest that isolated statin therapy decreases functional
+    status and other cardiovascular risk factors.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

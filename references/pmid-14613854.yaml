@@ -1,0 +1,41 @@
+id: "pmid-14613854"
+pmid: "14613854"
+doi: "10.1016/j.cardiores.2003.08.003"
+title: "Preservation of NO production by statins in the treatment of heart failure."
+authors:
+  - "Trochu JN"
+  - "Mital S"
+  - "Zhang Xp"
+  - "Xu X"
+  - "Ochoa M"
+  - "Liao JK"
+  - "Recchia FA"
+  - "Hintze TH"
+year: "2003"
+journal: "Cardiovasc Res"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    OBJECTIVE: Because statins promote endogenous nitric oxide (NO) production in vessels by increasing endothelial
+    nitric oxide synthase (eNOS), we evaluated the clinical benefit and efficiency of simvastatin in preventing
+    the decrease in NO control of coronary blood flow (CBF), NO regulation of myocardial oxygen consumption (MVO(2))
+    and decreased nitrite production in coronary microvessels, associated with pacing-induced heart failure (HF).
+
+    METHODS: Dogs (n=17) were instrumented for measurement of coronary blood flow and left ventricular end diastolic
+    pressure (LVEDP). HF was induced by pacing. Ten dogs were given simvastatin 20 mg/kg/day orally (HF+SIMVA) from
+    the 10th day of pacing.
+
+    RESULTS: HF+SIMVA had a lower LVEDP at 4 weeks of pacing (18+/-1 vs. 25+/-1 mm Hg, p<0.05), and the NO-dependent
+    coronary vasodilation to veratrine was preserved compared to HF (p<0.05). In coronary microvessels, SIMVA potentiated
+    nitrite production compared to HF (p<0.05) and enhanced the NO-dependent decrease in MVO(2) in cardiac tissue
+    in response to 10(-4) mol/l bradykinin, which was markedly blunted in HF (p<0.05). Using Western blotting, there
+    was a reduction in eNOS protein during HF that was preserved at 4-5 weeks of pacing during treatment with SIMVA.
+
+    CONCLUSIONS: Simvastatin maintained NO production by coronary vessels and NO bioactivity during pacing-induced
+    dilated cardiomyopathy. Targeting the endothelium, which participates in the control of myocardial metabolism
+    by NO, may be an important mechanism of action of statins in the treatment of heart failure.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

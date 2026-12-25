@@ -1,0 +1,41 @@
+id: "pmid-30011375"
+pmid: "30011375"
+doi: "10.1139/cjpp-2018-0085"
+title: "Long-term atorvastatin treatment decreases heart maximal oxygen consumption and its vulnerability to in\
+  \ vitro oxidative stress in Watanabe heritable hyperlipidemic rabbit."
+authors:
+  - "Tissier F"
+  - "Farhat F"
+  - "Philouze C"
+  - "Desfontis JC"
+  - "Didier R"
+  - "Gilard M"
+  - "Mallem MY"
+  - "Mansourati J"
+  - "Moisan C"
+  - "Pichavant-Rafini K"
+  - "Theron M"
+  - "Amérand A"
+year: "2018"
+journal: "Can J Physiol Pharmacol"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Statins are currently used in prevention of cardiovascular diseases in high-risk populations, and could be considered
+    in primary prevention. However, few studies are available on the long-term effects of low doses of statins,
+    especially on mitochondrial function and reactive oxygen species (ROS) metabolism at cardiac level. This study
+    aimed to determine potential effects of a long-term atorvastatin treatment, at low-dose concentration, on the
+    myocardium mitochondrial respiration. Thirty-four Watanabe rabbits were treated or not with atorvastatin (2.5
+    mg·kg-1·day-1) from the age of 3 to 12 months. Every 3 months, proton leak, basal (V0), and maximal (Vmax) mitochondrial
+    respiration on cardiac permeabilized fibers were measured. Additionally, the vulnerability to ROS, cardiac enzymatic
+    antioxidant defenses, and oxidative damage (lipoperoxidation) were analyzed. Proton leak increased over the
+    duration of the experiment (up to 60% from Vmax at 12 months). Moreover, the statin treatment induced a decrease
+    of Vmax and a decrease of ROS susceptibility of cardiac mitochondria. However, the lipoperoxidation and the
+    antioxidant defenses were not dependent on the presence of statin treatment, or on its duration. This is the
+    first study showing a protective effect of long-term statins treatment against the ROS susceptibility in the
+    cardiac muscle.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

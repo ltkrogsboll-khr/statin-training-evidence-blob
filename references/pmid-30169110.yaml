@@ -1,0 +1,47 @@
+id: "pmid-30169110"
+pmid: "30169110"
+doi: "10.1096/fj.201800876r"
+title: "Atorvastatin, but not pravastatin, inhibits cardiac Akt/mTOR signaling and disturbs mitochondrial ultrastructure\
+  \ in cardiac myocytes."
+authors:
+  - "Godoy JC"
+  - "Niesman IR"
+  - "Busija AR"
+  - "Kassan A"
+  - "Schilling JM"
+  - "Schwarz A"
+  - "Alvarez EA"
+  - "Dalton ND"
+  - "Drummond JC"
+  - "Roth DM"
+  - "Kararigas G"
+  - "Patel HH"
+  - "Zemljic-Harpf AE"
+year: "2019"
+journal: "FASEB J"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Statins, which reduce LDL-cholesterol by inhibition of 3-hydroxy-3-methylglutaryl-coenzyme A reductase, are
+    among the most widely prescribed drugs. Skeletal myopathy is a known statin-induced adverse effect associated
+    with mitochondrial changes. We hypothesized that similar effects would occur in cardiac myocytes in a lipophilicity-dependent
+    manner between 2 common statins: atorvastatin (lipophilic) and pravastatin (hydrophilic). Neonatal cardiac ventricular
+    myocytes were treated with atorvastatin and pravastatin for 48 h. Both statins induced endoplasmic reticular
+    (ER) stress, but only atorvastatin inhibited ERK1/2T202/Y204, AktSer473, and mammalian target of rapamycin signaling;
+    reduced protein abundance of caveolin-1, dystrophin, epidermal growth factor receptor, and insulin receptor-β;
+    decreased Ras homolog gene family member A activation; and induced apoptosis. In cardiomyocyte-equivalent HL-1
+    cells, atorvastatin, but not pravastatin, reduced mitochondrial oxygen consumption. When male mice underwent
+    atorvastatin and pravastatin administration per os for up to 7 mo, only long-term atorvastatin, but not pravastatin,
+    induced elevated serum creatine kinase; swollen, misaligned, size-variable, and disconnected cardiac mitochondria;
+    alteration of ER structure; repression of mitochondria- and endoplasmic reticulum-related genes; and a 21% increase
+    in mortality in cardiac-specific vinculin-knockout mice during the first 2 months of administration. To our
+    knowledge, we are the first to demonstrate in vivo that long-term atorvastatin administration alters cardiac
+    ultrastructure, a finding with important clinical implications.-Godoy, J. C., Niesman, I. R., Busija, A. R.,
+    Kassan, A., Schilling, J. M., Schwarz, A., Alvarez, E. A., Dalton, N. D., Drummond, J. C., Roth, D. M., Kararigas,
+    G., Patel, H. H., Zemljic-Harpf, A. E. Atorvastatin, but not pravastatin, inhibits cardiac Akt/mTOR signaling
+    and disturbs mitochondrial ultrastructure in cardiac myocytes.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

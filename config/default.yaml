@@ -5,6 +5,17 @@ blob:
   claim: "Statins blunt the improvement in cardiorespiratory fitness produced by aerobic exercise training."
   inclusion_rule: "Evidence whose result would be expected to differ depending on whether the claim is true or false."
 
+# 01 Search. Each search is run by name: python pipeline/01_search/search.py <name>
+search:
+  - name: focused          # a small first batch (pipeline/01_search/README.md)
+    source: PubMed
+    query: >-
+      (statin[ti] OR statins[ti] OR atorvastatin[ti] OR simvastatin[ti] OR rosuvastatin[ti] OR pravastatin[ti] OR fluvastatin[ti] OR lovastatin[ti] OR pitavastatin[ti] OR cerivastatin[ti] OR "HMG-CoA reductase inhibitor*"[ti])
+      AND (
+      "exercise training"[tiab] OR "aerobic training"[tiab] OR "endurance training"[tiab] OR "physical training"[tiab] OR "interval training"[tiab] OR "aerobic exercise"[tiab] OR "endurance exercise"[tiab] OR "training adaptation*"[tiab] OR "cardiac rehabilitation"[tiab]
+      OR "cardiorespiratory fitness"[tiab] OR "aerobic fitness"[tiab] OR "physical fitness"[tiab] OR "aerobic capacity"[tiab] OR "exercise capacity"[tiab] OR "exercise performance"[tiab] OR "exercise tolerance"[tiab] OR VO2[tiab] OR VO2max[tiab] OR VO2peak[tiab] OR "oxygen uptake"[tiab] OR "oxygen consumption"[tiab]
+      )
+
 # 03 Screening on title and abstract. Works on the references waiting for it. Changing anything here that can change
 # a result makes the references screened before the change due again.
 prompts:

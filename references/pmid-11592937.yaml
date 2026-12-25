@@ -1,0 +1,34 @@
+id: "pmid-11592937"
+pmid: "11592937"
+doi: "10.1152/ajprenal.2001.281.5.f802"
+title: "Simvastatin reverses impaired regulation of renal oxygen consumption in congestive heart failure."
+authors:
+  - "Adler S"
+  - "Huang H"
+  - "Trochu JN"
+  - "Xu X"
+  - "Gupta S"
+  - "Hintze TH"
+year: "2001"
+journal: "Am J Physiol Renal Physiol"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Nitric oxide (NO) production by endothelial nitric oxide synthase (eNOS) regulates renal O(2) consumption. This
+    mechanism is impaired in heart and kidney of dogs with heart failure (CHF). Simvastatin, an inhibitor of 3-hydroxy-3-methylglutaryl-CoA
+    reductase, increases eNOS expression in the endothelium. Therefore, we studied whether simvastatin treatment
+    could restore the regulation of renal O(2) consumption by stimulators of NO production in dogs with CHF. Renal
+    O(2) consumption was measured after stimulation of NO production with bradykinin, ramiprilat, or amlodipine
+    or the NO donor S-nitroso-N-acetylpenicillamine (SNAP). Simvastatin delayed the time to euthanasia in dogs with
+    CHF (35 +/- 1.0 vs. 29 +/- 1.2 days; P < 0.01). In normal dogs, bradykinin (10(-4) M), ramiprilat (10(-4) M),
+    amlodipine (10(-5) M), and SNAP (10(-4) M) significantly reduced O(2) consumption in the renal cortex (-31.8
+    +/- 0.9, -30.3 +/- 1.1, -30.1 +/- 2.0, -46.9 +/- 1.0%) and renal medulla (-29.7 +/- 2.1, -33.0 +/- 2.7, -30.8
+    +/- 2.2, -46.8 +/- 1.1%). Responses to bradykinin, ramiprilat, and amlodipine were significantly attenuated
+    in CHF but were partially or completely restored by simvastatin. Responses to SNAP were unaffected. These data
+    demonstrate that treatment with simvastatin improves renal production of NO in CHF, restoring the normal regulation
+    of renal O(2) consumption by NO.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

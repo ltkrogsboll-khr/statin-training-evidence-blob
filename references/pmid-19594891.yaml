@@ -1,0 +1,37 @@
+id: "pmid-19594891"
+pmid: "19594891"
+doi: "10.1186/1471-2466-9-32"
+title: "Associations between statins and COPD: a systematic review."
+authors:
+  - "Dobler CC"
+  - "Wong KK"
+  - "Marks GB"
+year: "2009"
+journal: "BMC Pulm Med"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    BACKGROUND: Statins have anti-inflammatory and immunomodulating properties which could possibly influence inflammatory
+    airways disease. We assessed evidence for disease modifying effects of statin treatment in patients with chronic
+    obstructive pulmonary disease (COPD).
+
+    METHODS: A systematic review was conducted of studies which reported effects of statin treatment in COPD. Data
+    sources searched included MEDLINE, EMBASE and reference lists.
+
+    RESULTS: Eight papers reporting nine original studies met the selection criteria. One was a randomized controlled
+    trial (RCT), one a retrospective nested case-control study, five were retrospective cohort studies of which
+    one was linked with a case-control study, and one was a retrospective population-based analysis. Outcomes associated
+    with treatment with statins included decreased all-cause mortality in three out of four studies (OR/HR 0.48-0.67
+    in three studies, OR 0.99 in one study), decreased COPD-related mortality (OR 0.19-0.29), reduction in incidence
+    of respiratory-related urgent care (OR 0.74), fewer COPD exacerbations (OR 0.43), fewer intubations for COPD
+    exacerbations (OR 0.1) and attenuated decline in pulmonary function. The RCT reported improvement in exercise
+    capacity and dyspnea after exercise associated with decreased levels of C-reactive protein and Interleukin-6
+    in statin users, but no improvement of lung function.
+
+    CONCLUSION: There is evidence from observational studies and one RCT that statins may reduce morbidity and/or
+    mortality in COPD patients. Further interventional studies are required to confirm these findings.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

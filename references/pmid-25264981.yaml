@@ -1,0 +1,48 @@
+id: "pmid-25264981"
+pmid: "25264981"
+doi: "10.1371/journal.pone.0108240"
+title: "The complementary effects of atorvastatin and exercise treatment on the composition and stability of the\
+  \ atherosclerotic plaques in ApoE knockout mice."
+authors:
+  - "Moustardas P"
+  - "Kadoglou NP"
+  - "Katsimpoulas M"
+  - "Kapelouzou A"
+  - "Kostomitsopoulos N"
+  - "Karayannacos PE"
+  - "Kostakis A"
+  - "Liapis CD"
+year: "2014"
+journal: "PLoS One"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    AIM: This study aimed to investigate the effects of combined atorvastatin and exercise treatment on the composition
+    and stability of the atherosclerotic plaques in apolipoproteinE (apoE) knockout mice.
+
+    METHODS: Forty male, apoE-/- mice were fed a high-fat diet for 16 weeks. Thereafter, while maintained on high-fat
+    diet, they were randomized into four (n = 10) groups for 8 additional weeks: Group CO: Control. Group AT: Atorvastatin
+    treatment (10 mg/Kg/day). Group EX: Exercise-training on treadmill. Group AT+EX: Atorvastatin and simultaneous
+    exercise training. At the study's end, plasma cholesterol levels, lipids and triglycerides were measured, along
+    with the circulating concentrations of matrix-metalloproteinases (MMP-2,3,8,9) and their inhibitors (TIMP-1,2,3).
+    Plaque area and the relative concentrations of collagen, elastin, macrophages, smooth muscle cells, MMP-2,3,8,9
+    and TIMP-1,2,3 within plaques were determined. Lastly, MMP activity was assessed in the aortic arch.
+
+    RESULTS: All intervention groups showed a lower degree of lumen stenosis, with atheromatous plaques containing
+    more collagen and elastin. AT+EX group had less stenosis and more elastin compared to single intervention groups.
+    MMP-3,-8 -9 and macrophage intra-plaque levels were reduced in all intervention groups. EX group had increased
+    TIMP-1 levels within the lesions, while TIMP-2 was decreased in all intervention groups. The blood levels of
+    the above molecules increased during atherosclerosis development, but they did not change after the therapeutic
+    interventions in accordance to their intra-plaque levels.
+
+    CONCLUSION: The two therapeutic strategies act with synergy regarding the extent of the lesions and lumen stenosis.
+    They stabilize the plaque, increasing its content in elastin and collagen, by influencing the MMP/TIMP equilibrium,
+    which is mainly associated with the macrophage amount. While the increased MMP-2,-3,-8 -9, as well as TIMP-1
+    and TIMP-2 circulating levels are markers of atherosclerosis, they are not correlated with their corresponding
+    concentrations within the lesions after the therapeutic interventions, and cannot serve as markers for the disease
+    development/amelioration.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

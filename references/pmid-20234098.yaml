@@ -1,0 +1,46 @@
+id: "pmid-20234098"
+pmid: "20234098"
+doi: "10.1253/circj.cj-09-0705"
+title: >-
+  Coronary plaque regression and lifestyle modification in patients treated with pravastatin. - Assessment mainly
+  by daily aerobic exercise and an increase in the serum level of high-density lipoprotein cholesterol -.
+authors:
+  - "Tani S"
+  - "Nagao K"
+  - "Anazawa T"
+  - "Kawamata H"
+  - "Furuya S"
+  - "Takahashi H"
+  - "Iida K"
+  - "Matsumoto M"
+  - "Washio T"
+  - "Kumabe N"
+  - "Hirayama A"
+year: "2010"
+journal: "Circ J"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    BACKGROUND: The purpose of this study was to explore the effect of lifestyle modification, mainly daily aerobic
+    exercise, on coronary atherosclerosis in patients with coronary artery disease (CAD).
+
+    METHODS AND RESULTS: A 6-month prospective observational study was conducted with 84 CAD patients receiving
+    pravastatin treatment in order to evaluate the relationship between lifestyle modification, in particular aerobic
+    exercise, and plaque volume as assessed by intravascular ultrasound (IVUS). Lifestyle during the study period
+    was assessed by the-lifestyle modification score. A significant decrease in plaque volume by 12.9% was observed
+    after 6 months of pravastatin therapy (P<0.0001 vs baseline). The change in plaque volume correlated with the
+    change in the serum level of high-density lipoprotein cholesterol (HDL-C) (r=-0.549, P<0.0001), non-HDL-C (r=0.248,
+    P=0.03), low-density lipoprotein cholesterol/HDL-C (r=0.505, P<0.0001), apolipoprotein (apo) A-1 (r=-0.335,
+    P=0.007) and apoB/apoA-1 (r=0.335, P=0.007), and lifestyle modification score (r=-0.616, P<0.0001). There was
+    a clear positive correlation between a change in the serum HDL-C level and lifestyle modification score. Multivariate
+    regression analysis revealed that the increase in serum HDL-C level and lifestyle modification score were independent
+    predictors of coronary plaque regression.
+
+    CONCLUSIONS: An appropriate combination of statin therapy and lifestyle modification, in particular, physical
+    activity, may result in coronary plaque regression. This combined treatment strategy, inducing an increase of
+    the serum HDL-C, may contribute to coronary plaque regression.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

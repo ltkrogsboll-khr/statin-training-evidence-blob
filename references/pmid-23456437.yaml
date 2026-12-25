@@ -1,0 +1,27 @@
+id: "pmid-23456437"
+pmid: "23456437"
+doi: "10.1007/s11892-013-0368-x"
+title: "Do statins cause diabetes?"
+authors:
+  - "Goldstein MR"
+  - "Mascitelli L"
+year: "2013"
+journal: "Curr Diab Rep"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    A wealth of evidence has established that cholesterol-lowering statin drugs, widely used for the prevention
+    of cardiovascular disease, do increase the risk of new-onset diabetes, possibly by impairing pancreatic beta
+    cell function and decreasing peripheral insulin sensitivity. Groups at particular risk include the elderly,
+    women, and Asians. The diabetogenic effect of statins appear directly related to statin dose and the degree
+    of attained cholesterol lowering. Statins can cause hyperinsulinemia even in the absence of hyperglycemia and
+    the potential mitogenic effects and implications of prolonged hyperinsulinemia are discussed. Suggestions are
+    made as to how physicians might avert the hyperinsulinemic and diabetogenic effects of statin therapy in clinical
+    practice, and modulate the detrimental effects of these drugs on exercise performance. Finally, long-term studies
+    are needed to determine if the deleterious hyperinsulinemic and diabetogenic effects of statin therapy undermine
+    the beneficial cardiovascular disease risk outcomes in various segments of the population.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

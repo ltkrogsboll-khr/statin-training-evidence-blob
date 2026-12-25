@@ -1,0 +1,27 @@
+id: "pmid-20048506"
+pmid: "20048506"
+doi: "10.3810/psm.2009.06.1706"
+title: "New data on the clinical impact of exercise training, fish oils, and statins in heart failure."
+authors:
+  - "Lavie CJ"
+  - "O'Keefe JH"
+  - "Milani RV"
+  - "Ventura HO"
+  - "Mehra MR"
+year: "2009"
+journal: "Phys Sportsmed"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Despite major advances in the field of cardiovascular (CV) diseases, heart failure (HF) continues to result
+    in considerable CV morbidity and mortality and accounts for an increasing number of acute hospitalizations in
+    adult patients. Recent major trials have focused on exercise training programs and the widely available nutraceutical
+    omega-3 polyunsaturated fatty acids or fish oil and statins in patients with HF. In this article, we provide
+    insight into the interpretation of the evidence base for these distinct interventions in HF and provide guidance
+    for the clinical incorporation of exercise training and fish oil therapy for additional CV protection in chronic
+    HF.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

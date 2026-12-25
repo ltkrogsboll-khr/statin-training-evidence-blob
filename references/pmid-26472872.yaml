@@ -1,0 +1,41 @@
+id: "pmid-26472872"
+pmid: "26472872"
+doi: "10.1152/japplphysiol.00654.2015"
+title: "Influence of statins on distinct circulating microRNAs during prolonged aerobic exercise."
+authors:
+  - "Min PK"
+  - "Park J"
+  - "Isaacs S"
+  - "Taylor BA"
+  - "Thompson PD"
+  - "Troyanos C"
+  - "D'Hemecourt P"
+  - "Dyer S"
+  - "Chan SY"
+  - "Baggish AL"
+year: "2016"
+journal: "J Appl Physiol (1985)"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Statins exacerbate exercise-induced skeletal muscle injury. Muscle-specific microRNAs (myomiRs) increase in
+    plasma after prolonged exercise, but the patterns of myomiRs release after statin-associated muscle injury have
+    not been examined. We examined the relationships between statin exposure, in vitro and in vivo muscle contraction,
+    and expression of candidate circulating myomiRs. We measured plasma levels of myomiRs, circulating microRNA-1
+    (c-miR-1), c-miR-133a, c-miR-206, and c-miR-499-5p from 28 statin-using and 28 nonstatin-using runners before
+    (PRE), immediately after (FINISH), and 24 h after they ran a 42-km footrace (the 2011 Boston marathon) (POST-24).
+    To examine these cellular-regulation myomiRs, we used contracting mouse C2C12 myotubes in culture with and without
+    statin exposure to compare intracellular and extracellular expression of these molecules. In marathoners, c-miR-1,
+    c-miR-133a, and c-miR-206 increased at FINISH, returned to baseline at POST-24, and were unaffected by statin
+    use. In contrast, c-miR-499-5p was unchanged at FINISH but increased at POST-24 among statin users compared
+    with PRE and runners who did not take statins. In cultured C2C12 myotubes, extracellular c-miR-1, c-miR-133a,
+    and c-miR-206 were significantly increased by muscle contraction regardless of statin use. In contrast, extracellular
+    miR-499-5p was unaffected by either isolated statin exposure or isolated carbachol exposure but it was increased
+    when muscle contraction was combined with statin exposure. In summary, we found that statin-potentiated muscle
+    injury during exercise is accompanied by augmented extracellular release of miR-499-5p. Thus c-miR-499-5p may
+    serve as a biomarker of statin-potentiated muscle damage.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

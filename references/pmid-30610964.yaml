@@ -1,0 +1,47 @@
+id: "pmid-30610964"
+pmid: "30610964"
+doi: "10.1016/j.aquatox.2018.12.022"
+title: "Effects of a common pharmaceutical, atorvastatin, on energy metabolism and detoxification mechanisms of\
+  \ a marine bivalve Mytilus edulis."
+authors:
+  - "Falfushynska H"
+  - "Sokolov EP"
+  - "Haider F"
+  - "Oppermann C"
+  - "Kragl U"
+  - "Ruth W"
+  - "Stock M"
+  - "Glufke S"
+  - "Winkel EJ"
+  - "Sokolova IM"
+year: "2019"
+journal: "Aquat Toxicol"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Biologically active compounds from pharmaceuticals cause concern due to their common occurrence in water and
+    sediments of urbanized coasts and potential threat to marine organisms. Atorvastatin (ATO), a globally prescribed
+    drug, is environmentally stable and bioavailable to marine organisms; however, the physiological and toxic effects
+    of this drug on ecologically important coastal species are yet to be elucidated. We studied the effect of ATO
+    (˜1.2 μg L-1) on bioenergetics (including whole-organism and mitochondrial respiration, as well as tissue energy
+    reserves and mRNA expression of genes involved in mitochondrial biogenesis and fatty acid metabolism in the
+    gills and the digestive gland) of a keystone bivalve Mytulis edulis (the blue mussel) from the Baltic Sea. Xenobiotic
+    detoxification systems including activity and mRNA expression of P-glycoprotein, and Phase I and II biotransformation
+    enzymes (cytochrome P450 monooxygenase CYP1A and glutathione transferase, GST) were also assessed in the gill
+    and digestive gland of the mussels. Exposure to ATO caused rapid uptake and biotransformation of the drug by
+    the mussels. Standard metabolic rate of ATO-exposed mussels increased by 56% indicating higher maintenance costs,
+    yet no changes were detected in the respiratory capacity of isolated mitochondria. ATO exposure led to ˜60%
+    decrease in the lysosomal membrane stability of hemocytes and ˜3-fold decrease in the whole-organism P-glycoprotein-driven
+    and diffusional efflux of xenobiotics indicating altered membrane properties. The digestive gland was a major
+    target of ATO toxicity in the mussels. Exposure of mussels to ATO led to depletion of lipid, carbohydrate and
+    protein pools, and suppressed transcription of key enzymes involved in mitochondrial biogenesis (peroxisome
+    proliferator-activated receptor gamma coactivator 1-alpha PGC-1α) and fatty acid metabolism (acetyl-CoA carboxylase
+    and CYP4Y1) in the digestive gland. No bioenergetic disturbances were observed in the gills of ATO-exposed mussels,
+    and elevated GST activity indicated enhanced ATO detoxification in this tissue. These data demonstrate that
+    ATO can act as a metabolic disruptor and chemosensitizer in keystone marine bivalves and warrant further investigations
+    of statins as emerging pollutants of concern in coastal marine ecosystems.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

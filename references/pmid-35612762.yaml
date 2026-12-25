@@ -1,0 +1,39 @@
+id: "pmid-35612762"
+pmid: "35612762"
+doi: "10.1111/sms.14193"
+title: "Statins effect on insulin resistance after a meal and exercise in hypercholesterolemic pre-diabetic individuals."
+authors:
+  - "Alvarez-Jimenez L"
+  - "Morales-Palomo F"
+  - "Moreno-Cabañas A"
+  - "Ortega JF"
+  - "Mora-Rodriguez R"
+year: "2022"
+journal: "Scand J Med Sci Sports"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    AIM: To study if statins, a widely prescribed, inexpensive medication to prevent coronary artery diseases may
+    cause insulin resistance (IR).
+
+    METHODS: Fasted (HOMA-IR) and post-meal insulin resistance were assessed in 21 pre-diabetic hypercholesterolemic
+    individuals treated with statins (STA trial). Measurements were compared to another trial conducted 96 h after
+    statin withdrawal using placebo pills (PLAC trial). Trials were duplicated 16-18 h after a bout of moderate-intensity
+    exercise (500 kcal of energy expenditure) to reduce IR and better appreciate statin effects (EXER+STA and EXER+PLAC
+    trials).
+
+    RESULTS: Statin withdrawal did not affect fasting (HOMA-IR; 2.35 ± 1.05 vs. 2.18 ± 0.87 for STA vs. PLAC trials;
+    p = 0.150) or post-meal insulin resistance (i.e., Matsuda-index, STA 6.23 ± 2.83 vs. PLAC 6.49 ± 3.74; p = 0.536).
+    A bout of aerobic exercise lowered post-meal IR (p = 0.043), but statin withdrawal did not add to the exercise
+    actions (p = 0.564). Statin withdrawal increased post-meal plasma free glycerol concentrations (0.136 ± 0.073
+    vs. 0.185 ± 0.090 mmol·L-1 for STA vs. PLAC trials; p < 0.001) but not plasma free fatty acids or fat oxidation
+    (p = 0.981, and p = 0.621, respectively). Post-meal fat oxidation was higher in the exercise trials (p = 0.002).
+
+    CONCLUSIONS: Withdrawal of statin medication does not affect fasting or post-meal insulin resistance in pre-diabetic
+    hypercholesterolemic individuals. Furthermore, statin use does not interfere with the beneficial effects of
+    exercise on lowering IR.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

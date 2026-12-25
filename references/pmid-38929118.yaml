@@ -1,0 +1,42 @@
+id: "pmid-38929118"
+pmid: "38929118"
+doi: "10.3390/antiox13060679"
+title: "Lovastatin-Induced Mitochondrial Oxidative Stress Leads to the Release of mtDNA to Promote Apoptosis by\
+  \ Activating cGAS-STING Pathway in Human Colorectal Cancer Cells."
+authors:
+  - "Huang X"
+  - "Liang N"
+  - "Zhang F"
+  - "Lin W"
+  - "Ma W"
+year: "2024"
+journal: "Antioxidants (Basel)"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Statins are 3-hydroxy-3-methylglutaryl coenzyme-A (HMG-CoA) reductase inhibitors widely used in the treatment
+    of hyperlipidemia. The inhibition of HMG-CoA reductase in the mevalonate pathway leads to the suppression of
+    cell proliferation and induction of apoptosis. The cyclic GMP-AMP synthase (cGAS) stimulator of the interferon
+    genes (STING) signaling pathway has been suggested to not only facilitate inflammatory responses and the production
+    of type I interferons (IFN), but also activate other cellular processes, such as apoptosis. It has not been
+    studied, however, whether cGAS-STING activation is involved in the apoptosis induced by statin treatment in
+    human colorectal cancer cells. In this study, we reported that lovastatin impaired mitochondrial function, including
+    the depolarization of mitochondrial membrane potential, reduction of oxygen consumption, mitochondrial DNA (mtDNA)
+    integrity, and mtDNA abundance in human colorectal cancer HCT116 cells. The mitochondrial dysfunction markedly
+    induced ROS production in mitochondria, whereas the defect in mitochondria respiration or depletion of mitochondria
+    eliminated reactive oxygen species (ROS) production. The ROS-induced oxidative DNA damage by lovastatin treatment
+    was attenuated by mitochondrial-targeted antioxidant mitoquinone (mitoQ). Upon DNA damage, mtDNA was released
+    into the cytosol and bound to DNA sensor cGAS, thus activating the cGAS-STING signaling pathway to trigger a
+    type I interferon response. This effect was not activated by nuclear DNA (nuDNA) or mitochondrial RNA, as the
+    depletion of mitochondria compromised this effect, but not the knockdown of retinoic acid-inducible gene-1/melanoma
+    differentiation-associated protein 5 (RIG-I/MDA5) adaptor or mitochondrial antiviral signaling protein (MAVS).
+    Moreover, lovastatin-induced apoptosis was partly dependent on the cGAS-STING signaling pathway in HCT116 cells
+    as the knockdown of cGAS or STING expression rescued cell viability and mitigated apoptosis. Similarly, the
+    knockdown of cGAS or STING also attenuated the antitumor effect of lovastatin in the HCT116 xenograft model
+    in vivo. Our findings suggest that lovastatin-induced apoptosis is at least partly mediated through the cGAS-STING
+    signaling pathway by triggering mtDNA accumulation in the cytosol in human colorectal cancer HCT116 cells.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

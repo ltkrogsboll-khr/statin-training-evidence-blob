@@ -1,0 +1,37 @@
+id: "pmid-27694473"
+pmid: "27694473"
+doi: "10.1152/ajplung.00345.2016"
+title: "Simvastatin prevents and reverses chronic pulmonary hypertension in newborn rats via pleiotropic inhibition\
+  \ of RhoA signaling."
+authors:
+  - "Wong MJ"
+  - "Kantores C"
+  - "Ivanovska J"
+  - "Jain A"
+  - "Jankov RP"
+year: "2016"
+journal: "Am J Physiol Lung Cell Mol Physiol"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Chronic neonatal pulmonary hypertension (PHT) frequently results in early death. Systemically administered Rho-kinase
+    (ROCK) inhibitors prevent and reverse chronic PHT in neonatal rats, but at the cost of severe adverse effects,
+    including systemic hypotension and growth restriction. Simvastatin has pleiotropic inhibitory effects on isoprenoid
+    intermediates that may limit activity of RhoA, which signals upstream of ROCK. We therefore hypothesized that
+    statin treatment would safely limit pulmonary vascular RhoA activity and prevent and reverse experimental chronic
+    neonatal PHT via downstream inhibitory effects on pathological ROCK activity. Sprague-Dawley rats in normoxia
+    (room air) or moderate normobaric hypoxia (13% O2) received simvastatin (2 mg·kg-1·day-1 ip) or vehicle from
+    postnatal days 1-14 (prevention protocol) or from days 14-21 (rescue protocol). Chronic hypoxia increased RhoA
+    and ROCK activity in lung tissue. Simvastatin reduced lung content of the isoprenoid intermediate farnesyl pyrophosphate
+    and decreased RhoA/ROCK signaling in the hypoxia-exposed lung. Preventive or rescue treatment of chronic hypoxia-exposed
+    animals with simvastatin decreased pulmonary vascular resistance, right ventricular hypertrophy, and pulmonary
+    arterial remodeling. Preventive simvastatin treatment improved weight gain, did not lower systemic blood pressure,
+    and did not cause apparent toxic effects on skeletal muscle, liver or brain. Rescue therapy with simvastatin
+    improved exercise capacity. We conclude that simvastatin limits RhoA/ROCK activity in the chronic hypoxia-exposed
+    lung, thus preventing or ameliorating hemodynamic and structural markers of chronic PHT and improving long-term
+    outcome, without causing adverse effects.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

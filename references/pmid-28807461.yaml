@@ -41,6 +41,9 @@ found_by:
   - date: "2026-12-19"
     kind: "other"
     how: "Scoping collection, before the protocol"
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"
 steps:
   screening:
     outcome: "include"

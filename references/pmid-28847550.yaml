@@ -1,0 +1,42 @@
+id: "pmid-28847550"
+pmid: "28847550"
+doi: "10.1016/j.chest.2017.08.015"
+title: "Effect of Statins on COPD: A Meta-Analysis of Randomized Controlled Trials."
+authors:
+  - "Zhang W"
+  - "Zhang Y"
+  - "Li CW"
+  - "Jones P"
+  - "Wang C"
+  - "Fan Y"
+year: "2017"
+journal: "Chest"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    BACKGROUND: Much controversy persists regarding the place of statin drugs in the treatment of patients with
+    COPD. This systematic review and meta-analysis sought to determine the clinical efficacy of statin therapy in
+    COPD.
+
+    METHODS: We searched MEDLINE, EMBASE, the Cochrane Database, and PubMed for relevant clinical studies. Randomized
+    controlled trials (RCTs) comparing the effects of statin drugs with placebo in COPD populations were included.
+    Pooled estimates were calculated using a random-effects model. Heterogeneity was determined using the I2 statistic.
+
+    RESULTS: Ten trials with a total of 1,471 patients were included. Statin treatment was associated with a larger
+    improvement in exercise capacity, lung function, and St. George's Respiratory Questionnaire score compared with
+    placebo, but there were no statistically significant differences in inflammatory markers, all-cause mortality,
+    and safety outcomes; however, subgroup analysis indicated that statin drugs improved clinical outcomes in the
+    subjects from trials enrolling patients with overt cardiovascular disease (CVD), elevated baseline C-reactive
+    protein levels, or a high cholesterol level.
+
+    CONCLUSIONS: The findings from this systematic review suggest a role for statin drugs in patients with COPD
+    and coexisting CVD, evidence of increased systemic inflammation, or hyperlipidemia with respect to improving
+    exercise tolerance and pulmonary function. These findings need to be confirmed by RCTs specifically designed
+    to test this hypothesis and identify appropriate patients for statin use.
+
+    TRIAL REGISTRY: PROSPERO: CRD42017060594; https://www.crd.york.ac.uk/PROSPERO/.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

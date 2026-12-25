@@ -1,0 +1,47 @@
+id: "pmid-26197031"
+pmid: "26197031"
+doi: "10.1249/mss.0000000000000740"
+title: "The Effect of Atorvastatin on Habitual Physical Activity among Healthy Adults."
+authors:
+  - "Panza GA"
+  - "Taylor BA"
+  - "Thompson PD"
+  - "Erhard L"
+  - "Capizzi JA"
+  - "Grimaldi AS"
+  - "Cole SM"
+  - "Chipkin S"
+  - "Keadle J"
+  - "White CM"
+  - "Pescatello LS"
+year: "2016"
+journal: "Med Sci Sports Exerc"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    PURPOSE: Statin therapy can result in muscle pain, cramps, and weakness that may limit physical activity, although
+    reports are mixed. We conducted a randomized control trial to examine the effect of atorvastatin on habitual
+    physical activity levels in a large sample of healthy adults.
+
+    METHODS: Participants (n = 418) were statin-naive adults (44.0 ± 16.1 yr (mean ± SD)) who were randomized and
+    double-blinded to 80 mg · d(-1) of atorvastatin or placebo for 6 months. Accelerometers were worn for 96 h before
+    and after drug treatment. Repeated-measures analysis tested physical activity levels after versus those before
+    drug treatment among groups with age and VO2max as covariates.
+
+    RESULTS: In the total sample, sedentary behavior increased (19.5 ± 5.1 min · d(-1)), whereas light-intensity
+    (9.1 ± 3.0 min · d(-1)) and moderate-intensity (9.7 ± 2.8 min · d(-1)) physical activity decreased, as did total
+    activity counts (17.8 ± 6.3 d × 10(-3)) over 6 months (P < 0.01), with no differences between groups. The atorvastatin
+    group increased sedentary behavior (19.8 ± 7.4 min · d(-1)) and decreased light-intensity (10.7 ± 4.3 min ·
+    d(-1)) and moderate-intensity (8.5 ± 4.0 min · d(-1)) physical activity (P < 0.05). On the other hand, the placebo
+    group increased sedentary behavior (19.2 ± 7.1 min · d(-1)) and decreased moderate-intensity (11.0 ± 3.8 min
+    · d(-1)) and total physical activity counts (-23.8 ± 8.8 × 10(-3) d(-1)) (P < 0.05).
+
+    CONCLUSIONS: Time being sedentary increased and physical activity levels decreased in the total sample over
+    6 months of drug treatment, independent of group assignment. Our results suggest that statins do not influence
+    physical activity levels any differently from placebo, and the lack of inclusion of a placebo condition may
+    provide insight into inconsistencies in the literature.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

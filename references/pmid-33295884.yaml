@@ -1,0 +1,42 @@
+id: "pmid-33295884"
+pmid: "33295884"
+doi: "10.1530/ec-20-0444"
+title: "Simvastatin profoundly impairs energy metabolism in primary human muscle cells."
+authors:
+  - "Mäkinen S"
+  - "Datta N"
+  - "Nguyen YH"
+  - "Kyrylenko P"
+  - "Laakso M"
+  - "Koistinen HA"
+year: "2020"
+journal: "Endocr Connect"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    OBJECTIVES: Simvastatin use is associated with muscular side effects, and increased risk for type 2 diabetes
+    (T2D). In clinical use, simvastatin is administered in inactive lipophilic lactone-form, which is then converted
+    to active acid-form in the body. Here, we have investigated if lactone- and acid-form simvastatin differentially
+    affect glucose metabolism and mitochondrial respiration in primary human skeletal muscle cells.
+
+    METHODS: Muscle cells were exposed separately to lactone- and acid-form simvastatin for 48 h. After pre-exposure,
+    glucose uptake and glycogen synthesis were measured using radioactive tracers; insulin signalling was detected
+    with Western blotting; and glycolysis, mitochondrial oxygen consumption and ATP production were measured with
+    Seahorse XFe96 analyzer.
+
+    RESULTS: Lactone-form simvastatin increased glucose uptake and glycogen synthesis, whereas acid-form simvastatin
+    did not affect glucose uptake and decreased glycogen synthesis. Phosphorylation of insulin signalling targets
+    Akt substrate 160 kDa (AS160) and glycogen synthase kinase 3β (GSK3β) was upregulated with lactone-, but not
+    with acid-form simvastatin. Exposure to both forms of simvastatin led to a decrease in glycolysis and glycolytic
+    capacity, as well as to a decrease in mitochondrial respiration and ATP production.
+
+    CONCLUSIONS: These data suggest that lactone- and acid-forms of simvastatin exhibit differential effects on
+    non-oxidative glucose metabolism as lactone-form increases and acid-form impairs glucose storage into glycogen,
+    suggesting impaired insulin sensitivity in response to acid-form simvastatin. Both forms profoundly impair oxidative
+    glucose metabolism and energy production in human skeletal muscle cells. These effects may contribute to muscular
+    side effects and risk for T2D observed with simvastatin use.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

@@ -1,0 +1,37 @@
+id: "pmid-31461874"
+pmid: "31461874"
+doi: "10.3390/cells8090983"
+title: "Pravastatin and Gemfibrozil Modulate Differently Hepatic and Colonic Mitochondrial Respiration in Tissue\
+  \ Homogenates from Healthy Rats."
+authors:
+  - "Herminghaus A"
+  - "Laser E"
+  - "Schulz J"
+  - "Truse R"
+  - "Vollmer C"
+  - "Bauer I"
+  - "Picker O"
+year: "2019"
+journal: "Cells"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Statins and fibrates are widely used for the management of hypertriglyceridemia but they also have limitations,
+    mostly due to pharmacokinetic interactions or side effects. It is conceivable that some adverse events like
+    liver dysfunction or gastrointestinal discomfort are caused by mitochondrial dysfunction. Data about the effects
+    of statins and fibrates on mitochondrial function in different organs are inconsistent and partially contradictory.
+    The aim of this study was to investigate the effect of pravastatin (statin) and gemfibrozil (fibrate) on hepatic
+    and colonic mitochondrial respiration in tissue homogenates. Mitochondrial oxygen consumption was determined
+    in colon and liver homogenates from 48 healthy rats after incubation with pravastatin or gemfibrozil (100, 300,
+    1000 μM). State 2 (substrate dependent respiration) and state 3 (adenosine diphosphate: ADP-dependent respiration)
+    were assessed. RCI (respiratory control index)-an indicator for coupling between electron transport chain system
+    (ETS) and oxidative phosphorylation (OXPHOS) and ADP/O ratio-a parameter for the efficacy of OXPHOS, was calculated.
+    Data were presented as a percentage of control (Kruskal-Wallis + Dunn's correction). In the liver both drugs
+    reduced state 3 and RCI, gemfibrozil-reduced ADP/O (complex I). In the colon both drugs reduced state 3 but
+    enhanced ADP/O. Pravastatin at high concentration (1000 µM) decreased RCI (complex II). Pravastatin and gemfibrozil
+    decrease hepatic but increase colonic mitochondrial respiration in tissue homogenates from healthy rats.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

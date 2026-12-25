@@ -4,10 +4,10 @@ Drawn by `python pipeline/references.py flow` from the files in [`references/`](
 
 ```mermaid
 flowchart TB
-  DB["<b>Databases and registers</b><br/>first found here: 0<br/>found again: 0"]
+  DB["<b>Databases and registers</b><br/>first found here: 182<br/>found again: 36"]
   OT["<b>Other sources</b><br/>first found here: 40<br/>found again: 0"]
-  ALL["<b>References</b><br/>40"]
-  SW["Awaiting screening<br/>1"]
+  ALL["<b>References</b><br/>222"]
+  SW["Awaiting screening<br/>183"]
   SX["Excluded at screening<br/>0"]
   ON["<b>Sent on</b><br/>39<br/>clear includes: 34<br/>unresolved: 5<br/>skipped screening: 0"]
   AB["<b>On the abstract for now</b><br/>39<br/>awaiting full text: 39<br/>full text not retrieved: 0<br/>awaiting eligibility: 0"]

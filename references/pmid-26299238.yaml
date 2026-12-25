@@ -1,0 +1,46 @@
+id: "pmid-26299238"
+pmid: "26299238"
+doi: "10.1016/j.ahj.2015.04.030"
+title: "Cardiorespiratory fitness attenuates risk for major adverse cardiac events in hyperlipidemic men and women\
+  \ independent of statin therapy: The Henry Ford ExercIse Testing Project."
+authors:
+  - "Hung RK"
+  - "Al-Mallah MH"
+  - "Qadi MA"
+  - "Shaya GE"
+  - "Blumenthal RS"
+  - "Nasir K"
+  - "Brawner CA"
+  - "Keteyian SJ"
+  - "Blaha MJ"
+year: "2015"
+journal: "Am Heart J"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    AIMS: We sought to evaluate the effect of cardiorespiratory fitness (CRF) in predicting mortality, myocardial
+    infarction (MI), and revascularization in patients with hyperlipidemia after stratification by gender and statin
+    therapy.
+
+    METHODS AND RESULTS: This retrospective cohort study included 33,204 patients with hyperlipidemia (57 ± 12 years
+    old, 56% men, 25% black) who underwent physician-referred treadmill stress testing at the Henry Ford Health
+    System from 1991 to 2009. Patients were stratified by gender, baseline statin therapy, and estimated metabolic
+    equivalents from stress testing. We computed hazard ratios using Cox regression models after adjusting for demographics,
+    cardiac risk factors, comorbidities, pertinent medications, interaction terms, and indication for stress testing.
+
+    RESULTS: There were 4,851 deaths, 1,962 MIs, and 2,686 revascularizations over a median follow-up of 10.3 years.
+    In men and women not on statin therapy and men and women on statin therapy, each 1-metabolic equivalent increment
+    in CRF was associated with hazard ratios of 0.86 (95% CI 0.85-0.88), 0.83 (95% CI 0.81-0.85), 0.85 (95% CI 0.83-0.87),
+    and 0.84 (95% CI 0.81-0.87) for mortality; 0.93 (95% CI 0.90-0.96), 0.87 (95% CI 0.83-0.91), 0.89 (95% CI 0.86-0.92),
+    and 0.90 (95% CI 0.86-0.95) for MI; and 0.91 (95% CI 0.88-0.93), 0.87 (95% CI 0.83-0.91), 0.89 (95% CI 0.87-0.92),
+    and 0.90 (95% CI 0.86-0.94) for revascularization, respectively. No significant interactions were observed between
+    CRF and statin therapy (P > .23).
+
+    CONCLUSION: Higher CRF attenuated risk for mortality, MI, and revascularization independent of gender and statin
+    therapy in patients with hyperlipidemia. These results reinforce the prognostic value of CRF and support greater
+    promotion of CRF in this patient population.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

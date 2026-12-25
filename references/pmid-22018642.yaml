@@ -1,0 +1,42 @@
+id: "pmid-22018642"
+pmid: "22018642"
+doi: "10.1016/j.atherosclerosis.2011.09.049"
+title: "Atorvastatin increases exercise leg blood flow in healthy adults."
+authors:
+  - "Parker BA"
+  - "Capizzi JA"
+  - "Augeri AL"
+  - "Grimaldi AS"
+  - "Michael White C"
+  - "Thompson PD"
+year: "2011"
+journal: "Atherosclerosis"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    OBJECTIVES: We sought to examine the effect of atorvastatin therapy on exercise leg blood flow in healthy middle-aged
+    and older-men and women.
+
+    BACKGROUND: The vasodilatory response to exercise decreases in humans with aging and disease and this reduction
+    may contribute to reduced exercise capacity.
+
+    METHODS: We used a double-blind, randomly assigned, placebo-controlled protocol to assess the effect of atorvastatin
+    treatment on exercising leg hemodynamics. We measured femoral artery blood flow (FBF) using Doppler ultrasound
+    and calculated femoral vascular conductance (FVC) from brachial mean arterial pressure (MAP) before and during
+    single knee-extensor exercise in healthy adults (ages 40-71) before (PRE) and after (POST) 6 months of 80 mg
+    atorvastatin (A: 14 men, 16 women) or placebo (P: 14 men, 22 women) treatment. FBF and FVC were normalized to
+    exercise power output and estimated quadriceps muscle mass.
+
+    RESULTS: Atorvastatin reduced LDL cholesterol by approximately 50%, but not in the placebo group (p < 0.01).
+    Atorvastatin also increased exercise FBF from 44.2 ± 19.0 to 51.4 ± 22.0 mL/min/W/kg muscle whereas FBF in the
+    placebo group was unchanged (40.1 ± 16.0 vs. 39.5 ± 16.1) (p < 0.01). FVC also increased with atorvastatin from
+    0.5 ± 0.2 to 0.6 ± 0.2 mL/min/mmHg/W/kg muscle, but not in the placebo subjects (P: 0.4 ± 0.2 vs. 0.4 ± 0.2)
+    (p < 0.01).
+
+    CONCLUSIONS: High-dose atorvastatin augments exercising leg hyperemia. Statins may mitigate reductions in the
+    exercise vasodilatory response in humans that are associated with aging and disease.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

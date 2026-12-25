@@ -1,0 +1,36 @@
+id: "pmid-17921432"
+pmid: "17921432"
+doi: "10.1093/gerona/62.10.1164"
+title: "Statins and dietary and serum cholesterol are associated with increased lean mass following resistance training."
+authors:
+  - "Riechman SE"
+  - "Andrews RD"
+  - "Maclean DA"
+  - "Sheather S"
+year: "2007"
+journal: "J Gerontol A Biol Sci Med Sci"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    BACKGROUND: Age-related muscle loss (sarcopenia) is a prevalent condition associated with disability and mortality.
+    Exercise and optimal nutrition are interventions to prevent and treat sarcopenia, yet little is known, outside
+    of protein, of the effect of common nutrition recommendations and medication use on exercise-related muscle
+    gain.
+
+    METHODS: Forty-nine community-dwelling, 60- to 69-year-old men and women completed 2 weeks of nutrition education
+    (American Dietetic Association recommendations) followed by 12 weeks of high intensity resistance exercise training
+    (RET) with postexercise protein supplementation and 3x/wk dietary logs.
+
+    RESULTS: We observed a dose-response relationship between dietary cholesterol (from food logs) and gains in
+    lean mass that was not affected by variability in protein intake. Serum cholesterol and the serum cholesterol
+    lowering agent statin were also independently associated with greater increases in lean mass. Dietary cholesterol
+    was not associated with serum cholesterol or the significant reduction in blood pressure observed, but trends
+    were observed for altered plasma C-reactive protein.
+
+    CONCLUSION: These data suggest that dietary and serum cholesterol contribute to the skeletal muscles' response
+    to RET in this generally healthy older population and that some statins may improve this response.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

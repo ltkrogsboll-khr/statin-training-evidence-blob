@@ -1,0 +1,32 @@
+id: "pmid-17170629"
+pmid: "17170629"
+doi: "10.1097/00000441-200612000-00011"
+title: "Atorvastatin therapy associated with improvement in left ventricular remodeling in a case of idiopathic\
+  \ dilated cardiomyopathy."
+authors:
+  - "Yamada T"
+  - "Node K"
+  - "Mine T"
+  - "Morita T"
+  - "Kioka H"
+  - "Tamaki S"
+  - "Tsukamoto Y"
+  - "Masuda M"
+  - "Okuda K"
+  - "Fukunami M"
+year: "2006"
+journal: "Am J Med Sci"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Statins have pleiotropic effects such as anti-inflammatory and vascular protective effects that would be beneficial
+    for patients with chronic heart failure. This report describes a patient with idiopathic dilated cardiomyopathy
+    and a long-standing history of heart failure that was treated with atorvastatin in addition to conventional
+    therapy that included beta-blockers. Atorvastatin therapy for 12 months was associated with an improvement in
+    cardiac function and improved left ventricular remodeling and peak oxygen consumption. This result suggests
+    that statin therapy may be a potential novel treatment strategy for patients with chronic heart failure.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

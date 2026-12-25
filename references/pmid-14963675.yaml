@@ -1,0 +1,35 @@
+id: "pmid-14963675"
+pmid: "14963675"
+doi: "10.1007/s00392-004-1005-0"
+title: "Beneficial effects of statins in patients with non-ischemic heart failure."
+authors:
+  - "Laufs U"
+  - "Wassmann S"
+  - "Schackmann S"
+  - "Heeschen C"
+  - "Böhm M"
+  - "Nickenig G"
+year: "2004"
+journal: "Z Kardiol"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    OBJECTIVE: HMG CoA reductase inhibitors (statins) may exert a wide array of cholesterol independent effects
+    including antihypertrophic effects on the heart. Their role in the treatment of heart failure has not been studied.
+
+    METHODS AND RESULTS: 15 patients with heart failure NYHA II-III based on non-ischemic dilated cardiomyopathy
+    were randomized in a double-blind study to 0.4 mg cerivastatin or placebo for an average treatment period of
+    20 weeks. Quality of life and exercise capacity increased significantly in the statin treatment but not in the
+    placebo group (Minnesota Living with Heart Failure Questionnaire, 6 min walking test). Concomitantly, there
+    was a trend towards increased left ventricular ejection fraction (radionuclear ventriculography) and improved
+    endothelial function (forearm blood flow). Statins decreased plasma concentrations of troponine T, high sensitive
+    C-reactive protein (hsCRP), plasminogen activator inhibitor-1 (PAI-1) and tumor necrosis factor alpha (TNFalpha).
+
+    CONCLUSIONS: Statins induce beneficial effects in patients with non-ischemic cardiomyopathy leading to improvement
+    of quality of life and exercise capacity disclosing a promising novel treatment strategy for patients with heart
+    failure.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

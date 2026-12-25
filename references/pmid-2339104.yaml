@@ -1,0 +1,25 @@
+id: "pmid-2339104"
+pmid: "2339104"
+doi: "10.1023/a:1015886415210"
+title: "Applications of oxygen polarography to drug stability testing and formulation development: solution-phase\
+  \ oxidation of hydroxymethylglutaryl coenzyme A (HMG-CoA) reductase inhibitors."
+authors:
+  - "Kaufman MJ"
+year: "1990"
+journal: "Pharm Res"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    The kinetics of oxidation of the HMG-CoA reductase inhibitors lovastatin, simvastatin, L-157,012, and L-647,318
+    were studied in an aqueous surfactant solution. A thermally labile free radical initiator was used to attain
+    measurable reaction rates at 40 degrees C and rate constants were determined by measuring oxygen consumption
+    using an oxygen electrode. The stability of the drugs was found to increase in the order lovastatin = simvastatin
+    less than L-157,012 less than L-647,318. The addition of butylated hydroxyanisole (BHA) was found to stabilize
+    the drugs. For the oxidation of lovastatin, the effectiveness of antioxidants increased in the order propyl
+    gallate less than BHA less than alpha-tocopherol. It is concluded that the stability of oxidizable drugs can
+    be rapidly and conveniently assessed by the techniques described herein.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

@@ -1,0 +1,31 @@
+id: "pmid-30536041"
+pmid: "30536041"
+doi: "10.1007/s12576-018-0649-x"
+title: "Endurance exercise increases the protein levels of PGC-1α and respiratory chain complexes in mouse skeletal\
+  \ muscle during atorvastatin administration."
+authors:
+  - "Nonaka K"
+  - "Ozaki Y"
+  - "Ito K"
+  - "Sakita M"
+  - "Une S"
+  - "Akiyama J"
+year: "2019"
+journal: "J Physiol Sci"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Statins and exercise reduce cardiovascular disease incidence. We investigated whether endurance exercise in
+    mice induces mitochondrial adaptation in skeletal muscle and muscle injury during administration of atorvastatin,
+    a member of the statin medication class. Male C57BL mice were assigned to one of three groups: control (Con),
+    statin (Statin), or statin and exercise (Statin + Ex). Atorvastatin was administered, and exercise performed
+    on a treadmill for 8 weeks. The levels of mitochondria-associated proteins, PGC-1α, and respiratory chain complex,
+    (COX) I-V, in the quadriceps femoris, and serum creatine kinase, a muscle injury marker, were measured. PGC-1α
+    and COX I-V were upregulated in the Statin + Ex group compared to those in the Statin and Con groups; serum
+    creatine kinase levels were similar. Endurance training in mice induced mitochondrial adaptation in skeletal
+    muscle without causing muscle injury, during atorvastatin administration.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

@@ -1,0 +1,31 @@
+id: "pmid-26075846"
+pmid: "26075846"
+title: "[The effect of adding phytosterol to hypolipidemic therapy with statins on the size of lipoprotein particles\
+  \ in patients with very high cardiovascular risk]."
+authors:
+  - "Dukát A"
+  - "Gajdošík J"
+  - "Sabaka P"
+  - "Baláž D"
+  - "Mistríková L"
+  - "Oravec S"
+  - "Gavorník P"
+  - "Gašpar Ľ"
+year: "2015"
+journal: "Vnitr Lek"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Despite significant improvement in the diagnosis and therapy of cardiovascular diseases their global risk and
+    proportion of their clinical forms remains very high. Still the large part of the patients cannot reach the
+    estimated target lipid levels despite statin therapy. Low adherence to preventive programmes with physical training
+    and diet leads to progression of the pathological process of atherothrombosis. One possible therapeutic approach
+    could be the combined hypolipidemic treatment. In this context we followed-up the size of lipoprotein particles
+    among very high risk patients on statin monotherapy, where phytosterole was added. Lipoprotein profile among
+    very high risk patients during combined therapy lead to improvement and therefore may contribute to lowering
+    of their residual risk.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

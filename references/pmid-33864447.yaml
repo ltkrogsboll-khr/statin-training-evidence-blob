@@ -1,0 +1,42 @@
+id: "pmid-33864447"
+pmid: "33864447"
+doi: "10.18632/aging.202839"
+title: "Excessive expression of miR-1a by statin causes skeletal injury through targeting mitogen-activated protein\
+  \ kinase kinase kinase 1."
+authors:
+  - "Fu CN"
+  - "Song JW"
+  - "Song ZP"
+  - "Wang QW"
+  - "Bai WW"
+  - "Guo T"
+  - "Li P"
+  - "Liu C"
+  - "Wang SX"
+  - "Dong B"
+year: "2021"
+journal: "Aging (Albany NY)"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    BACKGROUNDS: A major side effect of statin, a widely used drug to treat hyperlipidemia, is skeletal myopathy
+    through cell apoptosis. The aim of this study is to investigate the roles of microRNA in statin-induced injury.
+
+    METHODS: Apolipoprotein E knockout (ApoE-/-) mice were administered with simvastatin (20 mg/kg/day) for 8 weeks.
+    Exercise capacity was evaluated by hanging grid test, forelimb grip strength, and running tolerance test.
+
+    RESULTS: In cultured skeletal muscle cells, statin increased the levels of miR-1a but decreased the levels of
+    mitogen-activated protein kinase kinase kinase 1 (MAP3K1) in a time or dose dependent manner. Both computational
+    target-scan analysis and luciferase gene reporter assay indicated that MAP3K1 is the target gene of miR-1a.
+    Statin induced cell apoptosis of skeletal muscle cells, but abolished by downregulating of miR-1a or upregulation
+    of MAP3K1. Further, the effects of miR-1a inhibition on statin-induced cell apoptosis were ablated by MAP3K1
+    siRNA. In ApoE-/- mice, statin induced cell apoptosis of skeletal muscle cells and decreased exercise capacity
+    in mice infected with vector, but not in mice with lentivirus-mediated miR-1a gene silence.
+
+    CONCLUSION: Statin causes skeletal injury through induction of miR-1a excessive expression to decrease MAP3K1
+    gene expression.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

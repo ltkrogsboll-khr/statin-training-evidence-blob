@@ -1,0 +1,44 @@
+id: "pmid-37565392"
+pmid: "37565392"
+doi: "10.1210/clinem/dgad477"
+title: "Acute Statin Withdrawal Does not Interfere With the Improvements of a Session of Exercise in Postprandial\
+  \ Metabolism."
+authors:
+  - "Alvarez-Jimenez L"
+  - "Morales-Palomo F"
+  - "Moreno-Cabañas A"
+  - "Ortega JF"
+  - "Mora-Gonzalez D"
+  - "Mora-Rodriguez R"
+year: "2023"
+journal: "J Clin Endocrinol Metab"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    BACKGROUND: The risk for atherogenic plaque formation is high after ingestion of meals in individuals with high
+    blood lipid levels (ie, dyslipidemia). Statins and exercise reduce the rise of blood triglyceride concentrations
+    after a meal, but the effect of their combination is unclear.
+
+    METHODS: In a randomized crossover design, 11 individuals with dyslipidemia and metabolic syndrome treated with
+    statins underwent a mixed-meal (970 ± 111 kcal, 24% fat, and 34% carbohydrate) tolerance test. Plasma lipid
+    concentrations, fat oxidation, glucose, and glycerol kinetics were monitored immediately prior and during the
+    meal test. Trials were conducted with participants under their habitual statin treatment and 96 hours after
+    blinded statin withdrawal. Trials were duplicated after a prolonged bout of low-intensity exercise (75 minutes
+    at 53 ± 4% maximal oxygen consumption) to study the interactions between exercise and statins.
+
+    RESULTS: Statins reduced postprandial plasma triglycerides from 3.03 ± 0.85 to 2.52 ± 0.86 mmol·L-1 (17%; P
+    = .015) and plasma glycerol concentrations (ie, surrogate of whole-body lipolysis) without reducing plasma free
+    fatty acid concentration or fat oxidation. Prior exercise increased postprandial plasma glycerol levels (P =
+    .029) and fat oxidation rates (P = .024). Exercise decreased postprandial plasma insulin levels (241 ± 116 vs
+    301 ± 172 ρmol·L-1; P = .026) but not enough to increase insulin sensitivity (P = .614). Neither statins nor
+    exercise affected plasma glucose appearance rates from exogenous or endogenous sources.
+
+    CONCLUSIONS: In dyslipidemic individuals, statins reduce blood triglyceride concentrations after a meal, but
+    without limiting fat oxidation. Statins do not interfere with exercise lowering the postprandial insulin that
+    likely promotes fat oxidation. Last, statins do not restrict the rates of plasma incorporation or oxidation
+    of the ingested glucose.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

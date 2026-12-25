@@ -1,0 +1,39 @@
+id: "pmid-21801201"
+pmid: "21801201"
+doi: "10.1111/j.1472-8206.2011.00976.x"
+title: "Effects of simvastatin, atorvastatin, ezetimibe, and ezetimibe + simvastatin combination on the inflammatory\
+  \ process and on the liver metabolic changes of arthritic rats."
+authors:
+  - "Bracht L"
+  - "Barbosa CP"
+  - "Caparroz-Assef SM"
+  - "Cuman RK"
+  - "Ishii-Iwamoto EL"
+  - "Bracht A"
+  - "Bersani-Amado CA"
+year: "2012"
+journal: "Fundam Clin Pharmacol"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    In this study, simvastatin, atorvastatin, ezetimibe, and ezetimibe + simvastatin combination were administered
+    to arthritic rats, first to determine their effects on the inflammatory response, employing a low-dose adjuvant-induced
+    arthritis model in rats. Arthritis was induced by the subcutaneous injection of a suspension of Mycobacterium
+    tuberculosis (100 μg) in mineral oil [complete Freund's adjuvant used (CFA)] into the plantar surface of the
+    hind paws. Simvastatin(40 mg/kg), atorvastatin(10 mg/kg), ezetimibe(10 mg/kg), ezetimibe(10 mg/kg) + simvastatin(20
+    mg/kg or 40 mg/kg) were given intragastrically and the treatment began on the day of CFA injection and continued
+    daily up to the 28th day after arthritis induction. The ezetimibe + simvastatin combination was more effective
+    in reducing the inflammatory response in arthritic rats than in atorvastatin, simvastatin, or ezetimibe monotherapy.
+    The observed effect seems to be cholesterol-independent as there were no changes in plasma cholesterol levels.
+    In spite of the benefits on joint lesions, treatment with ezetimibe + simvastatin combination caused a marked
+    increment in liver, kidneys, spleen size, and plasma transaminases activities. Therefore, animals treated with
+    the ezetimibe(10 mg/kg) + simvastatin(40 mg/kg) combination were also submitted to liver perfusion experiments.
+    In this regard, ezetimibe + simvastatin did not improve the liver metabolic alterations seen in control arthritic
+    rats, on the contrary, a worsening was observed in liver production of glucose from alanine, as well as in oxygen
+    uptake. All of these metabolic changes appear to be induced by treatment with ezetimibe + simvastatin combination,
+    as the same metabolic effects were observed in normal and treated arthritic animals.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

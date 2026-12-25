@@ -1,0 +1,33 @@
+id: "pmid-17334531"
+pmid: "17334531"
+doi: "10.1590/s0100-879x2007000300009"
+title: "The combination of atorvastatin and ethanol is not more hepatotoxic to rats than the administration of each\
+  \ drug alone."
+authors:
+  - "Ito DT"
+  - "Molina HM"
+  - "Andriolo A"
+  - "Borges DR"
+year: "2007"
+journal: "Braz J Med Biol Res"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Animal studies and premarketing clinical trials have revealed hepatotoxicity of statins, primarily minor elevations
+    in serum alanine aminotransferase levels. The combined chronic use of medicines and eventual ethanol abuse are
+    common and may present a synergistic action regarding liver injury. Our objective was to study the effect of
+    the chronic use of atorvastatin associated with acute ethanol administration on the liver in a rat model. One
+    group of rats was treated daily for 5 days a week for 2 months with 0.8 mg/kg atorvastatin by gavage. At the
+    end of the treatment the livers were perfused with 72 mM ethanol for 60 min. Control groups (at least 4 animals
+    in each group) consisted of a group of 2-month-old male Wistar EPM-1 rats exposed to 10% ethanol (v/v) ad libitum
+    replacing water for 2 months, followed by perfusion of the liver with 61 nM atorvastatin for 60 min, and a group
+    of animals without chronic ethanol treatment whose livers were perfused with atorvastatin and/or ethanol. The
+    combination of atorvastatin with ethanol did not increase the release of injury marker enzymes (alanine aminotransferase,
+    aspartate aminotransferase, and lactic dehydrogenase) from the liver and no change in liver function markers
+    (bromosulfophthalein clearance, and oxygen consumption) was observed. Our results suggest that the combination
+    of atorvastatin with ethanol is not more hepatotoxic than the separate use of each substance.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

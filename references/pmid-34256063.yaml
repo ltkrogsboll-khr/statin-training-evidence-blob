@@ -1,0 +1,28 @@
+id: "pmid-34256063"
+pmid: "34256063"
+doi: "10.1016/j.nano.2021.102439"
+title: "Coenzyme Q nanodisks counteract the effect of statins on C2C12 myotubes."
+authors:
+  - "Moschetti A"
+  - "Dagda RK"
+  - "Ryan RO"
+year: "2021"
+journal: "Nanomedicine"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Depletion of coenzyme Q (CoQ) is associated with disease, ranging from myopathy to heart failure. To induce
+    a CoQ deficit, C2C12 myotubes were incubated with high dose simvastatin. This resulted in a concentration-dependent
+    inhibition of cell viability. Simvastatin-induced effects were prevented by co-incubation with mevalonic acid.
+    When myotubes were incubated with 60 μM simvastatin, mitochondrial CoQ content decreased while co-incubation
+    with CoQ nanodisks (ND) increased mitochondrial CoQ levels and improved cell viability. Incubation of myotubes
+    with simvastatin also led to a reduction in oxygen consumption rate (OCR). When myotubes were co-incubated with
+    simvastatin and CoQ ND, the decline in OCR was ameliorated. The data indicate that CoQ ND represent a water
+    soluble vehicle capable of delivering CoQ to cultured myotubes. Thus, these biocompatible nanoparticles have
+    the potential to bypass poor CoQ oral bioavailability as a treatment option for individuals with severe CoQ
+    deficiency syndromes and/or aging-related CoQ depletion.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

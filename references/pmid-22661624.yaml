@@ -1,0 +1,38 @@
+id: "pmid-22661624"
+pmid: "22661624"
+doi: "10.1080/07315724.2012.10720006"
+title: "Statin therapy depresses fat metabolism in older individuals."
+authors:
+  - "Limprasertkul A"
+  - "Fisher NM"
+  - "Awad AB"
+  - "Pendergast DR"
+year: "2012"
+journal: "J Am Coll Nutr"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    OBJECTIVE: Statins (3-hydroxy-3-methylglutaryl coenzyme A [HMG CoA] reductase inhibitors) reduce blood lipoproteins
+    and reduce the risk of cardiovascular events. However, they may reduce fat metabolism. This study tested the
+    hypothesis that total body fat oxidation is reduced by statins in older subjects and the reduction is not due
+    to substrate availability.
+
+    METHODS: A total of 14 elderly patients (71 ± 6 years) on statin therapy were compared with 14 matched elderly
+    controls (75 ± 7 years). Subjects were tested for respiratory exchange ratio (RER) during both maximal and submaximal
+    sustained (70% Vo(2max)) exercise to voluntary exhaustion. Blood samples were drawn for lipoprotein analysis
+    and substrate availability.
+
+    RESULTS: RER was significantly higher in subjects taking statins during both the max and submax tests, indicating
+    reduced fat oxidation. Blood lipoprotein levels after a fast were not different between the statin and control
+    groups. Levels of glucose, lactate, or triglyceride were not different between groups; however, free fatty acid
+    levels were elevated by exercise in the statin group. Fat oxidation was significantly reduced in older subjects
+    taking statin drugs that were not associated with diet, exercise, and fitness, which were matched between groups,
+    nor availability of fat from the blood, which was higher in the statin group.
+
+    CONCLUSION: Although statin therapy normalizes blood lipoproteins, it reduced fat metabolism in older individuals,
+    which cannot be a result of lower availability from blood.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

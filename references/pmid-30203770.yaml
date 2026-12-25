@@ -1,0 +1,26 @@
+id: "pmid-30203770"
+pmid: "30203770"
+title: "Comparison and analysis of statins drug use in the treatment of diastolic dysfunction in patients."
+authors:
+  - "Zou G"
+  - "Song L"
+  - "Chang L"
+  - "Wang H"
+year: "2018"
+journal: "Pak J Pharm Sci"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Statins have multiple anti lipid effects, such as anti-inflammatory, anti-oxidation and anti arteriosclerosis,
+    which are beneficial to improve cardiac function. Statins can effectively improve left ventricular remodeling
+    and protect ventricular diastolic function. In this study, the effects of statin therapy on diastolic function
+    and BNP level and exercise tolerance after exercise were observed by statins in patients with diastolic dysfunction.
+    The results showed that after atorvastatin treatment, the exercise BNP decreased in the treatment group, which
+    was significantly different from that before treatment and in the control group (P<0.05). This study demonstrated
+    that atorvastatin was used to treat patients with diastolic dysfunction and exercise hypertension by lowering
+    blood pressure and reducing exercise SBP, anti-inflammatory and improving vascular endothelial function.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

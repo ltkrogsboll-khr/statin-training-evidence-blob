@@ -1,0 +1,31 @@
+id: "pmid-41154456"
+pmid: "41154456"
+doi: "10.3390/antiox14101147"
+title: "Atorvastatin Induces Bioenergetic Impairment and Oxidative Stress Through Reverse Electron Transport."
+authors:
+  - "Valenti F"
+  - "Pincigher L"
+  - "Rizzardi N"
+  - "Orsini F"
+  - "Bergamini C"
+  - "Fato R"
+year: "2025"
+journal: "Antioxidants (Basel)"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    Statins are the first-line therapy for managing elevated cholesterol levels that represent a risk of acute cardiovascular
+    events. However, the use of statins is associated with several side effects, likely due to the depletion of
+    Coenzyme Q10 (CoQ10), a key component of the mitochondrial electron transport chain and a membrane antioxidant.
+    In our study, we present evidence of the cytotoxic effects of Atorvastatin on human dermal fibroblasts in terms
+    of oxidative stress and mitochondrial impairment. Interestingly, CoQ10 supplementation in statin-treated cells
+    significantly reduced ROS levels and restored mitochondrial oxygen consumption rate and the intracellular ATP/ADP
+    ratio. Moreover, our data suggest that the mechanism for Atorvastatin off-target effects at high concentrations
+    involves the inhibition of respiratory complexes I and III, leading to reverse electron transport and ROS production
+    by Complex I. These findings highlight the potential benefits of CoQ10 supplementation in mitigating statin-induced
+    cytotoxicity and propose a mechanistic basis for the adverse effects associated with Atorvastatin therapy.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"

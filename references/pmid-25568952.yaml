@@ -1,0 +1,40 @@
+id: "pmid-25568952"
+pmid: "25568952"
+doi: "10.1016/j.atherosclerosis.2014.12.051"
+title: "Effect of fitness on incident diabetes from statin use in primary prevention."
+authors:
+  - "Radford NB"
+  - "DeFina LF"
+  - "Barlow CE"
+  - "Kerr A"
+  - "Chakravorty R"
+  - "Khera A"
+  - "Levine BD"
+year: "2015"
+journal: "Atherosclerosis"
+abstract:
+  source: "PubMed"
+  fetched: "2026-12-25"
+  text: >-
+    OBJECTIVE: To assess the effect of cardiorespiratory fitness on the association between the initiation of statin
+    therapy and incident diabetes.
+
+    PATIENTS AND METHODS: In a prospective observational study, we studied 6519 generally healthy men and 2334 women
+    with two preventive health examinations from December 15, 1998 through December 18, 2013 which included measurement
+    of fitness levels, statin therapy, risk factors for diabetes, and incident diabetes.
+
+    RESULTS: 93 cases of incident diabetes occurred during an average follow-up of 3.0 years. After multivariable
+    adjustment, an increased odds of incident diabetes with statin use was observed in those patients with impaired
+    fasting glucose at baseline (odds ratio [OR]: 2.15, [95% CI:1.26 to 3.67]), but not among individuals with normal
+    glucose levels (OR:1.85, [95% CI: 0.76 to 4.52]). Cardiorespiratory fitness attenuated but did not eliminate
+    the increased risk of incident diabetes with statin use.
+
+    CONCLUSION: In a population of relatively healthy patients, statin use was not associated with incident diabetes
+    in patients with normal fasting glucose at baseline. However, it was associated with incident diabetes in those
+    patients with impaired fasting glucose at baseline, though this risk was substantially reduced by increasing
+    fitness. In addition, increasing cardiorespiratory fitness was inversely associated with incident diabetes whether
+    or not a patient was treated with a statin.
+found_by:
+  - date: "2026-12-25"
+    kind: "database"
+    how: "PubMed search: focused"
