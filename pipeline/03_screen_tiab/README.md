@@ -1,7 +1,7 @@
 # 03 Screening on title and abstract
 
-**Status, 2026-12-23:** connected to the reference files, with Haiku 5.5 and GPT-6 Luna, both piloted (below). Not run on
-the references yet.
+**Status, 2026-12-25:** run with Haiku 5.5 and GPT-6 Luna, both piloted (below), on the 39 references from the scoping
+collection that had an abstract or are known to have none. Not run on a search yet.
 
 Decides for each record whether it is included on its abstract, unresolved or excluded. Full text is sought for the
 first two. The question asked of every record is the inclusion rule in `METHODS.md` (section 1.1): would its result be
