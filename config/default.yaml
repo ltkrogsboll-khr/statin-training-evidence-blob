@@ -54,7 +54,7 @@ combine:
       forward_when: [include]
       threshold: majority
 
-# 06 Extraction from abstracts: one call per abstract (pipeline/06_extract/README.md). Not yet run; full texts are not
+# 06 Extraction from abstracts: one call per abstract (pipeline/06_extract/README.md). Full texts are not
 # settled.
 extraction:
   source: abstract

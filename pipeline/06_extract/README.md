@@ -1,8 +1,8 @@
 # 06 Extraction
 
 **Status, 2026-12-25:** draft of the value format, tried on three papers, and pilots on abstracts
-([below](#pilot-on-abstracts)). Extraction from abstracts is built but not yet run; full texts are
-not built.
+([below](#pilot-on-abstracts)). Extraction from abstracts has been run on the 37 abstracts that
+screening sent on from the scoping collection; full texts are not built.
 
 The draft is in [`data/pilot/06_extract/`](../../data/pilot/06_extract/): 315 values taken out by Claude Opus 5.6 in one
 session, to test the format. They are not extraction for the blob. The papers: Mikus 2013 (abstract and full text),
