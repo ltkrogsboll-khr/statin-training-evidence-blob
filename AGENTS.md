@@ -1,0 +1,29 @@
+# Instructions for agents
+
+What this repository is: [README.md](README.md). How the work is done: [METHODS.md](METHODS.md).
+
+## "Update the tables and figures"
+
+```bash
+pip install -r requirements.txt   # once
+python pipeline/update.py
+```
+
+It calls no model and costs nothing. Then:
+
+1. Look at `git diff docs/` and tell the user what changed in the tables. Never edit files in `docs/overview/` by hand.
+2. Tell the user everything the command lists under "Needs attention".
+   - **Outcome names not in `config/outcome_names.csv`:** propose `yes`, `no` or `unsure` for each (does it mean maximal or
+     peak oxygen uptake?), add them when the user agrees, and run the command again.
+   - **References waiting for screening or extraction:** these steps call models and cost money. Don't run them unless the
+     user asks; the commands are in [`pipeline/`](pipeline/README.md).
+3. Don't commit or push unless the user asks.
+
+## Results
+- The repository doesn't line up the studies' findings in a table or figure of its own. Side by side, a weak comparison
+  looks as strong as a good one, and abstracts tend to give numbers for the striking results. Don't add one to
+  `docs/overview/`.
+- When a user asks what the studies found, answer from [`data/06_extract/values.csv`](data/06_extract/values.csv)
+  ([format](pipeline/06_extract/README.md)). For each study, say what was compared, whether everyone trained, how people
+  came to be on the statin, how many they were, and whether the result rests on the abstract alone.
+- Don't summarise results by counting studies by direction or significance.

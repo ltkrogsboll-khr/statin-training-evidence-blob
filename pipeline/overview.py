@@ -1,0 +1,418 @@
+"""Overview tables and figures, drawn from the references and the extracted values. Calls no model.
+
+    python pipeline/overview.py        (or pipeline/update.py, which also redraws the flow diagram)
+
+Reads references/, data/06_extract/values.csv and config/outcome_names.csv. Writes to docs/overview/:
+  studies.md       one row per study: people, statin, training
+  designs.md       one row per study paper: what its design has and lacks; with designs.svg
+  comparisons.md   one row per statin comparison: how the statin was assigned, who trained; with comparisons.svg
+
+The overviews show what the studies are, not what they add up to (AGENTS.md). Nothing is pooled, converted or resolved.
+References excluded at a later step are left out.
+"""
+
+import csv
+import re
+import sys
+from collections import defaultdict
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from pipeline import references  # noqa: E402
+from pipeline.lib import screening  # noqa: E402
+from pipeline.run_figure import INK, MUTED, NEW, OLD, link, name  # noqa: E402
+
+VALUES = ROOT / "data" / "06_extract" / "values.csv"
+CORRECTIONS = VALUES.with_name("corrections.csv")
+NAMES = ROOT / "config" / "outcome_names.csv"
+OUT = ROOT / "docs" / "overview"
+
+# the order of rows and columns, with the label shown; a value that is not here stops the script
+TRAINING = {"all groups trained": "All groups trained", "some groups trained": "Some groups trained",
+            "none trained": "None trained", "not_in_text": "Not stated"}
+ASSIGNMENT = {"randomised": "Randomised", "already on it or not": "Already on it or not",
+              "assigned without randomisation": "Assigned without randomisation",
+              "no comparison without statin": "No comparison without statin", "not_in_text": "Not stated"}
+DESIGNS = {"randomised parallel": "randomised, parallel", "randomised cross-over": "randomised, cross-over",
+           "non-randomised trial": "non-randomised trial", "cohort": "cohort", "case-control": "case-control",
+           "cross-sectional": "cross-sectional", "single group before–after": "one group, before–after",
+           "case report": "case report", "not_in_text": "not stated"}
+FEATURES = ["Statin randomised", "Group without statin", "All groups trained", "Blinded"]
+MARKS = {"yes": "●", "some": "◐", "no": "○", "not stated": "?"}
+FITNESS = "Fitness reported with and without statin"
+PEOPLE = {"n_screened": "screened", "n_randomised": "randomised", "n_completed": "completed", "n_analysed": "analysed",
+          "n": ""}
+NUMBERS = {"mean", "median", "change_pct", "difference", "difference_adjusted", "difference_pct", "ratio", "range"}
+NOT_RESULTS = {"measurement", "primary_outcome"}
+HEAD = "Drawn by `python pipeline/update.py`. Don't edit by hand."
+
+
+# ------------------------------------------------------------------ reading
+def read(path: Path) -> list[dict]:
+    with path.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+class Data:
+    def __init__(self):
+        settings = screening.current_settings()
+        self.refs = references.load_all(references.REFS)
+        self.status = {i: references.standing(r, settings)[0] for i, r in self.refs.items()}
+        self.rows, self.left_out = defaultdict(list), set()
+        for r in read(VALUES):
+            if self.status.get(r["reference"], "excluded") == "excluded":
+                self.left_out.add(r["reference"])
+            else:
+                self.rows[r["reference"]].append(r)
+        self.kind = {i: next((r["value"] for r in rs if r["field"] == "tag_document_type"), "not stated")
+                     for i, rs in self.rows.items()}
+        self.comparisons = self._comparisons()
+        best = {}
+        for c in self.comparisons:  # already in order, so the first is the study's best
+            best.setdefault(c["ref"], len(best))
+        self.order = sorted(self.rows, key=lambda i: (best.get(i, len(best)), self.refs[i].get("year", ""), i))
+
+    def _comparisons(self) -> list[dict]:
+        tags = defaultdict(dict)
+        for i, rows in self.rows.items():
+            for r in rows:
+                if self.kind[i] in ("study", "protocol") and r["field"].startswith("tag_"):
+                    tags[i, r["arm"]][r["field"]] = r["value"]
+        out = [{"ref": i, "arm": arm, "design": t.get("tag_design", "not_in_text"),
+                "assignment": t.get("tag_statin_assignment", "not_in_text"),
+                "training": t.get("tag_training", "not_in_text")}
+               for (i, arm), t in tags.items() if set(t) != {"tag_document_type"}]
+        for c in out:
+            for value, known in ((c["training"], TRAINING), (c["assignment"], ASSIGNMENT),
+                                 (c["design"], DESIGNS)):
+                if value not in known:
+                    raise SystemExit(f"{c['ref']}: unknown tag '{value}'")
+        return sorted(out, key=lambda c: (list(TRAINING).index(c["training"]), list(ASSIGNMENT).index(c["assignment"]),
+                                          self.refs[c["ref"]].get("year", ""), c["ref"]))
+
+    def basis(self) -> str:
+        sources = {r["source"] for rows in self.rows.values() for r in rows}
+        return ("Everything rests on the abstract." if sources == {"abstract"} else
+                f"The values come from: {', '.join(sorted(sources))}.")
+
+    def label(self, i: str) -> str:
+        """Name and year, marked if it is not an ordinary included study."""
+        marks = [self.kind[i]] * (self.kind[i] == "protocol") + ["unresolved"] * (self.status[i] == "unresolved")
+        return name(self.refs[i]) + (f" ({', '.join(marks)})" if marks else "")
+
+    def linked(self, i: str) -> str:
+        return f"[{md(self.label(i))}]({link(self.refs[i])})"
+
+    def statin(self, i: str, arm: str) -> str:
+        """Statin and dose of one group."""
+        got = [show(r) for f in ("statin", "dose") for r in self.rows[i] if r["arm"] == arm and r["field"] == f]
+        return ", ".join(got) or "not stated"
+
+
+# ------------------------------------------------------------------ words
+def md(s: str) -> str:
+    return re.sub(r"([\[\]*_<>|`~])", r"\\\1", " ".join(s.split()))
+
+
+def show(r: dict) -> str:
+    """Value and unit; words for the two codes."""
+    if r["value"] == "not_in_text":
+        return "not stated"
+    unit = r["unit"]
+    return r["value"] + (unit if unit == "%" else f" {unit}" if unit else "")
+
+
+def table(head: list[str], rows: list[list[str]]) -> list[str]:
+    return ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(r) + " |" for r in rows]
+
+
+# ------------------------------------------------------------------ the pages
+def studies(d: Data) -> str:
+    def people(rows):
+        out = []
+        for r in rows:
+            if r["field"] in PEOPLE and r["origin"] == "own":
+                who = "" if r["arm"] == "all" else f"{r['arm']}: "
+                out.append(" ".join(f"{who}{r['value']} {PEOPLE[r['field']]}".split()))
+        return out
+
+    def by_group(rows, fields):
+        groups = {}
+        for f in fields:
+            for r in rows:
+                if r["field"] == f:
+                    groups.setdefault(r["arm"], []).append(show(r))
+        return [("" if arm == "all" else f"{arm}: ") + ", ".join(v) for arm, v in groups.items()]
+
+    def cell(items):
+        return "<br>".join(md(x) for x in items) or "not stated"
+
+    rows, others = [], []
+    for i in d.order:
+        rs = d.rows[i]
+        if d.kind[i] not in ("study", "protocol"):
+            others.append([d.linked(i), d.kind[i], md(d.refs[i]["title"].rstrip("."))])
+            continue
+        population = [("" if r["arm"] == "all" else f"{r['arm']}: ") + show(r) for r in rs if r["field"] == "population"]
+        training = by_group(rs, ("training", "training_frequency", "session_length", "training_intensity", "duration"))
+        trained = {c["training"] for c in d.comparisons if c["ref"] == i}
+        rows.append([d.linked(i), cell(population), cell(people(rs)),
+                     cell(by_group(rs, ("statin", "dose", "statin_duration"))),
+                     "none" if trained == {"none trained"} and not training else cell(training)])
+    out = ["# Studies", "", HEAD, "",
+           f"{len(rows)} papers, in the order of [the comparisons](comparisons.md). {d.basis()} "
+           "A number without a word after it is one the paper doesn't explain (randomised, completed or analysed). "
+           "Two papers can report the same study.", "",
+           *table(["Paper", "People", "Number", "Statin, by group", "Training"], rows)]
+    if others:
+        out += ["", "## Reviews and guidelines", "", *table(["Paper", "Type", "Title"], others)]
+    missing = [i for i, s in d.status.items() if s not in ("excluded", "waiting") and i not in d.rows]
+    if missing:
+        out += ["", "## Nothing extracted yet", "",
+                *(f"- [{md(name(d.refs[i]))}]({link(d.refs[i])}): {md(d.refs[i]['title'].rstrip('.'))}"
+                  + (" (has no abstract)" if d.refs[i].get("abstract") == "none" else "") for i in missing)]
+    return "\n".join(out) + "\n"
+
+
+def number(s: str):
+    """A count as an integer, also when it is written in words up to ninety-nine; None if it can't be read."""
+    units = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+             "seventeen eighteen nineteen").split()
+    tens = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+    s = s.lower().replace(",", "").strip()
+    if s.isdigit():
+        return int(s)
+    parts = re.split(r"[\s-]+", s)
+    if len(parts) <= 2 and all(w in units + tens for w in parts):
+        return sum(units.index(w) if w in units else 20 + 10 * tens.index(w) for w in parts)
+    return None
+
+
+def people(d: Data, i: str) -> str:
+    """People in the paper: the number for all groups, otherwise the sum over the groups of its statin comparisons."""
+    groups = {s for c in d.comparisons if c["ref"] == i for s in c["arm"].split(" vs ")}
+    for field in ("n_analysed", "n_completed", "n_randomised", "n"):
+        found = {r["arm"]: number(r["value"]) for r in d.rows[i] if r["field"] == field and r["origin"] == "own"}
+        if found.get("all"):
+            return f"{found['all']:,}"
+    for field in ("n_analysed", "n_completed", "n_randomised", "n"):
+        found = {r["arm"]: number(r["value"]) for r in d.rows[i] if r["field"] == field and r["origin"] == "own"}
+        if groups and all(found.get(g) for g in groups):
+            return f"{sum(found[g] for g in groups):,}"
+    return "?"
+
+
+def fitness_reported(d: Data, c: dict, names: dict) -> str:
+    """Whether fitness is given for both sides of a comparison, or as a difference between them."""
+    sides = c["arm"].split(" vs ")
+    rows = [r for r in d.rows[c["ref"]] if names.get(r["outcome"]) == "yes" and r["field"] not in NOT_RESULTS]
+
+    def covers(rs):
+        arms = {r["arm"] for r in rs}
+        if len(sides) == 1:  # one group with itself; a result for all groups together covers it
+            return bool(arms & {c["arm"], "all"})
+        return set(sides) <= arms or any(set(sides) <= set(a.split(" vs ")) for a in arms)
+
+    numbers = [r for r in rows if r["field"] in NUMBERS and r["value"] != "no_number"]
+    return "in numbers" if covers(numbers) else "in words or p-value" if covers(rows) else "no"
+
+
+def features(d: Data, names: dict) -> list[dict]:
+    """One row per study paper, for the comparison that bears most directly on the claim: training first, then a group
+    without statin, then how the statin was assigned."""
+    def without(c):
+        got = [next((r["value"] for r in d.rows[c["ref"]] if r["arm"] == s and r["field"] == "statin"), None)
+               for s in c["arm"].split(" vs ")]
+        return "no" if len(got) == 1 else "yes" if "none" in got else "not stated" if None in got else "no"
+
+    def place(c):
+        return list(TRAINING).index(c["training"]), without(c) != "yes", list(ASSIGNMENT).index(c["assignment"])
+
+    out = []
+    for i in d.rows:
+        cs = [c for c in d.comparisons if c["ref"] == i]
+        if d.kind[i] != "study" or not cs:
+            continue
+        c = min(cs, key=place)
+        blinding = [r["value"].lower() for r in d.rows[i] if r["field"] == "blinding" and r["value"] != "not_in_text"]
+        out.append({
+            "ref": i, "comparison": c, "design": DESIGNS[c["design"]], "people": people(d, i),
+            # two groups that are both on a statin say nothing about fitness without one
+            "fitness": "no" if " vs " in c["arm"] and without(c) == "no" else fitness_reported(d, c, names),
+            "Statin randomised": "yes" if c["design"].startswith("randomised") else
+                                 "not stated" if c["design"] == "not_in_text" else "no",
+            "Group without statin": without(c),
+            "All groups trained": {"all groups trained": "yes", "some groups trained": "some", "none trained": "no",
+                                   "not_in_text": "not stated"}[c["training"]],
+            "Blinded": "not stated" if not blinding else
+                       "no" if any(w in b for b in blinding for w in ("open", "unblind", "not blind")) else "yes"})
+    return sorted(out, key=lambda f: (list(TRAINING).index(f["comparison"]["training"]),
+                                      list(ASSIGNMENT).index(f["comparison"]["assignment"]),
+                                      d.refs[f["ref"]].get("year", ""), f["ref"]))
+
+
+def designs(d: Data, names: dict) -> str:
+    rows = [[d.linked(f["ref"]), md(f["comparison"]["arm"]), f["design"], *(MARKS[f[x]] for x in FEATURES),
+             f["fitness"], f["people"]] for f in features(d, names)]
+    return "\n".join([
+        "# What each study's design has", "", HEAD, "", "![What each study's design has](designs.svg)", "",
+        f"{len(rows)} papers with results of their own. {d.basis()}", "",
+        f"- **Marks:** {MARKS['yes']} yes, {MARKS['some']} some groups, {MARKS['no']} no, {MARKS['not stated']} not "
+        "stated. The marks are not added up: this is a description, not a rating.",
+        "- **One comparison per paper,** the one that bears most directly on the claim: training first, then a group "
+        "without statin, then how the statin was assigned. The others are in [the comparisons](comparisons.md).",
+        f"- **{FITNESS}:** whether the paper gives fitness for both sides of that comparison, or the difference between "
+        "them. \"No\" can mean that it gives only one side, all groups together, only people on a statin, or an outcome that "
+        "may not be fitness ([`unsure`](../../config/outcome_names.csv)).",
+        "- **People:** the paper's total or, if it gives none, the sum over the groups in its statin comparisons.", "",
+        *table(["Paper", "Comparison", "Design", *FEATURES, FITNESS, "People"], rows)]) + "\n"
+
+
+def comparisons(d: Data) -> str:
+    rows = []
+    for c in d.comparisons:
+        sides = c["arm"].split(" vs ")
+        rows.append([d.linked(c["ref"]), md(c["arm"]) + (" (before and after)" if len(sides) == 1 else ""),
+                     md(" vs ".join(d.statin(c["ref"], s) for s in sides)), TRAINING[c["training"]].lower(),
+                     ASSIGNMENT[c["assignment"]].lower(), c["design"].replace("not_in_text", "not stated")])
+    return "\n".join([
+        "# Statin comparisons", "", HEAD, "", "![Which comparisons there are](comparisons.svg)", "",
+        "A paper is in every cell where it has a comparison, so it can appear more than once. "
+        + d.basis(), "",
+        f"{len(rows)} comparisons, sorted by who trained and then by how people came to be on the statin. The tags are "
+        "defined in [the extraction stage](../../pipeline/06_extract/README.md#design-tags).", "",
+        *table(["Paper", "Comparison", "Statin", "Who trained", "Statin assignment", "Design"], rows)]) + "\n"
+
+
+# ------------------------------------------------------------------ the figure
+def svg(width: int, height: int, parts: list) -> str:
+    return "\n".join([f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {width} {height}' "
+                      "font-family='system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif'>",
+                      f"<rect width='{width}' height='{height}' fill='#ffffff'/>", *parts, "</svg>\n"])
+
+
+def design_figure(d: Data, names: dict) -> str:
+    rows = features(d, names)
+    x_design, x_marks, gap, x_fitness, x_people, width, step = 215, 425, 84, 752, 945, 970, 25
+    parts, y, last = [], 104, None
+
+    def text(x, y, s, size=13, color=INK, weight="normal", anchor="start"):
+        parts.append(f"<text x='{x}' y='{y}' font-size='{size}' fill='{color}' font-weight='{weight}' "
+                     f"text-anchor='{anchor}'>{escape(s)}</text>")
+
+    def head(x, words, anchor="start"):
+        for n, s in enumerate(reversed(words)):
+            text(x, 90 - 16 * n, s, 12, weight="600", anchor=anchor)
+
+    text(20, 28, "What each study's design has", 17, weight="600")
+    head(20, ["Paper"])
+    head(x_design, ["Design"])
+    for k, f in enumerate(FEATURES):
+        first, _, rest = f.rpartition(" ")
+        head(x_marks + k * gap, [first, rest] if first else [rest], "middle")
+    head(x_fitness, ["Fitness reported with", "and without statin"])
+    head(x_people, ["People"], "end")
+    for f in rows:
+        if f["comparison"]["training"] != last:  # a line between the training groups
+            last = f["comparison"]["training"]
+            y += 6
+            parts.append(f"<path d='M20 {y - 3} H{x_people}' stroke='#c9d0d6'/>")
+        mid = y + step / 2
+        text(20, mid + 4, d.label(f["ref"]))
+        text(x_design, mid + 4, f["design"], color=MUTED)
+        for k, feature in enumerate(FEATURES):
+            x, v = x_marks + k * gap, f[feature]
+            if v == "not stated":
+                text(x, mid + 5, "?", color=MUTED, anchor="middle")
+                continue
+            parts.append(f"<circle cx='{x}' cy='{mid}' r='6.5' fill='{NEW if v == 'yes' else '#ffffff'}' "
+                         f"stroke='{OLD if v == 'no' else NEW}' stroke-width='1.5'/>")
+            if v == "some":
+                parts.append(f"<path d='M{x} {mid - 6.5} a6.5 6.5 0 0 0 0 13 Z' fill='{NEW}'/>")
+        text(x_fitness, mid + 4, f["fitness"], color=INK if f["fitness"] == "in numbers" else MUTED,
+             weight="600" if f["fitness"] == "in numbers" else "normal")
+        text(x_people, mid + 4, f["people"], anchor="end")
+        y += step
+    text(20, y + 26, "Filled: yes. Half: some groups. Empty: no. ?: not stated. One comparison per paper, the most direct "
+         "one. A description, not a rating.", 12, MUTED)
+    text(20, y + 44, d.basis(), 12, MUTED)
+    return svg(width, y + 60, parts)
+
+
+def figure(d: Data) -> str:
+    cells = defaultdict(list)
+    for c in d.comparisons:
+        who = d.label(c["ref"])
+        if who not in cells[c["assignment"], c["training"]]:
+            cells[c["assignment"], c["training"]].append(who)
+    rows = [a for a in ASSIGNMENT if any(k[0] == a for k in cells)]
+    cols = [t for t in TRAINING if any(k[1] == t for k in cells)]
+    left, col, line, pad, top = 190, 225, 19, 14, 78
+    width = left + col * len(cols) + 20
+    parts, y = [], top
+
+    def text(x, y, s, size=13, color=INK, weight="normal"):
+        parts.append(f"<text x='{x}' y='{y}' font-size='{size}' fill='{color}' font-weight='{weight}'>{escape(s)}</text>")
+
+    text(20, 28, "Which statin comparisons there are", 17, weight="600")
+    for k, t in enumerate(cols):
+        text(left + k * col + pad, top - 14, TRAINING[t], weight="600")
+    for a in rows:
+        h = max(len(cells.get((a, t), [])) for t in cols) * line + 2 * pad
+        words, lines = ASSIGNMENT[a].split(), [""]
+        for w in words:
+            if len(lines[-1]) + len(w) > 20:
+                lines.append("")
+            lines[-1] = f"{lines[-1]} {w}".strip()
+        h = max(h, len(lines) * line + 2 * pad)
+        for n, s in enumerate(lines):
+            text(20, y + pad + 13 + n * line, s, weight="600")
+        for k, t in enumerate(cols):
+            who = cells.get((a, t), [])
+            parts.append(f"<rect x='{left + k * col + 2}' y='{y + 2}' width='{col - 4}' height='{h - 4}' rx='4' "
+                         f"fill='{'#e6f0fb' if who else '#f5f6f7'}'/>")
+            for n, s in enumerate(who):
+                text(left + k * col + pad, y + pad + 13 + n * line, s)
+        y += h
+    text(20, y + 24, "Rows: how people came to be with or without the statin. "
+         "A paper with several comparisons can be in several cells.", 12, MUTED)
+    text(20, y + 42, d.basis(), 12, MUTED)
+    height = y + 58
+    return svg(width, height, parts)
+
+
+def main() -> list[str]:
+    """Draw everything; returns what needs a person's attention."""
+    d, notes = Data(), []
+    listed = {r["outcome"]: r["fitness"] for r in read(NAMES)}
+    bad = sorted(o for o, f in listed.items() if f not in ("yes", "no", "unsure"))
+    if bad:
+        raise SystemExit(f"{NAMES.name}: fitness must be yes, no or unsure for: {', '.join(bad)}")
+    used = {r["outcome"] for rows in d.rows.values() for r in rows if r["outcome"]}
+    new = sorted(used - set(listed))
+    if new:
+        notes.append(f"{len(new)} outcome names are not in config/outcome_names.csv, so they don't count "
+                     "as fitness in the design matrix:\n    " + "\n    ".join(new))
+    if d.left_out:
+        notes.append(f"Extracted but left out, since they are excluded or gone: {', '.join(sorted(d.left_out))}")
+    other = sorted({d.label(i) for i, rows in d.rows.items() for r in rows
+                    if r["field"] == "tag_subjects" and r["value"] in ("animals", "cells")})
+    if other:
+        notes.append(f"Animal or cell studies are mixed with the human ones in the tables and figures: {', '.join(other)}. "
+                     "The plan for showing them separately is in pipeline/README.md")
+    if CORRECTIONS.exists():
+        notes.append("corrections.csv exists, but the tables don't use it yet: they show the uncorrected values")
+    OUT.mkdir(parents=True, exist_ok=True)
+    for file, content in {"studies.md": studies(d), "designs.md": designs(d, listed),
+                          "designs.svg": design_figure(d, listed), "comparisons.md": comparisons(d),
+                          "comparisons.svg": figure(d)}.items():
+        (OUT / file).write_text(content, encoding="utf-8")
+    print(f"wrote the tables and figures to {OUT.relative_to(ROOT)}")
+    return notes
+
+
+if __name__ == "__main__":
+    for note in main():
+        print(f"- {note}")

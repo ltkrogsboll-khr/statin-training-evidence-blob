@@ -5,6 +5,7 @@ One folder per stage ([`METHODS.md`](../METHODS.md) section 2); each documents i
 result in their files and writes its bulk output, such as individual model answers, to `data/<this stage>/`.
 Shared code is in `lib/`: model calls with their cache (`llm.py`) and the claim and inclusion rule read from the
 methods (`methods.py`), and what the screening scripts share (`screening.py`). `pilot/` holds pilot-only helpers.
+`update.py` redraws the [overview tables](../docs/overview/) and the flow diagram from the data, without calling a model.
 Formats will be fixed as each stage is built; the intended shape:
 
 | Stage | Main output file | One row per |
@@ -24,3 +25,17 @@ Stages 01 to 07 produce the data. Stages 08 to 10 are the author's analysis of i
 
 Every model call is cached in `data/raw/<stage>.jsonl` (full request and response; kept by the author, not committed)
 and replayed from there on re-runs. Each stage commits `calls.csv`, a trace of the cache with one row per call.
+
+## Planned: animal and cell studies in the overview
+Not built, since the blob has none yet. The two matrices in [`docs/overview/`](../docs/overview/)
+([comparisons](../docs/overview/comparisons.md), [designs](../docs/overview/designs.md)) were made for studies in humans.
+The idea is one panel for each kind of study, so that a randomised experiment in rats doesn't sit beside a trial in people:
+
+| Panel | Comparisons matrix | Design matrix |
+|---|---|---|
+| Humans | as now | as now |
+| Animals | same layout | same columns, with fitness also covering measures such as running capacity |
+| Cells | axes of its own, for example whether the cells were stimulated to mimic exercise, against what was measured | columns of its own, for example how the statin concentration compares with levels in people |
+
+`tag_subjects` in the extracted values says which panel a comparison belongs to. Until this is built, `update.py` gives a
+warning when there are animal or cell studies, because they are then mixed with the human ones.

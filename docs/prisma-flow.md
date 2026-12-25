@@ -15,7 +15,7 @@ flowchart TB
   UN["Unresolved<br/>5"]
   EX["Excluded at eligibility<br/>0"]
   RV["Reviews, used for<br/>citation searching<br/>0"]
-  IN["<b>Included</b><br/>studies: 34<br/>reports: 34<br/>on the abstract: 34<br/>on the full text: 0"]
+  IN["<b>Included</b><br/>studies: 33<br/>reports: 34<br/>on the abstract: 34<br/>on the full text: 0"]
 
   DB --> ALL
   OT --> ALL
