@@ -22,6 +22,7 @@ It delivers the evidence as data that you, or your agent, can build your own tab
 | **Flow diagram** | [`docs/prisma-flow.md`](docs/prisma-flow.md), drawn from the references |
 | **Author vs agents** | [`docs/disagreements.md`](docs/disagreements.md): where they disagree, and what was decided |
 | **Glossary** | [`docs/glossary.md`](docs/glossary.md): review methods ↔ ML terms |
+| **For another claim** | [`docs/tuning-a-stage.md`](docs/tuning-a-stage.md): how to get a stage to work, and what we learned doing it |
 
 ## Repository layout
 ```

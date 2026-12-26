@@ -20,6 +20,9 @@ again, which changes their files; tell the user which ones moved. Then:
      user asks; the commands are in [`pipeline/`](pipeline/README.md).
 3. Don't commit or push unless the user asks.
 
+## Changing a form or prompt
+Follow [`docs/tuning-a-stage.md`](docs/tuning-a-stage.md), and add what was new to it afterwards.
+
 ## Results
 - The repository doesn't line up the studies' findings in a table or figure of its own. Side by side, a weak comparison
   looks as strong as a good one, and abstracts tend to give numbers for the striking results. Don't add one to
