@@ -23,3 +23,21 @@ found_by:
   - date: "2026-12-25"
     kind: "database"
     how: "PubMed search: focused"
+steps:
+  screening:
+    outcome: "exclude"
+    date: "2026-12-26"
+    by: "screener"
+    reason: "Not sent on by the rule: Each model decides by the majority of its own answers (include or unsure);\
+      \ forward if either model says so."
+    counts:
+      haiku-5-5:
+        include: 0
+        unsure: 0
+        exclude: 18
+      gpt-6-luna:
+        include: 0
+        unsure: 0
+        exclude: 18
+    text: "9191eea8830f"
+    settings: "169251336f89"

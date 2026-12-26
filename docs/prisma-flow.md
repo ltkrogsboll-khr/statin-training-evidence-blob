@@ -1,4 +1,4 @@
-# PRISMA flow as of 2026-12-25
+# PRISMA flow as of 2026-12-26
 
 Drawn by `python pipeline/references.py flow` from the files in [`references/`](../references/). Don't edit by hand.
 
@@ -7,15 +7,15 @@ flowchart TB
   DB["<b>Databases and registers</b><br/>first found here: 182<br/>found again: 36"]
   OT["<b>Other sources</b><br/>first found here: 40<br/>found again: 0"]
   ALL["<b>References</b><br/>222"]
-  SW["Awaiting screening<br/>183"]
-  SX["Excluded at screening<br/>0"]
-  ON["<b>Sent on</b><br/>39<br/>clear includes: 34<br/>unresolved: 5<br/>skipped screening: 0"]
-  AB["<b>On the abstract for now</b><br/>39<br/>awaiting full text: 39<br/>full text not retrieved: 0<br/>awaiting eligibility: 0"]
+  SW["Awaiting screening<br/>1"]
+  SX["Excluded at screening<br/>42"]
+  ON["<b>Sent on</b><br/>179<br/>clear includes: 92<br/>unresolved: 87<br/>skipped screening: 0"]
+  AB["<b>On the abstract for now</b><br/>179<br/>awaiting full text: 179<br/>full text not retrieved: 0<br/>awaiting eligibility: 0"]
   EL["<b>Assessed for eligibility</b><br/>0"]
-  UN["Unresolved<br/>5"]
+  UN["Unresolved<br/>87"]
   EX["Excluded at eligibility<br/>0"]
   RV["Reviews, used for<br/>citation searching<br/>0"]
-  IN["<b>Included</b><br/>studies: 33<br/>reports: 34<br/>on the abstract: 34<br/>on the full text: 0"]
+  IN["<b>Included</b><br/>studies: 91<br/>reports: 92<br/>on the abstract: 92<br/>on the full text: 0"]
 
   DB --> ALL
   OT --> ALL

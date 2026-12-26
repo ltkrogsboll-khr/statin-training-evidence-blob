@@ -1,6 +1,6 @@
 # 01 Search
 
-**Status, 2026-12-25:** the focused search is run and its hits are in [`references/`](../../references/), waiting for screening. The
+**Status, 2026-12-26:** the focused search is run and its hits are in [`references/`](../../references/) and screened. The
 full search is a draft: its hits have been counted, nothing is imported.
 
 Finds references that combine a statin with exercise, training or fitness. There is no limit on species, language, date

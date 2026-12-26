@@ -33,3 +33,20 @@ found_by:
   - date: "2026-12-25"
     kind: "database"
     how: "PubMed search: focused"
+steps:
+  screening:
+    outcome: "unresolved"
+    date: "2026-12-26"
+    by: "screener"
+    reason: "Sent on, but not a clear include."
+    counts:
+      haiku-5-5:
+        include: 6
+        unsure: 10
+        exclude: 2
+      gpt-6-luna:
+        include: 11
+        unsure: 0
+        exclude: 7
+    text: "efd150d132ae"
+    settings: "169251336f89"

@@ -31,3 +31,20 @@ found_by:
   - date: "2026-12-25"
     kind: "database"
     how: "PubMed search: focused"
+steps:
+  screening:
+    outcome: "include"
+    date: "2026-12-26"
+    by: "screener"
+    reason: "More than half of each model's own answers are include."
+    counts:
+      haiku-5-5:
+        include: 10
+        unsure: 5
+        exclude: 3
+      gpt-6-luna:
+        include: 17
+        unsure: 0
+        exclude: 1
+    text: "c83e5da6a16a"
+    settings: "169251336f89"

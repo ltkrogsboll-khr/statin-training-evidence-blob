@@ -1,0 +1,81 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1085' font-family='system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif'>
+<rect width='1000' height='1085' fill='#ffffff'/>
+<text x='20' y='34.0' font-size='20' fill='#26323d' font-weight='600'>What the run of 2026-12-26 added</text>
+<text x='20' y='56.0' font-size='13' fill='#6b7783' font-weight='normal'>0 new references, 182 earlier ones changed</text>
+<rect x='20' y='74' width='12' height='12' rx='2' fill='#257de0'/>
+<text x='38' y='84.0' font-size='12.5' fill='#26323d' font-weight='normal'>new or changed in this run</text>
+<rect x='220' y='74' width='12' height='12' rx='2' fill='#878787'/>
+<text x='238' y='84.0' font-size='12.5' fill='#26323d' font-weight='normal'>as before (not to scale)</text>
+<text x='20' y='122.0' font-size='14' fill='#26323d' font-weight='600'>222 already in</text>
+<text x='352' y='122.0' font-size='14' fill='#26323d' font-weight='600'>Included: 34 → 92, on the abstract</text>
+<text x='352' y='140.0' font-size='12.5' fill='#26323d' font-weight='normal'>Eagles 1996: was waiting</text>
+<text x='352' y='157.0' font-size='12.5' fill='#26323d' font-weight='normal'>Wittke 1999: was waiting</text>
+<text x='352' y='174.0' font-size='12.5' fill='#26323d' font-weight='normal'>Laufs 2004: was waiting</text>
+<text x='352' y='191.0' font-size='12.5' fill='#26323d' font-weight='normal'>Castro 2008: was waiting</text>
+<text x='352' y='208.0' font-size='12.5' fill='#26323d' font-weight='normal'>Lee 2008: was waiting</text>
+<text x='352' y='225.0' font-size='12.5' fill='#26323d' font-weight='normal'>Lee 2009: was waiting</text>
+<text x='352' y='242.0' font-size='12.5' fill='#26323d' font-weight='normal'>Hiatt 2010: was waiting</text>
+<text x='352' y='259.0' font-size='12.5' fill='#26323d' font-weight='normal'>Krishnan 2010: was waiting</text>
+<text x='352' y='276.0' font-size='12.5' fill='#26323d' font-weight='normal'>Meex 2010: was waiting</text>
+<text x='352' y='293.0' font-size='12.5' fill='#26323d' font-weight='normal'>Thompson 2010: was waiting</text>
+<text x='352' y='310.0' font-size='12.5' fill='#26323d' font-weight='normal'>Bouitbir 2011: was waiting</text>
+<text x='352' y='327.0' font-size='12.5' fill='#26323d' font-weight='normal'>Kerimkulova 2011: was waiting</text>
+<text x='352' y='344.0' font-size='12.5' fill='#26323d' font-weight='normal'>Parker 2011: was waiting</text>
+<text x='352' y='361.0' font-size='12.5' fill='#26323d' font-weight='normal'>Toyama 2011: was waiting</text>
+<text x='352' y='378.0' font-size='12.5' fill='#26323d' font-weight='normal'>Bouitbir 2012: was waiting</text>
+<text x='352' y='395.0' font-size='12.5' fill='#26323d' font-weight='normal'>and 43 more changed</text>
+<text x='352' y='427.0' font-size='14' fill='#26323d' font-weight='600'>Unresolved: 5 → 87 (answers are include / unsure / exclude)</text>
+<text x='352' y='445.0' font-size='12.5' fill='#26323d' font-weight='normal'>Riegger 1999: was waiting</text>
+<text x='352' y='462.0' font-size='12.5' fill='#26323d' font-weight='normal'>Mital 2000: was waiting</text>
+<text x='352' y='479.0' font-size='12.5' fill='#26323d' font-weight='normal'>Mital 2000: was waiting</text>
+<text x='352' y='496.0' font-size='12.5' fill='#26323d' font-weight='normal'>Ur 2001: was waiting</text>
+<text x='352' y='513.0' font-size='12.5' fill='#26323d' font-weight='normal'>Grip 2002: was waiting</text>
+<text x='352' y='530.0' font-size='12.5' fill='#26323d' font-weight='normal'>Trochu 2003: was waiting</text>
+<text x='352' y='547.0' font-size='12.5' fill='#26323d' font-weight='normal'>Yamada 2006: was waiting</text>
+<text x='352' y='564.0' font-size='12.5' fill='#26323d' font-weight='normal'>Fisher 2007: was waiting</text>
+<text x='352' y='581.0' font-size='12.5' fill='#26323d' font-weight='normal'>Riechman 2007: was waiting</text>
+<text x='352' y='598.0' font-size='12.5' fill='#26323d' font-weight='normal'>Araki 2008: was waiting</text>
+<text x='352' y='615.0' font-size='12.5' fill='#26323d' font-weight='normal'>Carlon 2008: was waiting</text>
+<text x='352' y='632.0' font-size='12.5' fill='#26323d' font-weight='normal'>Shiryaeva 2008: was waiting</text>
+<text x='352' y='649.0' font-size='12.5' fill='#26323d' font-weight='normal'>Tekin 2008: was waiting</text>
+<text x='352' y='666.0' font-size='12.5' fill='#26323d' font-weight='normal'>Bielecka-Dabrowa 2009: was waiting</text>
+<text x='352' y='683.0' font-size='12.5' fill='#26323d' font-weight='normal'>Coen 2009: was waiting</text>
+<text x='352' y='700.0' font-size='12.5' fill='#26323d' font-weight='normal'>and 67 more changed</text>
+<text x='352' y='732.0' font-size='14' fill='#26323d' font-weight='600'>Excluded: 0 → 42</text>
+<text x='352' y='750.0' font-size='12.5' fill='#26323d' font-weight='normal'>Kaufman 1990: was waiting</text>
+<text x='352' y='767.0' font-size='12.5' fill='#26323d' font-weight='normal'>Pitt 1999: was waiting</text>
+<text x='352' y='784.0' font-size='12.5' fill='#26323d' font-weight='normal'>Grip 2000: was waiting</text>
+<text x='352' y='801.0' font-size='12.5' fill='#26323d' font-weight='normal'>Waters 2000: was waiting</text>
+<text x='352' y='818.0' font-size='12.5' fill='#26323d' font-weight='normal'>Adler 2001: was waiting</text>
+<text x='352' y='835.0' font-size='12.5' fill='#26323d' font-weight='normal'>Varela 2004: was waiting</text>
+<text x='352' y='852.0' font-size='12.5' fill='#26323d' font-weight='normal'>König 2005: was waiting</text>
+<text x='352' y='869.0' font-size='12.5' fill='#26323d' font-weight='normal'>Shin 2006: was waiting</text>
+<text x='352' y='886.0' font-size='12.5' fill='#26323d' font-weight='normal'>Ito 2007: was waiting</text>
+<text x='352' y='903.0' font-size='12.5' fill='#26323d' font-weight='normal'>Kałka 2007: was waiting</text>
+<text x='352' y='920.0' font-size='12.5' fill='#26323d' font-weight='normal'>Liska 2008: was waiting</text>
+<text x='352' y='937.0' font-size='12.5' fill='#26323d' font-weight='normal'>Dewey 2009: was waiting</text>
+<text x='352' y='954.0' font-size='12.5' fill='#26323d' font-weight='normal'>Bielecka-Dabrowa 2010: was waiting</text>
+<text x='352' y='971.0' font-size='12.5' fill='#26323d' font-weight='normal'>Tani 2010: was waiting</text>
+<text x='352' y='988.0' font-size='12.5' fill='#26323d' font-weight='normal'>Colivicchi 2011: was waiting</text>
+<text x='352' y='1005.0' font-size='12.5' fill='#26323d' font-weight='normal'>and 27 more changed</text>
+<text x='352' y='1037.0' font-size='14' fill='#26323d' font-weight='600'>Waiting: 183 → 1</text>
+<path fill='#878787' fill-opacity='.25' d='M220 110.0C275.0 110.0 275.0 110.0 330 110.0v8.0C275.0 118.0 275.0 118.0 220 118.0z'/>
+<rect x='212' y='110.0' width='8' height='8.0' fill='#878787'/>
+<rect x='330' y='110.0' width='8' height='8.0' fill='#878787'/>
+<path fill='#257de0' fill-opacity='.25' d='M220 118.0C275.0 118.0 275.0 118.0 330 118.0v133.8C275.0 251.8 275.0 251.8 220 251.8z'/>
+<rect x='212' y='118.0' width='8' height='133.8' fill='#257de0'/>
+<rect x='330' y='118.0' width='8' height='133.8' fill='#257de0'/>
+<path fill='#878787' fill-opacity='.25' d='M220 251.8C275.0 251.8 275.0 415.0 330 415.0v8.0C275.0 423.0 275.0 259.8 220 259.8z'/>
+<rect x='212' y='251.8' width='8' height='8.0' fill='#878787'/>
+<rect x='330' y='415.0' width='8' height='8.0' fill='#878787'/>
+<path fill='#257de0' fill-opacity='.25' d='M220 259.8C275.0 259.8 275.0 423.0 330 423.0v189.2C275.0 612.2 275.0 449.1 220 449.1z'/>
+<rect x='212' y='259.8' width='8' height='189.2' fill='#257de0'/>
+<rect x='330' y='423.0' width='8' height='189.2' fill='#257de0'/>
+<path fill='#257de0' fill-opacity='.25' d='M220 449.1C275.0 449.1 275.0 720.0 330 720.0v96.9C275.0 816.9 275.0 546.0 220 546.0z'/>
+<rect x='212' y='449.1' width='8' height='96.9' fill='#257de0'/>
+<rect x='330' y='720.0' width='8' height='96.9' fill='#257de0'/>
+<path fill='#878787' fill-opacity='.25' d='M220 546.0C275.0 546.0 275.0 1025.0 330 1025.0v8.0C275.0 1033.0 275.0 554.0 220 554.0z'/>
+<rect x='212' y='546.0' width='8' height='8.0' fill='#878787'/>
+<rect x='330' y='1025.0' width='8' height='8.0' fill='#878787'/>
+<text x='20' y='1067.0' font-size='12' fill='#6b7783' font-weight='normal'>Included means that a study bears on the claim. It says nothing about what the study found.</text>
+</svg>

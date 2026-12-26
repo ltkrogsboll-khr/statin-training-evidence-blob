@@ -6,8 +6,8 @@ An open-source evidence blob for one claim, built by LLM agents and kept up to d
 
 It delivers the evidence as data that you, or your agent, can build your own tables and analyses from.
 
-**Status (2026-12-25):** methods draft v0.3. The scoping references are in and screened on title and abstract. The
-hits of a first, [focused search](pipeline/01_search/README.md) are in and wait for screening.
+**Status (2026-12-26):** methods draft v0.3. The scoping references and the hits of a first,
+[focused search](pipeline/01_search/README.md) are in and screened on title and abstract.
 
 | | |
 |---|---|
