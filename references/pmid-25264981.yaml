@@ -14,6 +14,9 @@ authors:
   - "Liapis CD"
 year: "2014"
 journal: "PLoS One"
+publication_types:
+  - "Journal Article"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -51,16 +54,68 @@ steps:
     outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Not sent on by the rule: Each model decides by the majority of its own answers (include or unsure);\
-      \ forward if either model says so."
-    counts:
+    reason: "Off the list (outcome: blood lipids, blood vessels or blood pressure, other)."
+    marks:
+      population:
+        mark: "accepted"
+        what:
+          - "animals"
+      condition:
+        mark: "target"
+        what:
+          - "all"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "blood lipids"
+          - "blood vessels or blood pressure"
+          - "other"
+    tags:
+      strength_training: "no"
+      disease: "Atherosclerosis"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 4
-        unsure: 4
-        exclude: 10
+        population:
+          animals: 3
+        condition:
+          all: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+          blood vessels or blood pressure: 3
+          other: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          animals: 3
+        condition:
+          all: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+          other: 3
+          blood vessels or blood pressure: 1
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "cf7928b42b71"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

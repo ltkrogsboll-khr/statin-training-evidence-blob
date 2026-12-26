@@ -10,6 +10,11 @@ authors:
   - "Mortensen EM"
 year: "2015"
 journal: "J Gen Intern Med"
+publication_types:
+  - "Journal Article"
+  - "Observational Study"
+  - "Research Support, N.I.H., Extramural"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -52,16 +57,73 @@ steps:
     outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Not sent on by the rule: Each model decides by the majority of its own answers (include or unsure);\
-      \ forward if either model says so."
-    counts:
+    reason: "Off the list (outcome: body weight or composition, disease events or death, glucose or insulin, other)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "body weight or composition"
+          - "disease events or death"
+          - "glucose or insulin"
+          - "other"
+    tags:
+      strength_training: "no"
+      disease: "Healthy adults"
+    models_differ:
+      - "differ"
+    answers:
       haiku-5-5:
-        include: 0
-        unsure: 2
-        exclude: 16
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          body weight or composition: 3
+          glucose or insulin: 3
+          disease events or death: 2
+        differ:
+          unclear: 2
+          'no': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 2
+          unclear: 1
       gpt-6-luna:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          body weight or composition: 3
+          glucose or insulin: 3
+          other: 2
+          disease events or death: 1
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "60934d9065f5"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

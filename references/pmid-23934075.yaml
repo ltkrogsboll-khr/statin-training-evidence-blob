@@ -6,6 +6,9 @@ authors:
   - "Opie LH"
 year: "2013"
 journal: "Cardiovasc Drugs Ther"
+publication_types:
+  - "Journal Article"
+  - "Review"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -30,18 +33,76 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "include"
+    outcome: "no_own_data"
     date: "2026-12-26"
     by: "screener"
-    reason: "More than half of each model's own answers are include."
-    counts:
+    reason: "Has no data of its own."
+    marks:
+      population:
+        mark: "unclear"
+        what: []
+      condition:
+        mark: "unclear"
+        what: []
+      comparison:
+        mark: "unclear"
+        what: []
+      outcome:
+        mark: "unclear"
+        what: []
+    tags:
+      strength_training: "unclear"
+      disease: "cardiovascular disease"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 12
-        unsure: 6
-        exclude: 0
+        population:
+          unclear: 2
+          people: 1
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          unclear: 2
+          blood vessels or blood pressure: 1
+          disease events or death: 1
+          exercise capacity: 1
+          heart function or structure: 1
+          muscle strength or function: 1
+          muscle symptoms or damage: 1
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          unclear: 2
+          people: 1
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 2
+          no statin: 1
+        outcome:
+          unclear: 2
+          blood vessels or blood pressure: 1
+          disease events or death: 1
+          exercise capacity: 1
+          heart function or structure: 1
+          muscle strength or function: 1
+          muscle symptoms or damage: 1
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 3
     text: "dd3d296800b9"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

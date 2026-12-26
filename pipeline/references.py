@@ -6,7 +6,8 @@ Everything here is code; models never write to the files.
   python pipeline/references.py add --pmid 23583255 --how "Reference list of Mangone 2024"
   python pipeline/references.py add --doi 10.1000/xyz --how "Tip from a reader"
   python pipeline/references.py add --title "A blog post" --url https://... --how "Found by hand"
-  python pipeline/references.py record pmid-23583255 screening include --by "Lasse" --reason "..."
+  python pipeline/references.py record pmid-23583255 screening direct --by "Lasse" --reason "..."
+  python pipeline/references.py types      fetch PubMed's publication types where they are missing
   python pipeline/references.py due        what each reference is waiting for
   python pipeline/references.py check      is every file in the right format?
   python pipeline/references.py flow       redraw docs/prisma-flow.md
@@ -33,21 +34,29 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from pipeline.lib import screening  # noqa: E402
+from pipeline.lib import describe  # noqa: E402
+from pipeline.lib.directness import ELEMENTS, MARKS, TIERS, UNCLEAR  # noqa: E402
 
 REFS = ROOT / "references"
 FLOW = ROOT / "docs" / "prisma-flow.md"
 
 # The steps in order, with the outcomes each can have.
 STEPS = {
-    "screening": ("include", "unresolved", "exclude", "skipped"),
+    "screening": (*TIERS, "skipped", "include"),  # include: only in versions from before the tiers (2026-12-26)
     "fulltext": ("retrieved", "not_retrieved", "skipped"),
     "eligibility": ("include", "exclude", "review"),
 }
-STOPS = {("screening", "exclude"), ("fulltext", "not_retrieved")}  # nothing is due after these
+STOPS = {("screening", "exclude"), ("screening", "separate"), ("screening", "no_own_data"),
+         ("fulltext", "not_retrieved")}  # nothing is due after these
 NEEDS_REASON = {("screening", "exclude"), ("screening", "skipped"), ("fulltext", "skipped"), ("eligibility", "exclude")}
 KINDS = ("database", "other")
-FIELDS = ("id", "pmid", "doi", "url", "title", "authors", "year", "journal", "abstract", "found_by", "steps", "study")
+FIELDS = ("id", "pmid", "doi", "url", "title", "authors", "year", "journal", "publication_types", "abstract", "found_by",
+          "steps", "study")
+TIER_NAMES = {"direct": "Direct", "provisionally_direct": "Provisionally direct", "indirect": "Indirect",
+              "separate": "Listed separately", "no_own_data": "No own data", "unresolved": "Unresolved",
+              "exclude": "Excluded"}
+INCLUDED = ("direct", "provisionally_direct", "indirect", "include")  # screening outcomes that count as included
+NO_DATA_TYPES = {"Comment", "Editorial"}  # PubMed's labels; a letter can have data of its own, so it is not here
 
 
 def today() -> str:
@@ -128,6 +137,9 @@ def problems(ref, stem: str) -> list:
         out.append("needs a pmid, doi or url")
     if "authors" in ref and not (isinstance(ref["authors"], list) and all(isinstance(a, str) for a in ref["authors"])):
         out.append("authors must be a list of names")
+    if "publication_types" in ref and not (isinstance(ref["publication_types"], list)
+                                           and all(isinstance(t, str) for t in ref["publication_types"])):
+        out.append("publication_types must be a list")
     ab = ref.get("abstract")
     if ab is not None and ab != "none":
         if not isinstance(ab, dict) or set(ab) != {"source", "fetched", "text"} or not _is_date(ab.get("fetched")) \
@@ -159,6 +171,10 @@ def problems(ref, stem: str) -> list:
         elif "counts" in s and not (isinstance(s["counts"], dict) and all(
                 isinstance(c, dict) and all(isinstance(n, int) for n in c.values()) for c in s["counts"].values())):
             out.append(f"{name}: counts must be numbers for each model")
+        elif "marks" in s and not (isinstance(s["marks"], dict) and set(s["marks"]) == set(ELEMENTS) and all(
+                isinstance(m, dict) and m.get("mark") in (*MARKS, UNCLEAR) and isinstance(m.get("what"), list)
+                for m in s["marks"].values())):
+            out.append(f"{name}: marks must give a mark and what is behind it for {', '.join(ELEMENTS)}")
     return out
 
 
@@ -230,7 +246,8 @@ def parse_pubmed(xml: bytes) -> dict:
         date = "MedlineCitation/Article/Journal/JournalIssue/PubDate/"
         ref = {"id": f"pmid-{pmid}", "pmid": pmid, "doi": doi.lower(), "title": text("MedlineCitation/Article/ArticleTitle"),
                "authors": authors, "year": text(date + "Year") or text(date + "MedlineDate")[:4],
-               "journal": text("MedlineCitation/Article/Journal/ISOAbbreviation")}
+               "journal": text("MedlineCitation/Article/Journal/ISOAbbreviation"),
+               "publication_types": [_clean(t.text) for t in art.iter("PublicationType") if t.text]}
         ref = {k: v for k, v in ref.items() if v}
         ref["abstract"] = {"source": "PubMed", "fetched": today(), "text": "\n".join(parts)} if parts else "none"
         out[pmid] = ref
@@ -344,7 +361,20 @@ def cmd_add(a, folder):
     print(", ".join(f"{n} {w}" for w, n in counts.items()))
 
 
+def cmd_types(a, folder):
+    refs = load_all(folder)
+    want = [r for r in refs.values() if "pmid" in r and "publication_types" not in r]
+    got = from_pubmed([r["pmid"] for r in want])
+    for r in want:
+        types = got.get(r["pmid"], {}).get("publication_types")
+        if types:
+            save({**r, "publication_types": types}, folder)
+    print(f"publication types added to {sum('publication_types' in got.get(r['pmid'], {}) for r in want)} of {len(want)}")
+
+
 def cmd_record(a, folder):
+    if (a.step, a.outcome) == ("screening", "include"):
+        raise SystemExit(f"screening has tiers now: {', '.join(TIERS)}, or skipped")
     refs = load_all(folder)
     if a.id not in refs:
         raise SystemExit(f"no such reference: {a.id}")
@@ -354,7 +384,7 @@ def cmd_record(a, folder):
     for b in before:
         if b not in steps:
             raise SystemExit(f"{b} has not been done. Record it first, or record it as skipped with a reason.")
-    waiting = due(ref, screening.current_settings())
+    waiting = due(ref, describe.current_settings())
     if waiting in before:
         raise SystemExit(f"{waiting} is due again because the text or the settings changed.")
     if any((b, steps[b]["outcome"]) in STOPS for b in before):
@@ -375,7 +405,7 @@ def cmd_record(a, folder):
 
 
 def cmd_due(a, folder):
-    refs, settings = load_all(folder), screening.current_settings()
+    refs, settings = load_all(folder), describe.current_settings()
     for step in STEPS:
         ids = [r for r in refs.values() if due(r, settings) == step]
         print(f"{step}: {len(ids)} waiting")
@@ -411,21 +441,23 @@ def cmd_check(a, folder):
 
 # ------------------------------------------------------------------ the flow diagram
 def standing(ref: dict, settings: str) -> tuple:
-    """Where a reference stands now, and what that rests on: (included, unresolved, excluded, review or waiting;
-    abstract or full text). Screening counts until eligibility has been decided."""
+    """Where a reference stands now, and what that rests on: (included, separate, unresolved, excluded, review or
+    waiting; abstract or full text). Screening counts until eligibility has been decided."""
     steps = ref.get("steps", {})
     if due(ref, settings) == "screening":
         return "waiting", None
     if "eligibility" in steps:
         basis = "full text" if steps["fulltext"]["outcome"] == "retrieved" else "abstract"
         return {"include": "included", "exclude": "excluded", "review": "review"}[steps["eligibility"]["outcome"]], basis
-    return {"include": "included", "exclude": "excluded"}.get(steps["screening"]["outcome"], "unresolved"), "abstract"
+    o = steps["screening"]["outcome"]
+    return ("included" if o in INCLUDED else
+            {"exclude": "excluded", "separate": "separate", "no_own_data": "review"}.get(o, "unresolved")), "abstract"
 
 
 def count(refs: dict) -> tuple:
     c = Counter()
     reasons, studies = Counter(), set()
-    settings = screening.current_settings()
+    settings = describe.current_settings()
     for r in refs.values():
         c["total"] += 1
         c["first_" + r["found_by"][0]["kind"]] += 1
@@ -459,7 +491,8 @@ def flow_markdown(refs: dict) -> str:
     def n(k):
         return counts.get(k, 0)
 
-    sent_on = n("screening_include") + n("screening_unresolved") + n("screening_skipped")
+    included = [f"{TIER_NAMES[t].lower()}: {n(f'screening_{t}')}" for t in INCLUDED if t in TIER_NAMES]
+    sent_on = sum(n(f"screening_{t}") for t in (*INCLUDED, "unresolved", "skipped"))
     assessed = sum(n(f"eligibility_{o}") for o in STEPS["eligibility"])
     why = "".join(f"<br/>{html.escape(r).replace('#', '&#35;')}: {k}" for r, k in reasons.most_common())
     return f"""# PRISMA flow as of {today()}
@@ -473,18 +506,22 @@ flowchart TB
   ALL["<b>References</b><br/>{n('total')}"]
   SW["Awaiting screening<br/>{n('screening_waiting')}"]
   SX["Excluded at screening<br/>{n('screening_exclude')}"]
-  ON["<b>Sent on</b><br/>{sent_on}<br/>clear includes: {n('screening_include')}<br/>unresolved: {n('screening_unresolved')}<br/>skipped screening: {n('screening_skipped')}"]
+  SS["Listed separately: the groups<br/>differ in more than the exposure<br/>{n('screening_separate')}"]
+  SR["No own data, used for<br/>finding missed studies<br/>{n('screening_no_own_data')}"]
+  ON["<b>Sent on</b><br/>{sent_on}<br/>{'<br/>'.join(included)}<br/>unresolved: {n('screening_unresolved')}<br/>skipped screening: {n('screening_skipped')}"]
   AB["<b>On the abstract for now</b><br/>{sent_on - assessed}<br/>awaiting full text: {n('fulltext_waiting')}<br/>full text not retrieved: {n('fulltext_not_retrieved')}<br/>awaiting eligibility: {n('eligibility_waiting')}"]
   EL["<b>Assessed for eligibility</b><br/>{assessed}"]
   UN["Unresolved<br/>{n('unresolved')}"]
   EX["Excluded at eligibility<br/>{n('eligibility_exclude')}{why}"]
-  RV["Reviews, used for<br/>citation searching<br/>{n('eligibility_review')}"]
+  RV["Found to have no own data<br/>{n('eligibility_review')}"]
   IN["<b>Included</b><br/>studies: {n_studies}<br/>reports: {n('included')}<br/>on the abstract: {n('included on abstract')}<br/>on the full text: {n('included on full text')}"]
 
   DB --> ALL
   OT --> ALL
   ALL --> SW
   ALL --> SX
+  ALL --> SS
+  ALL --> SR
   ALL --> ON
   ON --> AB
   ON --> EL
@@ -498,7 +535,8 @@ flowchart TB
 ## Reading it
 - Each reference is counted once, where it was first found. "Found again" is what PRISMA calls duplicates.
 - "Awaiting" is work not done yet.
-- A clear include counts as included on its abstract until its full text has been assessed.
+- Direct, provisionally direct and indirect are [defined here](../RULES.md). All three count as included on the abstract
+  until the full text has been assessed. Direct does not mean good evidence.
 - Several reports can be one study. Reports not yet linked to a study count as one each.
 """
 
@@ -535,6 +573,7 @@ def main(argv=None):
     p = sub.add_parser("due")
     p.add_argument("--list", action="store_true")
     p.set_defaults(run=cmd_due)
+    sub.add_parser("types").set_defaults(run=cmd_types)
     sub.add_parser("check").set_defaults(run=cmd_check)
     p = sub.add_parser("flow")
     p.add_argument("--out", default=str(FLOW))

@@ -1,175 +1,158 @@
 # Excluded at title/abstract screening
 
-A wrongly excluded study does not show up anywhere later, so this list is where to look for one. The most contested come first. Answers are include / unsure / exclude, followed by up to three of the reasons given for excluding.
+77 studies. A wrongly excluded study does not show up anywhere later, so this list is where to look for one. Those the models differ on come first.
 
-## Rule: either_model (42 excluded)
-
-Each model decides by the majority of its own answers (include or unsure); forward if either model says so.
-
-### Some answers differ (26)
-
-- **Effect of new cardiac rehabilitation mode on cardiac function, mental state and quality of life of postoperative patients with acute myocardial infarction treated with atorvastatin calcium tablet.** https://pubmed.ncbi.nlm.nih.gov/37140290/  
-  haiku-5-5 0 / 8 / 10; gpt-6-luna 3 / 1 / 14
-  - The record concerns a rehabilitation mode in AMI patients all receiving atorvastatin, with no statin-vs-no-statin comparison and no aerobic training effect on cardiorespiratory fitness as the tested link to statins; its result would not be expected to differ depending on whether statins blunt training-induced fitness gains.
-  - The record studies a novel cardiac rehabilitation mode in post-PCI AMI patients all receiving atorvastatin, comparing rehabilitation types rather than statin versus no statin. It does not compare statin with no statin in people doing aerobic training, nor measure whether statins alter training-induced fitness gains, so its result would not be expected to differ with the claim's truth. The link is remote; the 6MWD outcome is a fitness-like measure but there is no statin-free comparison.
-  - All patients receive atorvastatin and the comparison is between two rehabilitation modes, with no statin versus no-statin contrast. The findings would not plausibly differ depending on whether statins blunt exercise-induced fitness gains, so the record does not bear on the claim.
-- **Effect of the Combination of Ezetimibe and Simvastatin on Gluconeogenesis and Oxygen Consumption in the Rat Liver.** https://pubmed.ncbi.nlm.nih.gov/26552039/  
-  haiku-5-5 1 / 6 / 11; gpt-6-luna 5 / 0 / 13
-  - The record concerns ezetimibe/simvastatin effects on hepatic gluconeogenesis and liver oxygen consumption in rats, with no aerobic training or cardiorespiratory fitness outcome, so its result would not differ depending on whether statins blunt training-induced fitness gains.
-  - The record studies ezetimibe plus simvastatin effects on hepatic gluconeogenesis and liver oxygen consumption in rats without any exercise or aerobic training component, so its results would not be expected to differ between worlds where statins do or do not blunt training-induced fitness gains.
-  - The population is rats, the exposure is chronic ezetimibe plus simvastatin with no aerobic training, and the comparison is treated vs control rats. The outcomes are hepatic gluconeogenesis and liver oxygen consumption, with no cardiorespiratory fitness or muscle measure, so the result would not plausibly differ depending on whether statins blunt training-induced fitness gains.
-- **Progression to Insulin Therapy in Patients With Type 2 Diabetes According to Cardiorespiratory Fitness, Body Mass Index, and Statin Therapy.** https://pubmed.ncbi.nlm.nih.gov/37389516/  
-  haiku-5-5 3 / 2 / 13; gpt-6-luna 7 / 0 / 11
-  - The record studies statin use, cardiorespiratory fitness and progression to insulin in type 2 diabetes, but not the effect of statins on fitness gains from aerobic training; it does not measure training-induced improvement in CRF, so its result would not be expected to differ with the claim's truth. The link is remote, though a reader might argue fitness-statin interaction is indirectly relevant, so this is a borderline exclusion.
-  - The record concerns progression to insulin therapy in type 2 diabetes by statin status and fitness level, with no measured outcome of training-induced change in cardiorespiratory fitness or any mechanism of statin effects on training adaptation; it does not bear on whether statins blunt aerobic training gains.
-  - The record concerns statin therapy, cardiorespiratory fitness and progression to insulin in type 2 diabetes, not the effect of statins on the fitness improvement produced by aerobic training; it does not measure change in fitness after training, so its result would not clearly differ depending on whether statins blunt training-induced fitness gains. Borderline in that it touches statins and fitness, but the outcome is insulin progression and fitness is only a baseline stratifier.
-- **Statins and Musculoskeletal Conditions in U.S. Air Force Active Duty Service Members.** https://pubmed.ncbi.nlm.nih.gov/28885959/  
-  haiku-5-5 0 / 4 / 14; gpt-6-luna 7 / 0 / 11
-  - The record studies statin use and musculoskeletal conditions in military personnel; it does not measure aerobic training, cardiorespiratory fitness, or whether statins blunt training-induced fitness gains, so its result would not differ depending on the claim's truth.
-  - The record studies statin use and musculoskeletal injury in military personnel; it does not involve aerobic training, cardiorespiratory fitness outcomes, or mechanisms linking statins to exercise capacity, so its result would look the same in both worlds.
-  - Population is U.S. Air Force active duty members, exposure is statin use, comparison is statin users vs nonusers, and design is a retrospective cohort. The outcome is musculoskeletal conditions, not cardiorespiratory fitness, training response or muscle adaptation, so the result would not be expected to differ depending on whether statins blunt training-induced fitness gains.
-- **Statins Alleviate Tumor Hypoxia in Prostate Cancer Models by Decreasing Oxygen Consumption: An Opportunity for Radiosensitization?** https://pubmed.ncbi.nlm.nih.gov/36291627/  
-  haiku-5-5 4 / 5 / 9; gpt-6-luna 1 / 0 / 17
-  - The record concerns statins' effect on oxygen consumption and tumor hypoxia in prostate cancer cells and mice, not on exercise training or cardiorespiratory fitness; its results would not be expected to differ depending on whether statins blunt aerobic training gains.
-  - The record concerns statins' effects on oxygen consumption and tumor oxygenation in prostate cancer cells and mice, with no aerobic exercise training or cardiorespiratory fitness outcome, so its result would look the same whether or not statins blunt training-induced fitness gains.
-  - The record studies statin effects on oxygen consumption and tumour oxygenation in prostate cancer cells and mice, with no exercise training or fitness outcome. Its link to training-blunting in humans is too remote, though a mechanistic argument about statins lowering mitochondrial respiration makes it borderline.
-- **Enhancement of Statin Effects on Lipid Lowering and Reduction of Cardiovascular Risk Score by (-)-Epicatechin in Proof-of-Concept Pilot Study.** https://pubmed.ncbi.nlm.nih.gov/40387782/  
-  haiku-5-5 1 / 4 / 13; gpt-6-luna 3 / 1 / 14
-  - The record compares statin plus epicatechin against statin alone on lipid and ASCVD outcomes. It does not involve aerobic training or a statin-versus-no-statin comparison of training-induced fitness gains, so its result would look the same in both worlds.
-  - The trial compares statin plus epicatechin with statin alone and involves no aerobic training, so its VO2 max null result does not test whether statins blunt training-induced fitness gains; the link to the claim is remote, though a screener could see it as borderline because VO2 max is measured in statin users.
-  - The trial compares statin plus epicatechin with statin alone and involves no aerobic training, so its VO2max result (no difference) does not test whether statins blunt training-induced fitness gains. Its findings would not plausibly differ depending on whether the claim is true.
-- **Simvastatin-induced neuroprotective effect after brain injury is mediated by mitochondrial protection through modulation of the 18 ​kDa translocator protein.** https://pubmed.ncbi.nlm.nih.gov/41271519/  
-  haiku-5-5 1 / 5 / 12; gpt-6-luna 3 / 0 / 15
-  - The record concerns simvastatin's neuroprotective effects after traumatic brain injury in rats via TSPO and mitochondrial respiration; it does not involve aerobic exercise training or cardiorespiratory fitness, so its result would not differ depending on whether statins blunt training-induced fitness gains.
-  - The record concerns simvastatin's neuroprotective effects after traumatic brain injury in rats, with mitochondrial respiration and TSPO mechanisms. It does not involve aerobic exercise training or cardiorespiratory fitness, so its results would look the same whether or not statins blunt training-induced fitness gains.
-  - Population is rats with traumatic brain injury; exposure is simvastatin with PK11195 pretreatment; outcomes are cognitive, motor, histopathological and brain mitochondrial respiration measures in an animal experimental design. No aerobic exercise training and no cardiorespiratory fitness or training-adaptation outcome is involved, so the result would not be expected to differ depending on whether statins blunt exercise-induced fitness gains.
-- **Autophagy inhibitors increase the susceptibility of KRAS-mutant human colorectal cancer cells to a combined treatment of 2-deoxy-D-glucose and lovastatin.** https://pubmed.ncbi.nlm.nih.gov/33608672/  
-  haiku-5-5 0 / 2 / 16; gpt-6-luna 6 / 0 / 12
-  - The record concerns lovastatin combined with 2-deoxy-D-glucose in colorectal cancer cell lines and a mouse xenograft, with no link to aerobic training or cardiorespiratory fitness; its result would not differ depending on whether statins blunt training-induced fitness gains.
-  - The record concerns lovastatin combined with 2-deoxy-D-glucose in KRAS-mutant colorectal cancer cells and xenografts; it does not address aerobic exercise training or cardiorespiratory fitness, so its results would look the same whether or not statins blunt training-induced fitness gains.
-  - Population is KRAS-mutant colorectal cancer cell lines and a nude mouse xenograft model; exposure is lovastatin plus 2-deoxy-D-glucose with chloroquine; outcomes are cell viability, apoptosis, ATP and autophagy. There is no aerobic exercise training and no cardiorespiratory fitness or muscle training outcome, so the results would not differ depending on whether statins blunt exercise-induced fitness gains.
-- **The complementary effects of atorvastatin and exercise treatment on the composition and stability of the atherosclerotic plaques in ApoE knockout mice.** https://pubmed.ncbi.nlm.nih.gov/25264981/  
-  haiku-5-5 4 / 4 / 10; gpt-6-luna 0 / 0 / 18
-  - The study concerns atherosclerotic plaque composition in ApoE knockout mice, not cardiorespiratory fitness or aerobic training improvement in fitness; no fitness outcome is measured, so its result would not differ depending on whether statins blunt training-induced fitness gains.
-  - The record studies atorvastatin plus exercise effects on atherosclerotic plaque composition in ApoE knockout mice; it does not measure cardiorespiratory fitness or compare statin versus no statin effects on training-induced fitness gains, so its result would look the same in both worlds.
-  - Animal study of atorvastatin and exercise on atherosclerotic plaque composition and MMP/TIMP levels in ApoE knockout mice; it does not measure cardiorespiratory fitness or training-induced fitness gains in statin users, so its result is not expected to differ depending on whether statins blunt aerobic training improvements.
-- **Aerobic exercise alleviates statin-induced PCSK9 upregulation by increasing epoxyeicosatrienoic acid levels through the FoxO3a-Sirt6 axis.** https://pubmed.ncbi.nlm.nih.gov/39510317/  
-  haiku-5-5 3 / 4 / 11; gpt-6-luna 0 / 0 / 18
-  - The record studies whether aerobic exercise offsets statin-induced PCSK9 elevation and LDL-C, not whether statins blunt gains in cardiorespiratory fitness from training. Its PCSK9 and LDL-C results would not be expected to change with the truth of the fitness claim, so the link is remote, though it is a borderline case because it combines statins with aerobic exercise.
-  - The study measures PCSK9, LDL-C and EET/sEH pathways in statin and statin-plus-exercise groups, not cardiorespiratory fitness or training-induced adaptation, so its findings would not be expected to differ depending on whether statins blunt aerobic fitness gains.
-  - The record concerns statin-induced PCSK9 upregulation and exercise, outcomes for LDL-C and PCSK9 rather than cardiorespiratory fitness; it does not measure VO2max or fitness gains with or without statins, so its result would not clearly differ depending on whether statins blunt aerobic training fitness improvements. Borderline only in that it studies statin plus exercise combinations.
-- **Coronary plaque regression and lifestyle modification in patients treated with pravastatin. - Assessment mainly by daily aerobic exercise and an increase in the serum level of high-density lipoprotein cholesterol -.** https://pubmed.ncbi.nlm.nih.gov/20234098/  
-  haiku-5-5 1 / 6 / 11; gpt-6-luna 0 / 0 / 18
-  - Population is 84 patients with coronary artery disease on pravastatin, exposure is statin plus lifestyle with mainly aerobic exercise, in a 6-month prospective observational design with no fitness outcome. The outcome is IVUS coronary plaque volume and HDL-C, not cardiorespiratory fitness or training adaptation, so the result would not plausibly differ depending on whether statins blunt training gains.
-  - The study examines coronary plaque volume in statin-treated patients who also exercised, with no measure of cardiorespiratory fitness, VO2max, muscle or mitochondrial adaptation, and no comparison of training response with versus without statins, so its findings would not plausibly differ depending on whether statins blunt training-induced fitness gains.
-  - The record studies coronary plaque regression in statin-treated patients with lifestyle modification and aerobic exercise, outcome being IVUS plaque volume rather than cardiorespiratory fitness; it does not compare statin vs no statin during training or assess fitness gains, so its result would not plausibly differ depending on whether statins blunt exercise-induced fitness improvement.
-- **Influence of co-existing atrial fibrillation on the efficacy of atorvastatin treatment in patients with dilated cardiomyopathy: a pilot study.** https://pubmed.ncbi.nlm.nih.gov/20178563/  
-  haiku-5-5 0 / 2 / 16; gpt-6-luna 5 / 0 / 13
-  - The record concerns atorvastatin in dilated cardiomyopathy with or without atrial fibrillation, measuring inflammatory markers and NT-proBNP; it does not involve aerobic training or cardiorespiratory fitness, so its result would not depend on whether statins blunt training-induced fitness gains.
-  - The record studies atorvastatin in dilated cardiomyopathy patients with and without atrial fibrillation, measuring inflammatory markers, NT-proBNP and 6-minute walk test, but involves no aerobic exercise training and no cardiorespiratory fitness outcome; its result would not differ between worlds where statins do or do not blunt training-induced fitness gains.
-  - Population is patients with dilated cardiomyopathy, with and without atrial fibrillation. Exposure is atorvastatin, but both groups receive statin, so there is no statin vs no-statin comparison, and no aerobic training is involved. Outcomes are inflammatory markers, NT-proBNP and a single 6-minute walk test, in a randomised open-label design. None of these would plausibly differ depending on whether statins blunt training-induced fitness gains.
-- **Pravastatin down-regulates inflammatory mediators in human monocytes in vitro.** https://pubmed.ncbi.nlm.nih.gov/11134659/  
-  haiku-5-5 0 / 5 / 13; gpt-6-luna 2 / 0 / 16
-  - The record is an in vitro study of pravastatin effects on monocyte inflammatory mediators and cholesterol synthesis; it does not involve aerobic training or cardiorespiratory fitness, so its result would not differ depending on whether statins blunt training-induced fitness gains.
-  - The population is primary human monocytes in vitro, the exposure is pravastatin with no aerobic exercise component, and the outcomes are cholesterol synthesis, inflammatory mediators and cellular oxygen consumption in immune cells. None addresses training-induced cardiorespiratory fitness or muscle responses, so the result would not plausibly differ depending on whether statins blunt exercise gains.
-  - This in vitro study of pravastatin effects on human monocyte cholesterol synthesis and inflammatory mediators does not involve aerobic exercise training, fitness, or muscle adaptation, so its results would not differ depending on whether statins blunt training-induced fitness gains.
-- **Diabetes Incidence According to Statin Intensity Regimen, Body Mass Index, and Cardiorespiratory Fitness.** https://pubmed.ncbi.nlm.nih.gov/41031997/  
-  haiku-5-5 0 / 4 / 14; gpt-6-luna 2 / 0 / 16
-  - The record studies statin intensity, fitness and diabetes incidence, not whether statins blunt the fitness gains from aerobic training; it does not measure change in cardiorespiratory fitness in response to training, so its result would not plausibly differ by the claim's truth.
-  - The record studies statin intensity, fitness and incident type 2 diabetes; it does not measure whether statins alter the fitness gain produced by aerobic training, so its result would look the same in both worlds.
-  - The record concerns statin intensity, fitness and incident type 2 diabetes in a cohort; it does not measure whether statins alter training-induced improvements in cardiorespiratory fitness, so its result would not be expected to differ with the claim's truth. The link is remote, though CRF is measured, making this a borderline exclusion.
-- **Effect of cardiac rehabilitation and statin treatment on anti-HSP antibody titers in patients with coronary artery disease after percutaneous coronary intervention.** https://pubmed.ncbi.nlm.nih.gov/17106138/  
-  haiku-5-5 1 / 5 / 12; gpt-6-luna 0 / 0 / 18
-  - The record studies cardiac rehabilitation and statin effects on anti-HSP antibody titers in CAD patients after PCI; it does not measure cardiorespiratory fitness or whether statins blunt exercise-induced fitness gains, so its result would look the same in both worlds.
-  - The population is patients with coronary artery disease after PCI, the exposure is fluvastatin and/or a 14-week exercise rehabilitation programme, and the comparison is CRT vs statin vs combined treatment in a small randomised-style design. The outcome is anti-HSP60/HSP70 antibody titers and inflammatory biomarkers, not cardiorespiratory fitness or any training adaptation, so the result would not be expected to differ depending on whether statins blunt aerobic training gains.
-  - The record compares cardiac rehabilitation, statins and their combination on anti-HSP antibody titers and inflammatory markers, not on cardiorespiratory fitness. Its results would not be expected to differ depending on whether statins blunt aerobic training gains, so the link is too remote. It is a borderline case because it includes a statin-plus-exercise arm.
-- **Association between LDL-cholesterol, statin therapy, physical activity and inflammatory markers in patients with stable coronary heart disease.** https://pubmed.ncbi.nlm.nih.gov/16385847/  
-  haiku-5-5 1 / 4 / 13; gpt-6-luna 0 / 0 / 18
-  - The record examines statin/LLD and physical activity effects on inflammatory markers in cardiac rehab patients, not change in cardiorespiratory fitness after aerobic training; it does not address whether statins blunt training-induced fitness improvement, so its result would not plausibly differ by the claim's truth.
-  - The record studies statins (lipid lowering drugs), physical activity and inflammatory markers in cardiac rehabilitation patients, but its outcomes are inflammatory markers (CRP, IL-6, SAA, fibrinogen) rather than cardiorespiratory fitness, and it does not assess whether statins blunt training-induced fitness gains, so its result would look the same in both worlds.
-  - The study examines statins (lipid lowering drugs), physical activity and inflammatory markers in coronary patients, but does not measure cardiorespiratory fitness or the training-induced fitness response, so its results would not be expected to differ depending on whether statins blunt aerobic training gains. Borderline in that it touches on statins and physical activity together, but the outcome is inflammatory markers, not fitness.
-- **[Effect of long-term cardiac training on lipids concentration in patients with chronic heart ischemic disease treated with simvastatin].** https://pubmed.ncbi.nlm.nih.gov/17598652/  
-  haiku-5-5 1 / 3 / 14; gpt-6-luna 0 / 0 / 18
-  - The study measures only lipid fractions in simvastatin-treated patients undergoing cardiac rehabilitation, with no fitness (VO2max or exercise capacity) outcome and no statin-versus-no-statin comparison under training, so its results would not plausibly differ depending on whether statins blunt training-induced fitness gains.
-  - The study combines aerobic cardiac rehabilitation with simvastatin use, but its outcome is blood lipid fractions, not cardiorespiratory fitness, and it has no statin-free training arm (the control group had no rehabilitation). Its lipid results would not be expected to differ depending on whether statins blunt fitness gains, though it is topically adjacent to the claim.
-  - Study examines effects of cardiac rehabilitation training on lipid fractions in simvastatin-treated patients; outcome is lipid profile, not cardiorespiratory fitness, and it does not assess whether statins blunt training-induced fitness gains, so results would not clearly differ by the claim's truth.
-- **Effects of simvastatin, atorvastatin, ezetimibe, and ezetimibe + simvastatin combination on the inflammatory process and on the liver metabolic changes of arthritic rats.** https://pubmed.ncbi.nlm.nih.gov/21801201/  
-  haiku-5-5 1 / 2 / 15; gpt-6-luna 0 / 0 / 18
-  - The record concerns statins and ezetimibe in arthritic rats, examining inflammation and liver metabolism; it does not involve aerobic training or cardiorespiratory fitness, so its result would not differ depending on whether statins blunt training-induced fitness gains.
-  - The record concerns statins in arthritic rats focusing on inflammation and liver metabolism; it does not study aerobic exercise training or cardiorespiratory fitness, so its result would look the same whether or not statins blunt training-induced fitness gains.
-  - The population is arthritic rats (animals), the exposure is statins and ezetimibe with no aerobic training, and the design is an animal study. The outcomes are inflammation and liver metabolic changes measured by liver perfusion, not cardiorespiratory fitness, training adaptation or muscle response, so the result would not be expected to differ with the truth of the claim.
-- **Influence of peripheral artery disease and statin therapy on apolipoprotein profiles.** https://pubmed.ncbi.nlm.nih.gov/24102029/  
-  haiku-5-5 1 / 2 / 15; gpt-6-luna 0 / 0 / 18
-  - The record compares apolipoprotein profiles in PAD patients on vs off statins and PAD vs controls; it does not measure aerobic training or cardiorespiratory fitness, so its result would not differ depending on whether statins blunt training-induced fitness gains.
-  - The record compares apolipoprotein profiles in PAD patients on versus off statins, with no aerobic exercise training or cardiorespiratory fitness outcome; its results would look the same whether or not statins blunt training-induced fitness gains.
-  - The population is people with PAD and claudication, the exposure is statin use versus none in a cross-sectional comparison, and the outcome is plasma apolipoprotein profiles. No aerobic training arm or fitness outcome is studied, and the exercise mention is only background, so the result would not plausibly differ depending on whether statins blunt training-induced fitness gains.
-- **Simvastatin reverses impaired regulation of renal oxygen consumption in congestive heart failure.** https://pubmed.ncbi.nlm.nih.gov/11592937/  
-  haiku-5-5 2 / 1 / 15; gpt-6-luna 0 / 0 / 18
-  - The record concerns simvastatin effects on renal oxygen consumption and NO signalling in dogs with heart failure, not aerobic training or cardiorespiratory fitness; it has no plausible link to whether statins blunt training-induced fitness gains.
-  - The record concerns simvastatin effects on renal oxygen consumption and NO regulation in dogs with heart failure, with no aerobic exercise training or cardiorespiratory fitness outcome, so its result would look the same whether or not statins blunt training-induced fitness gains.
-  - The record studies simvastatin's effect on renal oxygen consumption and nitric oxide responses in dogs with heart failure, with no aerobic training, exercise, or cardiorespiratory fitness outcome. Its result would not be expected to differ with whether statins blunt training gains, so the link to the claim is too remote.
-- **The effects of improved metabolic risk factors on bone turnover markers after 12 weeks of simvastatin treatment with or without exercise.** https://pubmed.ncbi.nlm.nih.gov/25151031/  
-  haiku-5-5 2 / 1 / 15; gpt-6-luna 0 / 0 / 18
-  - The study examines simvastatin plus exercise effects on bone turnover markers and metabolic risk factors; it does not measure cardiorespiratory fitness (e.g., VO2max) changes, so its result would not be expected to differ depending on whether statins blunt aerobic training-induced fitness improvement.
-  - The record studies simvastatin, exercise and bone turnover markers, but does not report cardiorespiratory fitness (VO2max or aerobic capacity) as an outcome, so its results would look the same whether or not statins blunt training-induced fitness gains.
-  - Population is participants with metabolic syndrome characteristics; exposure is simvastatin and/or brisk walking/jogging; comparison includes statin, exercise and combination arms, with outcomes being bone turnover markers (BAP, osteocalcin, CTX) and metabolic risk factors, in a randomised trial. The record does not measure cardiorespiratory fitness (VO2max or similar) or assess whether statins blunt training-induced fitness gains, so its results would not be expected to differ depending on whether the claim is true; it addresses bone turnover rather than the fitness outcome of the claim.
-- **Effectiveness of statins vs. exercise on reducing postprandial hypertriglyceridemia in dyslipidemic population: A systematic review and network meta-analysis.** https://pubmed.ncbi.nlm.nih.gov/34298253/  
-  haiku-5-5 0 / 2 / 16; gpt-6-luna 0 / 0 / 18
-  - The record compares statins and aerobic exercise on postprandial and fasting triglyceride levels, not on cardiorespiratory fitness; it does not address whether statins blunt training-induced improvement in fitness, so its result would not be expected to differ on the claim.
-  - The record compares statins and aerobic exercise as separate treatments for postprandial and fasting triglycerides; it does not examine whether statins blunt the cardiorespiratory fitness gains from aerobic training, and fitness is not an outcome, so the result would look the same in both worlds.
-  - Population is people at high cardiovascular risk and the exposures are statins or a single bout of aerobic exercise, compared against each other in a systematic review and network meta-analysis. The outcome is postprandial and fasting triglycerides, not cardiorespiratory fitness, training adaptation, or any fitness-related measure, so the result would not be expected to differ depending on whether statins blunt training-induced fitness gains.
-- **Statins and New-Onset Diabetes Mellitus and Diabetic Complications: A Retrospective Cohort Study of US Healthy Adults.** https://pubmed.ncbi.nlm.nih.gov/25917657/  
-  haiku-5-5 0 / 2 / 16; gpt-6-luna 0 / 0 / 18
-  - The record studies statin use and new-onset diabetes, complications and obesity in healthy adults, with no aerobic training or cardiorespiratory fitness outcome. Its result would not be expected to differ depending on whether statins blunt training-induced fitness gains.
-  - The record studies statin use and new-onset diabetes, complications and obesity in healthy adults, with no aerobic training or cardiorespiratory fitness outcome. Its results would look the same whether or not statins blunt training-induced fitness gains, so it has no bearing on the claim.
-  - The population is healthy US Tricare adults, the exposure is statin use, the comparison is statin users vs nonusers, and the design is a retrospective cohort. The outcomes are new-onset diabetes, diabetic complications and overweight/obesity, with no aerobic training arm and no fitness or exercise-capacity outcome, so the result would not be expected to differ with the truth of the claim about blunted training-induced fitness gains.
-- **Acute and chronic regulation of thick ascending limb endothelial nitric oxide synthase by statins.** https://pubmed.ncbi.nlm.nih.gov/14747373/  
-  haiku-5-5 0 / 1 / 17; gpt-6-luna 0 / 0 / 18
-  - The record concerns statin effects on renal thick ascending limb transport and eNOS in rats, with no aerobic training, cardiorespiratory fitness, or exercise outcome, so its result would not bear on whether statins blunt training-induced fitness gains.
-  - The record studies statin effects on renal thick ascending limb transport and eNOS in rat kidney tissue, with no aerobic exercise training, cardiorespiratory fitness, or training outcome; its results would look the same whether or not statins blunt exercise-induced fitness gains.
-  - Population is rat thick ascending limb tissue suspensions and the exposure is pravastatin acting on renal tubule transport and eNOS expression; there is no aerobic exercise training, no fitness or cardiorespiratory outcome, and nothing that would differ depending on whether statins blunt training-induced fitness gains.
-- **Simvastatin and ezetimibe in addition to nonpharmacological risk factor modification for achieving new low-density lipoprotein cholesterol targets.** https://pubmed.ncbi.nlm.nih.gov/18773156/  
-  haiku-5-5 0 / 1 / 17; gpt-6-luna 0 / 0 / 18
-  - The record compares simvastatin plus ezetimibe with fluvastatin on LDL-C targets within a cardiac rehabilitation program; it does not measure cardiorespiratory fitness or the training-induced improvement in fitness, so its result would not differ depending on whether statins blunt that improvement.
-  - The record compares simvastatin plus ezetimibe with fluvastatin on LDL-C lowering in cardiac rehabilitation patients; it does not measure cardiorespiratory fitness or aerobic training response, so its result would look the same whether or not statins blunt aerobic fitness gains.
-  - Population is patients with proven coronary artery disease, exposure is simvastatin plus ezetimibe versus high-dose fluvastatin, both given with a cardiac rehabilitation programme, in a prospective open-label trial. The outcome is LDL-cholesterol attainment, not cardiorespiratory fitness or any training adaptation, and no fitness or exercise-response outcome is reported, so the result would not differ depending on whether statins blunt training gains.
-- **Statin use and ventricular arrhythmias during clinical treadmill testing.** https://pubmed.ncbi.nlm.nih.gov/18775041/  
-  haiku-5-5 0 / 1 / 17; gpt-6-luna 0 / 0 / 18
-  - The record studies statin use and exercise-induced ventricular arrhythmias (PVCs) during treadmill testing, not cardiorespiratory fitness or the improvement produced by aerobic training. Its result would look the same whether or not statins blunt training-induced fitness gains, so it does not bear on the claim.
-  - Population is heart-failure-free patients (mostly male, mean age 58) undergoing clinical treadmill testing, with statin use compared with non-use in a propensity-adjusted observational design. The outcome is exercise-induced premature ventricular complexes, not change in cardiorespiratory fitness or training adaptation, and no aerobic training intervention is studied; exercise capacity appears only as an effect modifier, so the result would not be expected to differ depending on whether statins blunt training gains.
-  - The record concerns statin use and exercise-induced ventricular arrhythmias (PVCs) during clinical treadmill testing, not cardiorespiratory fitness or training-induced improvements in fitness; its result would not be expected to differ depending on whether statins blunt aerobic training gains. The link is too remote, though a reader might argue exercise physiology overlap makes it marginal.
-
-### Every answer is exclude (16)
-
-- **Achieving Guideline-Driven High-Intensity Statin Dose in Cardiac Rehabilitation Patients With Coronary Artery Disease.** https://pubmed.ncbi.nlm.nih.gov/29762264/  
-  The record concerns statin dose adherence in cardiac rehabilitation patients and does not measure cardiorespiratory fitness or any training-induced fitness change, so its result would not differ depending on whether statins blunt exercise-induced fitness improvement.
-- **Adherence to High-Intensity Statins Following a Myocardial Infarction Hospitalization Among Medicare Beneficiaries.** https://pubmed.ncbi.nlm.nih.gov/28423147/  
-  The record studies adherence to high-intensity statins after myocardial infarction in Medicare beneficiaries and does not involve aerobic training or cardiorespiratory fitness, so its result would not differ depending on whether statins blunt training-induced fitness gains.
-- **Aggressive lipid-lowering therapy compared with angioplasty in stable coronary artery disease. Atorvastatin versus Revascularization Treatment Investigators.** https://pubmed.ncbi.nlm.nih.gov/10395630/  
-  The record compares atorvastatin with angioplasty for ischemic events in stable coronary artery disease; it does not involve aerobic training or cardiorespiratory fitness, so its result would not differ depending on whether statins blunt training-induced fitness gains.
-- **Applications of oxygen polarography to drug stability testing and formulation development: solution-phase oxidation of hydroxymethylglutaryl coenzyme A (HMG-CoA) reductase inhibitors.** https://pubmed.ncbi.nlm.nih.gov/2339104/  
-  The record concerns chemical oxidation kinetics of statin drugs in solution for drug stability testing; it does not involve aerobic training, fitness, or any physiological outcome, so its result would not differ depending on whether statins blunt training-induced fitness gains.
-- **Changes in statin therapy following discharge in those with cardiovascular disease in Ireland.** https://pubmed.ncbi.nlm.nih.gov/42766087/  
-  The record concerns statin intensity, LDL-cholesterol and prescribing patterns in cardiovascular patients; it does not address aerobic training or cardiorespiratory fitness, so its results would not differ depending on whether statins blunt training-induced fitness gains.
-- **Clinical implications of switching from intensive to moderate statin therapy after acute coronary syndromes.** https://pubmed.ncbi.nlm.nih.gov/20674999/  
-  The record concerns switching from intensive to moderate statin therapy and clinical adverse events after acute coronary syndromes; it does not involve aerobic training or cardiorespiratory fitness, so its result would not differ depending on whether statins blunt training-induced fitness gains.
-- **Medical therapy versus revascularization: the atorvastatin versus revascularization treatment AVERT trial.** https://pubmed.ncbi.nlm.nih.gov/10653925/  
-  The AVERT trial compares atorvastatin with angioplasty in stable coronary disease patients on ischemic events; it does not involve aerobic training or cardiorespiratory fitness, so its result would not differ depending on whether statins blunt training-induced fitness gains.
-- **Minimum effective dose of a multicomponent behaviour change intervention to increase the physical activity of individuals on primary statin therapy: an adaptive study using the time-to-event continual reassessment method (TiTE-CRM).** https://pubmed.ncbi.nlm.nih.gov/40764069/  
-  The record concerns a text-message physical activity intervention in people on statin therapy; it does not compare statin vs no statin effects on aerobic training-induced cardiorespiratory fitness, so its result would not differ depending on whether the claim is true.
-- **One-Year Gaps in Comprehensive Secondary Prevention After Acute Myocardial Infarction: Statin Persistence, LDL-C Target Achievement, Rehabilitation, and Lifestyle Adherence.** https://pubmed.ncbi.nlm.nih.gov/42512884/  
-  The record concerns post-AMI secondary prevention pathway completion, statin persistence and LDL-C target attainment, not the effect of statins on cardiorespiratory fitness or training-induced fitness gains; its results would not differ depending on whether statins blunt aerobic training improvements.
-- **Short-Course High-Intensity Statin Treatment during Admission for Myocardial Infarction and LDL-Cholesterol Reduction-Impact on Tailored Lipid-Lowering Therapy at Discharge.** https://pubmed.ncbi.nlm.nih.gov/38202134/  
-  The record concerns short-course high-intensity statin treatment during MI admission and LDL-C lowering for discharge lipid-therapy choice; it does not measure aerobic training or cardiorespiratory fitness, so its result would not differ depending on whether statins blunt training-induced fitness improvement.
-- **Short-term changes of serum potassium concentration induced by physical exercise in patient with arterial hypertension treated with angiotensin-converting enzyme inhibitor alone or in combination with statin.** https://pubmed.ncbi.nlm.nih.gov/28456777/  
-  The record studies serum potassium changes during exercise in hypertensive patients on ACEI with or without statin; it does not measure cardiorespiratory fitness or training-induced improvement in fitness, so its result would not differ depending on whether statins blunt aerobic training gains.
-- **The combination of atorvastatin and ethanol is not more hepatotoxic to rats than the administration of each drug alone.** https://pubmed.ncbi.nlm.nih.gov/17334531/  
-  The record studies statin hepatotoxicity and atorvastatin-ethanol liver injury in rats, not statins blunting exercise-induced improvement in cardiorespiratory fitness; its result would not depend on whether statins blunt training adaptations.
-- **The prognostic effect of cardiac rehabilitation in the era of acute revascularisation and statin therapy: A systematic review and meta-analysis of randomized and non-randomized studies - The Cardiac Rehabilitation Outcome Study (CROS).** https://pubmed.ncbi.nlm.nih.gov/27777324/  
-  The record concerns the prognostic effect of cardiac rehabilitation on mortality after coronary events, not statins blunting aerobic training-induced improvement in cardiorespiratory fitness; its result would not differ based on the claim's truth.
-- **Toxicity and bioconcentration of the pharmaceuticals moxifloxacin, rosuvastatin, and drospirenone to the unionid mussel Lampsilis siliquoidea.** https://pubmed.ncbi.nlm.nih.gov/24813769/  
-  The record concerns toxicity of rosuvastatin (a statin) to freshwater mussels in an environmental context, with no human participants, aerobic training, or cardiorespiratory fitness outcome; its result would not depend on whether statins blunt training-induced fitness gains.
-- **Trends in Use of High-Intensity Statin Therapy After Myocardial Infarction, 2011 to 2014.** https://pubmed.ncbi.nlm.nih.gov/28571633/  
-  The record concerns trends in high-intensity statin prescribing after myocardial infarction, with no measurement of aerobic training, cardiorespiratory fitness, or exercise response; its result would not differ depending on whether statins blunt training-induced fitness gains.
-- **[The effect of adding phytosterol to hypolipidemic therapy with statins on the size of lipoprotein particles in patients with very high cardiovascular risk].** https://pubmed.ncbi.nlm.nih.gov/26075846/  
-  The record concerns phytosterol added to statin therapy and lipoprotein particle size in very high risk patients; it does not involve aerobic training or cardiorespiratory fitness, so its result would not depend on whether statins blunt training-induced fitness gains.
+- [Aggressive lipid-lowering therapy compared with angioplasty in stable coronary artery disease. Atorvastatin versus Revascularization Treatment Investigators](https://pubmed.ncbi.nlm.nih.gov/10395630/)  
+  Off the list (outcome: blood lipids, disease events or death). The models differ on: comparison.
+- [Pravastatin down-regulates inflammatory mediators in human monocytes in vitro](https://pubmed.ncbi.nlm.nih.gov/11134659/)  
+  Off the list (population: other cells; outcome: energy metabolism (other), inflammation or oxidative stress, other). The models differ on: comparison.
+- [Simvastatin reverses impaired regulation of renal oxygen consumption in congestive heart failure](https://pubmed.ncbi.nlm.nih.gov/11592937/)  
+  Off the list (outcome: disease events or death, energy metabolism (other)). The models differ on: differ in more than the exposure.
+- [[Effect of long-term cardiac training on lipids concentration in patients with chronic heart ischemic disease treated with simvastatin]](https://pubmed.ncbi.nlm.nih.gov/17598652/)  
+  Off the list (comparison: no statin comparison). The models differ on: outcome.
+- [Hepatocyte mitochondrion electron-transport chain alterations in CCl(4) and alcohol induced hepatitis in rats and their correction with simvastatin](https://pubmed.ncbi.nlm.nih.gov/18224432/)  
+  Off the list (outcome: energy metabolism (liver)). The models differ on: differ in more than the exposure.
+- [Simvastatin and ezetimibe in addition to nonpharmacological risk factor modification for achieving new low-density lipoprotein cholesterol targets](https://pubmed.ncbi.nlm.nih.gov/18773156/)  
+  Off the list (outcome: blood lipids, other). The models differ on: condition.
+- [Statin use and ventricular arrhythmias during clinical treadmill testing](https://pubmed.ncbi.nlm.nih.gov/18775041/)  
+  Off the list (outcome: heart function or structure). The models differ on: differ in more than the exposure.
+- [Effects of pravastatin on obesity, diabetes, and adiponectin in diet-induced obese mice](https://pubmed.ncbi.nlm.nih.gov/19186331/)  
+  Off the list (outcome: body weight or composition, energy metabolism (whole body), glucose or insulin, other). The models differ on: differ in more than the exposure.
+- [Adding exercise training to rosuvastatin treatment: influence on serum lipids and biomarkers of muscle and liver damage](https://pubmed.ncbi.nlm.nih.gov/19411087/)  
+  Off the list (outcome: blood lipids, muscle symptoms or damage, other). The models differ on: condition.
+- [Coronary plaque regression and lifestyle modification in patients treated with pravastatin. - Assessment mainly by daily aerobic exercise and an increase in the serum level of high-density lipoprotein cholesterol -](https://pubmed.ncbi.nlm.nih.gov/20234098/)  
+  Off the list (outcome: blood lipids, blood vessels or blood pressure, daily physical activity). The models differ on: comparison, differ in more than the exposure.
+- [Adding exercise to rosuvastatin treatment: influence on C-reactive protein, monocyte toll-like receptor 4 expression, and inflammatory monocyte (CD14+CD16+) population](https://pubmed.ncbi.nlm.nih.gov/20580035/)  
+  Off the list (outcome: inflammation or oxidative stress). The models differ on: condition, comparison, differ in more than the exposure.
+- [Clinical implications of switching from intensive to moderate statin therapy after acute coronary syndromes](https://pubmed.ncbi.nlm.nih.gov/20674999/)  
+  Off the list (outcome: disease events or death, other). The models differ on: condition, differ in more than the exposure.
+- [Impact of coenzyme Q-10 on parameters of cardiorespiratory fitness and muscle performance in older athletes taking statins](https://pubmed.ncbi.nlm.nih.gov/23306418/)  
+  Off the list (comparison: no statin comparison). The models differ on: outcome, differ in more than the exposure.
+- [Applications of oxygen polarography to drug stability testing and formulation development: solution-phase oxidation of hydroxymethylglutaryl coenzyme A (HMG-CoA) reductase inhibitors](https://pubmed.ncbi.nlm.nih.gov/2339104/)  
+  Does not have the exposure. The models differ on: condition, comparison.
+- [Mice with RyR1 mutation (Y524S) undergo hypermetabolic response to simvastatin](https://pubmed.ncbi.nlm.nih.gov/24004537/)  
+  Off the list (outcome: energy metabolism (whole body), other). The models differ on: comparison, differ in more than the exposure.
+- [Influence of peripheral artery disease and statin therapy on apolipoprotein profiles](https://pubmed.ncbi.nlm.nih.gov/24102029/)  
+  Off the list (outcome: blood lipids). The models differ on: differ in more than the exposure.
+- [Coenzyme Q10 supplementation improves metabolic parameters, liver function and mitochondrial respiration in rats with high doses of atorvastatin and a cholesterol-rich diet](https://pubmed.ncbi.nlm.nih.gov/24460631/)  
+  Off the list (outcome: blood lipids, energy metabolism (liver), other). The models differ on: differ in more than the exposure.
+- [Statins and New-Onset Diabetes Mellitus and Diabetic Complications: A Retrospective Cohort Study of US Healthy Adults](https://pubmed.ncbi.nlm.nih.gov/25917657/)  
+  Off the list (outcome: body weight or composition, disease events or death, glucose or insulin, other). The models differ on: differ in more than the exposure.
+- [Statins Attenuate the Increase in P-Selectin Produced by Prolonged Exercise](https://pubmed.ncbi.nlm.nih.gov/26464882/)  
+  Off the list (outcome: blood lipids, inflammation or oxidative stress). The models differ on: differ in more than the exposure.
+- [Effects of simvastatin, ezetimibe and simvastatin/ezetimibe on mitochondrial function and leukocyte/endothelial cell interactions in patients with hypercholesterolemia](https://pubmed.ncbi.nlm.nih.gov/26868507/)  
+  Off the list (outcome: blood lipids, energy metabolism (blood), inflammation or oxidative stress, other). The models differ on: differ in more than the exposure.
+- [Effect of Simvastatin, Coenzyme Q10, Resveratrol, Acetylcysteine and Acetylcarnitine on Mitochondrial Respiration](https://pubmed.ncbi.nlm.nih.gov/27187037/)  
+  Off the list (population: other cells; outcome: energy metabolism (brain)). The models differ on: comparison, differ in more than the exposure.
+- [Adherence to High-Intensity Statins Following a Myocardial Infarction Hospitalization Among Medicare Beneficiaries](https://pubmed.ncbi.nlm.nih.gov/28423147/)  
+  Off the list (comparison: no statin comparison; outcome: other). The models differ on: condition, differ in more than the exposure.
+- [Trends in Use of High-Intensity Statin Therapy After Myocardial Infarction, 2011 to 2014](https://pubmed.ncbi.nlm.nih.gov/28571633/)  
+  Off the list (outcome: other). The models differ on: comparison, differ in more than the exposure.
+- [Statins and Musculoskeletal Conditions in U.S. Air Force Active Duty Service Members](https://pubmed.ncbi.nlm.nih.gov/28885959/)  
+  Off the list (outcome: muscle symptoms or damage, other). The models differ on: differ in more than the exposure.
+- [Achieving Guideline-Driven High-Intensity Statin Dose in Cardiac Rehabilitation Patients With Coronary Artery Disease](https://pubmed.ncbi.nlm.nih.gov/29762264/)  
+  Off the list (outcome: other). The models differ on: condition.
+- [Effects of a common pharmaceutical, atorvastatin, on energy metabolism and detoxification mechanisms of a marine bivalve Mytilus edulis](https://pubmed.ncbi.nlm.nih.gov/30610964/)  
+  Off the list (outcome: energy metabolism (other), energy metabolism (whole body), other). The models differ on: comparison.
+- [Cell-Permeable Succinate Rescues Mitochondrial Respiration in Cellular Models of Statin Toxicity](https://pubmed.ncbi.nlm.nih.gov/33401621/)  
+  Off the list (population: other cells; outcome: energy metabolism (blood), energy metabolism (other)). The models differ on: differ in more than the exposure.
+- [Autophagy inhibitors increase the susceptibility of KRAS-mutant human colorectal cancer cells to a combined treatment of 2-deoxy-D-glucose and lovastatin](https://pubmed.ncbi.nlm.nih.gov/33608672/)  
+  Off the list (outcome: energy metabolism (other), other). The models differ on: population, differ in more than the exposure.
+- [The beneficial effects of exercise on glucose and lipid metabolism during statin therapy is partially mediated by changes of the intestinal flora](https://pubmed.ncbi.nlm.nih.gov/35854693/)  
+  Off the list (outcome: blood lipids, disease events or death, glucose or insulin, other). The models differ on: condition, differ in more than the exposure.
+- [Statins Alleviate Tumor Hypoxia in Prostate Cancer Models by Decreasing Oxygen Consumption: An Opportunity for Radiosensitization?](https://pubmed.ncbi.nlm.nih.gov/36291627/)  
+  Off the list (outcome: energy metabolism (other), inflammation or oxidative stress, other). The models differ on: population, comparison, differ in more than the exposure.
+- [Progression to Insulin Therapy in Patients With Type 2 Diabetes According to Cardiorespiratory Fitness, Body Mass Index, and Statin Therapy](https://pubmed.ncbi.nlm.nih.gov/37389516/)  
+  Off the list (outcome: glucose or insulin). The models differ on: differ in more than the exposure.
+- [Minimum effective dose of a multicomponent behaviour change intervention to increase the physical activity of individuals on primary statin therapy: an adaptive study using the time-to-event continual reassessment method (TiTE-CRM)](https://pubmed.ncbi.nlm.nih.gov/40764069/)  
+  Off the list (comparison: no statin comparison; outcome: daily physical activity, other). The models differ on: differ in more than the exposure.
+- [Diabetes Incidence According to Statin Intensity Regimen, Body Mass Index, and Cardiorespiratory Fitness](https://pubmed.ncbi.nlm.nih.gov/41031997/)  
+  Off the list (outcome: disease events or death, glucose or insulin). The models differ on: differ in more than the exposure.
+- [Atorvastatin Induces Bioenergetic Impairment and Oxidative Stress Through Reverse Electron Transport](https://pubmed.ncbi.nlm.nih.gov/41154456/)  
+  Off the list (population: other cells; outcome: energy metabolism (other), inflammation or oxidative stress). The models differ on: comparison, differ in more than the exposure.
+- [Changes in statin therapy following discharge in those with cardiovascular disease in Ireland](https://pubmed.ncbi.nlm.nih.gov/42766087/)  
+  Off the list (outcome: blood lipids, other). The models differ on: differ in more than the exposure.
+- [Medical therapy versus revascularization: the atorvastatin versus revascularization treatment AVERT trial](https://pubmed.ncbi.nlm.nih.gov/10653925/)  
+  Off the list (outcome: blood lipids, disease events or death).
+- [Atorvastatin activates PPAR-gamma and attenuates the inflammatory response in human monocytes](https://pubmed.ncbi.nlm.nih.gov/11926313/)  
+  Off the list (population: other cells; outcome: energy metabolism (other), inflammation or oxidative stress, other).
+- [Acute and chronic regulation of thick ascending limb endothelial nitric oxide synthase by statins](https://pubmed.ncbi.nlm.nih.gov/14747373/)  
+  Off the list (outcome: energy metabolism (other), other).
+- [The combination of atorvastatin and ethanol is not more hepatotoxic to rats than the administration of each drug alone](https://pubmed.ncbi.nlm.nih.gov/17334531/)  
+  Off the list (outcome: energy metabolism (liver), other).
+- [Short-term effects of fluvastatin therapy on plasma interleukin-10 levels in patients with chronic heart failure](https://pubmed.ncbi.nlm.nih.gov/18923248/)  
+  Off the list (outcome: blood lipids, heart function or structure, inflammation or oxidative stress).
+- [Influence of co-existing atrial fibrillation on the efficacy of atorvastatin treatment in patients with dilated cardiomyopathy: a pilot study](https://pubmed.ncbi.nlm.nih.gov/20178563/)  
+  Off the list (comparison: no statin comparison).
+- [Effects of simvastatin, atorvastatin, ezetimibe, and ezetimibe + simvastatin combination on the inflammatory process and on the liver metabolic changes of arthritic rats](https://pubmed.ncbi.nlm.nih.gov/21801201/)  
+  Off the list (outcome: blood lipids, energy metabolism (liver), glucose or insulin, inflammation or oxidative stress, other).
+- [Atorvastatin increases exercise leg blood flow in healthy adults](https://pubmed.ncbi.nlm.nih.gov/22018642/)  
+  Off the list (outcome: blood lipids, blood vessels or blood pressure).
+- [Liver mitochondrial respiratory function and coenzyme Q content in rats on a hypercholesterolemic diet treated with atorvastatin](https://pubmed.ncbi.nlm.nih.gov/22292717/)  
+  Off the list (outcome: blood lipids, energy metabolism (blood), energy metabolism (liver), other).
+- [Ubiquinol rescues simvastatin-suppression of mitochondrial content, function and metabolism: implications for statin-induced rhabdomyolysis](https://pubmed.ncbi.nlm.nih.gov/23624330/)  
+  Off the list (population: other cells; outcome: energy metabolism (other), other).
+- [Pleiotropic effects of simvastatin in physically trained ovariectomized rats](https://pubmed.ncbi.nlm.nih.gov/23739748/)  
+  Off the list (outcome: blood vessels or blood pressure, body weight or composition, heart function or structure, inflammation or oxidative stress, other).
+- [Statins modulate the mortality risk associated with obesity and cardiorespiratory fitness in diabetics](https://pubmed.ncbi.nlm.nih.gov/23783095/)  
+  Off the list (outcome: disease events or death).
+- [Toxicity and bioconcentration of the pharmaceuticals moxifloxacin, rosuvastatin, and drospirenone to the unionid mussel Lampsilis siliquoidea](https://pubmed.ncbi.nlm.nih.gov/24813769/)  
+  Off the list (outcome: disease events or death, energy metabolism (whole body), inflammation or oxidative stress, other).
+- [The complementary effects of atorvastatin and exercise treatment on the composition and stability of the atherosclerotic plaques in ApoE knockout mice](https://pubmed.ncbi.nlm.nih.gov/25264981/)  
+  Off the list (outcome: blood lipids, blood vessels or blood pressure, other).
+- [Effect of fitness on incident diabetes from statin use in primary prevention](https://pubmed.ncbi.nlm.nih.gov/25568952/)  
+  Off the list (outcome: glucose or insulin).
+- [[The effect of adding phytosterol to hypolipidemic therapy with statins on the size of lipoprotein particles in patients with very high cardiovascular risk]](https://pubmed.ncbi.nlm.nih.gov/26075846/)  
+  Off the list (comparison: no statin comparison; outcome: blood lipids).
+- [The Effect of Atorvastatin on Habitual Physical Activity among Healthy Adults](https://pubmed.ncbi.nlm.nih.gov/26197031/)  
+  Off the list (outcome: daily physical activity).
+- [Cardiorespiratory fitness attenuates risk for major adverse cardiac events in hyperlipidemic men and women independent of statin therapy: The Henry Ford ExercIse Testing Project](https://pubmed.ncbi.nlm.nih.gov/26299238/)  
+  Off the list (outcome: disease events or death).
+- [Influence of statins on distinct circulating microRNAs during prolonged aerobic exercise](https://pubmed.ncbi.nlm.nih.gov/26472872/)  
+  Off the list (outcome: other).
+- [Effect of the Combination of Ezetimibe and Simvastatin on Gluconeogenesis and Oxygen Consumption in the Rat Liver](https://pubmed.ncbi.nlm.nih.gov/26552039/)  
+  Off the list (outcome: energy metabolism (liver)).
+- [The prognostic effect of cardiac rehabilitation in the era of acute revascularisation and statin therapy: A systematic review and meta-analysis of randomized and non-randomized studies - The Cardiac Rehabilitation Outcome Study (CROS)](https://pubmed.ncbi.nlm.nih.gov/27777324/)  
+  Does not have the exposure.
+- [Statins for primary prevention in physically active individuals: Do the risks outweigh the benefits?](https://pubmed.ncbi.nlm.nih.gov/28185810/)  
+  Off the list (outcome: body weight or composition, disease events or death, glucose or insulin, other).
+- [Short-term changes of serum potassium concentration induced by physical exercise in patient with arterial hypertension treated with angiotensin-converting enzyme inhibitor alone or in combination with statin](https://pubmed.ncbi.nlm.nih.gov/28456777/)  
+  Off the list (outcome: other).
+- [Cardiorespiratory Fitness and Incidence of Type 2 Diabetes in United States Veterans on Statin Therapy](https://pubmed.ncbi.nlm.nih.gov/28552431/)  
+  Off the list (outcome: disease events or death, glucose or insulin).
+- [Atorvastatin protects the proliferative ability of human umbilical vein endothelial cells inhibited by angiotensin II by changing mitochondrial energy metabolism](https://pubmed.ncbi.nlm.nih.gov/29115384/)  
+  Off the list (population: other cells; outcome: energy metabolism (other), other).
+- [Effects of exercise on the cognition of older women treated with lovastatin](https://pubmed.ncbi.nlm.nih.gov/30653863/)  
+  Off the list (comparison: no statin comparison).
+- [Simvastatin Inhibits L-Type Ca2+-Channel Activity Through Impairment of Mitochondrial Function](https://pubmed.ncbi.nlm.nih.gov/30859212/)  
+  Off the list (population: other cells; outcome: energy metabolism (other), other).
+- [Pravastatin and Gemfibrozil Modulate Differently Hepatic and Colonic Mitochondrial Respiration in Tissue Homogenates from Healthy Rats](https://pubmed.ncbi.nlm.nih.gov/31461874/)  
+  Off the list (population: other cells; outcome: energy metabolism (liver), energy metabolism (other)).
+- [Impact of statins on cellular respiration and de-differentiation of myofibroblasts in human failing hearts](https://pubmed.ncbi.nlm.nih.gov/31520523/)  
+  Off the list (outcome: energy metabolism (other), other).
+- [Astragaloside IV reverses simvastatin-induced skeletal muscle injury by activating the AMPK-PGC-1α signalling pathway](https://pubmed.ncbi.nlm.nih.gov/31823428/)  
+  Off the list (comparison: no statin comparison).
+- [Effects of statin therapy and exercise on postprandial triglycerides in overweight individuals with hypercholesterolaemia](https://pubmed.ncbi.nlm.nih.gov/31925809/)  
+  Off the list (outcome: blood lipids).
+- [The combined anti-osteoporotic effects of simvastatin and exercise in ovariectomized mice fed a high-fat diet](https://pubmed.ncbi.nlm.nih.gov/35421557/)  
+  Off the list (outcome: blood lipids, glucose or insulin, inflammation or oxidative stress, other).
+- [Statins effect on insulin resistance after a meal and exercise in hypercholesterolemic pre-diabetic individuals](https://pubmed.ncbi.nlm.nih.gov/35612762/)  
+  Off the list (outcome: blood lipids, energy metabolism (whole body), glucose or insulin, other).
+- [Effect of Pravastatin and Simvastatin on the Reduction of Cytochrome C](https://pubmed.ncbi.nlm.nih.gov/35887618/)  
+  Off the list (population: other cells; outcome: energy metabolism (liver), other).
+- [Effect of new cardiac rehabilitation mode on cardiac function, mental state and quality of life of postoperative patients with acute myocardial infarction treated with atorvastatin calcium tablet](https://pubmed.ncbi.nlm.nih.gov/37140290/)  
+  Off the list (comparison: no statin comparison).
+- [Effect of Simvastatin Treatment on Mitochondrial Function and Inflammatory Status of Human White Adipose Tissue](https://pubmed.ncbi.nlm.nih.gov/37161534/)  
+  Off the list (outcome: blood lipids, energy metabolism (other), inflammation or oxidative stress).
+- [Acute Statin Withdrawal Does not Interfere With the Improvements of a Session of Exercise in Postprandial Metabolism](https://pubmed.ncbi.nlm.nih.gov/37565392/)  
+  Off the list (outcome: blood lipids, energy metabolism (blood), energy metabolism (whole body), glucose or insulin).
+- [Short-Course High-Intensity Statin Treatment during Admission for Myocardial Infarction and LDL-Cholesterol Reduction-Impact on Tailored Lipid-Lowering Therapy at Discharge](https://pubmed.ncbi.nlm.nih.gov/38202134/)  
+  Off the list (outcome: blood lipids, other).
+- [Lovastatin-Induced Mitochondrial Oxidative Stress Leads to the Release of mtDNA to Promote Apoptosis by Activating cGAS-STING Pathway in Human Colorectal Cancer Cells](https://pubmed.ncbi.nlm.nih.gov/38929118/)  
+  Off the list (outcome: energy metabolism (other), inflammation or oxidative stress, other).
+- [Aerobic exercise alleviates statin-induced PCSK9 upregulation by increasing epoxyeicosatrienoic acid levels through the FoxO3a-Sirt6 axis](https://pubmed.ncbi.nlm.nih.gov/39510317/)  
+  Off the list (comparison: no statin comparison; outcome: blood lipids, other).
+- [Enhancement of Statin Effects on Lipid Lowering and Reduction of Cardiovascular Risk Score by (-)-Epicatechin in Proof-of-Concept Pilot Study](https://pubmed.ncbi.nlm.nih.gov/40387782/)  
+  Off the list (comparison: no statin comparison).
+- [In vivo Administration of Atorvastatin Does Not Impair Mitochondrial Function or Cellular Viability in the Prefrontal Cortex of Mice](https://pubmed.ncbi.nlm.nih.gov/42360657/)  
+  Off the list (outcome: daily physical activity, energy metabolism (brain), inflammation or oxidative stress, other).

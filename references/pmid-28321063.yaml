@@ -17,6 +17,9 @@ authors:
   - "Ogawa H"
 year: "2017"
 journal: "Intern Med"
+publication_types:
+  - "Journal Article"
+  - "Observational Study"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -45,18 +48,75 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "include"
+    outcome: "indirect"
     date: "2026-12-26"
     by: "screener"
-    reason: "More than half of each model's own answers are include."
-    counts:
+    reason: "Not the target (outcome: exercise capacity)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "target"
+        what:
+          - "all"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "accepted"
+        what:
+          - "exercise capacity"
+    tags:
+      strength_training: "no"
+      disease: "coronary artery disease with mild cognitive decline"
+    models_differ:
+      - "comparison"
+    answers:
       haiku-5-5:
-        include: 12
-        unsure: 6
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          all: 3
+        comparison:
+          before and after: 2
+          no statin: 1
+        outcome:
+          blood lipids: 3
+          body weight or composition: 3
+          exercise capacity: 3
+          other: 3
+        differ:
+          'no': 2
+          'yes': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 2
+          unclear: 1
       gpt-6-luna:
-        include: 17
-        unsure: 0
-        exclude: 1
+        population:
+          people: 3
+        condition:
+          all: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+          body weight or composition: 3
+          exercise capacity: 3
+          other: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "c96da5879391"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

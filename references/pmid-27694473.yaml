@@ -11,6 +11,9 @@ authors:
   - "Jankov RP"
 year: "2016"
 journal: "Am J Physiol Lung Cell Mol Physiol"
+publication_types:
+  - "Journal Article"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -37,18 +40,77 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "indirect"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Not the target (population: animals; condition: none; outcome: exercise capacity)."
+    marks:
+      population:
+        mark: "accepted"
+        what:
+          - "animals"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "accepted"
+        what:
+          - "exercise capacity"
+    tags:
+      strength_training: "no"
+      disease: "chronic neonatal pulmonary hypertension"
+    models_differ:
+      - "differ"
+    answers:
       haiku-5-5:
-        include: 7
-        unsure: 6
-        exclude: 5
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood vessels or blood pressure: 3
+          body weight or composition: 3
+          exercise capacity: 3
+          heart function or structure: 3
+          muscle symptoms or damage: 2
+          other: 2
+        differ:
+          unclear: 2
+          'no': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 16
-        unsure: 0
-        exclude: 2
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood vessels or blood pressure: 3
+          body weight or composition: 3
+          exercise capacity: 3
+          heart function or structure: 3
+          other: 3
+          muscle symptoms or damage: 1
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "ef22e169fb6c"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

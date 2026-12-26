@@ -9,6 +9,8 @@ authors:
   - "Berg A"
 year: "2005"
 journal: "Exerc Immunol Rev"
+publication_types:
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -37,19 +39,70 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "exclude"
+    outcome: "provisionally_direct"
     date: "2026-12-26"
     by: "screener"
-    reason: "Not sent on by the rule: Each model decides by the majority of its own answers (include or unsure);\
-      \ forward if either model says so."
-    counts:
+    reason: "Everything else is the target (outcome: inflammation or oxidative stress)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "target"
+        what:
+          - "all"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "inflammation or oxidative stress"
+    tags:
+      strength_training: "unclear"
+      disease: "stable coronary heart disease"
+    models_differ:
+      - "condition"
+    answers:
       haiku-5-5:
-        include: 1
-        unsure: 4
-        exclude: 13
+        population:
+          people: 3
+        condition:
+          all: 2
+          unclear: 1
+        comparison:
+          no statin: 3
+        outcome:
+          inflammation or oxidative stress: 3
+          daily physical activity: 1
+        differ:
+          'no': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          people: 3
+        condition:
+          unclear: 3
+        comparison:
+          no statin: 3
+        outcome:
+          inflammation or oxidative stress: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 2
+          'no': 1
     text: "da7ff6da711b"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

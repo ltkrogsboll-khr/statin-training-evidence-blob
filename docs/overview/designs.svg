@@ -79,7 +79,7 @@
 <text x='752' y='301.5' font-size='13' fill='#26323d' font-weight='600' text-anchor='start'>in numbers</text>
 <text x='945' y='301.5' font-size='13' fill='#26323d' font-weight='normal' text-anchor='end'>106</text>
 <path d='M20 313 H945' stroke='#c9d0d6'/>
-<text x='20' y='332.5' font-size='13' fill='#26323d' font-weight='normal' text-anchor='start'>Allemann 2005 (unresolved)</text>
+<text x='20' y='332.5' font-size='13' fill='#26323d' font-weight='normal' text-anchor='start'>Allemann 2005</text>
 <text x='215' y='332.5' font-size='13' fill='#6b7783' font-weight='normal' text-anchor='start'>randomised, parallel</text>
 <circle cx='425' cy='328.5' r='6.5' fill='#257de0' stroke='#257de0' stroke-width='1.5'/>
 <circle cx='509' cy='328.5' r='6.5' fill='#257de0' stroke='#257de0' stroke-width='1.5'/>

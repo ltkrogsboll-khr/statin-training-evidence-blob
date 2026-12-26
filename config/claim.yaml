@@ -1,0 +1,104 @@
+# What is specific to this claim: what the screeners are asked, and what counts as the target or an accepted
+# substitute. The general rules are in RULES.md. Only code sees the marks; the screeners see the questions, the
+# categories and what they mean.
+#
+# mark:  target    what the claim is about
+#        partly    some of it is
+#        accepted  a substitute that can still tell something; needs a reason (why)
+#        off       off the list
+# "unclear" is added to every question by the code.
+claim: "Statins blunt the improvement in cardiorespiratory fitness produced by aerobic exercise training."
+
+exposure:
+  name: statin
+  means: Any statin, at any dose, given in the study or already taken by the people in it.
+
+population:
+  question: What was given the statin?
+  means: >-
+    What counts is the thing that was exposed. A sample taken from a person who was on a statin is people; cells or
+    tissue that had the statin added outside the body are cells.
+  categories:
+    people: {mark: target, means: "healthy or with any disease"}
+    animals:
+      mark: accepted
+      means: "living animals"
+      why: The same drug and training can be tested, but in another species.
+    skeletal muscle cells:
+      mark: accepted
+      means: "skeletal muscle cells or tissue, exposed outside the body"
+      why: Can show a mechanism only.
+    heart cells:
+      mark: accepted
+      means: "heart muscle cells or tissue, exposed outside the body"
+      why: Can show a mechanism only.
+    other cells: {mark: "off", means: "any other cells, tissue or cell parts, exposed outside the body"}
+
+condition:
+  question: Who did aerobic training?
+  means: >-
+    Aerobic training is a programme of repeated aerobic exercise sessions during the study, before the result was
+    measured. Aerobic and strength training together count. Strength training alone, single sessions, exercise tests
+    and people's usual activity do not. If the paper describes what was done and mentions no training, the answer is
+    none, not unclear.
+  categories:
+    all: {mark: target, means: "everyone in the groups compared"}
+    some:
+      mark: partly
+      means: "only some of the people compared: one of the groups trained, or people who trained and people who did not are mixed"
+      why: The result mixes the response to training with fitness without it.
+    none:
+      mark: accepted
+      means: "nobody in the groups compared"
+      why: Shows whether statins affect fitness at all, not the response to training.
+
+comparison:
+  question: What was the statin compared with?
+  categories:
+    no statin: {mark: target, means: "a group or period without a statin, whether on placebo, another treatment or nothing"}
+    another statin or dose:
+      mark: accepted
+      means: "another statin, or another dose of the same one"
+      why: Can show a difference between statins or doses, but not from no statin.
+    before and after:
+      mark: accepted
+      means: "the same group before and after starting or stopping the statin, with no other group to compare with"
+      why: No separate control group, so other changes over time can't be told apart.
+    no statin comparison:
+      mark: "off"
+      means: "everyone was on the same statin treatment throughout"
+
+outcome:
+  question: Which outcomes were measured, and in which tissue?
+  means: >-
+    Everything the paper measured as a result. Not what was only used to describe or divide the people at the start.
+  categories:
+    cardiorespiratory fitness:
+      mark: target
+      means: "maximal or peak oxygen uptake (VO2max, VO2peak), or fitness or aerobic capacity without saying how it was measured"
+    exercise capacity:
+      mark: accepted
+      means: "exercise time, workload, walking distance, METs estimated from a test, or anaerobic threshold"
+      why: Related to fitness, but also affected by other things, such as effort, strength and pain.
+    energy metabolism:
+      mark: accepted
+      tissues: [skeletal muscle, heart, whole body during exercise]
+      means: "oxygen consumption or mitochondrial respiration, ATP content or production, mitochondrial content or enzyme activity (such as citrate synthase), use of fat or glucose as fuel, glycogen or lactate; not oxidative stress, cell death or gene expression"
+      why: In skeletal muscle or heart it is the proposed mechanism. Fitness depends mainly on the heart, the blood and the working muscles, so other tissues are off the list. Whole-body measurements count only during exercise, when working muscle uses most of the fuel.
+    training adherence:
+      mark: accepted
+      means: "sessions attended, intensity reached, or dropping out of a training programme"
+      why: Muscle pain could make people train less.
+    daily physical activity: {mark: "off", means: "activity outside a training programme"}
+    muscle strength or function: {mark: "off", means: "strength, power, fatigue, muscle size or fibre type"}
+    muscle symptoms or damage: {mark: "off", means: "pain, weakness, creatine kinase, muscle injury"}
+    heart function or structure: {mark: "off", means: "for example ejection fraction, remodelling or heart rhythm"}
+    blood vessels or blood pressure: {mark: "off", means: "for example endothelial function or pulmonary pressure"}
+    blood lipids: {mark: "off", means: "cholesterol, triglycerides and other lipids in the blood"}
+    glucose or insulin: {mark: "off", means: "blood sugar, insulin sensitivity or diabetes"}
+    inflammation or oxidative stress: {mark: "off", means: "for example C-reactive protein, cytokines or antioxidants"}
+    body weight or composition: {mark: "off", means: "weight, fat mass or lean mass"}
+    disease events or death: {mark: "off", means: "for example heart attacks, admissions or survival"}
+    symptoms or quality of life: {mark: "off", means: "other than muscle symptoms"}
+    other: {mark: "off", means: "anything else; name it"}
+  tissues: [skeletal muscle, heart, liver, blood, brain, whole body during exercise, whole body, other]

@@ -10,6 +10,9 @@ authors:
   - "Mehra MR"
 year: "2009"
 journal: "Phys Sportsmed"
+publication_types:
+  - "Journal Article"
+  - "Review"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -27,18 +30,63 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "no_own_data"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Has no data of its own."
+    marks:
+      population:
+        mark: "unclear"
+        what: []
+      condition:
+        mark: "unclear"
+        what: []
+      comparison:
+        mark: "unclear"
+        what: []
+      outcome:
+        mark: "unclear"
+        what: []
+    tags:
+      strength_training: "unclear"
+      disease: "heart failure"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 0
-        unsure: 18
-        exclude: 0
+        population:
+          unclear: 2
+          people: 1
+        condition:
+          unclear: 2
+          none: 1
+        comparison:
+          unclear: 3
+        outcome:
+          unclear: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 0
-        unsure: 6
-        exclude: 12
+        population:
+          unclear: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          unclear: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 3
     text: "1e769cfde628"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

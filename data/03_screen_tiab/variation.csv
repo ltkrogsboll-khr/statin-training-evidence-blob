@@ -1,6 +1,0 @@
-dimension,label,levels,pairs,pairs_answer_differs,pairs_forward_differs,records_affected
-repeat,Repeat (same prompt and model),1,0,,,
-framing,Framing (same generator),6,19890,0.2286,0.1517,160
-generator,Generator (same framing),3,7956,0.2103,0.1327,160
-model_id,Screening model,2,3978,0.3421,0.2237,160
-combining_rule,Combining rule,5,,,,84

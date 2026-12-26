@@ -8,6 +8,10 @@ authors:
   - "Kurland IJ"
 year: "2021"
 journal: "J Am Coll Cardiol"
+publication_types:
+  - "Editorial"
+  - "Research Support, N.I.H., Extramural"
+  - "Comment"
 abstract: "none"
 found_by:
   - date: "2026-12-25"
@@ -15,18 +19,69 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "no_own_data"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Has no abstract, and PubMed lists it as a comment or editorial."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "unclear"
+        what: []
+      comparison:
+        mark: "unclear"
+        what: []
+      outcome:
+        mark: "off"
+        what:
+          - "muscle strength or function"
+          - "symptoms or quality of life"
+    tags:
+      strength_training: "unclear"
+      disease: "statin muscle symptoms"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 13
-        unsure: 5
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          unclear: 2
+          all: 1
+        comparison:
+          unclear: 2
+          before and after: 1
+        outcome:
+          muscle strength or function: 3
+          symptoms or quality of life: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 10
-        unsure: 8
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          muscle strength or function: 3
+          symptoms or quality of life: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 2
+          unclear: 1
+        strength_training:
+          unclear: 3
     text: "19c846263765"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

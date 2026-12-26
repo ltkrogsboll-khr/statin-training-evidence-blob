@@ -1,9 +1,7 @@
 # Run settings. Each run records its full settings (models, prompts, parameters) here or in a
 # file of its own; nothing is fixed in advance as the main result (METHODS.md 1.2).
 # Stage settings are added when each stage is designed.
-blob:
-  claim: "Statins blunt the improvement in cardiorespiratory fitness produced by aerobic exercise training."
-  inclusion_rule: "Evidence whose result would be expected to differ depending on whether the claim is true or false."
+# The claim, and what counts as the target or an accepted substitute, is in config/claim.yaml; the rules are in RULES.md.
 
 # 01 Search. Each search is run by name: python pipeline/01_search/search.py <name>
 search:
@@ -16,59 +14,50 @@ search:
       OR "cardiorespiratory fitness"[tiab] OR "aerobic fitness"[tiab] OR "physical fitness"[tiab] OR "aerobic capacity"[tiab] OR "exercise capacity"[tiab] OR "exercise performance"[tiab] OR "exercise tolerance"[tiab] OR VO2[tiab] OR VO2max[tiab] OR VO2peak[tiab] OR "oxygen uptake"[tiab] OR "oxygen consumption"[tiab]
       )
 
-# 03 Screening on title and abstract. Works on the references waiting for it. Changing anything here that can change
-# a result makes the references screened before the change due again.
+# 03 Screening on title and abstract. Works on the references waiting for it. Changing anything here, in claim.yaml or in
+# the code of the rules that can change a result makes the references screened before the change due again. If only the
+# marks or the rules have changed, the answers come from the cache and cost nothing.
 prompts:
-  out_dir: prompts/03_screen_tiab/pilot  # the 18 checked prompts from the pilot (3 generators x 6 framings)
+  task: describe
+  out_dir: prompts/03_screen_tiab/describe
+  cache: data/raw/03_prompts.jsonl
+  max_attempts: 5        # fresh attempts per generator x framing before it is dropped
+  max_tokens: 16000
+  concurrency: 8
+  generators:            # writes one prompt per framing
+    - {id: sonnet-5-5, model: claude-sonnet-5-5, effort: medium, fallbacks: default}
+  checker:               # pass or fail only, never rewrites
+    {model: claude-opus-5-5, effort: high, fallbacks: default}
+  framings:
+    in_order: >-
+      Have it take the questions one at a time in the order given, and settle each from the text before going on.
+    groups_first: >-
+      Have it first work out how the study was built: who or what was in each group, what each group got and when things
+      were measured. The answers then follow from that.
+    quotes_first: >-
+      Have it first find the words in the text that bear on each question, then choose the category those words support,
+      and unclear when no words do.
 
 screening:
   cache: data/raw/03_screen_tiab.jsonl
   batch_state: data/raw/03_screen_tiab_batches.json
   out_dir: data/03_screen_tiab
-  mode: batch            # batch (half price) or direct
-  concurrency: 16        # direct mode only
+  mode: direct           # direct (minutes), or batch: half price but can take hours, for large runs
+  concurrency: 32        # direct mode only
   max_tokens: 8000
-  est_output_tokens: 800 # for the cost estimate; includes thinking
-  repeats: 1             # the pilot showed repeats vary least; the 18 prompts give the variation
-  models:
+  est_output_tokens: 1300 # for the cost estimate; includes thinking
+  repeats: 1             # the pilot showed repeats vary least; the prompts give the variation
+  models:                # two, since a disagreement between them is the main sign of an error
     - {id: haiku-5-5, model: claude-haiku-5-5, effort: medium}
     - {id: gpt-6-luna, model: gpt-6-luna, effort: medium}
-
-combine:
-  decides: either_model  # the rule that sends a record on; the others are shown for comparison
-  clear_include:         # a record sent on is included if this holds too, otherwise unresolved
-    description: More than half of each model's own answers are include.
-    forward_when: [include]
-    threshold: majority
-    per_model: both
-  rules:
-    - name: either_model
-      description: Each model decides by the majority of its own answers (include or unsure); forward if either model says so.
-      forward_when: [include, unsure]
-      threshold: majority
-      per_model: either
-    - name: both_models
-      description: Each model decides by the majority of its own answers (include or unsure); forward only if both say so.
-      forward_when: [include, unsure]
-      threshold: majority
-      per_model: both
-    - name: any
-      description: Forward if any answer is include or unsure.
-      forward_when: [include, unsure]
-      threshold: any
-    - name: majority
-      description: Forward if more than half of all answers are include or unsure.
-      forward_when: [include, unsure]
-      threshold: majority
-    - name: include_majority
-      description: Forward if more than half of all answers are include.
-      forward_when: [include]
-      threshold: majority
 
 # 06 Extraction from abstracts: one call per abstract (pipeline/06_extract/README.md). Full texts are not
 # settled.
 extraction:
   source: abstract
+  select:                # which references, by where screening put them. One line that fits is enough
+    - {tiers: [direct, provisionally_direct, skipped]}
+    - {tiers: [indirect], population: [people], comparison: [no statin], outcome: [cardiorespiratory fitness]}
   prompt: prompts/06_extract/pilot-3/whole/opus-5-6.md
   model: {id: opus-5-6, model: claude-opus-5-6, effort: medium}
   attempts: 2            # one reading; a second is asked for only if the answer has no rows

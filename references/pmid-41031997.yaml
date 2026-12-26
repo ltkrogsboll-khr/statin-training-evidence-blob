@@ -16,6 +16,8 @@ authors:
   - "Myers J"
 year: "2025"
 journal: "Mayo Clin Proc"
+publication_types:
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -51,16 +53,69 @@ steps:
     outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Not sent on by the rule: Each model decides by the majority of its own answers (include or unsure);\
-      \ forward if either model says so."
-    counts:
+    reason: "Off the list (outcome: disease events or death, glucose or insulin)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "accepted"
+        what:
+          - "another statin or dose"
+      outcome:
+        mark: "off"
+        what:
+          - "disease events or death"
+          - "glucose or insulin"
+    tags:
+      strength_training: "no"
+      disease: "Dyslipidemia"
+    models_differ:
+      - "differ"
+    answers:
       haiku-5-5:
-        include: 0
-        unsure: 4
-        exclude: 14
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          another statin or dose: 3
+        outcome:
+          glucose or insulin: 2
+          body weight or composition: 1
+          disease events or death: 1
+          exercise capacity: 1
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 2
+          unclear: 1
       gpt-6-luna:
-        include: 2
-        unsure: 0
-        exclude: 16
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          another statin or dose: 3
+        outcome:
+          disease events or death: 2
+          glucose or insulin: 1
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "6860321ddfac"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

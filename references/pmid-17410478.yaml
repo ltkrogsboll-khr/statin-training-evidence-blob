@@ -11,6 +11,9 @@ authors:
   - "Vladutiu GD"
 year: "2007"
 journal: "J Inherit Metab Dis"
+publication_types:
+  - "Journal Article"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -36,18 +39,76 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "indirect"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Not the target (condition: none; outcome: energy metabolism (whole body during exercise))."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "unclear"
+        what: []
+      outcome:
+        mark: "accepted"
+        what:
+          - "energy metabolism (whole body during exercise)"
+    tags:
+      strength_training: "no"
+      disease: "statin-induced myopathic symptoms"
+    models_differ:
+      - "comparison"
+    answers:
       haiku-5-5:
-        include: 8
-        unsure: 3
-        exclude: 7
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin comparison: 2
+          unclear: 1
+        outcome:
+          blood lipids: 3
+          energy metabolism (blood): 3
+          energy metabolism (whole body during exercise): 2
+          energy metabolism (whole body): 2
+          other: 1
+        differ:
+          'no': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 2
+          'no': 1
       gpt-6-luna:
-        include: 17
-        unsure: 0
-        exclude: 1
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          unclear: 3
+        outcome:
+          blood lipids: 3
+          energy metabolism (blood): 3
+          energy metabolism (whole body during exercise): 3
+          other: 2
+          energy metabolism (unclear): 1
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "b82af166164f"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

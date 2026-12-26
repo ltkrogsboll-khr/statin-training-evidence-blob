@@ -15,6 +15,11 @@ authors:
   - "Rooke T"
 year: "2010"
 journal: "Vasc Med"
+publication_types:
+  - "Clinical Trial, Phase III"
+  - "Journal Article"
+  - "Randomized Controlled Trial"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -40,18 +45,71 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "include"
+    outcome: "separate"
     date: "2026-12-26"
     by: "screener"
-    reason: "More than half of each model's own answers are include."
-    counts:
+    reason: "The groups differ in more than the exposure."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "accepted"
+        what:
+          - "exercise capacity"
+    tags:
+      strength_training: "no"
+      disease: "Peripheral artery disease with claudication"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 13
-        unsure: 5
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          exercise capacity: 3
+          glucose or insulin: 3
+          other: 3
+          symptoms or quality of life: 1
+        differ:
+          'yes': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 17
-        unsure: 0
-        exclude: 1
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          exercise capacity: 3
+          glucose or insulin: 3
+          other: 3
+          symptoms or quality of life: 3
+        differ:
+          'yes': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "c9d724d6ef71"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

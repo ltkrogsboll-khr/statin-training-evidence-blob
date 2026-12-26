@@ -13,6 +13,9 @@ authors:
   - "Resende ES"
 year: "2020"
 journal: "Med Sci Sports Exerc"
+publication_types:
+  - "Journal Article"
+  - "Randomized Controlled Trial"
 abstract:
   source: "PubMed"
   fetched: "2026-12-22"
@@ -49,18 +52,78 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "include"
-    date: "2026-12-25"
+    outcome: "direct"
+    date: "2026-12-26"
     by: "screener"
-    reason: "More than half of each model's own answers are include."
-    counts:
+    reason: "All four elements are the target."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "target"
+        what:
+          - "all"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "target"
+        what:
+          - "cardiorespiratory fitness"
+    tags:
+      strength_training: "unclear"
+      disease: "HIV with dyslipidemia"
+    models_differ:
+      - "condition"
+    answers:
       haiku-5-5:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          all: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+          blood vessels or blood pressure: 3
+          body weight or composition: 3
+          cardiorespiratory fitness: 3
+          inflammation or oxidative stress: 3
+          muscle strength or function: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          unclear: 2
+          all: 1
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+          blood vessels or blood pressure: 3
+          body weight or composition: 3
+          cardiorespiratory fitness: 3
+          inflammation or oxidative stress: 3
+          muscle strength or function: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 2
+          'no': 1
     text: "5ea88818d850"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

@@ -19,6 +19,9 @@ authors:
   - "Mentz RJ"
 year: "2016"
 journal: "JACC Heart Fail"
+publication_types:
+  - "Journal Article"
+  - "Randomized Controlled Trial"
 abstract:
   source: "PubMed"
   fetched: "2026-12-22"
@@ -57,18 +60,71 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "include"
-    date: "2026-12-25"
+    outcome: "direct"
+    date: "2026-12-26"
     by: "screener"
-    reason: "More than half of each model's own answers are include."
-    counts:
+    reason: "All four elements are the target."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "target"
+        what:
+          - "all"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "target"
+        what:
+          - "cardiorespiratory fitness"
+    tags:
+      strength_training: "unclear"
+      disease: "chronic heart failure"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          all: 2
+          some: 1
+        comparison:
+          no statin: 3
+        outcome:
+          cardiorespiratory fitness: 3
+          exercise capacity: 3
+          symptoms or quality of life: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          all: 3
+        comparison:
+          no statin: 3
+        outcome:
+          cardiorespiratory fitness: 3
+          exercise capacity: 3
+          symptoms or quality of life: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 2
+          'no': 1
     text: "cf78b31cbd7a"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

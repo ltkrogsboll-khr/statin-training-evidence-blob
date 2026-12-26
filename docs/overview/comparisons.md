@@ -22,7 +22,7 @@ A paper is in every cell where it has a comparison, so it can appear more than o
 | [Allard 2021](https://pubmed.ncbi.nlm.nih.gov/34794683/) | symptomatic statin users vs control | statin vs none | all groups trained | already on it or not | cohort |
 | [Allard 2021](https://pubmed.ncbi.nlm.nih.gov/34794683/) | asymptomatic statin users vs control | statin vs none | all groups trained | already on it or not | cohort |
 | [Alvarez-Jimenez 2023](https://pubmed.ncbi.nlm.nih.gov/36394519/) | statin group vs control group | statins vs none | all groups trained | already on it or not | cohort |
-| [Allemann 2005 (unresolved)](https://pubmed.ncbi.nlm.nih.gov/16079640/) | pravastatin vs exercise training | pravastatin, 40 mg daily vs none | some groups trained | randomised | randomised parallel |
+| [Allemann 2005](https://pubmed.ncbi.nlm.nih.gov/16079640/) | pravastatin vs exercise training | pravastatin, 40 mg daily vs none | some groups trained | randomised | randomised parallel |
 | [Zanetti 2020](https://pubmed.ncbi.nlm.nih.gov/31834252/) | STAET vs PL | rosuvastatin, 10 mg vs none | some groups trained | randomised | randomised parallel |
 | [Zanetti 2020](https://pubmed.ncbi.nlm.nih.gov/31834252/) | PLET vs STA | none vs rosuvastatin, 10 mg | some groups trained | randomised | randomised parallel |
 | [Kelly 2016](https://pubmed.ncbi.nlm.nih.gov/27395348/) | statin vs no statin | statins, prescribed at baseline vs none | some groups trained | already on it or not | cohort |

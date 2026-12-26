@@ -12,6 +12,8 @@ authors:
   - "Al-Mallah MH"
 year: "2015"
 journal: "Int J Cardiol"
+publication_types:
+  - "Letter"
 abstract: "none"
 found_by:
   - date: "2026-12-19"
@@ -23,17 +25,67 @@ found_by:
 steps:
   screening:
     outcome: "unresolved"
-    date: "2026-12-25"
+    date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Only a title, which is too little to sort it."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "target"
+        what:
+          - "cardiorespiratory fitness"
+    tags:
+      strength_training: "unclear"
+    models_differ:
+      - "condition"
+      - "comparison"
+      - "own_data"
+    answers:
       haiku-5-5:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 2
+          unclear: 1
+        outcome:
+          cardiorespiratory fitness: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          cardiorespiratory fitness: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          unclear: 3
+        strength_training:
+          unclear: 3
     text: "3f7f8fe36e2d"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

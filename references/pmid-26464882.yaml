@@ -13,6 +13,8 @@ authors:
   - "Parker B"
 year: "2013"
 journal: "J Sports Med (Hindawi Publ Corp)"
+publication_types:
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -34,18 +36,70 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Off the list (outcome: blood lipids, inflammation or oxidative stress)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "blood lipids"
+          - "inflammation or oxidative stress"
+    tags:
+      strength_training: "no"
+    models_differ:
+      - "differ"
+    answers:
       haiku-5-5:
-        include: 7
-        unsure: 10
-        exclude: 1
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          inflammation or oxidative stress: 3
+          blood lipids: 1
+        differ:
+          unclear: 2
+          'no': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 2
+          'no': 1
       gpt-6-luna:
-        include: 0
-        unsure: 1
-        exclude: 17
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+          inflammation or oxidative stress: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "5c063355bdb4"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

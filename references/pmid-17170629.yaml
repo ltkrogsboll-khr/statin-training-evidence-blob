@@ -16,6 +16,9 @@ authors:
   - "Fukunami M"
 year: "2006"
 journal: "Am J Med Sci"
+publication_types:
+  - "Case Reports"
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -32,18 +35,70 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "indirect"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Not the target (condition: none; comparison: before and after)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "accepted"
+        what:
+          - "before and after"
+      outcome:
+        mark: "target"
+        what:
+          - "cardiorespiratory fitness"
+    tags:
+      strength_training: "no"
+      disease: "idiopathic dilated cardiomyopathy"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 9
-        unsure: 6
-        exclude: 3
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          before and after: 3
+        outcome:
+          cardiorespiratory fitness: 3
+          heart function or structure: 3
+        differ:
+          unclear: 2
+          'no': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 2
+          'no': 1
       gpt-6-luna:
-        include: 17
-        unsure: 0
-        exclude: 1
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          before and after: 3
+        outcome:
+          cardiorespiratory fitness: 3
+          heart function or structure: 3
+        differ:
+          unclear: 2
+          'no': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "6cd49c991144"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

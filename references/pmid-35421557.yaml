@@ -12,6 +12,9 @@ authors:
   - "Zhang L"
 year: "2022"
 journal: "Exp Gerontol"
+publication_types:
+  - "Journal Article"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -44,18 +47,74 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Off the list (outcome: blood lipids, glucose or insulin, inflammation or oxidative stress, other)."
+    marks:
+      population:
+        mark: "accepted"
+        what:
+          - "animals"
+      condition:
+        mark: "target"
+        what:
+          - "all"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "blood lipids"
+          - "glucose or insulin"
+          - "inflammation or oxidative stress"
+          - "other"
+    tags:
+      strength_training: "no"
+      disease: "Osteoporosis induced by obesity and estrogen deficiency"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 5
-        unsure: 11
-        exclude: 2
+        population:
+          animals: 3
+        condition:
+          all: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+          glucose or insulin: 3
+          inflammation or oxidative stress: 3
+          other: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          animals: 3
+        condition:
+          all: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+          glucose or insulin: 3
+          inflammation or oxidative stress: 3
+          other: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "6ae9bec038d2"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

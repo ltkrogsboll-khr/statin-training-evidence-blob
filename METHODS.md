@@ -55,7 +55,7 @@ cost, and that an open pipeline with built-in variation shows the reader more ab
 author group's single analysis does.
 
 **What the blob claims, and what it does not.** It makes no claim to objectivity. It aims for completeness (all
-evidence with a bearing on the claim) and shareability (everything open, reproducible and free to reuse).
+direct and indirect evidence on the claim) and shareability (everything open, reproducible and free to reuse).
 
 ## 1. The claim
 
@@ -80,13 +80,13 @@ are subjective, and readers will differ on them. People form a view on a claim l
 the evidence and weighing it by quality and other factors they find important. Its task is to find that
 totality and present it transparently, so readers can make up their own minds.
 
-**Inclusion rule (bearing).** Evidence is included if its result would be expected to differ depending on whether the
-claim is true or false. Mean annual rainfall in Oman would not; a randomised trial of statin vs no statin in people
-doing aerobic training would; a retrospective cohort of statin users and non-users in a training programme would also,
-even though most readers will give it less weight. Other evidence with a bearing includes, among others, statin vs no
-statin without training, cross-sectional comparisons, human muscle studies, animal and cell studies, case reports and
-people's own accounts. Agents rate bearing, and their disagreement is reported, so that borderline cases are visible
-rather than settled silently. No restriction on language, date or publication status.
+**What is included.** Models describe each study in fixed categories: what was given the statin, who trained, what the
+statin was compared with and which outcomes were measured. Code then sorts it by general [rules](RULES.md) and by
+[settings for this claim](config/claim.yaml), which say what the claim is about (the target) and which substitutes are
+accepted, with a reason for each. A study is *direct* if it is the target on all four, such as a trial of statin vs no
+statin in people doing aerobic training with VO2max measured, and *indirect* if it rests on a substitute, such as animals,
+no training or exercise capacity. Both are included; a study with something that is neither is not. Direct does not mean
+good evidence. No restriction on language, date or publication status.
 
 **Weight is described, not decided.** For each piece of evidence the blob describes what determines how much it
 should count (for example design, comparison, size, risk of bias, and how directly it addresses the claim). The author
@@ -113,8 +113,8 @@ These guide the author's own analyses.
 ## 2. How the work is done
 The pipeline follows the PRISMA stages, but not as a single pass: a reference can be added at any time, and each stage
 works on the references waiting for it. A reference may skip a stage if a reason is given, and the flow diagram shows
-it. Every stage works on the best text available, so a study is not left out because its full text is missing: a clear
-include at screening counts as included on its abstract, marked as such, until the full text is assessed. What rests on
+it. Every stage works on the best text available, so a study is not left out because its full text is missing: one that
+screening finds direct or indirect counts as included on its abstract, marked as such, until the full text is assessed. What rests on
 an abstract alone is always shown as such, because abstracts leave out much and tend to report the striking results.
 Each stage's methods, starting settings and what is varied are documented in its folder under `pipeline/` when it
 is built. Where agents disagree beyond what a stage tolerates, an adjudicator agent proposes a resolution that

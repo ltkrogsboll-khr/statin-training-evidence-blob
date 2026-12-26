@@ -9,6 +9,9 @@ authors:
   - "Ades PA"
 year: "2014"
 journal: "J Am Coll Cardiol"
+publication_types:
+  - "Letter"
+  - "Research Support, N.I.H., Extramural"
 abstract: "none"
 found_by:
   - date: "2026-12-19"
@@ -20,17 +23,70 @@ found_by:
 steps:
   screening:
     outcome: "unresolved"
-    date: "2026-12-25"
+    date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Only a title, which is too little to sort it."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "target"
+        what:
+          - "all"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "unclear"
+        what: []
+    tags:
+      strength_training: "unclear"
+      disease: "cardiac disease"
+    models_differ:
+      - "condition"
+      - "comparison"
+      - "outcome"
+    answers:
       haiku-5-5:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          all: 2
+          unclear: 1
+        comparison:
+          no statin: 3
+        outcome:
+          other: 2
+          cardiorespiratory fitness: 1
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 2
+          no statin: 1
+        outcome:
+          unclear: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 2
+          'no': 1
     text: "4bd028e2b50b"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

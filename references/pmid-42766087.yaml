@@ -9,6 +9,8 @@ authors:
   - "McCaughey CJ"
 year: "2026"
 journal: "Ir J Med Sci"
+publication_types:
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -42,16 +44,68 @@ steps:
     outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Not sent on by the rule: Each model decides by the majority of its own answers (include or unsure);\
-      \ forward if either model says so."
-    counts:
+    reason: "Off the list (outcome: blood lipids, other)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "accepted"
+        what:
+          - "another statin or dose"
+      outcome:
+        mark: "off"
+        what:
+          - "blood lipids"
+          - "other"
+    tags:
+      strength_training: "no"
+      disease: "coronary heart disease"
+    models_differ:
+      - "differ"
+    answers:
       haiku-5-5:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          another statin or dose: 3
+        outcome:
+          blood lipids: 3
+        differ:
+          unclear: 2
+          'no': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 2
+          unclear: 1
       gpt-6-luna:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          another statin or dose: 3
+        outcome:
+          blood lipids: 3
+          other: 2
+        differ:
+          'no': 2
+          'yes': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "c6ebfd5dc438"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

@@ -11,6 +11,9 @@ authors:
   - "González-Jurado JA"
 year: "2018"
 journal: "Biomedica"
+publication_types:
+  - "Journal Article"
+  - "Randomized Controlled Trial"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -37,18 +40,71 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "include"
+    outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "More than half of each model's own answers are include."
-    counts:
+    reason: "Off the list (comparison: no statin comparison)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "partly"
+        what:
+          - "some"
+      comparison:
+        mark: "off"
+        what:
+          - "no statin comparison"
+      outcome:
+        mark: "target"
+        what:
+          - "cardiorespiratory fitness"
+    tags:
+      strength_training: "no"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 16
-        unsure: 2
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          some: 3
+        comparison:
+          no statin comparison: 3
+        outcome:
+          blood lipids: 3
+          other: 3
+          cardiorespiratory fitness: 2
+          exercise capacity: 1
+        differ:
+          'yes': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 2
+          unclear: 1
       gpt-6-luna:
-        include: 15
-        unsure: 1
-        exclude: 2
+        population:
+          people: 3
+        condition:
+          some: 3
+        comparison:
+          no statin comparison: 3
+        outcome:
+          blood lipids: 3
+          cardiorespiratory fitness: 3
+          other: 3
+        differ:
+          'yes': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "899ccff345df"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

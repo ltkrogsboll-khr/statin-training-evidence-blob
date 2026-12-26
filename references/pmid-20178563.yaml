@@ -13,6 +13,9 @@ authors:
   - "Banach M"
 year: "2010"
 journal: "Lipids Health Dis"
+publication_types:
+  - "Journal Article"
+  - "Randomized Controlled Trial"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -47,16 +50,72 @@ steps:
     outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Not sent on by the rule: Each model decides by the majority of its own answers (include or unsure);\
-      \ forward if either model says so."
-    counts:
+    reason: "Off the list (comparison: no statin comparison)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "off"
+        what:
+          - "no statin comparison"
+      outcome:
+        mark: "accepted"
+        what:
+          - "exercise capacity"
+    tags:
+      strength_training: "no"
+      disease: "dilated cardiomyopathy"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 0
-        unsure: 2
-        exclude: 16
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin comparison: 3
+        outcome:
+          disease events or death: 3
+          exercise capacity: 3
+          heart function or structure: 3
+          inflammation or oxidative stress: 3
+          body weight or composition: 2
+        differ:
+          'no': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 2
+          unclear: 1
       gpt-6-luna:
-        include: 5
-        unsure: 0
-        exclude: 13
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin comparison: 3
+        outcome:
+          disease events or death: 3
+          inflammation or oxidative stress: 3
+          other: 3
+          exercise capacity: 2
+          heart function or structure: 2
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "fd3bc3f753ef"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

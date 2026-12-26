@@ -14,6 +14,9 @@ authors:
   - "Kumar DM"
 year: "2016"
 journal: "Indian J Pharmacol"
+publication_types:
+  - "Journal Article"
+  - "Randomized Controlled Trial"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -45,18 +48,74 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "indirect"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Not the target (condition: none; outcome: exercise capacity)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "accepted"
+        what:
+          - "exercise capacity"
+    tags:
+      strength_training: "no"
+      disease: "chronic obstructive pulmonary disease and pulmonary hypertension"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 9
-        unsure: 3
-        exclude: 6
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          disease events or death: 3
+          exercise capacity: 3
+          heart function or structure: 3
+          other: 3
+          symptoms or quality of life: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 2
+          unclear: 1
       gpt-6-luna:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          disease events or death: 3
+          exercise capacity: 3
+          heart function or structure: 3
+          other: 3
+          symptoms or quality of life: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "5df9e3957feb"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

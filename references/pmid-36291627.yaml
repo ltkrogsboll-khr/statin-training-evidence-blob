@@ -12,6 +12,9 @@ authors:
   - "Gallez B"
 year: "2022"
 journal: "Biomolecules"
+publication_types:
+  - "Journal Article"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -42,16 +45,72 @@ steps:
     outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Not sent on by the rule: Each model decides by the majority of its own answers (include or unsure);\
-      \ forward if either model says so."
-    counts:
+    reason: "Off the list (outcome: energy metabolism (other), inflammation or oxidative stress, other)."
+    marks:
+      population:
+        mark: "accepted"
+        what:
+          - "animals"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "energy metabolism (other)"
+          - "inflammation or oxidative stress"
+          - "other"
+    tags:
+      strength_training: "no"
+      disease: "prostate cancer"
+    models_differ:
+      - "population"
+      - "comparison"
+      - "differ"
+    answers:
       haiku-5-5:
-        include: 4
-        unsure: 5
-        exclude: 9
+        population:
+          other cells: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          energy metabolism (other): 3
+          inflammation or oxidative stress: 3
+          other: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 1
-        unsure: 0
-        exclude: 17
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          before and after: 2
+          no statin: 1
+        outcome:
+          energy metabolism (other): 3
+          inflammation or oxidative stress: 3
+          other: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "0d3f791c295d"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

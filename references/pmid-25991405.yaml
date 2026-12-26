@@ -8,6 +8,10 @@ authors:
   - "Roden M"
 year: "2015"
 journal: "Eur J Clin Invest"
+publication_types:
+  - "Journal Article"
+  - "Research Support, Non-U.S. Gov't"
+  - "Review"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -40,18 +44,78 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "include"
+    outcome: "no_own_data"
     date: "2026-12-26"
     by: "screener"
-    reason: "More than half of each model's own answers are include."
-    counts:
+    reason: "Has no data of its own."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "unclear"
+        what: []
+      comparison:
+        mark: "unclear"
+        what: []
+      outcome:
+        mark: "target"
+        what:
+          - "cardiorespiratory fitness"
+    tags:
+      strength_training: "unclear"
+      disease: "statin-induced myopathy"
+    models_differ:
+      - "population"
+      - "outcome"
+    answers:
       haiku-5-5:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          unclear: 3
+        condition:
+          unclear: 2
+          none: 1
+        comparison:
+          unclear: 3
+        outcome:
+          unclear: 2
+          blood lipids: 1
+          cardiorespiratory fitness: 1
+          energy metabolism (skeletal muscle): 1
+          muscle symptoms or damage: 1
+          other: 1
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 2
+          unclear: 1
+        condition:
+          unclear: 2
+          none: 1
+        comparison:
+          unclear: 3
+        outcome:
+          cardiorespiratory fitness: 2
+          energy metabolism (skeletal muscle): 2
+          other: 2
+          muscle symptoms or damage: 1
+          unclear: 1
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 2
+          'no': 1
     text: "e02ea230abbe"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

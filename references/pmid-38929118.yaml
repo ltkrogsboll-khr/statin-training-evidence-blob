@@ -11,6 +11,8 @@ authors:
   - "Ma W"
 year: "2024"
 journal: "Antioxidants (Basel)"
+publication_types:
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -42,18 +44,76 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Off the list (outcome: energy metabolism (other), inflammation or oxidative stress, other)."
+    marks:
+      population:
+        mark: "accepted"
+        what:
+          - "animals"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "unclear"
+        what: []
+      outcome:
+        mark: "off"
+        what:
+          - "energy metabolism (other)"
+          - "inflammation or oxidative stress"
+          - "other"
+    tags:
+      strength_training: "no"
+      disease: "colorectal cancer"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 1
-        unsure: 3
-        exclude: 14
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          unclear: 2
+          no statin: 1
+        outcome:
+          energy metabolism (other): 3
+          inflammation or oxidative stress: 3
+          other: 3
+        differ:
+          unclear: 2
+          'no': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 13
-        unsure: 0
-        exclude: 5
+        population:
+          animals: 2
+          other cells: 1
+        condition:
+          none: 3
+        comparison:
+          unclear: 2
+          no statin: 1
+        outcome:
+          energy metabolism (other): 3
+          inflammation or oxidative stress: 3
+          other: 3
+        differ:
+          'no': 1
+          unclear: 1
+          'yes': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "3955ad5a34c7"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

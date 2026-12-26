@@ -1,14 +1,13 @@
-"""Combine the screening answers for each record under each combining rule, and describe the spread.
+"""For the pilots, which had the first question (include, exclude or unsure): combine the answers for each record under
+each combining rule, and describe the spread. The present screening is summarised by summarise.py.
 
-Reads decisions.csv (from screen.py); calls no model and changes no reference. For the references it covers those
-screened with the current settings and text. Writes:
+Reads decisions.csv (from screen.py); calls no model. Writes:
   combined.csv  one row per record: title, answer counts (in all and per model), the decision under each rule, outcome
   excluded.md   records excluded under the deciding rule, with title, link and the reasons given
-  summary.md    the figure of the latest run, counts per rule, and how far the answers spread by framing, generator,
-                prompt and repeat
+  summary.md    counts per rule, and how far the answers spread by framing, generator, prompt and repeat
 
 Usage:
-  python pipeline/03_screen_tiab/combine.py [--config config/default.yaml]
+  python pipeline/03_screen_tiab/combine.py --config config/pilot-two-models.yaml
 """
 
 import argparse
@@ -21,9 +20,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from pipeline import references  # noqa: E402
 from pipeline.lib.screening import (  # noqa: E402
-    DECISIONS, DEFAULT_CONFIG, contested, decide, deciding_rule, outcome, settings_fingerprint)
+    DECISIONS, contested, decide, deciding_rule, outcome)
 
 
 def pct(a, b):
@@ -32,7 +30,7 @@ def pct(a, b):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default=DEFAULT_CONFIG, type=Path)
+    ap.add_argument("--config", required=True, type=Path)
     a = ap.parse_args()
     cfg = yaml.safe_load(a.config.read_text())
     sc = cfg["screening"]
@@ -41,14 +39,8 @@ def main():
 
     with (out_dir / "decisions.csv").open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    if "records" in sc:
-        with (ROOT / sc["records"]).open(encoding="utf-8") as f:
-            recs = {r["record_id"]: r for r in csv.DictReader(f)}
-    else:
-        recs = references.load_all(references.REFS)
-        settings = settings_fingerprint(cfg)
-        rows = [r for r in rows if r["settings"] == settings and r["record_id"] in recs
-                and r["text"] == references.fingerprint(recs[r["record_id"]])]
+    with (ROOT / sc["records"]).open(encoding="utf-8") as f:
+        recs = {r["record_id"]: r for r in csv.DictReader(f)}
     if not rows:
         raise SystemExit("no answers to combine")
     models = list(dict.fromkeys(r["model_id"] for r in rows))
@@ -118,14 +110,7 @@ def main():
 
     # summary.md
     n_rec = len(combined)
-    s = ["# Screening summary", ""]
-    runs = [] if "records" in sc else sorted((ROOT / "docs" / "runs").glob("*.svg"))
-    if runs:  # what the latest run added (from run_figure.py); not for pilots
-        name = f"../../docs/runs/{runs[-1].stem}"
-        s += [f"[![What the latest run added]({name}.svg)]({name}.md)", "",
-              "The latest run; [its page](" + name + ".md) links to every study in the figure. The rest of this summary "
-              "covers all references screened so far.", ""]
-    s += [f"{n_rec} records, {len(rows)} answers.", "",
+    s = ["# Screening summary", "", f"{n_rec} records, {len(rows)} answers.", "",
          "## Decisions under each combining rule", "", "| Rule | Forwarded | Excluded |", "|---|---|---|"]
     for rule in rules:
         fw = sum(1 for r in combined if r[rule["name"]] == "forward")

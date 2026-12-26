@@ -15,6 +15,10 @@ authors:
   - "Zhang L"
 year: "2023"
 journal: "Panminerva Med"
+publication_types:
+  - "Meta-Analysis"
+  - "Systematic Review"
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -46,18 +50,83 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "no_own_data"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Has no data of its own."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "unclear"
+        what: []
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "accepted"
+        what:
+          - "exercise capacity"
+    tags:
+      strength_training: "unclear"
+      disease: "chronic obstructive pulmonary disease"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 8
-        unsure: 4
-        exclude: 6
+        population:
+          people: 2
+          unclear: 1
+        condition:
+          unclear: 2
+          none: 1
+        comparison:
+          no statin: 2
+          unclear: 1
+        outcome:
+          blood lipids: 2
+          blood vessels or blood pressure: 2
+          exercise capacity: 2
+          inflammation or oxidative stress: 2
+          other: 2
+          symptoms or quality of life: 2
+          unclear: 1
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 2
+          unclear: 1
+        condition:
+          unclear: 2
+          none: 1
+        comparison:
+          no statin: 2
+          unclear: 1
+        outcome:
+          blood lipids: 2
+          blood vessels or blood pressure: 2
+          exercise capacity: 2
+          inflammation or oxidative stress: 2
+          other: 2
+          symptoms or quality of life: 2
+          unclear: 1
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 2
+          'no': 1
     text: "76a7a6e8f46f"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

@@ -6,6 +6,8 @@ authors:
   - "Shlossberg A"
 year: "2001"
 journal: "Circulation"
+publication_types:
+  - "Letter"
 abstract: "none"
 found_by:
   - date: "2026-12-25"
@@ -16,15 +18,63 @@ steps:
     outcome: "unresolved"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Only a title, which is too little to sort it."
+    marks:
+      population:
+        mark: "unclear"
+        what: []
+      condition:
+        mark: "unclear"
+        what: []
+      comparison:
+        mark: "unclear"
+        what: []
+      outcome:
+        mark: "accepted"
+        what:
+          - "exercise capacity"
+    tags:
+      strength_training: "unclear"
+      disease: "diabetes"
+    models_differ:
+      - "outcome"
+    answers:
       haiku-5-5:
-        include: 3
-        unsure: 15
-        exclude: 0
+        population:
+          unclear: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          exercise capacity: 2
+          glucose or insulin: 1
+          unclear: 1
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 2
+          unclear: 1
+        own_data:
+          unclear: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 17
-        unsure: 1
-        exclude: 0
+        population:
+          unclear: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          unclear: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          unclear: 3
+        strength_training:
+          unclear: 3
     text: "57baf94e25cb"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

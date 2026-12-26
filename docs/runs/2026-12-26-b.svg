@@ -1,0 +1,94 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1237' font-family='system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif'>
+<rect width='1000' height='1237' fill='#ffffff'/>
+<text x='20' y='34.0' font-size='20' fill='#26323d' font-weight='600'>What the run of 2026-12-26-b added</text>
+<text x='20' y='56.0' font-size='13' fill='#6b7783' font-weight='normal'>0 new references, 114 earlier ones changed</text>
+<rect x='20' y='74' width='12' height='12' rx='2' fill='#257de0'/>
+<text x='38' y='84.0' font-size='12.5' fill='#26323d' font-weight='normal'>new or changed in this run</text>
+<rect x='220' y='74' width='12' height='12' rx='2' fill='#878787'/>
+<text x='238' y='84.0' font-size='12.5' fill='#26323d' font-weight='normal'>as before (not to scale)</text>
+<text x='20' y='122.0' font-size='14' fill='#26323d' font-weight='600'>222 already in</text>
+<text x='352' y='122.0' font-size='14' fill='#26323d' font-weight='600'>Included: 92 → 92, on the abstract: 12 direct, 8 provisionally direct, 72 indirect</text>
+<text x='352' y='140.0' font-size='12.5' fill='#26323d' font-weight='normal'>Riegger 1999: was unresolved</text>
+<text x='352' y='157.0' font-size='12.5' fill='#26323d' font-weight='normal'>Mital 2000: was unresolved</text>
+<text x='352' y='174.0' font-size='12.5' fill='#26323d' font-weight='normal'>Mital 2000: was unresolved</text>
+<text x='352' y='191.0' font-size='12.5' fill='#26323d' font-weight='normal'>Trochu 2003: was unresolved</text>
+<text x='352' y='208.0' font-size='12.5' fill='#26323d' font-weight='normal'>König 2005: was excluded</text>
+<text x='352' y='225.0' font-size='12.5' fill='#26323d' font-weight='normal'>Shin 2006: was excluded</text>
+<text x='352' y='242.0' font-size='12.5' fill='#26323d' font-weight='normal'>Yamada 2006: was unresolved</text>
+<text x='352' y='259.0' font-size='12.5' fill='#26323d' font-weight='normal'>Fisher 2007: was unresolved</text>
+<text x='352' y='276.0' font-size='12.5' fill='#26323d' font-weight='normal'>Riechman 2007: was unresolved</text>
+<text x='352' y='293.0' font-size='12.5' fill='#26323d' font-weight='normal'>Bielecka-Dabrowa 2009: was unresolved</text>
+<text x='352' y='310.0' font-size='12.5' fill='#26323d' font-weight='normal'>Liu 2009: was unresolved</text>
+<text x='352' y='327.0' font-size='12.5' fill='#26323d' font-weight='normal'>Kato 2012: was unresolved</text>
+<text x='352' y='344.0' font-size='12.5' fill='#26323d' font-weight='normal'>Kokkinos 2013: was unresolved</text>
+<text x='352' y='361.0' font-size='12.5' fill='#26323d' font-weight='normal'>Jiang 2014: was excluded</text>
+<text x='352' y='378.0' font-size='12.5' fill='#26323d' font-weight='normal'>Kokkinos 2014: was unresolved</text>
+<text x='352' y='395.0' font-size='12.5' fill='#26323d' font-weight='normal'>and 11 more changed</text>
+<text x='352' y='427.0' font-size='14' fill='#26323d' font-weight='600'>Listed separately: 0 → 5</text>
+<text x='352' y='445.0' font-size='12.5' fill='#26323d' font-weight='normal'>Allemann 2005: was unresolved</text>
+<text x='352' y='462.0' font-size='12.5' fill='#26323d' font-weight='normal'>Hiatt 2010: was included</text>
+<text x='352' y='479.0' font-size='12.5' fill='#26323d' font-weight='normal'>West 2011: was included</text>
+<text x='352' y='496.0' font-size='12.5' fill='#26323d' font-weight='normal'>Toyama 2012: was included</text>
+<text x='352' y='513.0' font-size='12.5' fill='#26323d' font-weight='normal'>Liu 2020: was unresolved</text>
+<text x='352' y='545.0' font-size='14' fill='#26323d' font-weight='600'>Unresolved: 87 → 5</text>
+<text x='352' y='579.0' font-size='14' fill='#26323d' font-weight='600'>Excluded: 42 → 77</text>
+<text x='352' y='597.0' font-size='12.5' fill='#26323d' font-weight='normal'>Grip 2002: was unresolved</text>
+<text x='352' y='614.0' font-size='12.5' fill='#26323d' font-weight='normal'>Araki 2008: was unresolved</text>
+<text x='352' y='631.0' font-size='12.5' fill='#26323d' font-weight='normal'>Shiryaeva 2008: was unresolved</text>
+<text x='352' y='648.0' font-size='12.5' fill='#26323d' font-weight='normal'>Tekin 2008: was unresolved</text>
+<text x='352' y='665.0' font-size='12.5' fill='#26323d' font-weight='normal'>Coen 2009: was unresolved</text>
+<text x='352' y='682.0' font-size='12.5' fill='#26323d' font-weight='normal'>Coen 2010: was unresolved</text>
+<text x='352' y='699.0' font-size='12.5' fill='#26323d' font-weight='normal'>Parker 2011: was included</text>
+<text x='352' y='716.0' font-size='12.5' fill='#26323d' font-weight='normal'>Deichmann 2012: was unresolved</text>
+<text x='352' y='733.0' font-size='12.5' fill='#26323d' font-weight='normal'>Uličná 2012: was unresolved</text>
+<text x='352' y='750.0' font-size='12.5' fill='#26323d' font-weight='normal'>Bernardes 2013: was included</text>
+<text x='352' y='767.0' font-size='12.5' fill='#26323d' font-weight='normal'>Knoblauch 2013: was unresolved</text>
+<text x='352' y='784.0' font-size='12.5' fill='#26323d' font-weight='normal'>Nylén 2013: was unresolved</text>
+<text x='352' y='801.0' font-size='12.5' fill='#26323d' font-weight='normal'>Vaughan 2013: was included</text>
+<text x='352' y='818.0' font-size='12.5' fill='#26323d' font-weight='normal'>Zaleski 2013: was unresolved</text>
+<text x='352' y='835.0' font-size='12.5' fill='#26323d' font-weight='normal'>Jiménez-Santos 2014: was unresolved</text>
+<text x='352' y='852.0' font-size='12.5' fill='#26323d' font-weight='normal'>and 26 more changed</text>
+<text x='352' y='884.0' font-size='14' fill='#26323d' font-weight='600'>No own data, used for finding missed studies: 0 → 42</text>
+<text x='352' y='902.0' font-size='12.5' fill='#26323d' font-weight='normal'>Carlon 2008: was unresolved</text>
+<text x='352' y='919.0' font-size='12.5' fill='#26323d' font-weight='normal'>Corte 2009: was unresolved</text>
+<text x='352' y='936.0' font-size='12.5' fill='#26323d' font-weight='normal'>Dobler 2009: was unresolved</text>
+<text x='352' y='953.0' font-size='12.5' fill='#26323d' font-weight='normal'>Janda 2009: was unresolved</text>
+<text x='352' y='970.0' font-size='12.5' fill='#26323d' font-weight='normal'>Lavie 2009: was unresolved</text>
+<text x='352' y='987.0' font-size='12.5' fill='#26323d' font-weight='normal'>Young 2009: was unresolved</text>
+<text x='352' y='1004.0' font-size='12.5' fill='#26323d' font-weight='normal'>Hannink 2010: was unresolved</text>
+<text x='352' y='1021.0' font-size='12.5' fill='#26323d' font-weight='normal'>Krishnan 2010: was included</text>
+<text x='352' y='1038.0' font-size='12.5' fill='#26323d' font-weight='normal'>Thompson 2010: was included</text>
+<text x='352' y='1055.0' font-size='12.5' fill='#26323d' font-weight='normal'>Bielecka-Dabrowa 2011: was unresolved</text>
+<text x='352' y='1072.0' font-size='12.5' fill='#26323d' font-weight='normal'>Celiński 2011: was unresolved</text>
+<text x='352' y='1089.0' font-size='12.5' fill='#26323d' font-weight='normal'>Goldstein 2013: was unresolved</text>
+<text x='352' y='1106.0' font-size='12.5' fill='#26323d' font-weight='normal'>Opie 2013: was included</text>
+<text x='352' y='1123.0' font-size='12.5' fill='#26323d' font-weight='normal'>Thompson 2013: was unresolved</text>
+<text x='352' y='1140.0' font-size='12.5' fill='#26323d' font-weight='normal'>Murlasits 2014: was included</text>
+<text x='352' y='1157.0' font-size='12.5' fill='#26323d' font-weight='normal'>and 27 more changed</text>
+<text x='352' y='1189.0' font-size='14' fill='#26323d' font-weight='600'>Waiting: 1 → 1</text>
+<path fill='#878787' fill-opacity='.25' d='M220 110.0C275.0 110.0 275.0 110.0 330 110.0v8.0C275.0 118.0 275.0 118.0 220 118.0z'/>
+<rect x='212' y='110.0' width='8' height='8.0' fill='#878787'/>
+<rect x='330' y='110.0' width='8' height='8.0' fill='#878787'/>
+<path fill='#257de0' fill-opacity='.25' d='M220 118.0C275.0 118.0 275.0 118.0 330 118.0v95.8C275.0 213.8 275.0 213.8 220 213.8z'/>
+<rect x='212' y='118.0' width='8' height='95.8' fill='#257de0'/>
+<rect x='330' y='118.0' width='8' height='95.8' fill='#257de0'/>
+<path fill='#257de0' fill-opacity='.25' d='M220 213.8C275.0 213.8 275.0 415.0 330 415.0v18.4C275.0 433.4 275.0 232.2 220 232.2z'/>
+<rect x='212' y='213.8' width='8' height='18.4' fill='#257de0'/>
+<rect x='330' y='415.0' width='8' height='18.4' fill='#257de0'/>
+<path fill='#878787' fill-opacity='.25' d='M220 232.2C275.0 232.2 275.0 533.0 330 533.0v8.0C275.0 541.0 275.0 240.2 220 240.2z'/>
+<rect x='212' y='232.2' width='8' height='8.0' fill='#878787'/>
+<rect x='330' y='533.0' width='8' height='8.0' fill='#878787'/>
+<path fill='#878787' fill-opacity='.25' d='M220 240.2C275.0 240.2 275.0 567.0 330 567.0v8.0C275.0 575.0 275.0 248.2 220 248.2z'/>
+<rect x='212' y='240.2' width='8' height='8.0' fill='#878787'/>
+<rect x='330' y='567.0' width='8' height='8.0' fill='#878787'/>
+<path fill='#257de0' fill-opacity='.25' d='M220 248.2C275.0 248.2 275.0 575.0 330 575.0v151.1C275.0 726.1 275.0 399.3 220 399.3z'/>
+<rect x='212' y='248.2' width='8' height='151.1' fill='#257de0'/>
+<rect x='330' y='575.0' width='8' height='151.1' fill='#257de0'/>
+<path fill='#257de0' fill-opacity='.25' d='M220 399.3C275.0 399.3 275.0 872.0 330 872.0v154.7C275.0 1026.7 275.0 554.0 220 554.0z'/>
+<rect x='212' y='399.3' width='8' height='154.7' fill='#257de0'/>
+<rect x='330' y='872.0' width='8' height='154.7' fill='#257de0'/>
+<path fill='#878787' fill-opacity='.25' d='M220 554.0C275.0 554.0 275.0 1177.0 330 1177.0v8.0C275.0 1185.0 275.0 562.0 220 562.0z'/>
+<rect x='212' y='554.0' width='8' height='8.0' fill='#878787'/>
+<rect x='330' y='1177.0' width='8' height='8.0' fill='#878787'/>
+<text x='20' y='1219.0' font-size='12' fill='#6b7783' font-weight='normal'>Included means that a study is direct or indirect evidence on the claim. It says nothing about what the study found.</text>
+</svg>

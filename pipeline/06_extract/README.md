@@ -17,7 +17,9 @@ python pipeline/06_extract/extract_abstracts.py          # shows the number of c
 python pipeline/06_extract/extract_abstracts.py --yes
 ```
 
-- **Which references:** those that screening has sent on, unless eligibility has excluded them. A reference is read again if
+- **Which references:** those that `extraction.select` picks by [where screening put them](../../RULES.md): the direct and
+  provisionally direct ones, and studies in people that compare a statin with no statin and measure fitness, whoever
+  trained. How the other indirect studies are extracted is not settled. A reference is read again if
   its text, the definitions, the prompt or the model changes. If one is excluded later, its rows stay, so check its file in
   [`references/`](../../references/) before using them.
 - **What comes out,** in `data/06_extract/`: `values.csv`, `checks.csv` and `calls.csv`. In `values.csv`, `location` holds the

@@ -10,6 +10,9 @@ authors:
   - "Mora-Rodriguez R"
 year: "2022"
 journal: "Scand J Med Sci Sports"
+publication_types:
+  - "Journal Article"
+  - "Randomized Controlled Trial"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -39,18 +42,72 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Off the list (outcome: blood lipids, energy metabolism (whole body), glucose or insulin, other)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "blood lipids"
+          - "energy metabolism (whole body)"
+          - "glucose or insulin"
+          - "other"
+    tags:
+      strength_training: "no"
+      disease: "pre-diabetes and hypercholesterolemia"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 13
-        unsure: 5
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          energy metabolism (whole body): 3
+          glucose or insulin: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+          energy metabolism (whole body): 3
+          glucose or insulin: 3
+          other: 2
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "3a6514c0c3b8"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

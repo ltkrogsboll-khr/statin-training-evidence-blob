@@ -13,6 +13,8 @@ authors:
   - "Dos Santos MR"
 year: "2024"
 journal: "Int J Cardiol Heart Vasc"
+publication_types:
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-22"
@@ -45,18 +47,69 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "include"
-    date: "2026-12-25"
+    outcome: "indirect"
+    date: "2026-12-26"
     by: "screener"
-    reason: "More than half of each model's own answers are include."
-    counts:
+    reason: "Not the target (condition: none)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "unclear"
+        what: []
+      outcome:
+        mark: "target"
+        what:
+          - "cardiorespiratory fitness"
+    tags:
+      strength_training: "no"
+    models_differ:
+      - "comparison"
+    answers:
       haiku-5-5:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 1
+          no statin comparison: 1
+          unclear: 1
+        outcome:
+          cardiorespiratory fitness: 3
+        differ:
+          'no': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 2
+          'no': 1
       gpt-6-luna:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin comparison: 3
+        outcome:
+          cardiorespiratory fitness: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 2
+          unclear: 1
     text: "0ba6644a639e"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

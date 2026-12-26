@@ -13,6 +13,10 @@ authors:
   - "Gašpar Ľ"
 year: "2015"
 journal: "Vnitr Lek"
+publication_types:
+  - "Journal Article"
+  - "Research Support, Non-U.S. Gov't"
+  - "Review"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -34,16 +38,63 @@ steps:
     outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Not sent on by the rule: Each model decides by the majority of its own answers (include or unsure);\
-      \ forward if either model says so."
-    counts:
+    reason: "Off the list (comparison: no statin comparison; outcome: blood lipids)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "off"
+        what:
+          - "no statin comparison"
+      outcome:
+        mark: "off"
+        what:
+          - "blood lipids"
+    tags:
+      strength_training: "no"
+      disease: "very high cardiovascular risk"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin comparison: 2
+          before and after: 1
+        outcome:
+          blood lipids: 3
+        differ:
+          'yes': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin comparison: 3
+        outcome:
+          blood lipids: 3
+        differ:
+          'yes': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "1b6a57f6f741"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

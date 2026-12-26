@@ -3,8 +3,9 @@
 One folder per stage ([`METHODS.md`](../METHODS.md) section 2); each documents its own methods when it is built. References live in
 [`references/`](../references/README.md), one file each. A stage works on the references waiting for it, records the
 result in their files and writes its bulk output, such as individual model answers, to `data/<this stage>/`.
-Shared code is in `lib/`: model calls with their cache (`llm.py`) and the claim and inclusion rule read from the
-methods (`methods.py`), and what the screening scripts share (`screening.py`). `pilot/` holds pilot-only helpers.
+Shared code is in `lib/`: model calls with their cache (`llm.py`), what the screeners are asked (`describe.py`), the
+[rules](../RULES.md) (`directness.py`), what the extraction scripts share (`extraction.py`) and the first screening
+question, kept for the pilots (`screening.py`). `pilot/` holds pilot-only helpers.
 `update.py` redraws the [overview tables](../docs/overview/) and the flow diagram from the data, without calling a model.
 Formats will be fixed as each stage is built; the intended shape:
 
@@ -12,7 +13,7 @@ Formats will be fixed as each stage is built; the intended shape:
 |---|---|---|
 | 01_search | `searches.csv` | search (source, query, date, number of hits) |
 | 02_dedup | — (a `found_by` line in the reference) | — |
-| 03_screen_tiab | `decisions.csv` | record × model × prompt × run (decision, reason) |
+| 03_screen_tiab | `answers.csv` | record × model × prompt × run (the description, with quotes) |
 | 04_retrieve | `fulltext.csv` | record (source, file hash, or not retrievable) |
 | 05_eligibility | `decisions.csv` | study × model × prompt × run (decision, criterion, reason, location) |
 | 06_extract | `values.csv` | study × arm × outcome × time × field × pipeline (value, source, location); also `derived.csv` (calculated values) and `texts.csv` (one row per reference) |

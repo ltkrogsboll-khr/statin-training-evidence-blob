@@ -19,6 +19,23 @@ COLUMNS = ["quote", "arm", "outcome", "time", "field", "value", "unit", "spread"
            "conflict", "note"]
 
 
+def selection() -> list[dict]:
+    """The setting that says which references to extract from."""
+    return yaml.safe_load(CLAIM_CONFIG.read_text(encoding="utf-8"))["extraction"]["select"]
+
+
+def selected(ref: dict, select: list[dict]) -> bool:
+    """Whether a reference is to be extracted from: it fits one line of the setting, with a tier from the list and, for
+    each element the line names, one of the categories given. Eligibility can still take it out."""
+    steps = ref.get("steps", {})
+    s = steps.get("screening", {})
+    if steps.get("eligibility", {}).get("outcome") in ("exclude", "review"):
+        return False
+    return any(s.get("outcome") in line["tiers"] and all(set(s.get("marks", {}).get(e, {}).get("what", [])) & set(wanted)
+                                                         for e, wanted in line.items() if e != "tiers")
+               for line in select)
+
+
 def _section(text: str, heading: str) -> str:
     m = re.search(r"^## " + re.escape(heading) + r"$(.*?)(?=^## )", text, flags=re.S | re.M)
     if not m:

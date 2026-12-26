@@ -14,6 +14,8 @@ authors:
   - "Larsen S"
 year: "2023"
 journal: "J Clin Endocrinol Metab"
+publication_types:
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -47,18 +49,73 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "include"
+    outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "More than half of each model's own answers are include."
-    counts:
+    reason: "Off the list (outcome: blood lipids, energy metabolism (other), inflammation or oxidative stress)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "blood lipids"
+          - "energy metabolism (other)"
+          - "inflammation or oxidative stress"
+    tags:
+      strength_training: "no"
+      disease: "Elevated plasma cholesterol"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 15
-        unsure: 3
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+          energy metabolism (other): 3
+          inflammation or oxidative stress: 3
+        differ:
+          'no': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 2
+          unclear: 1
       gpt-6-luna:
-        include: 10
-        unsure: 0
-        exclude: 8
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+          energy metabolism (other): 3
+          inflammation or oxidative stress: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "f40222a4820a"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

@@ -11,6 +11,8 @@ authors:
   - "Fato R"
 year: "2025"
 journal: "Antioxidants (Basel)"
+publication_types:
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -31,18 +33,74 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "include"
+    outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "More than half of each model's own answers are include."
-    counts:
+    reason: "Off the list (population: other cells; outcome: energy metabolism (other), inflammation or oxidative\
+      \ stress)."
+    marks:
+      population:
+        mark: "off"
+        what:
+          - "other cells"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "energy metabolism (other)"
+          - "inflammation or oxidative stress"
+    tags:
+      strength_training: "no"
+    models_differ:
+      - "comparison"
+      - "differ"
+    answers:
       haiku-5-5:
-        include: 17
-        unsure: 1
-        exclude: 0
+        population:
+          other cells: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 2
+          another statin or dose: 1
+        outcome:
+          energy metabolism (other): 3
+          inflammation or oxidative stress: 3
+          other: 1
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 15
-        unsure: 0
-        exclude: 3
+        population:
+          other cells: 3
+        condition:
+          none: 3
+        comparison:
+          no statin comparison: 2
+          unclear: 1
+        outcome:
+          energy metabolism (other): 3
+          inflammation or oxidative stress: 3
+        differ:
+          'yes': 2
+          'no': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "8d39edcf1463"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

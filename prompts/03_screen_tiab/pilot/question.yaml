@@ -1,0 +1,30 @@
+# The claim, rule and section 1.1 of METHODS.md as they stood for the pilots and the first run (until 2026-12-26).
+# Frozen, so those runs replay from the cache. The present question is in config/claim.yaml.
+claim: Statins blunt the improvement in cardiorespiratory fitness produced by aerobic exercise training.
+inclusion_rule: Evidence is included if its result would be expected to differ depending on whether the claim is
+  true or false. Mean annual rainfall in Oman would not; a randomised trial of statin vs no statin in people doing
+  aerobic training would; a retrospective cohort of statin users and non-users in a training programme would also,
+  even though most readers will give it less weight. Other evidence with a bearing includes, among others, statin
+  vs no statin without training, cross-sectional comparisons, human muscle studies, animal and cell studies, case
+  reports and people's own accounts. Agents rate bearing, and their disagreement is reported, so that borderline
+  cases are visible rather than settled silently. No restriction on language, date or publication status.
+section_1_1: 'The blob does not reduce the claim to one outcome or set a threshold for what size of effect matters.
+  Those choices are subjective, and readers will differ on them. People form a view on a claim like this by looking
+  at the totality of the evidence and weighing it by quality and other factors they find important. Its task is
+  to find that totality and present it transparently, so readers can make up their own minds.
+
+
+  Inclusion rule (bearing). Evidence is included if its result would be expected to differ depending on whether
+  the claim is true or false. Mean annual rainfall in Oman would not; a randomised trial of statin vs no statin
+  in people doing aerobic training would; a retrospective cohort of statin users and non-users in a training programme
+  would also, even though most readers will give it less weight. Other evidence with a bearing includes, among others,
+  statin vs no statin without training, cross-sectional comparisons, human muscle studies, animal and cell studies,
+  case reports and people''s own accounts. Agents rate bearing, and their disagreement is reported, so that borderline
+  cases are visible rather than settled silently. No restriction on language, date or publication status.
+
+
+  Weight is described, not decided. For each piece of evidence the blob describes what determines how much it should
+  count (for example design, comparison, size, risk of bias, and how directly it addresses the claim). The author
+  will arrive at their own conclusion, weighting the various pieces of evidence subjectively; it is one take among
+  possible others. Others might weight them differently, and they should add a branch with their take.'
+hash: 816cfa043fbd

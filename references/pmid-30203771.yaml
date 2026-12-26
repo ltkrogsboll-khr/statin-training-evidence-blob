@@ -7,6 +7,9 @@ authors:
   - "Wang X"
 year: "2018"
 journal: "Pak J Pharm Sci"
+publication_types:
+  - "Journal Article"
+  - "Randomized Controlled Trial"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -26,18 +29,74 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "indirect"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Not the target (condition: none; outcome: exercise capacity)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "accepted"
+        what:
+          - "exercise capacity"
+    tags:
+      strength_training: "no"
+      disease: "stable angina pectoris"
+    models_differ:
+      - "differ"
+    answers:
       haiku-5-5:
-        include: 1
-        unsure: 15
-        exclude: 2
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          disease events or death: 3
+          exercise capacity: 3
+          symptoms or quality of life: 3
+          other: 2
+        differ:
+          'no': 2
+          'yes': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 2
+          unclear: 1
       gpt-6-luna:
-        include: 16
-        unsure: 1
-        exclude: 1
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          disease events or death: 3
+          exercise capacity: 3
+          other: 3
+          symptoms or quality of life: 3
+        differ:
+          'yes': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "8dbdc5785005"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

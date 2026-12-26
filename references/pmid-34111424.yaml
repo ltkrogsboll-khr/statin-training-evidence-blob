@@ -9,6 +9,9 @@ authors:
   - "Krähenbühl S"
 year: "2021"
 journal: "Biochem Pharmacol"
+publication_types:
+  - "Journal Article"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -34,18 +37,75 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "include"
+    outcome: "indirect"
     date: "2026-12-26"
     by: "screener"
-    reason: "More than half of each model's own answers are include."
-    counts:
+    reason: "Not the target (population: skeletal muscle cells; condition: none; outcome: energy metabolism (skeletal\
+      \ muscle))."
+    marks:
+      population:
+        mark: "accepted"
+        what:
+          - "skeletal muscle cells"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "accepted"
+        what:
+          - "energy metabolism (skeletal muscle)"
+    tags:
+      strength_training: "no"
+    models_differ:
+      - "outcome"
+    answers:
       haiku-5-5:
-        include: 14
-        unsure: 2
-        exclude: 2
+        population:
+          skeletal muscle cells: 2
+          animals: 1
+        condition:
+          none: 3
+        comparison:
+          no statin: 2
+          unclear: 1
+        outcome:
+          inflammation or oxidative stress: 3
+          other: 3
+          energy metabolism (other): 2
+          glucose or insulin: 2
+          energy metabolism (skeletal muscle): 1
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 17
-        unsure: 0
-        exclude: 1
+        population:
+          skeletal muscle cells: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          energy metabolism (skeletal muscle): 3
+          inflammation or oxidative stress: 3
+          other: 3
+        differ:
+          'no': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "984ae38ff4d1"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

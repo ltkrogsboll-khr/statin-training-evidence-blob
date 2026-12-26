@@ -11,6 +11,8 @@ authors:
   - "Martins RA"
 year: "2026"
 journal: "Sports (Basel)"
+publication_types:
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -33,18 +35,74 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "include"
+    outcome: "direct"
     date: "2026-12-26"
     by: "screener"
-    reason: "More than half of each model's own answers are include."
-    counts:
+    reason: "All four elements are the target."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "target"
+        what:
+          - "all"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "target"
+        what:
+          - "cardiorespiratory fitness"
+    tags:
+      strength_training: "unclear"
+      disease: "dyslipidemia"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          all: 2
+          unclear: 1
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+          cardiorespiratory fitness: 3
+          muscle strength or function: 3
+          other: 2
+          symptoms or quality of life: 1
+        differ:
+          'no': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          all: 2
+          unclear: 1
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+          cardiorespiratory fitness: 3
+          muscle strength or function: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 3
     text: "eeec2a08279c"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

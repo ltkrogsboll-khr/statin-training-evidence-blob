@@ -8,6 +8,9 @@ authors:
   - "Eaton TE"
 year: "2009"
 journal: "Eur Respir Rev"
+publication_types:
+  - "Journal Article"
+  - "Review"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -32,18 +35,62 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "no_own_data"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Has no data of its own."
+    marks:
+      population:
+        mark: "unclear"
+        what: []
+      condition:
+        mark: "unclear"
+        what: []
+      comparison:
+        mark: "unclear"
+        what: []
+      outcome:
+        mark: "unclear"
+        what: []
+    tags:
+      strength_training: "unclear"
+      disease: "COPD"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 2
-        unsure: 10
-        exclude: 6
+        population:
+          unclear: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          unclear: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 2
+          unclear: 1
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 10
-        unsure: 1
-        exclude: 7
+        population:
+          unclear: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          unclear: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 3
     text: "3ef28597c4fe"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

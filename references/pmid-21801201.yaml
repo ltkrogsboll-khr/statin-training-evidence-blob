@@ -13,6 +13,9 @@ authors:
   - "Bersani-Amado CA"
 year: "2012"
 journal: "Fundam Clin Pharmacol"
+publication_types:
+  - "Journal Article"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -42,16 +45,76 @@ steps:
     outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Not sent on by the rule: Each model decides by the majority of its own answers (include or unsure);\
-      \ forward if either model says so."
-    counts:
+    reason: "Off the list (outcome: blood lipids, energy metabolism (liver), glucose or insulin, inflammation or\
+      \ oxidative stress, other)."
+    marks:
+      population:
+        mark: "accepted"
+        what:
+          - "animals"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "blood lipids"
+          - "energy metabolism (liver)"
+          - "glucose or insulin"
+          - "inflammation or oxidative stress"
+          - "other"
+    tags:
+      strength_training: "no"
+      disease: "arthritis"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 1
-        unsure: 2
-        exclude: 15
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+          energy metabolism (liver): 3
+          inflammation or oxidative stress: 3
+          other: 3
+          glucose or insulin: 2
+        differ:
+          'no': 2
+          'yes': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+          energy metabolism (liver): 3
+          inflammation or oxidative stress: 3
+          other: 3
+        differ:
+          'no': 2
+          'yes': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "b836aa45198b"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

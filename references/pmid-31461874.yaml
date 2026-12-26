@@ -13,6 +13,8 @@ authors:
   - "Picker O"
 year: "2019"
 journal: "Cells"
+publication_types:
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -37,18 +39,67 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Off the list (population: other cells; outcome: energy metabolism (liver), energy metabolism (other))."
+    marks:
+      population:
+        mark: "off"
+        what:
+          - "other cells"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "energy metabolism (liver)"
+          - "energy metabolism (other)"
+    tags:
+      strength_training: "no"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 5
-        unsure: 8
-        exclude: 5
+        population:
+          other cells: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          energy metabolism (liver): 3
+          energy metabolism (other): 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 1
-        unsure: 0
-        exclude: 17
+        population:
+          other cells: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          energy metabolism (liver): 3
+          energy metabolism (other): 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "ca6fdb88cd4b"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

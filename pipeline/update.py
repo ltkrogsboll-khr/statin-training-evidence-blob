@@ -13,18 +13,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pipeline import overview, references  # noqa: E402
-from pipeline.lib import screening  # noqa: E402
+from pipeline.lib import describe, extraction  # noqa: E402
 
 
 def waiting() -> list[str]:
-    refs, settings = references.load_all(references.REFS), screening.current_settings()
+    refs, settings = references.load_all(references.REFS), describe.current_settings()
     extracted = {r["reference"] for r in overview.read(overview.VALUES)}
+    select = extraction.selection()
     screen, extract = [], []
     for i, r in refs.items():
         status, _ = references.standing(r, settings)
         if status == "waiting":
             screen.append(i + ("" if "abstract" in r else " (no abstract found yet)"))
-        elif status != "excluded" and i not in extracted and isinstance(r.get("abstract"), dict):
+        elif extraction.selected(r, select) and i not in extracted and isinstance(r.get("abstract"), dict):
             extract.append(i)
     return [f"{len(ids)} waiting for {step}: {', '.join(ids)}"
             for step, ids in (("screening", screen), ("extraction", extract)) if ids]

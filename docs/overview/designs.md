@@ -21,7 +21,7 @@ Drawn by `python pipeline/update.py`. Don't edit by hand.
 | [Slade 2021](https://pubmed.ncbi.nlm.nih.gov/34590057/) | EX statin vs EX no statin | cohort | ○ | ● | ● | ? | no | ? |
 | [Allard 2021](https://pubmed.ncbi.nlm.nih.gov/34794683/) | symptomatic statin users vs control | cohort | ○ | ● | ● | ? | in words or p-value | 52 |
 | [Alvarez-Jimenez 2023](https://pubmed.ncbi.nlm.nih.gov/36394519/) | statin group vs control group | cohort | ○ | ● | ● | ? | in numbers | 106 |
-| [Allemann 2005 (unresolved)](https://pubmed.ncbi.nlm.nih.gov/16079640/) | pravastatin vs exercise training | randomised, parallel | ● | ● | ◐ | ? | in words or p-value | 28 |
+| [Allemann 2005](https://pubmed.ncbi.nlm.nih.gov/16079640/) | pravastatin vs exercise training | randomised, parallel | ● | ● | ◐ | ? | in words or p-value | 28 |
 | [Kelly 2016](https://pubmed.ncbi.nlm.nih.gov/27395348/) | statin vs no statin | cohort | ○ | ● | ◐ | ? | in words or p-value | 2,331 |
 | [Guazzi 2007](https://pubmed.ncbi.nlm.nih.gov/17537152/) | atorvastatin vs placebo | randomised, cross-over | ● | ● | ○ | ● | no | 18 |
 | [Chung 2008](https://pubmed.ncbi.nlm.nih.gov/17554242/) | atorvastatin vs placebo | randomised, parallel | ● | ● | ○ | ● | in words or p-value | 28 |

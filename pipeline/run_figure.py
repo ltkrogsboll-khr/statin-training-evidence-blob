@@ -33,8 +33,8 @@ from pipeline import references  # noqa: E402
 from pipeline.lib.screening import DECISIONS  # noqa: E402
 
 OUT = ROOT / "docs" / "runs"
-GROUPS = {"included": "Included", "unresolved": "Unresolved", "excluded": "Excluded",
-          "review": "Reviews, used for citation searching", "waiting": "Waiting"}
+GROUPS = {"included": "Included", "separate": "Listed separately", "unresolved": "Unresolved", "excluded": "Excluded",
+          "review": "No own data, used for finding missed studies", "waiting": "Waiting"}
 NEW, OLD, INK, MUTED = "#257de0", "#878787", "#26323d", "#6b7783"
 WIDTH, BAR_L, BAR_R, TEXT = 1000, 220, 330, 352  # the two columns of bars, and where the text starts
 COLUMNS, MAX_NAMES, MAX_ROWS, MAX_SOURCES = 4, 60, 15, 4
@@ -120,12 +120,19 @@ def why(e: dict) -> str:
     return ", ".join(f"{m} " + " / ".join(str(c.get(d, 0)) for d in DECISIONS) for m, c in s.get("counts", {}).items())
 
 
+def tiers(es: list) -> str:
+    """How the included ones divide into tiers; empty if they were screened before there were tiers."""
+    c = Counter(e["ref"]["steps"]["screening"]["outcome"] for e in es if "eligibility" not in e["ref"]["steps"])
+    return ", ".join(f"{c[t]:,} {references.TIER_NAMES[t].lower()}" for t in references.INCLUDED if t in references.TIER_NAMES and c[t])
+
+
 def heading(group: str, es: list, first: bool, was: int) -> str:
     h = f"{GROUPS[group]}: {len(es):,}" if first else f"{GROUPS[group]}: {was:,} → {len(es):,}"
     if group == "included" and es:
         c = Counter(e["basis"] for e in es)
         h += f", on the {next(iter(c))}" if len(c) == 1 else \
             f" ({c['abstract']} on the abstract, {c['full text']} on the full text)"
+        h += f": {tiers(es)}" * bool(tiers(es))
     if any(" / " in why(e) for e in es if e["state"] != "old"):
         h += f" (answers are {' / '.join(DECISIONS)})"
     return h
@@ -213,7 +220,7 @@ def draw(title: str, entries: list, was: Counter, first: bool, again: int) -> st
     y = top
     for g in GROUPS:
         es = [e for e in entries if e["group"] == g]
-        if not es and not was[g] and g in ("review", "waiting"):
+        if not es and not was[g] and g in ("separate", "review", "waiting"):
             continue
         text(TEXT, y + 12, heading(g, es, first, was[g]), 14, weight="600")
         y0, line = y, y + 13
@@ -234,7 +241,7 @@ def draw(title: str, entries: list, was: Counter, first: bool, again: int) -> st
                      f"{y2:.1f}v{h:.1f}C{mid} {y2 + h:.1f} {mid} {y1 + h:.1f} {BAR_L} {y1 + h:.1f}z'/>")
         for x, yy in ((BAR_L - 8, y1), (BAR_R, y2)):
             parts.append(f"<rect x='{x}' y='{yy:.1f}' width='8' height='{h:.1f}' fill='{color}'/>")
-    text(20, bottom + 8, "Included means that a study bears on the claim. It says nothing about what the study found.",
+    text(20, bottom + 8, "Included means that a study is direct or indirect evidence on the claim. It says nothing about what the study found.",
          12, MUTED)
     h = bottom + 26
     return "\n".join([f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {WIDTH} {h:.0f}' "

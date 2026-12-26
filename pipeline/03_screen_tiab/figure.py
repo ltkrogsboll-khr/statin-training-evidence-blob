@@ -1,4 +1,4 @@
-"""Draw the screening results from combined.csv (written by combine.py). Calls no model. Writes next to it:
+"""For the pilots: draw the screening results from combined.csv (written by combine.py). Calls no model. Writes next to it:
   screening.svg          every record as a thin line, one panel per model: the shape of the screening.
                          A bracket marks the part shown in the close-up
   screening_closeup.svg  the unresolved records with titles, and the included and excluded ones nearest to them
@@ -6,8 +6,8 @@
 Records have the same order everywhere: by outcome, then from most include to most exclude answers.
 
 Usage:
-  python pipeline/03_screen_tiab/figure.py [--border 10] [--config config/default.yaml]
-  python pipeline/03_screen_tiab/figure.py --outcome exclude   # with titles, all records with one outcome, in
+  python pipeline/03_screen_tiab/figure.py --config config/pilot-two-models.yaml [--border 10]
+  python pipeline/03_screen_tiab/figure.py --config ... --outcome exclude   # with titles, all records with one outcome, in
                                                                # exclude.svg; unanimous excludes are only counted
 """
 
@@ -22,7 +22,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from pipeline.lib.screening import DECISIONS, DEFAULT_CONFIG  # noqa: E402
+from pipeline.lib.screening import DECISIONS  # noqa: E402
 
 COLOR = {"include": "#257de0", "unsure": "#c4c4c4", "exclude": "#ec4647"}
 INK, MUTED = "#26323d", "#6b7783"
@@ -144,7 +144,7 @@ def titled(title, groups, models, most, dest):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default=DEFAULT_CONFIG, type=Path)
+    ap.add_argument("--config", required=True, type=Path)
     ap.add_argument("--outcome", choices=["exclude", "unresolved", "include"])
     ap.add_argument("--border", type=int, default=10, help="included and excluded records to show in the close-up")
     a = ap.parse_args()

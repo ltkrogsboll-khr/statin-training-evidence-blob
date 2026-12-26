@@ -21,6 +21,10 @@ authors:
     Düsseldorf, Germany
 year: "2016"
 journal: "Eur J Prev Cardiol"
+publication_types:
+  - "Journal Article"
+  - "Meta-Analysis"
+  - "Systematic Review"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -51,16 +55,65 @@ steps:
     outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Not sent on by the rule: Each model decides by the majority of its own answers (include or unsure);\
-      \ forward if either model says so."
-    counts:
+    reason: "Does not have the exposure."
+    marks:
+      population:
+        mark: "unclear"
+        what: []
+      condition:
+        mark: "unclear"
+        what: []
+      comparison:
+        mark: "unclear"
+        what: []
+      outcome:
+        mark: "off"
+        what:
+          - "disease events or death"
+    tags:
+      strength_training: "unclear"
+      disease: "coronary artery disease"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          unclear: 2
+          people: 1
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 2
+          no statin comparison: 1
+        outcome:
+          disease events or death: 2
+          unclear: 1
+        differ:
+          unclear: 3
+        exposed:
+          'no': 2
+          unclear: 1
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          unclear: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          disease events or death: 2
+          unclear: 1
+        differ:
+          unclear: 3
+        exposed:
+          'no': 2
+          'yes': 1
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 3
     text: "129f8eac4564"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

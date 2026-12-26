@@ -8,6 +8,10 @@ authors:
   - "Lindgren S"
 year: "2000"
 journal: "Eur J Pharmacol"
+publication_types:
+  - "Comparative Study"
+  - "Journal Article"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -33,16 +37,73 @@ steps:
     outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Not sent on by the rule: Each model decides by the majority of its own answers (include or unsure);\
-      \ forward if either model says so."
-    counts:
+    reason: "Off the list (population: other cells; outcome: energy metabolism (other), inflammation or oxidative\
+      \ stress, other)."
+    marks:
+      population:
+        mark: "off"
+        what:
+          - "other cells"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "energy metabolism (other)"
+          - "inflammation or oxidative stress"
+          - "other"
+    tags:
+      strength_training: "no"
+    models_differ:
+      - "comparison"
+    answers:
       haiku-5-5:
-        include: 0
-        unsure: 5
-        exclude: 13
+        population:
+          other cells: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 2
+          another statin or dose: 1
+        outcome:
+          inflammation or oxidative stress: 3
+          other: 3
+          energy metabolism (other): 2
+          blood lipids: 1
+          energy metabolism (blood): 1
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 2
-        unsure: 0
-        exclude: 16
+        population:
+          other cells: 3
+        condition:
+          none: 3
+        comparison:
+          another statin or dose: 3
+        outcome:
+          energy metabolism (other): 3
+          inflammation or oxidative stress: 3
+          other: 3
+        differ:
+          'no': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "99112f2869a2"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

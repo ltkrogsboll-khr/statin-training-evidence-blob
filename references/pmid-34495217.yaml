@@ -14,6 +14,9 @@ authors:
   - "Kruel LFM"
 year: "2021"
 journal: "Arq Bras Cardiol"
+publication_types:
+  - "Journal Article"
+  - "Randomized Controlled Trial"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -47,18 +50,67 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "provisionally_direct"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Everything else is the target (outcome: blood lipids)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "target"
+        what:
+          - "all"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "blood lipids"
+    tags:
+      strength_training: "no"
+      disease: "Dyslipidemia"
+    models_differ:
+      - "differ"
+    answers:
       haiku-5-5:
-        include: 12
-        unsure: 5
-        exclude: 1
+        population:
+          people: 3
+        condition:
+          all: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 2
+          unclear: 1
       gpt-6-luna:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          people: 3
+        condition:
+          all: 3
+        comparison:
+          no statin: 3
+        outcome:
+          blood lipids: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "034b96ce64e6"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

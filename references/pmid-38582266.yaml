@@ -14,6 +14,9 @@ authors:
   - "Lin P"
 year: "2024"
 journal: "Biochim Biophys Acta Mol Basis Dis"
+publication_types:
+  - "Journal Article"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -42,18 +45,84 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "include"
+    outcome: "indirect"
     date: "2026-12-26"
     by: "screener"
-    reason: "More than half of each model's own answers are include."
-    counts:
+    reason: "Not the target (population: animals; condition: none; outcome: energy metabolism (skeletal muscle),\
+      \ exercise capacity)."
+    marks:
+      population:
+        mark: "accepted"
+        what:
+          - "animals"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "accepted"
+        what:
+          - "energy metabolism (skeletal muscle)"
+          - "exercise capacity"
+    tags:
+      strength_training: "no"
+      disease: "atherosclerosis"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 17
-        unsure: 1
-        exclude: 0
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 2
+          unclear: 1
+        outcome:
+          blood vessels or blood pressure: 3
+          energy metabolism (skeletal muscle): 3
+          exercise capacity: 3
+          inflammation or oxidative stress: 3
+          muscle strength or function: 3
+          muscle symptoms or damage: 3
+          energy metabolism (unclear): 2
+          other: 2
+        differ:
+          'no': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 2
+          no statin comparison: 1
+        outcome:
+          energy metabolism (unclear): 3
+          exercise capacity: 3
+          inflammation or oxidative stress: 3
+          muscle strength or function: 3
+          muscle symptoms or damage: 3
+          other: 3
+          blood vessels or blood pressure: 2
+        differ:
+          'no': 2
+          'yes': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "1086a8cac2d5"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

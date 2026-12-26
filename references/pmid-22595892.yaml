@@ -7,6 +7,9 @@ authors:
   - "Wang CT"
 year: "2012"
 journal: "J Cardiopulm Rehabil Prev"
+publication_types:
+  - "Case Reports"
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -37,18 +40,71 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "indirect"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Not the target (comparison: before and after)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "unclear"
+        what: []
+      comparison:
+        mark: "accepted"
+        what:
+          - "before and after"
+      outcome:
+        mark: "target"
+        what:
+          - "cardiorespiratory fitness"
+    tags:
+      strength_training: "unclear"
+      disease: "Sickle cell trait and myocardial infarction"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 6
-        unsure: 9
-        exclude: 3
+        population:
+          people: 3
+        condition:
+          unclear: 2
+          all: 1
+        comparison:
+          before and after: 3
+        outcome:
+          blood lipids: 3
+          cardiorespiratory fitness: 3
+          other: 3
+          symptoms or quality of life: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 16
-        unsure: 1
-        exclude: 1
+        population:
+          people: 3
+        condition:
+          unclear: 3
+        comparison:
+          before and after: 3
+        outcome:
+          blood lipids: 3
+          cardiorespiratory fitness: 3
+          other: 3
+          symptoms or quality of life: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 3
     text: "4e7c1bb20a83"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

@@ -18,6 +18,10 @@ authors:
   - "LIFE Study Investigators"
 year: "2016"
 journal: "J Gerontol A Biol Sci Med Sci"
+publication_types:
+  - "Journal Article"
+  - "Multicenter Study"
+  - "Randomized Controlled Trial"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -49,18 +53,72 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "include"
+    outcome: "indirect"
     date: "2026-12-26"
     by: "screener"
-    reason: "More than half of each model's own answers are include."
-    counts:
+    reason: "Not the target (outcome: training adherence)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "target"
+        what:
+          - "all"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "accepted"
+        what:
+          - "training adherence"
+    tags:
+      strength_training: "yes"
+      disease: "mobility disability risk"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          all: 2
+          some: 1
+        comparison:
+          no statin: 3
+        outcome:
+          daily physical activity: 3
+          muscle strength or function: 3
+          other: 3
+          training adherence: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'yes': 3
       gpt-6-luna:
-        include: 17
-        unsure: 0
-        exclude: 1
+        population:
+          people: 3
+        condition:
+          all: 3
+        comparison:
+          no statin: 3
+        outcome:
+          daily physical activity: 3
+          muscle strength or function: 3
+          training adherence: 3
+          other: 2
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'yes': 3
     text: "d346af25cd60"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

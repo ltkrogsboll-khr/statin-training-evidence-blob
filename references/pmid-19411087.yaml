@@ -11,6 +11,10 @@ authors:
   - "Hannemann RE"
 year: "2009"
 journal: "Metabolism"
+publication_types:
+  - "Journal Article"
+  - "Randomized Controlled Trial"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -40,18 +44,78 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Off the list (outcome: blood lipids, muscle symptoms or damage, other)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "partly"
+        what:
+          - "some"
+      comparison:
+        mark: "accepted"
+        what:
+          - "before and after"
+      outcome:
+        mark: "off"
+        what:
+          - "blood lipids"
+          - "muscle symptoms or damage"
+          - "other"
+    tags:
+      strength_training: "yes"
+      disease: "hypercholesterolemia"
+    models_differ:
+      - "condition"
+    answers:
       haiku-5-5:
-        include: 9
-        unsure: 7
-        exclude: 2
+        population:
+          people: 3
+        condition:
+          all: 1
+          none: 1
+          some: 1
+        comparison:
+          before and after: 3
+        outcome:
+          blood lipids: 3
+          muscle symptoms or damage: 3
+          other: 3
+          inflammation or oxidative stress: 1
+        differ:
+          'yes': 2
+          'no': 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'yes': 2
+          'no': 1
       gpt-6-luna:
-        include: 4
-        unsure: 0
-        exclude: 14
+        population:
+          people: 3
+        condition:
+          some: 3
+        comparison:
+          before and after: 2
+          no statin comparison: 1
+        outcome:
+          blood lipids: 3
+          muscle symptoms or damage: 3
+          other: 3
+        differ:
+          'yes': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'yes': 3
     text: "8487993b46ef"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

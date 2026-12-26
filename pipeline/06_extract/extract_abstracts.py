@@ -2,8 +2,8 @@
 
     python pipeline/06_extract/extract_abstracts.py [--limit N] [--yes]
 
-Takes every reference in references/ that screening has sent on and no later step has excluded. Settings: `extraction` in
-config/default.yaml. Without --yes it only counts the calls and estimates the cost. A reference is done until its text, the
+Takes the references in references/ that `extraction.select` in config/default.yaml picks, by where screening put them,
+unless a later step has excluded them. The other settings are there too. Without --yes it only counts the calls and estimates the cost. A reference is done until its text, the
 definitions, the prompt or the model changes.
 
 Writes to data/06_extract/:
@@ -31,7 +31,6 @@ from pipeline.lib import llm  # noqa: E402
 COLUMNS = ["id", "reference", "arm", "outcome", "outcome_shared", "time", "field", "value", "unit", "spread", "spread_type",
            "n", "origin", "source", "location", "conflict", "note", "by"]
 CHECKS = ["id", "reference", "problem", "field", "value", "location"]
-SENT_ON = ("include", "unresolved", "skipped")
 
 
 def read(path: Path) -> list[dict]:
@@ -49,21 +48,15 @@ def write(path: Path, columns: list[str], rows: list[dict]) -> None:
         w.writerows(rows)
 
 
-def sent_on(ref: dict) -> bool:
-    steps = ref.get("steps", {})
-    return (steps.get("screening", {}).get("outcome") in SENT_ON
-            and steps.get("eligibility", {}).get("outcome") != "exclude")
-
-
 def ready(refs: dict) -> list[dict]:
     """The references to extract from; says how many are left out and why."""
-    left = Counter()
+    left, select = Counter(), x.selection()
     out = []
     for r in refs.values():
         if "screening" not in r.get("steps", {}):
             left["not screened yet"] += 1
-        elif not sent_on(r):
-            left["excluded"] += 1
+        elif not x.selected(r, select):
+            left["not selected"] += 1
         elif "abstract" not in r:
             left["abstract not found yet"] += 1
         elif r["abstract"] == "none":

@@ -1,16 +1,18 @@
-"""Write screening prompts from METHODS.md, and check them.
+"""Write screening prompts, and check them.
 
-For every generator model x framing, the generator writes the screener's instructions from the claim and
-METHODS.md section 1.1. A checker model reads each one against the rule and answers pass or fail; it never
-rewrites. A failed prompt is set aside and the same generator writes a fresh one, without seeing the
+For every generator model x framing, the generator writes the screener's instructions for describing a paper, from the
+questions built from config/claim.yaml. Neither it nor the checker is told the claim or how the categories are marked. A
+checker model reads each one against the questions and answers pass or fail; it never rewrites. A failed prompt is set aside and the same generator writes a fresh one, without seeing the
 failure, up to max_attempts. Rejected prompts and the checker's reasons are kept.
 
 Usage:
-  python pipeline/03_screen_tiab/generate_prompts.py --config config/pilot-03_screen_tiab.yaml [--yes]
-Without --yes it only shows what would be sent and what it would cost.
+  python pipeline/03_screen_tiab/generate_prompts.py [--yes]
+Without --yes it only shows what would be sent and what it would cost. With --config config/pilot-03_screen_tiab.yaml it
+replays the prompts of the first pilot, which had another question.
 """
 
 import argparse
+import hashlib
 import json
 import sys
 from datetime import datetime, timezone
@@ -20,8 +22,46 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from pipeline.lib import llm, methods  # noqa: E402
+from pipeline.lib import describe, llm, screening  # noqa: E402
 
+DESCRIBE_GENERATOR = """You are writing instructions for one step that is carried out by language models: describing scientific papers from their title and abstract, by answering fixed questions with fixed categories.
+
+The model that describes the papers will receive your instructions as its system prompt. In a separate message it then receives the questions with their categories, word for word, and the title and abstract of one paper. Its answer has a fixed format with a quote for each answer.
+
+Write the instructions it follows. Requirements:
+- Lead it to an accurate description, using the way of working you are given.
+- Do not change the questions or what the categories mean, and add none.
+- It describes; it does not judge whether a paper is relevant, good or worth including. Do not say or guess what the descriptions will be used for.
+- Do not say which answers are wanted or expected, and do not name specific studies, authors or results.
+- Do not repeat the questions, the categories or the answer format; they are added separately.
+- Write in English, addressed to the model that does the describing."""
+
+DESCRIBE_CHECKER = """You check instructions that another model wrote for one step carried out by language models: describing scientific papers from their title and abstract, by answering fixed questions with fixed categories. The model that describes the papers receives these instructions as its system prompt, and separately the questions with their categories word for word, one title and abstract, and a fixed answer format with a quote for each answer.
+
+You do not rewrite or improve the instructions. You decide pass or fail.
+
+Fail if any of these hold:
+1. The instructions change a question or what a category means, or add or drop one.
+2. They ask for a judgement of relevance, quality or inclusion, or say or guess what the descriptions are for.
+3. They suggest which answers are wanted or expected, or name specific studies, authors or results.
+4. They do not follow the way of working they were written for.
+5. They are incoherent, contradictory or so unclear that a model could not apply them.
+6. They conflict with the fixed answer format.
+
+Pass otherwise, even if you would have written them differently."""
+
+
+def describe_gen_user(questions: str, framing: str, framing_text: str) -> str:
+    return f"The questions:\n<questions>\n{questions}\n</questions>\n\nWay of working ({framing}): {framing_text}"
+
+
+def describe_check_user(questions: str, framing: str, framing_text: str, instructions: str) -> str:
+    return (f"The questions:\n<questions>\n{questions}\n</questions>\n\n"
+            f"Way of working the instructions were written for ({framing}): {framing_text}\n\n"
+            f"The instructions to check:\n<instructions>\n{instructions}\n</instructions>")
+
+
+# The rest of these texts belong to the first question (include, exclude or unsure) and are kept for its pilot.
 GENERATOR_SYSTEM = """You are writing instructions for one step of a systematic collection of evidence that is carried out by language models: screening records (title and abstract) for whether they have a bearing on a claim.
 
 The screener will receive your instructions as its system prompt. In a separate message it then receives the claim and the inclusion rule word for word, the record's title and abstract, and the answer format: a decision (include, exclude or unsure), a reason in one or two sentences, and the words from the record that the decision rests on.
@@ -86,12 +126,19 @@ def write_prompt_file(path: Path, front: dict, body: str) -> None:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", required=True, type=Path)
+    ap.add_argument("--config", default=describe.DEFAULT_CONFIG, type=Path)
     ap.add_argument("--yes", action="store_true", help="send what is not cached")
     a = ap.parse_args()
     cfg = yaml.safe_load(a.config.read_text())
     pc = cfg["prompts"]
-    proto = methods.load()  # the prompts and output fields still say "protocol", so the pilot replays unchanged
+    if pc.get("task") == "describe":
+        text = describe.questions(describe.load_claim())
+        fingerprint = {"questions_hash": hashlib.sha256(text.encode()).hexdigest()[:12]}
+        gen_system, gen_text, check_system, check_text = DESCRIBE_GENERATOR, describe_gen_user, DESCRIBE_CHECKER, describe_check_user
+    else:  # the first pilot; its texts and output fields say "protocol", so that it replays unchanged
+        text = screening.frozen()
+        fingerprint = {"protocol_hash": text["hash"]}
+        gen_system, gen_text, check_system, check_text = GENERATOR_SYSTEM, gen_user, CHECKER_SYSTEM, check_user
     cache = llm.Cache(ROOT / pc["cache"])
     out_dir = ROOT / pc["out_dir"]
     chk = pc["checker"]
@@ -101,13 +148,13 @@ def main():
 
     def gen_job(c, attempt):
         g = c["gen"]
-        p = llm.build_params(g["model"], GENERATOR_SYSTEM, gen_user(proto, c["framing"], c["text"]), GEN_SCHEMA,
+        p = llm.build_params(g["model"], gen_system, gen_text(text, c["framing"], c["text"]), GEN_SCHEMA,
                              g["effort"], pc.get("max_tokens", 16000), g.get("fallbacks"))
         return llm.make_job(p, attempt, {"step": "generate", "generator": g["id"], "framing": c["framing"],
                                          "attempt": attempt})
 
     def check_job(c, attempt, instructions):
-        p = llm.build_params(chk["model"], CHECKER_SYSTEM, check_user(proto, c["framing"], c["text"], instructions),
+        p = llm.build_params(chk["model"], check_system, check_text(text, c["framing"], c["text"], instructions),
                              CHECK_SCHEMA, chk["effort"], pc.get("max_tokens", 16000), chk.get("fallbacks"))
         return llm.make_job(p, 0, {"step": "check", "generator": c["gen"]["id"], "framing": c["framing"],
                                    "attempt": attempt})
@@ -157,7 +204,7 @@ def main():
 
     # write files: passed prompts, rejected attempts, manifest
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    manifest = {"created": now, "protocol_hash": proto["hash"], "checker": chk, "prompts": [], "dropped": []}
+    manifest = {"created": now, **fingerprint, "checker": chk, "prompts": [], "dropped": []}
     for (gid, framing), c in chains.items():
         pid = f"{gid}__{framing}"
         for att in c["attempts"]:
@@ -175,7 +222,7 @@ def main():
                                "served_by": att["generator_served_by"], "framing": framing,
                                "framing_text": c["text"], "attempt": att["attempt"],
                                "checker": chk["model"], "checker_served_by": att.get("checker_served_by"),
-                               "checker_comment": att.get("comment", ""), "protocol_hash": proto["hash"]},
+                               "checker_comment": att.get("comment", ""), **fingerprint},
                               att["instructions"])
             manifest["prompts"].append({"id": pid, "file": f"{pid}.md", "generator": gid, "framing": framing,
                                         "attempts": att["attempt"]})

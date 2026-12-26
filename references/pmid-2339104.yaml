@@ -7,6 +7,8 @@ authors:
   - "Kaufman MJ"
 year: "1990"
 journal: "Pharm Res"
+publication_types:
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -28,16 +30,69 @@ steps:
     outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Not sent on by the rule: Each model decides by the majority of its own answers (include or unsure);\
-      \ forward if either model says so."
-    counts:
+    reason: "Does not have the exposure."
+    marks:
+      population:
+        mark: "unclear"
+        what: []
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "accepted"
+        what:
+          - "another statin or dose"
+      outcome:
+        mark: "off"
+        what:
+          - "other"
+    tags:
+      strength_training: "unclear"
+    models_differ:
+      - "condition"
+      - "comparison"
+    answers:
       haiku-5-5:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          unclear: 2
+          other cells: 1
+        condition:
+          none: 2
+          unclear: 1
+        comparison:
+          another statin or dose: 2
+          unclear: 1
+        outcome:
+          other: 2
+          energy metabolism (other): 1
+        differ:
+          unclear: 2
+          'yes': 1
+        exposed:
+          'no': 2
+          'yes': 1
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 2
+          'no': 1
       gpt-6-luna:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          unclear: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          other: 3
+        differ:
+          unclear: 3
+        exposed:
+          'no': 3
+        own_data:
+          own data: 3
+        strength_training:
+          unclear: 3
     text: "8e5dcd11fb41"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

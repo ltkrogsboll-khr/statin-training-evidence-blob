@@ -4,8 +4,9 @@ The same idea often has two names. This table maps them, so clinicians and engin
 
 | Review methods term | ML / engineering term | Meaning here |
 |---|---|---|
-| Claim / review question (PICO) | task specification | fixed for the life of the blob, with the inclusion rule |
-| Eligibility criteria | inclusion rule | evidence whose result would differ depending on whether the claim is true or false |
+| Claim / review question (PICO) | task specification | the claim is fixed for the life of the blob; its elements are filled in in `config/claim.yaml` |
+| Eligibility criteria | labelling schema + decision rules | models describe, code sorts by [`RULES.md`](../RULES.md) |
+| Indirectness | distribution shift between study and question | here: which elements of a study are a substitute for the target |
 | Primary outcome | single evaluation metric | deliberately absent: the totality of evidence is described |
 | Estimand | target quantity | chosen by each analysis, for example the difference in training-induced VO2max change, statin minus no statin |
 | Methods (in place of a frozen protocol) | design doc | `METHODS.md`; run settings in `config/` |
@@ -13,7 +14,7 @@ The same idea often has two names. This table maps them, so clinicians and engin
 | Change to the methods | config change commit | visible in git history, with a reason |
 | Search strategy | retrieval queries | `pipeline/01_search/` |
 | Deduplication | entity resolution | merging the same paper found in several databases |
-| Title/abstract screening | binary classification, high-recall | first pass on every record |
+| Title/abstract screening | structured labelling, then high-recall rules | first pass on every record |
 | Full-text eligibility | classification with evidence span | decision + where in the paper it rests |
 | Data extraction | structured information extraction | values + where in the paper they are |
 | Double screening / double extraction | ensemble of independent annotators | here: model families × prompts × runs |

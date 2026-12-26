@@ -10,6 +10,8 @@ authors:
   - "Bersani-Amado CA"
 year: "2016"
 journal: "Basic Clin Pharmacol Toxicol"
+publication_types:
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -37,16 +39,63 @@ steps:
     outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Not sent on by the rule: Each model decides by the majority of its own answers (include or unsure);\
-      \ forward if either model says so."
-    counts:
+    reason: "Off the list (outcome: energy metabolism (liver))."
+    marks:
+      population:
+        mark: "accepted"
+        what:
+          - "animals"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "energy metabolism (liver)"
+    tags:
+      strength_training: "no"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 1
-        unsure: 6
-        exclude: 11
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          energy metabolism (liver): 3
+          glucose or insulin: 1
+          other: 1
+        differ:
+          'yes': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 5
-        unsure: 0
-        exclude: 13
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          energy metabolism (liver): 3
+        differ:
+          'yes': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "3cb2e419169f"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

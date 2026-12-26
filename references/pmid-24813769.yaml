@@ -12,6 +12,9 @@ authors:
   - "de Solla SR"
 year: "2014"
 journal: "Sci Total Environ"
+publication_types:
+  - "Journal Article"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -44,16 +47,72 @@ steps:
     outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Not sent on by the rule: Each model decides by the majority of its own answers (include or unsure);\
-      \ forward if either model says so."
-    counts:
+    reason: "Off the list (outcome: disease events or death, energy metabolism (whole body), inflammation or oxidative\
+      \ stress, other)."
+    marks:
+      population:
+        mark: "accepted"
+        what:
+          - "animals"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "accepted"
+        what:
+          - "another statin or dose"
+      outcome:
+        mark: "off"
+        what:
+          - "disease events or death"
+          - "energy metabolism (whole body)"
+          - "inflammation or oxidative stress"
+          - "other"
+    tags:
+      strength_training: "no"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          another statin or dose: 2
+          no statin comparison: 1
+        outcome:
+          energy metabolism (whole body): 3
+          inflammation or oxidative stress: 3
+          other: 3
+          disease events or death: 2
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          another statin or dose: 3
+        outcome:
+          disease events or death: 3
+          energy metabolism (whole body): 3
+          inflammation or oxidative stress: 3
+          other: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "7b2ee24a949a"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

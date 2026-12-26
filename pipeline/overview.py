@@ -5,6 +5,7 @@
 Reads references/, data/06_extract/values.csv and config/outcome_names.csv. Writes to docs/overview/:
   studies.md       one row per study: people, statin, training
   designs.md       one row per study paper: what its design has and lacks; with designs.svg
+  combinations.md  one row per combination of population, condition, comparison and outcome, from screening
   comparisons.md   one row per statin comparison: how the statin was assigned, who trained; with comparisons.svg
 
 The overviews show what the studies are, not what they add up to (AGENTS.md). Nothing is pooled, converted or resolved.
@@ -14,14 +15,15 @@ References excluded at a later step are left out.
 import csv
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pipeline import references  # noqa: E402
-from pipeline.lib import screening  # noqa: E402
+from pipeline.lib import describe, extraction  # noqa: E402
+from pipeline.lib.directness import ELEMENTS, TIERS  # noqa: E402
 from pipeline.run_figure import INK, MUTED, NEW, OLD, link, name  # noqa: E402
 
 VALUES = ROOT / "data" / "06_extract" / "values.csv"
@@ -57,7 +59,7 @@ def read(path: Path) -> list[dict]:
 
 class Data:
     def __init__(self):
-        settings = screening.current_settings()
+        settings = describe.current_settings()
         self.refs = references.load_all(references.REFS)
         self.status = {i: references.standing(r, settings)[0] for i, r in self.refs.items()}
         self.rows, self.left_out = defaultdict(list), set()
@@ -168,7 +170,8 @@ def studies(d: Data) -> str:
            *table(["Paper", "People", "Number", "Statin, by group", "Training"], rows)]
     if others:
         out += ["", "## Reviews and guidelines", "", *table(["Paper", "Type", "Title"], others)]
-    missing = [i for i, s in d.status.items() if s not in ("excluded", "waiting") and i not in d.rows]
+    select = extraction.selection()
+    missing = [i for i, s in d.status.items() if s != "waiting" and extraction.selected(d.refs[i], select) and i not in d.rows]
     if missing:
         out += ["", "## Nothing extracted yet", "",
                 *(f"- [{md(name(d.refs[i]))}]({link(d.refs[i])}): {md(d.refs[i]['title'].rstrip('.'))}"
@@ -284,6 +287,34 @@ def comparisons(d: Data) -> str:
         f"{len(rows)} comparisons, sorted by who trained and then by how people came to be on the statin. The tags are "
         "defined in [the extraction stage](../../pipeline/06_extract/README.md#design-tags).", "",
         *table(["Paper", "Comparison", "Statin", "Who trained", "Statin assignment", "Design"], rows)]) + "\n"
+
+
+def combinations(d: Data) -> str:
+    """One row per combination of the four elements among the references screened in tiers."""
+    marks = {"target": "●", "partly": "◐", "accepted": "○", "unclear": "?", "off": "–"}
+    shown = [t for t in TIERS if t in ("direct", "provisionally_direct", "indirect", "separate")]
+    rows = Counter()
+    for i, r in d.refs.items():
+        s = r.get("steps", {}).get("screening", {})
+        if d.status[i] == "waiting" or s.get("outcome") not in shown or "marks" not in s:
+            continue
+
+        def cell(e):
+            m = s["marks"][e]
+            what = {"unclear": "unclear", "off": "none on the list"}.get(m["mark"]) or ", ".join(m["what"])
+            return f"{marks[m['mark']]} {what}"
+
+        rows[(shown.index(s["outcome"]), *(cell(e) for e in ELEMENTS))] += 1
+    ordered = sorted(rows.items(), key=lambda x: (x[0][0], -x[1], x[0]))
+    return "\n".join([
+        "# Which combinations there are", "", HEAD, "",
+        f"{sum(rows.values())} papers, sorted from their abstracts by [the rules](../../RULES.md). One row per combination of "
+        "the four elements, for the comparison in each paper that is closest to the target. The table shows what exists, not "
+        "what was found, and direct does not mean good evidence.", "",
+        f"{marks['target']} target, {marks['partly']} partly, {marks['accepted']} accepted substitute, {marks['unclear']} "
+        f"unclear, {marks['off']} off the list. What counts as each: [`config/claim.yaml`](../../config/claim.yaml).", "",
+        *table(["Tier", *(e.capitalize() for e in ELEMENTS), "Papers"],
+               [[references.TIER_NAMES[shown[k[0]]], *map(md, k[1:]), str(n)] for k, n in ordered])]) + "\n"
 
 
 # ------------------------------------------------------------------ the figure
@@ -405,7 +436,7 @@ def main() -> list[str]:
     if CORRECTIONS.exists():
         notes.append("corrections.csv exists, but the tables don't use it yet: they show the uncorrected values")
     OUT.mkdir(parents=True, exist_ok=True)
-    for file, content in {"studies.md": studies(d), "designs.md": designs(d, listed),
+    for file, content in {"studies.md": studies(d), "designs.md": designs(d, listed), "combinations.md": combinations(d),
                           "designs.svg": design_figure(d, listed), "comparisons.md": comparisons(d),
                           "comparisons.svg": figure(d)}.items():
         (OUT / file).write_text(content, encoding="utf-8")

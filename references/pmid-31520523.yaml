@@ -13,6 +13,10 @@ authors:
   - "Ross GR"
 year: "2019"
 journal: "ESC Heart Fail"
+publication_types:
+  - "Comparative Study"
+  - "Journal Article"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -55,18 +59,73 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Off the list (outcome: energy metabolism (other), other)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "energy metabolism (other)"
+          - "other"
+    tags:
+      strength_training: "no"
+      disease: "Heart failure"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 4
-        unsure: 11
-        exclude: 3
+        population:
+          people: 2
+          other cells: 1
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          other: 3
+          energy metabolism (other): 2
+          energy metabolism (heart): 1
+        differ:
+          'no': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 2
+          unclear: 1
       gpt-6-luna:
-        include: 6
-        unsure: 0
-        exclude: 12
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          other: 3
+          energy metabolism (other): 2
+          energy metabolism (heart): 1
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "2dc81e567661"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

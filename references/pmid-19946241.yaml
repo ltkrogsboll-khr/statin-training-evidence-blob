@@ -11,6 +11,10 @@ authors:
   - "Banach M"
 year: "2009"
 journal: "Med Sci Monit"
+publication_types:
+  - "Journal Article"
+  - "Randomized Controlled Trial"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -43,18 +47,75 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "indirect"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Not the target (condition: none; outcome: exercise capacity)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "accepted"
+        what:
+          - "exercise capacity"
+    tags:
+      strength_training: "no"
+      disease: "dilated cardiomyopathy"
+    models_differ:
+      - "differ"
+    answers:
       haiku-5-5:
-        include: 7
-        unsure: 3
-        exclude: 8
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          disease events or death: 3
+          exercise capacity: 3
+          heart function or structure: 3
+          inflammation or oxidative stress: 3
+          symptoms or quality of life: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          disease events or death: 3
+          exercise capacity: 3
+          inflammation or oxidative stress: 3
+          symptoms or quality of life: 3
+          other: 2
+          heart function or structure: 1
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "538844f03a34"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

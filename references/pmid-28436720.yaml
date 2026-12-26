@@ -15,6 +15,10 @@ authors:
   - "Xu DY"
 year: "2017"
 journal: "Eur J Prev Cardiol"
+publication_types:
+  - "Journal Article"
+  - "Meta-Analysis"
+  - "Systematic Review"
 abstract:
   source: "PubMed"
   fetched: "2026-12-22"
@@ -44,18 +48,85 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "include"
-    date: "2026-12-25"
+    outcome: "no_own_data"
+    date: "2026-12-26"
     by: "screener"
-    reason: "More than half of each model's own answers are include."
-    counts:
+    reason: "Has no data of its own."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "partly"
+        what:
+          - "some"
+      comparison:
+        mark: "off"
+        what:
+          - "no statin comparison"
+      outcome:
+        mark: "target"
+        what:
+          - "cardiorespiratory fitness"
+    tags:
+      strength_training: "unclear"
+      disease: "dyslipidaemia"
+    models_differ:
+      - "condition"
+    answers:
       haiku-5-5:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 2
+          unclear: 1
+        condition:
+          some: 2
+          unclear: 1
+        comparison:
+          no statin comparison: 2
+          unclear: 1
+        outcome:
+          blood lipids: 2
+          cardiorespiratory fitness: 2
+          exercise capacity: 2
+          glucose or insulin: 2
+          inflammation or oxidative stress: 2
+          muscle symptoms or damage: 2
+          unclear: 1
+        differ:
+          'yes': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 18
-        unsure: 0
-        exclude: 0
+        population:
+          people: 2
+          unclear: 1
+        condition:
+          unclear: 3
+        comparison:
+          no statin comparison: 2
+          unclear: 1
+        outcome:
+          blood lipids: 2
+          cardiorespiratory fitness: 2
+          glucose or insulin: 2
+          inflammation or oxidative stress: 2
+          muscle symptoms or damage: 2
+          exercise capacity: 1
+          unclear: 1
+        differ:
+          'yes': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 3
     text: "11eb5d6db02b"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

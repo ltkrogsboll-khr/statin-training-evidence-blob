@@ -7,6 +7,8 @@ authors:
   - "Shibata MC"
 year: "2025"
 journal: "Mayo Clin Proc"
+publication_types:
+  - "Editorial"
 abstract: "none"
 found_by:
   - date: "2026-12-25"
@@ -14,18 +16,63 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "no_own_data"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Has no abstract, and PubMed lists it as a comment or editorial."
+    marks:
+      population:
+        mark: "unclear"
+        what: []
+      condition:
+        mark: "unclear"
+        what: []
+      comparison:
+        mark: "unclear"
+        what: []
+      outcome:
+        mark: "unclear"
+        what: []
+    tags:
+      strength_training: "unclear"
+      disease: "diabetes"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 0
-        unsure: 17
-        exclude: 1
+        population:
+          unclear: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          unclear: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          unclear: 2
+          letter or comment: 1
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 2
-        unsure: 8
-        exclude: 8
+        population:
+          unclear: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          unclear: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          unclear: 2
+          letter or comment: 1
+        strength_training:
+          unclear: 3
     text: "756e79a1d673"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

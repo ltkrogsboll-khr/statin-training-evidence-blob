@@ -13,6 +13,10 @@ authors:
   - "Cheng K"
 year: "2017"
 journal: "Heart Lung Circ"
+publication_types:
+  - "Journal Article"
+  - "Meta-Analysis"
+  - "Review"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -42,18 +46,88 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "no_own_data"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Has no data of its own."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "accepted"
+        what:
+          - "exercise capacity"
+    tags:
+      strength_training: "no"
+      disease: "pulmonary hypertension"
+    models_differ:
+      - "differ"
+    answers:
       haiku-5-5:
-        include: 7
-        unsure: 5
-        exclude: 6
+        population:
+          people: 2
+          unclear: 1
+        condition:
+          none: 2
+          unclear: 1
+        comparison:
+          no statin: 2
+          unclear: 1
+        outcome:
+          blood lipids: 2
+          blood vessels or blood pressure: 2
+          disease events or death: 2
+          exercise capacity: 2
+          heart function or structure: 2
+          muscle symptoms or damage: 2
+          other: 2
+          unclear: 1
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 17
-        unsure: 0
-        exclude: 1
+        population:
+          people: 2
+          unclear: 1
+        condition:
+          none: 2
+          unclear: 1
+        comparison:
+          no statin: 2
+          unclear: 1
+        outcome:
+          blood lipids: 2
+          blood vessels or blood pressure: 2
+          disease events or death: 2
+          exercise capacity: 2
+          heart function or structure: 2
+          muscle symptoms or damage: 2
+          other: 2
+          unclear: 1
+        differ:
+          'no': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          review: 3
+        strength_training:
+          'no': 2
+          unclear: 1
     text: "0c0558cfece4"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

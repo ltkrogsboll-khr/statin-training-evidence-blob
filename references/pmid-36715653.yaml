@@ -7,6 +7,9 @@ authors:
   - "Piaggi P"
 year: "2023"
 journal: "J Clin Endocrinol Metab"
+publication_types:
+  - "Editorial"
+  - "Comment"
 abstract: "none"
 found_by:
   - date: "2026-12-25"
@@ -14,18 +17,63 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "no_own_data"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Has no abstract, and PubMed lists it as a comment or editorial."
+    marks:
+      population:
+        mark: "unclear"
+        what: []
+      condition:
+        mark: "unclear"
+        what: []
+      comparison:
+        mark: "unclear"
+        what: []
+      outcome:
+        mark: "unclear"
+        what: []
+    tags:
+      strength_training: "unclear"
+    models_differ:
+      - "exposed"
+    answers:
       haiku-5-5:
-        include: 16
-        unsure: 2
-        exclude: 0
+        population:
+          unclear: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          energy metabolism (unclear): 2
+          unclear: 1
+        differ:
+          unclear: 3
+        exposed:
+          unclear: 2
+          'yes': 1
+        own_data:
+          unclear: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 9
-        unsure: 7
-        exclude: 2
+        population:
+          unclear: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          unclear: 3
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          unclear: 3
+        strength_training:
+          unclear: 3
     text: "1f88960a0cf5"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

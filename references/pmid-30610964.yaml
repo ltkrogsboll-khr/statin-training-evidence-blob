@@ -16,6 +16,8 @@ authors:
   - "Sokolova IM"
 year: "2019"
 journal: "Aquat Toxicol"
+publication_types:
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -47,18 +49,74 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Off the list (outcome: energy metabolism (other), energy metabolism (whole body), other)."
+    marks:
+      population:
+        mark: "accepted"
+        what:
+          - "animals"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "energy metabolism (other)"
+          - "energy metabolism (whole body)"
+          - "other"
+    tags:
+      strength_training: "no"
+    models_differ:
+      - "comparison"
+    answers:
       haiku-5-5:
-        include: 1
-        unsure: 2
-        exclude: 15
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          energy metabolism (other): 3
+          energy metabolism (whole body): 3
+          other: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 10
-        unsure: 0
-        exclude: 8
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          unclear: 3
+        outcome:
+          energy metabolism (other): 3
+          energy metabolism (whole body): 3
+          other: 3
+          energy metabolism (skeletal muscle): 1
+          energy metabolism (unclear): 1
+        differ:
+          'no': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "60d8e63680a4"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

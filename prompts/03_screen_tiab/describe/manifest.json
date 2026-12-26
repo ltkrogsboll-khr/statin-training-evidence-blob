@@ -1,0 +1,33 @@
+{
+ "created": "2026-12-26T20:07:21+00:00",
+ "questions_hash": "a87beab13b4c",
+ "checker": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "fallbacks": "default"
+ },
+ "prompts": [
+  {
+   "id": "sonnet-5-5__in_order",
+   "file": "sonnet-5-5__in_order.md",
+   "generator": "sonnet-5-5",
+   "framing": "in_order",
+   "attempts": 1
+  },
+  {
+   "id": "sonnet-5-5__groups_first",
+   "file": "sonnet-5-5__groups_first.md",
+   "generator": "sonnet-5-5",
+   "framing": "groups_first",
+   "attempts": 1
+  },
+  {
+   "id": "sonnet-5-5__quotes_first",
+   "file": "sonnet-5-5__quotes_first.md",
+   "generator": "sonnet-5-5",
+   "framing": "quotes_first",
+   "attempts": 1
+  }
+ ],
+ "dropped": []
+}

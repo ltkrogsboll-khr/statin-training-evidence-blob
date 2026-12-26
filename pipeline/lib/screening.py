@@ -1,17 +1,13 @@
-"""What the screening scripts share: the question put to the models, the fingerprint of the settings,
-and how answers become a decision. Calls no model."""
+"""The first screening question (include, exclude or unsure), used by the pilots and the run of 2026-12-26. Kept so that
+they replay from the cache; the present question is in describe.py and the rules in directness.py. Calls no model."""
 
-import hashlib
-import json
 from collections import Counter
 from pathlib import Path
 
 import yaml
 
-from pipeline.lib import methods
-
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG = ROOT / "config" / "default.yaml"
+QUESTION = ROOT / "prompts" / "03_screen_tiab" / "pilot" / "question.yaml"
 DECISIONS = ("include", "unsure", "exclude")
 
 ANSWER_SCHEMA = {
@@ -26,6 +22,11 @@ ANSWER_SCHEMA = {
 }
 
 
+def frozen() -> dict:
+    """The claim, the inclusion rule and section 1.1 of METHODS.md as the models saw them."""
+    return yaml.safe_load(QUESTION.read_text(encoding="utf-8"))
+
+
 def user_message(proto: dict, rec: dict) -> str:
     abstract = rec["abstract"].strip() or "[No abstract available. Decide on the title alone.]"
     return (f"Claim:\n{proto['claim']}\n\n"
@@ -37,37 +38,8 @@ def user_message(proto: dict, rec: dict) -> str:
             "- quote: the words from the title or abstract your decision rests on, copied exactly")
 
 
-def load_prompts(prompt_dir: Path) -> list[dict]:
-    manifest = json.loads((prompt_dir / "manifest.json").read_text())
-    out = []
-    for p in manifest["prompts"]:
-        text = (prompt_dir / p["file"]).read_text(encoding="utf-8")
-        _, front, body = text.split("---\n", 2)
-        out.append({**p, "front": yaml.safe_load(front), "instructions": body.strip()})
-    return out
-
-
 def deciding_rule(cfg: dict) -> dict:
     return next(r for r in cfg["combine"]["rules"] if r["name"] == cfg["combine"]["decides"])
-
-
-def settings_fingerprint(cfg: dict) -> str:
-    """Fingerprint of everything that can change a reference's result: the question, the prompts, the models,
-    the number of repeats and the deciding rule."""
-    sc = cfg["screening"]
-    rule = {k: v for k, v in deciding_rule(cfg).items() if k != "description"}
-    parts = {
-        "question": user_message(methods.load(), {"title": "", "abstract": ""}),
-        "schema": ANSWER_SCHEMA,
-        "prompts": {p["id"]: p["instructions"] for p in load_prompts(ROOT / cfg["prompts"]["out_dir"])},
-        "models": sc["models"], "repeats": sc["repeats"], "max_tokens": sc["max_tokens"], "rule": rule,
-        "clear_include": {k: v for k, v in cfg["combine"]["clear_include"].items() if k != "description"},
-    }
-    return hashlib.sha256(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
-
-
-def current_settings() -> str:
-    return settings_fingerprint(yaml.safe_load(DEFAULT_CONFIG.read_text()))
 
 
 def outcome(per_model: dict, cfg: dict, has_abstract: bool) -> str:

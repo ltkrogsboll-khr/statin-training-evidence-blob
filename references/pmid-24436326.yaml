@@ -16,6 +16,10 @@ authors:
   - "Fletcher R"
 year: "2014"
 journal: "Am J Hypertens"
+publication_types:
+  - "Comparative Study"
+  - "Journal Article"
+  - "Multicenter Study"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -47,18 +51,68 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "indirect"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Not the target (condition: none; outcome: exercise capacity)."
+    marks:
+      population:
+        mark: "target"
+        what:
+          - "people"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "accepted"
+        what:
+          - "exercise capacity"
+    tags:
+      strength_training: "no"
+      disease: "hypertension"
+    models_differ:
+      - "outcome"
+    answers:
       haiku-5-5:
-        include: 4
-        unsure: 9
-        exclude: 5
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          disease events or death: 3
+          exercise capacity: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 12
-        unsure: 0
-        exclude: 6
+        population:
+          people: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          disease events or death: 3
+        differ:
+          'no': 2
+          unclear: 1
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "d1f37ae1eb30"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

@@ -8,6 +8,9 @@ authors:
   - "Lindgren S"
 year: "2002"
 journal: "Inflamm Res"
+publication_types:
+  - "Journal Article"
+  - "Research Support, Non-U.S. Gov't"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -34,18 +37,72 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Off the list (population: other cells; outcome: energy metabolism (other), inflammation or oxidative\
+      \ stress, other)."
+    marks:
+      population:
+        mark: "off"
+        what:
+          - "other cells"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "accepted"
+        what:
+          - "another statin or dose"
+      outcome:
+        mark: "off"
+        what:
+          - "energy metabolism (other)"
+          - "inflammation or oxidative stress"
+          - "other"
+    tags:
+      strength_training: "no"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 2
-        unsure: 9
-        exclude: 7
+        population:
+          other cells: 3
+        condition:
+          none: 3
+        comparison:
+          another statin or dose: 2
+          no statin: 1
+        outcome:
+          energy metabolism (other): 3
+          inflammation or oxidative stress: 3
+          other: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 4
-        unsure: 0
-        exclude: 14
+        population:
+          other cells: 3
+        condition:
+          none: 3
+        comparison:
+          another statin or dose: 3
+        outcome:
+          energy metabolism (other): 3
+          inflammation or oxidative stress: 3
+          other: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "797d2e2d2376"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

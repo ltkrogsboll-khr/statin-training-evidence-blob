@@ -15,6 +15,8 @@ authors:
   - "Mancini G"
 year: "2026"
 journal: "Neurotox Res"
+publication_types:
+  - "Journal Article"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -45,18 +47,74 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "exclude"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Off the list (outcome: daily physical activity, energy metabolism (brain), inflammation or oxidative\
+      \ stress, other)."
+    marks:
+      population:
+        mark: "accepted"
+        what:
+          - "animals"
+      condition:
+        mark: "accepted"
+        what:
+          - "none"
+      comparison:
+        mark: "target"
+        what:
+          - "no statin"
+      outcome:
+        mark: "off"
+        what:
+          - "daily physical activity"
+          - "energy metabolism (brain)"
+          - "inflammation or oxidative stress"
+          - "other"
+    tags:
+      strength_training: "no"
+    models_differ: []
+    answers:
       haiku-5-5:
-        include: 5
-        unsure: 7
-        exclude: 6
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          energy metabolism (brain): 3
+          inflammation or oxidative stress: 3
+          other: 3
+          daily physical activity: 2
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
       gpt-6-luna:
-        include: 0
-        unsure: 0
-        exclude: 18
+        population:
+          animals: 3
+        condition:
+          none: 3
+        comparison:
+          no statin: 3
+        outcome:
+          daily physical activity: 3
+          energy metabolism (brain): 3
+          inflammation or oxidative stress: 3
+          other: 3
+        differ:
+          'no': 3
+        exposed:
+          'yes': 3
+        own_data:
+          own data: 3
+        strength_training:
+          'no': 3
     text: "c0b8029a7df6"
-    settings: "169251336f89"
+    settings: "22563bcf834a"

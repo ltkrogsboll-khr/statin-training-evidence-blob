@@ -11,6 +11,9 @@ authors:
   - "Banach M"
 year: "2011"
 journal: "Expert Opin Investig Drugs"
+publication_types:
+  - "Journal Article"
+  - "Review"
 abstract:
   source: "PubMed"
   fetched: "2026-12-25"
@@ -37,18 +40,65 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "unresolved"
+    outcome: "no_own_data"
     date: "2026-12-26"
     by: "screener"
-    reason: "Sent on, but not a clear include."
-    counts:
+    reason: "Has no data of its own."
+    marks:
+      population:
+        mark: "unclear"
+        what: []
+      condition:
+        mark: "unclear"
+        what: []
+      comparison:
+        mark: "unclear"
+        what: []
+      outcome:
+        mark: "unclear"
+        what: []
+    tags:
+      strength_training: "unclear"
+      disease: "dilated cardiomyopathy"
+    models_differ:
+      - "exposed"
+    answers:
       haiku-5-5:
-        include: 0
-        unsure: 2
-        exclude: 16
+        population:
+          unclear: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          unclear: 3
+        differ:
+          unclear: 3
+        exposed:
+          unclear: 2
+          'yes': 1
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 3
       gpt-6-luna:
-        include: 17
-        unsure: 0
-        exclude: 1
+        population:
+          unclear: 3
+        condition:
+          unclear: 3
+        comparison:
+          unclear: 3
+        outcome:
+          unclear: 2
+          exercise capacity: 1
+          heart function or structure: 1
+        differ:
+          unclear: 3
+        exposed:
+          'yes': 3
+        own_data:
+          review: 3
+        strength_training:
+          unclear: 3
     text: "2b2a8cfa7b3f"
-    settings: "169251336f89"
+    settings: "22563bcf834a"
