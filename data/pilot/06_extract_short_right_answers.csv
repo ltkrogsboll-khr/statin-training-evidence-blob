@@ -1,0 +1,42 @@
+reference,row,population,condition,comparison,outcome,tissue,assignment,number,why
+pmid-18831711,expected,people,none,no statin,exercise capacity,,randomised,660 to 1006,
+pmid-18831711,none,,,,,,,47,pulmonary pressure is not in the listed categories
+pmid-20465545,expected,people,all,no statin,energy metabolism,skeletal muscle / unclear,already on it or not,,improved by training in both groups; the tissue is not named
+pmid-20465545,optional,people,all,no statin,exercise capacity,,already on it or not,,given only in the conclusion
+pmid-20465545,none,,,,,,,72,insulin sensitivity is not in the listed categories
+pmid-21852406,expected,animals,none,no statin,exercise capacity,,"assigned, method not stated",,one exhausting session is not training
+pmid-21852406,expected,animals,none,no statin,energy metabolism,skeletal muscle,"assigned, method not stated",39%,
+pmid-21852406,none,,,,,,,226%,oxidative stress is not in the listed categories
+pmid-22080086,expected,skeletal muscle cells,none,no statin,energy metabolism,skeletal muscle,"assigned, method not stated",32-37%,
+pmid-22080086,none,,,,,,,53%,"Bax, a sign of cell death, is not in the listed categories"
+pmid-22653988,expected,animals,none,no statin,exercise capacity,,"assigned, method not stated",,atorvastatin and pravastatin are separate comparisons
+pmid-22653988,expected,animals,none,no statin,energy metabolism,skeletal muscle,"assigned, method not stated",,atorvastatin and pravastatin are separate comparisons
+pmid-22653988,expected,skeletal muscle cells,none,no statin,energy metabolism,skeletal muscle,"assigned, method not stated",,cultured myocytes
+pmid-22653988,none,,,,,,,,atorvastatin + coenzyme Q10 against atorvastatin is not a statin comparison
+pmid-22907227,expected,skeletal muscle cells,none,no statin,energy metabolism,skeletal muscle,"assigned, method not stated",,"fibres exposed in the laboratory: cells or tissue, not animals"
+pmid-22907227,expected,skeletal muscle cells,all,no statin,energy metabolism,skeletal muscle,"assigned, method not stated",,fibres from trained rats
+pmid-22907227,none,,,,,,,,trained against untrained is not a statin comparison
+pmid-24436326,none,,,,,,,0.66,"no comparisons expected: exercise capacity only divides people into groups, and the result is deaths"
+pmid-28207880,expected,animals,none,no statin,exercise capacity,,"assigned, method not stated",,
+pmid-28207880,expected,animals,all,no statin,exercise capacity,,"assigned, method not stated",,
+pmid-28207880,expected,animals,none,no statin,energy metabolism,skeletal muscle,"assigned, method not stated",,
+pmid-28207880,expected,animals,all,no statin,energy metabolism,skeletal muscle,"assigned, method not stated",,
+pmid-28207880,expected,animals,all,no statin,training adherence,,"assigned, method not stated",0.51,weekly wheel running distance
+pmid-28207880,none,,,,,,,296%,"an effect of training, not of the statin"
+pmid-29152896,expected,animals,all,no statin,exercise capacity,,"assigned, method not stated",,
+pmid-29152896,expected,animals,all,no statin,energy metabolism,skeletal muscle,"assigned, method not stated",,
+pmid-29152896,none,,,,,,,,simvastatin + trimetazidine against simvastatin is not a statin comparison
+pmid-30011375,expected,animals,none,no statin,energy metabolism,heart,"assigned, method not stated",,"heart fibres from treated rabbits: animals, not heart cells"
+pmid-30169110,expected,heart cells,none,no statin,energy metabolism,heart,"assigned, method not stated",,atorvastatin and pravastatin are separate comparisons
+pmid-30169110,optional,heart cells,none,another statin or dose,energy metabolism,heart,"assigned, method not stated",,the text contrasts the two statins
+pmid-30169110,optional,animals,none,no statin,energy metabolism,heart,"assigned, method not stated",,the shape of the mitochondria; could count as structure instead
+pmid-31605661,expected,animals,none,no statin,exercise capacity,,"assigned, method not stated",,"three comparisons, one per genotype"
+pmid-31605661,expected,animals,none,no statin,energy metabolism,skeletal muscle,"assigned, method not stated",,"three comparisons, one per genotype"
+pmid-31605661,none,,,,,,,,grip strength is not in the listed categories
+pmid-34111424,expected,skeletal muscle cells,none,no statin,energy metabolism,skeletal muscle,"assigned, method not stated",,myoblasts and myotubes are separate comparisons
+pmid-36809770,expected,people,none,no statin,energy metabolism,whole body during exercise,randomised,2.94 vs 3.06,one bout of exercise is not training
+pmid-36809770,none,,,,,,,0.99,fat oxidation at rest; whole-body measurements count only during exercise
+pmid-38385748,expected,people,none,before and after,energy metabolism,skeletal muscle,assigned without randomisation,>30%,
+pmid-38385748,expected,skeletal muscle cells,none,no statin,energy metabolism,skeletal muscle,"assigned, method not stated",,muscle homogenate exposed in the laboratory
+pmid-8735678,expected,people,none,no statin,energy metabolism,whole body during exercise,randomised,,fluvastatin against placebo: no effect
+pmid-8735678,none,,,,,,,31%,"this is bezafibrate, not a statin"

@@ -1,0 +1,38 @@
+reference,by,reading,problem,where
+pmid-20465545,gpt-6-luna,1,quote is not in the abstract,results 4
+pmid-20465545,gpt-6-luna,2,quote is not in the abstract,results 4
+pmid-21852406,gpt-6-luna,1,quote is not in the abstract,comparisons 1
+pmid-22653988,haiku-5-5,1,no quote,groups 2
+pmid-22653988,haiku-5-5,2,no quote,groups 2
+pmid-22653988,gpt-6-luna,1,no quote,groups 2
+pmid-22653988,gpt-6-luna,1,no quote,groups 5
+pmid-24436326,haiku-5-5,1,"nothing to extract, says the model",
+pmid-24436326,haiku-5-5,2,"nothing to extract, says the model",
+pmid-24436326,gpt-6-luna,1,"nothing to extract, says the model",
+pmid-24436326,gpt-6-luna,2,"nothing to extract, says the model",
+pmid-30169110,haiku-5-5,2,no quote,groups 3
+pmid-30169110,haiku-5-5,2,no quote,groups 6
+pmid-30169110,haiku-5-5,2,no quote,groups 9
+pmid-31605661,haiku-5-5,1,no quote,groups 2
+pmid-31605661,haiku-5-5,1,no quote,groups 4
+pmid-31605661,haiku-5-5,1,no quote,groups 6
+pmid-31605661,haiku-5-5,2,no quote,groups 2
+pmid-31605661,haiku-5-5,2,no quote,groups 4
+pmid-31605661,haiku-5-5,2,no quote,groups 6
+pmid-31605661,gpt-6-luna,1,quote is not in the abstract,groups 1
+pmid-31605661,gpt-6-luna,1,quote is not in the abstract,groups 5
+pmid-31605661,gpt-6-luna,2,no quote,groups 2
+pmid-31605661,gpt-6-luna,2,no quote,groups 4
+pmid-31605661,gpt-6-luna,2,no quote,groups 6
+pmid-34111424,haiku-5-5,2,no quote,groups 2
+pmid-34111424,haiku-5-5,2,no quote,groups 4
+pmid-34111424,gpt-6-luna,2,quote is not in the abstract,comparisons 2
+pmid-34111424,gpt-6-luna,2,quote is not in the abstract,results 4
+pmid-38385748,haiku-5-5,1,number is not in the abstract: n,groups 1
+pmid-38385748,haiku-5-5,1,no quote,groups 3
+pmid-38385748,haiku-5-5,2,number is not in the abstract: n,groups 1
+pmid-38385748,gpt-6-luna,1,number is not in the abstract: n,groups 1
+pmid-38385748,gpt-6-luna,1,number is not in the abstract: n,groups 2
+pmid-38385748,gpt-6-luna,2,number is not in the abstract: n,groups 1
+pmid-38385748,gpt-6-luna,2,number is not in the abstract: n,groups 2
+pmid-8735678,haiku-5-5,1,number is not in the quote: value_with,results 1

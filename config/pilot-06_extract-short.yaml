@@ -1,0 +1,32 @@
+# Pilot of the short extraction for indirect studies. Not extraction for the blob. Run with extract_short.py, then
+# check_short.py. The form is prompts/06_extract/short/form.md, and its categories come from config/claim.yaml.
+short_extraction:
+  only:                  # picked by Claude to cover the main groups in docs/overview/combinations.md and the likely traps
+    - pmid-8735678    # people: a third group got another drug
+    - pmid-18831711   # people: placebo-controlled trial of exercise time
+    - pmid-20465545   # people: users and non-users, all trained
+    - pmid-24436326   # people: exercise capacity only divides them into groups, so nothing to extract
+    - pmid-36809770   # people: statin withdrawn, cross-over
+    - pmid-38385748   # people before and after, and muscle exposed in the laboratory
+    - pmid-21852406   # rats: one exhausting session, which is not training
+    - pmid-22653988   # mice and cells, two statins, an antidote
+    - pmid-28207880   # mice: with and without training, with and without statin
+    - pmid-29152896   # mice: all trained, with an antidote
+    - pmid-30011375   # rabbits: heart muscle
+    - pmid-31605661   # mice: three genotypes
+    - pmid-22080086   # muscle cells: several concentrations
+    - pmid-22907227   # muscle from trained and untrained rats, exposed in the laboratory
+    - pmid-34111424   # muscle cells: two stages of development
+    - pmid-30169110   # heart cells and mice, two statins
+  models:
+    - {id: haiku-5-5, model: claude-haiku-5-5, effort: medium}
+    - {id: gpt-6-luna, model: gpt-6-luna, effort: medium}
+  readings: 2
+  mode: direct
+  concurrency: 16
+  max_tokens: 16000
+  est_output_tokens: 3500
+  cache: data/pilot/raw/06_extract_short.jsonl
+  batch_state: data/pilot/raw/06_extract_short_batches.json
+  out_dir: data/pilot/06_extract_short
+  right_answers: data/pilot/06_extract_short_right_answers.csv
