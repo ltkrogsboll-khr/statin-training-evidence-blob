@@ -41,8 +41,12 @@ A cell line counts as the tissue it stands for, both here and in `tissue` below.
 - `spread_with`, `spread_without`, `spread_type`: the spread. The type is `not stated` unless the text names it; a bare ±
   does not. `none` if there is no spread
 - `difference`, `difference_kind`: the difference as reported. Minus means lower with the {exposure}, also when only a word
-  says so. For before and after, minus means a fall
-- `p`: the p-value as reported, for this comparison
+  says so. For a change within one group, minus means a fall
+- `p`: the p-value as reported
+- `applies_to`: what `difference` and `p` are about. `between the groups` only if the text compares the two groups with
+  each other. A change from before to after in one group is `change in with_group` or `change in without_group`, also
+  when the text says that the other group did not change. If the text gives more than one of these, make an entry for
+  each. For a before and after comparison: `change in with_group`
 - `in_words`: what the paper says it found, in a few neutral words
 
 Each `quote` is the words the entry rests on, copied exactly from the title or abstract, with every number the entry gives.
@@ -51,7 +55,8 @@ Leave out what the text doesn't say: use an empty string, or `unclear` for a cat
 
 ## Rules
 1. **The two groups differ only in the {exposure}.** If one of them also got something else, such as another drug or an
-   antidote, leave the pair out. In a study of an antidote, compare {exposure} alone with no {exposure}.
+   antidote, or the other group got another drug instead, leave the pair out. The same goes for before and after, if
+   {condition_name} or something else was started together with the {exposure}. In a study of an antidote, compare {exposure} alone with no {exposure}.
 2. **Groups with and without {condition_name} are separate comparisons,** and so are strains, cell types and kinds of
    {exposure}, if the text gives a result for each.
 3. **Doses are separate comparisons only if the text gives a result for each.** Otherwise one comparison, with all the

@@ -36,7 +36,7 @@ def comparison(population="animals", condition="none", comparison="no statin", a
 def result(n=1, category="energy metabolism", tissue="skeletal muscle", **more):
     return {"comparison_number": n, "outcome": "respiration", "category": category, "tissue": tissue, "time": "single",
             **dict.fromkeys(("value_with", "value_without", "unit", "spread_with", "spread_without"), ""), "spread_type": "none",
-            "difference": "-39", "difference_kind": "percent", "p": "< 0.05", "in_words": "lower",
+            "difference": "-39", "difference_kind": "percent", "p": "< 0.05", "applies_to": "between the groups", "in_words": "lower",
             "quote": "Respiration was 39% lower with drug (P < 0.05)", **more}
 
 
@@ -86,6 +86,12 @@ class Rows(unittest.TestCase):
         self.assertEqual(rows["D vs C", "p_between"]["value"], "< 0.05")
         self.assertEqual((rows["D", "mean"]["value"], rows["D", "mean"]["spread_type"]), ("3", "SD"))
         self.assertNotIn(("C", "mean"), rows)
+
+    def test_change_in_one_group_is_not_a_difference_between_two(self):
+        for applies_to, arm in (("change in with_group", "D"), ("change in without_group", "C")):
+            rows = {(r["arm"], r["field"]) for r in short.rows(answer(results=[result(applies_to=applies_to)]), "statin")}
+            self.assertLessEqual({(arm, "change_pct"), (arm, "p_within")}, rows)
+            self.assertFalse({"difference_pct", "p_between"} & {f for _, f in rows})
 
     def test_before_and_after(self):
         a = answer([comparison(comparison="before and after", b="D")], [result(value_with="2", value_without="3")])

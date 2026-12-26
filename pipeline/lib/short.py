@@ -13,6 +13,7 @@ DESIGNS = ["randomised parallel", "randomised cross-over", "non-randomised trial
            "single group before–after", "case report", "experiment, randomisation not stated", "laboratory experiment", UNCLEAR]
 ASSIGNMENTS = ["randomised", "assigned without randomisation", "assigned, method not stated", "already on it or not", UNCLEAR]
 KINDS = ["none", "absolute", "percent", "ratio"]
+BETWEEN, IN_WITH, IN_WITHOUT = APPLIES_TO = ["between the groups", "change in with_group", "change in without_group"]
 BEFORE_AFTER = "before and after"
 
 
@@ -70,7 +71,7 @@ def schema(claim: dict) -> dict:
         "results": entries(comparison_number={"type": "integer"}, outcome=s, category=one_of(in_scope(claim, "outcome")),
                            tissue=one_of([*claim["outcome"]["tissues"], UNCLEAR]), time=s, value_with=s, value_without=s,
                            unit=s, spread_with=s, spread_without=s, spread_type=one_of(x.SPREAD_TYPES), difference=s,
-                           difference_kind=one_of(KINDS), p=s, in_words=s, quote=s),
+                           difference_kind=one_of(KINDS), p=s, applies_to=one_of(APPLIES_TO), in_words=s, quote=s),
     }
     return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
 
@@ -117,12 +118,15 @@ def rows(answer: dict, exposure: str) -> list[dict]:
             add(q, "mean", r[f"value_{side}"], arm=c[f"{side}_group"], unit=r["unit"], **{**what, **when},
                 **spread(r[f"spread_{side}"]))
         name = {"percent": "difference_pct", "ratio": "ratio"}.get(r["difference_kind"], "difference")
-        if same:
+        # a change in one group must not look like a difference between two
+        within = same or r["applies_to"] != BETWEEN
+        who = (c["without_group"] if r["applies_to"] == IN_WITHOUT else c["with_group"]) if within else arm(c)
+        if within:
             name, what = {"percent": "change_pct", "ratio": "ratio"}.get(r["difference_kind"], "mean"), {**what, "time": "change"}
         unit = {"percent": "%", "ratio": ""}.get(r["difference_kind"], r["unit"])
         # a result without a number still gets a row, with what the paper said
-        add(q, name, r["difference"] or "no_number", arm=arm(c), unit=unit if r["difference"] else "", note=r["in_words"], **what)
-        add(q, "p_within" if same else "p_between", r["p"], arm=arm(c), **what)
+        add(q, name, r["difference"] or "no_number", arm=who, unit=unit if r["difference"] else "", note=r["in_words"], **what)
+        add(q, "p_within" if within else "p_between", r["p"], arm=who, **what)
     return out
 
 

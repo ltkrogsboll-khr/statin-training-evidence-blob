@@ -76,8 +76,8 @@ short_extraction:
     - {id: haiku-5-5, model: claude-haiku-5-5, effort: medium}
     - {id: gpt-6-luna, model: gpt-6-luna, effort: medium}
   readings: 1
-  mode: batch
-  concurrency: 16        # direct mode only
+  mode: direct
+  concurrency: 32
   max_tokens: 16000
   est_output_tokens: 3500 # for the cost estimate; includes thinking
   cache: data/raw/06_extract_short.jsonl
