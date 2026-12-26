@@ -8,6 +8,7 @@ import json
 import re
 import sys
 import tempfile
+import types
 import unittest
 from contextlib import redirect_stdout
 from io import StringIO
@@ -247,6 +248,22 @@ class WholeRun(unittest.TestCase):
         self.assertIn("Indirect: 1<", overview.combination_figure(d, CLAIM))
         entries = run_figure.compare({}, refs)
         self.assertIn("2 direct, 1 indirect", run_figure.draw("t", entries, run_figure.Counter(), True, 0))
+
+
+class FitnessReported(unittest.TestCase):
+    def reported(self, *arms, comparison="A vs B"):
+        rows = [{"arm": a, "outcome": "VO2max", "field": "change_pct", "value": "1"} for a in arms]
+        d = types.SimpleNamespace(rows={"x": rows})
+        return overview.fitness_reported(d, {"ref": "x", "arm": comparison}, {"VO2max": "yes"})
+
+    def test_subgroups_count_only_when_both_sides_have_the_same_one(self):
+        self.assertEqual(self.reported("A women", "A men", "B women", "B men"), "in numbers")
+        self.assertEqual(self.reported("A women", "B men"), "no")
+        self.assertEqual(self.reported("A women", "A men"), "no")
+        self.assertEqual(self.reported("A women vs A men", "B women vs B men"), "no")
+
+    def test_a_group_given_something_more_is_not_a_subgroup(self):
+        self.assertEqual(self.reported("A + C", "B + C"), "no")
 
 
 class Earlier(unittest.TestCase):

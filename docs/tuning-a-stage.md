@@ -4,9 +4,9 @@ How to get a stage where models read abstracts to work, before its results are u
 blob, person or agent.
 
 **Status, 2026-12-26:** draft, written by Claude Opus 5.6 from one case, the
-[short extraction](../pipeline/06_extract/README.md#short-extraction-for-the-other-indirect-studies). It has not been tried
-on another claim, so we don't know which parts are general. Lessons from screening and the comprehensive extraction are not
-in it yet.
+[short extraction](../pipeline/06_extract/README.md#short-extraction-for-the-other-indirect-studies), with a few points from
+reading the 27 abstracts of the comprehensive one. It has not been tried on another claim, so we don't know which parts are
+general. Lessons from screening are not in it yet.
 
 ## Steps
 1. **Write the form.** Put what is specific to the claim in `config/claim.yaml` and keep the form general. The models are
@@ -47,6 +47,12 @@ Each point has the case it comes from.
   (pmid-39149614). The other did, so it was marked `uncertain` and got read.
 - **Agreement is not proof.** After the last run both models still had one comparison that the abstract doesn't clearly
   support (pmid-17410478).
+- **A mistake in one form need not be in another.** The comprehensive extraction asks of every p-value whether it is within
+  a group or between groups, and none of its 27 studies had a change in one group stored as a difference between two.
+- **Look for papers about the same people.** A model that reads one abstract at a time can't see it. pmid-31834252 and
+  pmid-33124791 describe the same groups and the same 83 people, as far as the abstracts show.
+- **Check that a rule is followed evenly across studies,** not only within each. A group measured before and after it started
+  the drug should count as a comparison of its own. It did in pmid-25151031 but not in pmid-17106138.
 - **With small models the calls are cheap and the reading is the work.** Two pilot rounds and two full runs cost an
   estimated $0.80. So run again rather than patch the answers.
 

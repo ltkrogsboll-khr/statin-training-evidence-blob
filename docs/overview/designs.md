@@ -4,7 +4,7 @@ Drawn by `python pipeline/update.py`. Don't edit by hand.
 
 ![What each study's design has](designs.svg)
 
-27 papers with results of their own. Everything rests on the abstract.
+37 papers with results of their own. Everything rests on the abstract.
 
 - **Marks:** ● yes, ◐ some groups, ○ no, ? not stated. The marks are not added up: this is a description, not a rating.
 - **One comparison per paper,** the one that bears most directly on the claim: training first, then a group without statin, then how the statin was assigned. The others are in [the comparisons](comparisons.md).
@@ -14,15 +14,25 @@ Drawn by `python pipeline/update.py`. Don't edit by hand.
 | Paper | Comparison | Design | Statin randomised | Group without statin | All groups trained | Blinded | Fitness reported with and without statin | People |
 |---|---|---|---|---|---|---|---|---|
 | [Mikus 2013](https://pubmed.ncbi.nlm.nih.gov/23583255/) | exercise plus statins vs exercise only | randomised, parallel | ● | ● | ● | ? | in numbers | 37 |
+| [Jiang 2014](https://pubmed.ncbi.nlm.nih.gov/25151031/) | STAT+EX vs EX | randomised, parallel | ● | ● | ● | ? | no | 50 |
 | [Singla 2017](https://pubmed.ncbi.nlm.nih.gov/28233459/) | simvastatin vs vitamin D | randomised, parallel | ● | ● | ● | ● | in numbers | 28 |
 | [Zanetti 2020](https://pubmed.ncbi.nlm.nih.gov/31834252/) | STAET vs PLET | randomised, parallel | ● | ● | ● | ● | no | 83 |
+| [Zanetti 2020](https://pubmed.ncbi.nlm.nih.gov/33124791/) | STAET vs PLET | randomised, parallel | ● | ● | ● | ● | no | 83 |
 | [Kuhlman 2022](https://pubmed.ncbi.nlm.nih.gov/34891216/) | S + Q vs Pl + Pl | randomised, parallel | ● | ● | ● | ● | no | 26 |
+| [Wittke 1999](https://pubmed.ncbi.nlm.nih.gov/10368879/) | pretreatment group vs control group | cohort | ○ | ● | ● | ? | no | 18 |
+| [König 2005](https://pubmed.ncbi.nlm.nih.gov/16385847/) | LLD vs no LLD | cross-sectional | ○ | ● | ● | ? | no | 436 |
+| [Riechman 2007](https://pubmed.ncbi.nlm.nih.gov/17921432/) | statin vs no statin | cohort | ○ | ● | ● | ? | no | 49 |
 | [Morales-Palomo 2020](https://pubmed.ncbi.nlm.nih.gov/31875915/) | statin group vs control group | cohort | ○ | ● | ● | ? | in numbers | 106 |
+| [Costa 2021](https://pubmed.ncbi.nlm.nih.gov/34495217/) | WR simvastatin users vs WR non-users | cohort | ○ | ? | ● | ? | no | 69 |
 | [Slade 2021](https://pubmed.ncbi.nlm.nih.gov/34590057/) | EX statin vs EX no statin | cohort | ○ | ● | ● | ? | no | ? |
 | [Allard 2021](https://pubmed.ncbi.nlm.nih.gov/34794683/) | symptomatic statin users vs control | cohort | ○ | ● | ● | ? | in words or p-value | 52 |
 | [Alvarez-Jimenez 2023](https://pubmed.ncbi.nlm.nih.gov/36394519/) | statin group vs control group | cohort | ○ | ● | ● | ? | in numbers | 106 |
+| [Shin 2006](https://pubmed.ncbi.nlm.nih.gov/17106138/) | COM vs CRT | not stated | ? | ● | ● | ? | no | 39 |
+| [Baptista 2018](https://pubmed.ncbi.nlm.nih.gov/30137683/) | ST+EX vs EX | not stated | ? | ● | ● | ? | no | 981 |
+| [Baptista 2026](https://pubmed.ncbi.nlm.nih.gov/42347439/) | STMEX vs MEX | cohort | ○ | ● | ● | ? | in numbers | 981 |
 | [Allemann 2005](https://pubmed.ncbi.nlm.nih.gov/16079640/) | pravastatin vs exercise training | randomised, parallel | ● | ● | ◐ | ? | in words or p-value | 28 |
 | [Kelly 2016](https://pubmed.ncbi.nlm.nih.gov/27395348/) | statin vs no statin | cohort | ○ | ● | ◐ | ? | in words or p-value | 2,331 |
+| [Saillant 2021](https://pubmed.ncbi.nlm.nih.gov/33600874/) | statin users vs non-users | cohort | ○ | ● | ◐ | ? | no | 144 |
 | [Guazzi 2007](https://pubmed.ncbi.nlm.nih.gov/17537152/) | atorvastatin vs placebo | randomised, cross-over | ● | ● | ○ | ● | no | 18 |
 | [Chung 2008](https://pubmed.ncbi.nlm.nih.gov/17554242/) | atorvastatin vs placebo | randomised, parallel | ● | ● | ○ | ● | in words or p-value | 28 |
 | [Ye 2014](https://pubmed.ncbi.nlm.nih.gov/24998653/) | atorvastatin vs placebo | randomised, parallel | ● | ● | ○ | ● | in words or p-value | 60 |

@@ -221,7 +221,10 @@ def fitness_reported(d: Data, c: dict, names: dict) -> str:
         arms = {r["arm"] for r in rs}
         if len(sides) == 1:  # one group with itself; a result for all groups together covers it
             return bool(arms & {c["arm"], "all"})
-        return set(sides) <= arms or any(set(sides) <= set(a.split(" vs ")) for a in arms)
+        # the paper may give each side only by subgroup, such as "A women" and "B women": the same one on both sides counts
+        subgroups = [{a[len(s):] for a in arms if " vs " not in a and re.match(re.escape(s) + r" \w", a)} for s in sides]
+        return (set(sides) <= arms or any(set(sides) <= set(a.split(" vs ")) for a in arms)
+                or bool(set.intersection(*subgroups)))
 
     numbers = [r for r in rows if r["field"] in NUMBERS and r["value"] != "no_number"]
     return "in numbers" if covers(numbers) else "in words or p-value" if covers(rows) else "no"
