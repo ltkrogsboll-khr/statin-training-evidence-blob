@@ -9,7 +9,8 @@ pip install -r requirements.txt   # once
 python pipeline/update.py
 ```
 
-It calls no model and costs nothing. Then:
+It calls no model and costs nothing. If a mark in `config/claim.yaml` or a rule has changed, it also sorts all references
+again, which changes their files; tell the user which ones moved. Then:
 
 1. Look at `git diff docs/` and tell the user what changed in the tables. Never edit files in `docs/overview/` by hand.
 2. Tell the user everything the command lists under "Needs attention".

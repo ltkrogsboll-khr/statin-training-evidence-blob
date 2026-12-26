@@ -3,7 +3,7 @@
     python pipeline/06_extract/extract_abstracts.py [--limit N] [--yes]
 
 Takes the references in references/ that `extraction.select` in config/default.yaml picks, by where screening put them,
-unless a later step has excluded them. The other settings are there too. Without --yes it only counts the calls and estimates the cost. A reference is done until its text, the
+unless a later step has found them out of scope. The other settings are there too. Without --yes it only counts the calls and estimates the cost. A reference is done until its text, the
 definitions, the prompt or the model changes.
 
 Writes to data/06_extract/:

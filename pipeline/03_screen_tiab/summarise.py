@@ -3,7 +3,7 @@ changes no reference. Covers the references screened with the current settings a
   summary.md   how many studies are in each tier, how often the answers agree on each question, and what the models
                differ on
   papers.csv   one row per reference: where it is and why, what it studied, and what the models differ on
-  excluded.md  every excluded study with the reason, those the models differ on first
+  out_of_scope.md  every study out of scope with the reason, those the models differ on first
 
 Usage:
   python pipeline/03_screen_tiab/summarise.py
@@ -11,6 +11,7 @@ Usage:
 
 import csv
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from itertools import combinations
@@ -25,8 +26,12 @@ from pipeline.lib import describe, directness  # noqa: E402
 from pipeline.overview import HEADINGS  # noqa: E402
 from pipeline.run_figure import link, name  # noqa: E402
 
-QUESTIONS = {"exposed": "Has the exposure", "own_data": "Own data", "population": "Population", "condition": "Condition",
-             "comparison": "Comparator", "outcome": "Outcome", "differ": "Differ in more than the exposure"}
+QUESTIONS = {"exposed": "Has the exposure", "own_data": "Own data", **HEADINGS, "differ": "Differ in more than the exposure"}
+
+
+def reason(step: dict) -> str:
+    """The reason, with the elements called what the tables call them."""
+    return re.sub(r"\b(condition|comparison)(?=: )", lambda m: HEADINGS[m[1]].lower(), step["reason"])
 
 
 def pct(a: int, b: int) -> str:
@@ -64,9 +69,9 @@ def paper(ref: dict) -> dict:
     """One reference as a row. The mark columns say whether what is beside them is the target or a substitute."""
     s = ref["steps"]["screening"]
     row = {"reference": ref["id"], "paper": name(ref), "title": " ".join(ref["title"].split()), "result": s["outcome"],
-           "reason": s["reason"]}
+           "reason": reason(s)}
     for e, m in s["marks"].items():
-        head = HEADINGS[e].lower()
+        head = HEADINGS[e].lower().replace(" (", "_").rstrip(")")
         row |= {head: "; ".join(m["what"]) or "unclear", f"{head}_mark": m["mark"]}
     return {**row, "disease": s["tags"].get("disease", ""), "strength_training": s["tags"]["strength_training"],
             "models_differ_on": "; ".join(QUESTIONS[q].lower() for q in s["models_differ"]), "link": link(ref)}
@@ -75,7 +80,8 @@ def paper(ref: dict) -> dict:
 def main():
     cfg = yaml.safe_load(describe.DEFAULT_CONFIG.read_text())
     claim = describe.load_claim()
-    settings, out_dir = describe.settings_fingerprint(cfg, claim), ROOT / cfg["screening"]["out_dir"]
+    settings, asked = describe.settings_fingerprint(cfg, claim), describe.asked_fingerprint(cfg, claim)
+    out_dir = ROOT / cfg["screening"]["out_dir"]
     refs = {i: r for i, r in references.load_all(references.REFS).items()
             if "answers" in r.get("steps", {}).get("screening", {}) and references.due(r, settings) != "screening"}
     if not refs:
@@ -84,7 +90,7 @@ def main():
     per_ref, missing, n_answers, unusable = defaultdict(lambda: defaultdict(list)), 0, 0, 0
     with (out_dir / "answers.csv").open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            if r["settings"] != settings or r["record_id"] not in refs or r["text"] != steps[r["record_id"]]["text"]:
+            if r["asked"] != asked or r["record_id"] not in refs or r["text"] != steps[r["record_id"]]["text"]:
                 continue
             n_answers += 1
             if not r["answer"]:
@@ -128,16 +134,17 @@ def main():
         w.writeheader()
         w.writerows(papers)
 
-    out = sorted((i for i in refs if steps[i]["outcome"] == "exclude"), key=lambda i: (not steps[i]["models_differ"], i))
-    lines = ["# Excluded at title/abstract screening", "",
-             f"{len(out)} studies. A wrongly excluded study does not show up anywhere later, so this list is where to look "
-             "for one. Those the models differ on come first.", ""]
+    out = sorted((i for i in refs if steps[i]["outcome"] == "out_of_scope"), key=lambda i: (not steps[i]["models_differ"], i))
+    lines = ["# Out of scope, by title and abstract", "",
+             f"{len(out)} studies. They stay in the collection, but nothing is extracted from them. A study that is here by "
+             "mistake does not show up anywhere later, so this list is where to look for one. Those the models differ on come "
+             "first. What counts is set in [`config/claim.yaml`](../../config/claim.yaml), and anyone can change it.", ""]
     for i in out:
-        lines.append(entry(refs[i]) + f"  \n  {steps[i]['reason']}"
+        lines.append(entry(refs[i]) + f"  \n  {reason(steps[i])}"
                      + (f" The models differ on: {', '.join(QUESTIONS[q].lower() for q in steps[i]['models_differ'])}."
                         if steps[i]["models_differ"] else ""))
-    (out_dir / "excluded.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"wrote summary.md, papers.csv and excluded.md to {out_dir}")
+    (out_dir / "out_of_scope.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"wrote summary.md, papers.csv and out_of_scope.md to {out_dir}")
 
 
 if __name__ == "__main__":

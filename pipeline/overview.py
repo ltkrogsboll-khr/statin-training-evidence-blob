@@ -10,7 +10,7 @@ Reads references/, data/06_extract/values.csv and config/outcome_names.csv. Writ
   comparisons.md   one row per statin comparison: how the statin was assigned, who trained; with comparisons.svg
 
 The overviews show what the studies are, not what they add up to (AGENTS.md). Nothing is pooled, converted or resolved.
-References excluded at a later step are left out.
+References found to be out of scope at a later step are left out.
 """
 
 import csv
@@ -51,7 +51,8 @@ PEOPLE = {"n_screened": "screened", "n_randomised": "randomised", "n_completed":
 NUMBERS = {"mean", "median", "change_pct", "difference", "difference_adjusted", "difference_pct", "ratio", "range"}
 NOT_RESULTS = {"measurement", "primary_outcome"}
 SHOWN = [t for t in TIERS if t in ("direct", "provisionally_direct", "indirect", "separate")]
-HEADINGS = dict(zip(ELEMENTS, ("Population", "Condition", "Comparator", "Outcome")))
+HEADINGS = {"population": "Population", "condition": f"Population ({describe.load_claim()['condition']['name']})",
+            "comparison": "Comparator", "outcome": "Outcome"}
 HEAD = "Drawn by `python pipeline/update.py`. Don't edit by hand."
 
 
@@ -68,7 +69,7 @@ class Data:
         self.status = {i: references.standing(r, settings)[0] for i, r in self.refs.items()}
         self.rows, self.left_out = defaultdict(list), set()
         for r in read(VALUES):
-            if self.status.get(r["reference"], "excluded") == "excluded":
+            if self.status.get(r["reference"], "out_of_scope") == "out_of_scope":
                 self.left_out.add(r["reference"])
             else:
                 self.rows[r["reference"]].append(r)
@@ -310,7 +311,7 @@ def grouped(d: Data) -> list[tuple]:
     out = []
     for key, ids in sorted(groups.items(), key=lambda x: (x[0][0], -len(x[1]), x[0])):
         marks = key[4:]
-        outcome = {"off": "none on the list", "unclear": "unclear"}.get(marks[-1]) or ", ".join(
+        outcome = {"off": "none in scope", "unclear": "unclear"}.get(marks[-1]) or ", ".join(
             o for o, _ in sorted(named[key].items(), key=lambda x: (-x[1], x[0])))
         out.append((SHOWN[key[0]], [*key[1:4], outcome], [m == "target" for m in marks],
                     sorted(ids, key=lambda i: (d.refs[i].get("year", ""), i))))
@@ -325,7 +326,7 @@ def combinations(d: Data, claim: dict) -> str:
         "# What the papers studied", "", HEAD, "", "![What the papers studied, by combination](combinations.svg)", "",
         f"{sum(len(ids) for *_, ids in rows)} papers, sorted from their abstracts by [the rules](../../RULES.md), for the "
         "comparison in each paper that is closest to the target. It shows what was studied, not what was found, and direct does "
-        "not mean good evidence. The headings are GRADE's, except condition, which is our addition. What counts as the target "
+        "not mean good evidence. What counts as the target "
         "or an accepted substitute: [`config/claim.yaml`](../../config/claim.yaml).", "",
         "A row with several outcomes covers papers that measured one or more of them. One row per paper, with the tissue and "
         "what the models differ on: [`papers.csv`](../../data/03_screen_tiab/papers.csv).", "",
@@ -347,9 +348,11 @@ def combination_figure(d: Data, claim: dict) -> str:
 
     text(20, 28, "What the papers studied", 17, weight="600")
     for x, w, e in zip(xs, widths, ELEMENTS):
-        text(x + 6, 58, HEADINGS[e] + "*" * (e == "condition"), weight="600")
+        if e != "condition":  # it is part of the population, under the same heading
+            text(x + 6, 58, HEADINGS[e], weight="600")
         for n, line in enumerate(textwrap.wrap(claim[e]["question"], w // 6)):
-            text(x + 6, 75 + 15 * n, line, 12, MUTED)
+            text(x + 6, 80 + 15 * n, line, 12, MUTED)
+    parts.append(f"<path d='M{xs[0] + 6} 64 H{xs[1] + widths[1]}' stroke='#c9d0d6'/>")
     text(x_bar, 58, "Papers", weight="600")
     for t, cells, target, ids in rows:
         if t != last:
@@ -367,8 +370,9 @@ def combination_figure(d: Data, claim: dict) -> str:
         y += step
     parts.append(f"<rect x='20' y='{y + 14}' width='22' height='12' rx='2' fill='#d3e5fa'/>")
     text(48, y + 24, "The target: what the claim is about. The other cells say what the papers had instead.", 12, MUTED)
-    text(20, y + 42, f"* Our addition, not part of GRADE. The intervention is a {claim['exposure']['name']} in every row; papers "
-         "without one are excluded.", 12, MUTED)
+    means = claim["exposure"]["means"].strip().rstrip(".")
+    text(20, y + 42, f"The intervention is a {claim['exposure']['name']} in every row: {means[0].lower()}{means[1:]}. Papers without "
+         "one are out of scope.", 12, MUTED)
     text(20, y + 60, "What was studied, not what was found. Direct does not mean good evidence. Everything rests on the abstract.",
          12, MUTED)
     return svg(width, y + 76, parts)
@@ -484,7 +488,7 @@ def main() -> list[str]:
         notes.append(f"{len(new)} outcome names are not in config/outcome_names.csv, so they don't count "
                      "as fitness in the design matrix:\n    " + "\n    ".join(new))
     if d.left_out:
-        notes.append(f"Extracted but left out, since they are excluded or gone: {', '.join(sorted(d.left_out))}")
+        notes.append(f"Extracted but left out, since they are out of scope or gone: {', '.join(sorted(d.left_out))}")
     other = sorted({d.label(i) for i, rows in d.rows.items() for r in rows
                     if r["field"] == "tag_subjects" and r["value"] in ("animals", "cells")})
     if other:

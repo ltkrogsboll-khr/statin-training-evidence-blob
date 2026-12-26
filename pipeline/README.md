@@ -6,7 +6,8 @@ result in their files and writes its bulk output, such as individual model answe
 Shared code is in `lib/`: model calls with their cache (`llm.py`), what the screeners are asked (`describe.py`), the
 [rules](../RULES.md) (`directness.py`), what the extraction scripts share (`extraction.py`) and the first screening
 question, kept for the pilots (`screening.py`). `pilot/` holds pilot-only helpers.
-`update.py` redraws the [overview tables](../docs/overview/) and the flow diagram from the data, without calling a model.
+`update.py` sorts the screened references again if a mark or a rule has changed, and redraws the [overview tables](../docs/overview/)
+and the flow diagram, without calling a model.
 Formats will be fixed as each stage is built; the intended shape:
 
 | Stage | Main output file | One row per |

@@ -34,7 +34,7 @@ It follows five principles:
    in PRISMA order: search, deduplication, screening, full-text eligibility, extraction, risk of bias.
 2. **Every method is code and configuration**, and every intermediate result is a file in a public repository: search
    results, screening decisions, the list of included studies, full extraction sheets, risk-of-bias descriptions,
-   analysis tables, and the raw output of every model call.
+   analysis tables, and a trace of every model call.
 3. **The work is done by LLM agents.** Quality is not assured by people re-checking agent output. It is assured by
    **redundancy and measured dispersion**: work is repeated with different models, prompts, runs or whole approaches,
    as suits the step, and the spread of the answers is measured and reported (section 3).

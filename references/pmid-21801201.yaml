@@ -42,10 +42,10 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "exclude"
+    outcome: "out_of_scope"
     date: "2026-12-26"
     by: "screener"
-    reason: "Off the list (outcome: blood lipids, energy metabolism (liver), glucose or insulin, inflammation or\
+    reason: "Out of scope (outcome: blood lipids, energy metabolism (liver), glucose or insulin, inflammation or\
       \ oxidative stress, other)."
     marks:
       population:
@@ -117,4 +117,4 @@ steps:
         strength_training:
           'no': 3
     text: "b836aa45198b"
-    settings: "22563bcf834a"
+    settings: "352d58e69a16"

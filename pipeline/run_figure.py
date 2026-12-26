@@ -33,7 +33,7 @@ from pipeline import references  # noqa: E402
 from pipeline.lib.screening import DECISIONS  # noqa: E402
 
 OUT = ROOT / "docs" / "runs"
-GROUPS = {"included": "Included", "separate": "Listed separately", "unresolved": "Unresolved", "excluded": "Excluded",
+GROUPS = {"included": "Included", "separate": "Listed separately", "unresolved": "Unresolved", "out_of_scope": "Out of scope",
           "review": "No own data, used for finding missed studies", "waiting": "Waiting"}
 NEW, OLD, INK, MUTED = "#257de0", "#878787", "#26323d", "#6b7783"
 WIDTH, BAR_L, BAR_R, TEXT = 1000, 220, 330, 352  # the two columns of bars, and where the text starts
@@ -146,7 +146,7 @@ def rows_of(group: str, es: list) -> list:
     rows = [[f"{name(e['ref'])}: {e['was']}"] for e in changed[:MAX_ROWS]]
     if len(changed) > MAX_ROWS:
         rows.append([f"and {len(changed) - MAX_ROWS} more changed"])
-    if group == "excluded":
+    if group == "out_of_scope":
         rows += [[f"{len(new):,} new: listed with reasons on this run's page"]] * bool(new)
     elif group in ("unresolved", "waiting"):
         rows += [[f"{name(e['ref'])}: {why(e)}"] for e in new[:MAX_ROWS]]
@@ -271,7 +271,7 @@ def page(title: str, svg: str, entries: list, was: Counter, first: bool, again: 
         for e in sorted(shown, key=lambda e: e["state"]):  # changed before new
             ref, steps = e["ref"], e["ref"].get("steps", {})
             note = [e["was"]] * bool(e["was"]) + [why(e)] * bool(why(e))
-            if g == "excluded":
+            if g == "out_of_scope":
                 note.append(steps.get("eligibility", steps["screening"])["reason"])
             out.append(f"- {md(name(ref))}: [{md(ref['title'].rstrip('.'))}]({link(ref)})"
                        + (f" ({md('; '.join(note).rstrip('.'))})" if note else ""))

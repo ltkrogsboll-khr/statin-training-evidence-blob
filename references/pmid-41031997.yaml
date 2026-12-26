@@ -50,10 +50,10 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "exclude"
+    outcome: "out_of_scope"
     date: "2026-12-26"
     by: "screener"
-    reason: "Off the list (outcome: disease events or death, glucose or insulin)."
+    reason: "Out of scope (outcome: disease events or death, glucose or insulin)."
     marks:
       population:
         mark: "target"
@@ -118,4 +118,4 @@ steps:
         strength_training:
           'no': 3
     text: "6860321ddfac"
-    settings: "22563bcf834a"
+    settings: "352d58e69a16"

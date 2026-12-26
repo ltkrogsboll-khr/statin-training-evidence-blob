@@ -11,10 +11,13 @@ disagree on 16. Now the models only describe the study, and code sorts it.
    was compared with and whether the groups differed in anything else; then which outcomes were measured and in which
    tissue. Every answer has a quote. The questions are built from [`config/claim.yaml`](../../config/claim.yaml). The models
    are not told the claim, which answers count, or what the description is for.
-2. **Code sorts,** by [`RULES.md`](../../RULES.md), which also says how the answers of several models and prompts are
+2. **Code sorts** (`sort.py`), by [`RULES.md`](../../RULES.md), which also says how the answers of several models and prompts are
    combined.
 
-If a mark or a rule is changed but not the questions, the studies are sorted again from the cached answers, at no cost.
+Anyone who disagrees with what counts can change it: edit a mark in `config/claim.yaml`, for example so that muscle symptoms
+are `accepted`, and run `python pipeline/update.py`. It sorts every reference again from the answers in `answers.csv` and
+redraws the tables and figures, with no model, API key or cost. Changing a question or adding a category means asking the
+models again.
 
 ## Input
 The references waiting for screening ([`references/`](../../references/README.md)), whether one or thousands, from every
@@ -25,7 +28,7 @@ Comments often have the title of the study they are about, so one without an abs
 
 ## What is varied
 - **Model:** two small ones from different companies. Nobody checks the answers by hand, so a disagreement between them is
-  the main sign of an error, and both must agree before a study is excluded.
+  the main sign of an error, and both must agree before a study is out of scope.
 - **Prompt:** three, one per way of working (in order, groups first, quotes first), all written by one model.
   A checker model reads each prompt against the questions and answers pass or fail; it never rewrites. The questions are
   added by the code word for word, so no prompt can change them. Prompts, rejected attempts and the checker's reasons are
@@ -38,15 +41,14 @@ The first version had 18 prompts. In that run a change of model changed the answ
 ## Output
 - The reference's own file: where the study belongs and why, the four marks with what is behind them, tags (disease,
   strength training), what the models differ on, and how often each model gave each answer.
-- `data/03_screen_tiab/answers.csv`: one row per record × model × prompt, with the whole answer (`answer`), the comparison
-  closest to the target, its marks, and how many quotes are not in the text word for word. Rows from earlier texts and
-  settings stay.
+- `data/03_screen_tiab/answers.csv`: one row per record × model × prompt, with the whole answer (`answer`), and how
+  many quotes are not in the text word for word. Sorting reads this file. Rows from earlier texts and questions stay.
 - `data/03_screen_tiab/papers.csv`: one row per reference: where it is and why, what it studied, and what the models differ
   on. The place to look up single papers, or to sort and filter them.
 - `data/03_screen_tiab/summary.md`: how many studies are where, how often the answers agree on each question, and where the
   models differ.
-- `data/03_screen_tiab/excluded.md`: every excluded study with the reason, those the models differ on first. A wrongly
-  excluded study does not show up anywhere downstream, so the list is kept easy to browse for anyone who knows a study that
+- `data/03_screen_tiab/out_of_scope.md`: every study out of scope with the reason, those the models differ on first. One
+  that is there by mistake does not show up anywhere downstream, so the list is kept easy to browse for anyone who knows a study that
   should be there.
 - `data/03_screen_tiab/calls.csv`: one row per model call, with its fingerprint (`METHODS.md` section 4). The calls
   themselves are in `data/raw/03_screen_tiab.jsonl`, kept by the author.
@@ -71,7 +73,7 @@ python pipeline/03_screen_tiab/generate_prompts.py   # write and check the promp
 python pipeline/references.py types                  # PubMed's labels, for references that lack them
 python pipeline/03_screen_tiab/screen.py             # screen what is waiting (--limit N for a few)
 python pipeline/run_figure.py                        # draw what this run changed, before committing its results
-python pipeline/03_screen_tiab/summarise.py          # summarise, and list the exclusions
+python pipeline/03_screen_tiab/summarise.py          # summarise, and list what is out of scope
 python pipeline/update.py                            # redraw the overview and the flow diagram
 ```
 

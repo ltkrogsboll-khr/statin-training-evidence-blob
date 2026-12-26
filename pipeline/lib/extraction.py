@@ -29,7 +29,7 @@ def selected(ref: dict, select: list[dict]) -> bool:
     each element the line names, one of the categories given. Eligibility can still take it out."""
     steps = ref.get("steps", {})
     s = steps.get("screening", {})
-    if steps.get("eligibility", {}).get("outcome") in ("exclude", "review"):
+    if steps.get("eligibility", {}).get("outcome") in ("out_of_scope", "review"):
         return False
     return any(s.get("outcome") in line["tiers"] and all(set(s.get("marks", {}).get(e, {}).get("what", [])) & set(wanted)
                                                          for e, wanted in line.items() if e != "tiers")

@@ -47,10 +47,10 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "exclude"
+    outcome: "out_of_scope"
     date: "2026-12-26"
     by: "screener"
-    reason: "Off the list (outcome: daily physical activity, energy metabolism (brain), inflammation or oxidative\
+    reason: "Out of scope (outcome: daily physical activity, energy metabolism (brain), inflammation or oxidative\
       \ stress, other)."
     marks:
       population:
@@ -117,4 +117,4 @@ steps:
         strength_training:
           'no': 3
     text: "c0b8029a7df6"
-    settings: "22563bcf834a"
+    settings: "352d58e69a16"

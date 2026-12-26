@@ -38,10 +38,10 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "exclude"
+    outcome: "out_of_scope"
     date: "2026-12-26"
     by: "screener"
-    reason: "Off the list (population: other cells; outcome: energy metabolism (brain))."
+    reason: "Out of scope (population: other cells; outcome: energy metabolism (brain))."
     marks:
       population:
         mark: "off"
@@ -106,4 +106,4 @@ steps:
         strength_training:
           'no': 3
     text: "dc8df97d84d3"
-    settings: "22563bcf834a"
+    settings: "352d58e69a16"

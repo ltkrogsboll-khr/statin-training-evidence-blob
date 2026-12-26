@@ -19,6 +19,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "pipeline" / "03_screen_tiab")]
 import screen  # noqa: E402
+import sort as sort_step  # noqa: E402
 import summarise  # noqa: E402
 from pipeline import overview, references, run_figure  # noqa: E402
 from pipeline.lib import describe, directness, extraction, llm, screening  # noqa: E402
@@ -60,23 +61,23 @@ class Rules(unittest.TestCase):
             ("indirect", tier(comparison("animals"), outcomes=[("exercise capacity", "whole body")])),
             ("indirect", tier(comparison("animals", "none"), outcomes=[muscle])),
             ("indirect", tier(comparison("skeletal muscle cells", "none"), outcomes=[muscle])),
-            ("exclude", tier(comparison("animals", "none"), outcomes=[liver])),
+            ("out_of_scope", tier(comparison("animals", "none"), outcomes=[liver])),
             ("indirect", tier(comparison("animals", "none"), outcomes=[liver, heart])),
             ("indirect", tier(comparison(condition="none"), outcomes=[("energy metabolism", "whole body during exercise")])),
-            ("exclude", tier(comparison(condition="none"), outcomes=[("energy metabolism", "whole body")])),
-            ("exclude", tier(comparison("other cells", "none"), outcomes=[muscle])),
-            ("exclude", tier(comparison(comparison="no statin comparison"))),
-            ("exclude", tier(exposed="no")),
+            ("out_of_scope", tier(comparison(condition="none"), outcomes=[("energy metabolism", "whole body")])),
+            ("out_of_scope", tier(comparison("other cells", "none"), outcomes=[muscle])),
+            ("out_of_scope", tier(comparison(comparison="no statin comparison"))),
+            ("out_of_scope", tier(exposed="no")),
             ("no_own_data", tier(paper="review")),
-            ("exclude", tier(paper="review", exposed="no")),
-            # only the outcome is missing or off the list
+            ("out_of_scope", tier(paper="review", exposed="no")),
+            # only the outcome is missing or out of scope
             ("provisionally_direct", tier(comparison(), outcomes=[])),
             ("provisionally_direct", tier(comparison(), outcomes=[lipids])),
-            ("exclude", tier(comparison(condition="none"), outcomes=[lipids])),
+            ("out_of_scope", tier(comparison(condition="none"), outcomes=[lipids])),
             ("indirect", tier(comparison(condition="none"), outcomes=[])),
             # the groups differ in more than the exposure
             ("separate", tier(comparison(condition="some", differ="yes"))),
-            ("exclude", tier(comparison(differ="yes"), outcomes=[lipids])),
+            ("out_of_scope", tier(comparison(differ="yes"), outcomes=[lipids])),
             ("direct", tier(comparison(differ="unclear"))),
             # something else is unclear
             ("provisionally_direct", tier(comparison(condition="unclear"))),
@@ -89,12 +90,12 @@ class Rules(unittest.TestCase):
         self.assertEqual(tier(comparison(condition="none"), comparison()), "direct")
         self.assertEqual(tier(comparison(differ="yes"), comparison(condition="none")), "indirect")
 
-    def test_disagreement_never_excludes(self):
+    def test_disagreement_never_puts_out_of_scope(self):
         good, off = answer(comparison()), answer(comparison("other cells", "none"), outcomes=[("other", "other")])
         for bad in (off, answer(exposed="no"), answer(paper="review"), answer(comparison(differ="yes"))):
             self.assertEqual(sort([good] * 3, [bad] * 3)["tier"], "direct")
         unclear = answer(comparison(*["unclear"] * 3), outcomes=[])
-        self.assertNotEqual(sort([unclear] * 3, [off] * 3)["tier"], "exclude")
+        self.assertNotEqual(sort([unclear] * 3, [off] * 3)["tier"], "out_of_scope")
         self.assertEqual(sort([good, good, off], [good] * 3)["tier"], "direct")
 
     def test_what_the_models_differ_on_is_recorded(self):
@@ -104,13 +105,13 @@ class Rules(unittest.TestCase):
     def test_three_different_answers_are_unclear(self):
         self.assertEqual(directness.majority(["target", "accepted", "off"]), "unclear")
 
-    def test_a_title_excludes_only_on_exposure_or_population(self):
+    def test_a_title_is_out_of_scope_only_on_exposure_or_population(self):
         def title(*a, **kw):
             return sort([answer(*a, **kw)] * 3, [answer(*a, **kw)] * 3, title_only=True)["tier"]
         self.assertEqual(title(comparison()), "unresolved")
         self.assertEqual(title(comparison(comparison="no statin comparison"), outcomes=[("other", "blood")]), "unresolved")
-        self.assertEqual(title(comparison("other cells")), "exclude")
-        self.assertEqual(title(exposed="no"), "exclude")
+        self.assertEqual(title(comparison("other cells")), "out_of_scope")
+        self.assertEqual(title(exposed="no"), "out_of_scope")
 
     def test_every_result_has_a_reason(self):
         for marks in ({"population": "off"}, {"condition": "accepted"}, {"outcome": "off"}, {}):
@@ -122,7 +123,7 @@ class Rules(unittest.TestCase):
 class Question(unittest.TestCase):
     def test_the_screeners_see_neither_the_claim_nor_the_marks(self):
         text = describe.user_message(CLAIM, {"title": "", "abstract": ""}) + json.dumps(describe.schema(CLAIM))
-        for hidden in ("blunt", "off the list", "substitute", "accepted", "indirect", "include"):
+        for hidden in ("blunt", "out of scope", "substitute", "accepted", "indirect", "include"):
             self.assertNotIn(hidden, text)
         for e in directness.ELEMENTS:
             for c in CLAIM[e]["categories"].values():
@@ -173,7 +174,8 @@ class WholeRun(unittest.TestCase):
                 {"prompts": [{"id": n, "file": f"{n}.md", "generator": "g", "framing": n} for n in names]}))
             for ref, _ in answers:
                 references.save(ref, tmp / "refs")
-            with mock.patch.multiple(screen, ROOT=tmp), mock.patch.multiple(summarise, ROOT=tmp), \
+            with mock.patch.multiple(screen, ROOT=tmp), mock.patch.multiple(sort_step, ROOT=tmp), \
+                    mock.patch.multiple(summarise, ROOT=tmp), \
                     mock.patch.multiple(describe, ROOT=tmp, DEFAULT_CONFIG=tmp / "config.yaml"), \
                     mock.patch.multiple(references, REFS=tmp / "refs"), \
                     mock.patch.object(sys, "argv", ["screen.py"]), \
@@ -190,6 +192,16 @@ class WholeRun(unittest.TestCase):
                                    "stop_reason": "end_turn" if a else "max_tokens", "parsed": a})
                 screen.main()
                 summarise.main()
+                # sorting needs only the answers file: with the cache gone and a mark changed, everything is sorted again
+                (tmp / "cache.jsonl").unlink()
+                screen.main()  # nothing is left to ask
+                stricter = copy.deepcopy(CLAIM)
+                stricter["condition"]["categories"]["none"]["mark"] = "off"
+                with mock.patch.object(describe, "load_claim", return_value=stricter):
+                    sort_step.main()
+                    self.resorted = {i: r["steps"]["screening"]["outcome"] for i, r in references.load_all(tmp / "refs").items()
+                                     if "steps" in r}
+                sort_step.main()  # and back
                 refs = references.load_all(tmp / "refs")
                 settings = describe.current_settings()
                 return refs, {i: references.due(r, settings) for i, r in refs.items()}, references.flow_markdown(refs), \
@@ -211,14 +223,15 @@ class WholeRun(unittest.TestCase):
             (reference(9), both(answer(comparison(condition="none")))),
         ])
         got = {i: r.get("steps", {}).get("screening", {}).get("outcome") for i, r in refs.items()}
-        self.assertEqual(got, {"pmid-1": "direct", "pmid-2": "direct", "pmid-3": "exclude", "pmid-4": "unresolved",
+        self.assertEqual(got, {"pmid-1": "direct", "pmid-2": "direct", "pmid-3": "out_of_scope", "pmid-4": "unresolved",
                                "pmid-5": "no_own_data", "pmid-6": "unresolved", "pmid-7": "separate", "pmid-8": None,
                                "pmid-9": "indirect"})
+        self.assertEqual(self.resorted, {i: "out_of_scope" if i == "pmid-9" else o for i, o in got.items() if o})
         self.assertEqual({i for i, d in due.items() if d == "screening"}, {"pmid-8"})
         self.assertIsNone(due["pmid-5"])
         for line in ("direct: 2<", "indirect: 1<", "unresolved: 2<", "Awaiting screening<br/>1", "exposure<br/>1"):
             self.assertIn(line, flow)
-        self.assertIn("Condition: haiku-5-5: all (3); gpt-6-luna: none (3)", summary)
+        self.assertIn("Population (training): haiku-5-5: all (3); gpt-6-luna: none (3)", summary)
         self.assertEqual(rows.count("\npmid-"), 54)
         select = extraction.selection()
         self.assertEqual({i for i, r in refs.items() if extraction.selected(r, select)}, {"pmid-1", "pmid-2", "pmid-9"})

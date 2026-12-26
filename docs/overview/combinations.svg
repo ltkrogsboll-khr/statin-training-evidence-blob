@@ -2,16 +2,16 @@
 <rect width='1070' height='920' fill='#ffffff'/>
 <text x='20' y='28' font-size='17' fill='#26323d' font-weight='600'>What the papers studied</text>
 <text x='26' y='58' font-size='13' fill='#26323d' font-weight='600'>Population</text>
-<text x='26' y='75' font-size='12' fill='#6b7783' font-weight='normal'>What was given the</text>
-<text x='26' y='90' font-size='12' fill='#6b7783' font-weight='normal'>statin?</text>
-<text x='156' y='58' font-size='13' fill='#26323d' font-weight='600'>Condition*</text>
-<text x='156' y='75' font-size='12' fill='#6b7783' font-weight='normal'>Who did aerobic</text>
-<text x='156' y='90' font-size='12' fill='#6b7783' font-weight='normal'>training?</text>
+<text x='26' y='80' font-size='12' fill='#6b7783' font-weight='normal'>What was given the</text>
+<text x='26' y='95' font-size='12' fill='#6b7783' font-weight='normal'>statin?</text>
+<text x='156' y='80' font-size='12' fill='#6b7783' font-weight='normal'>Who did aerobic</text>
+<text x='156' y='95' font-size='12' fill='#6b7783' font-weight='normal'>training?</text>
 <text x='286' y='58' font-size='13' fill='#26323d' font-weight='600'>Comparator</text>
-<text x='286' y='75' font-size='12' fill='#6b7783' font-weight='normal'>What was the statin</text>
-<text x='286' y='90' font-size='12' fill='#6b7783' font-weight='normal'>compared with?</text>
+<text x='286' y='80' font-size='12' fill='#6b7783' font-weight='normal'>What was the statin</text>
+<text x='286' y='95' font-size='12' fill='#6b7783' font-weight='normal'>compared with?</text>
 <text x='456' y='58' font-size='13' fill='#26323d' font-weight='600'>Outcome</text>
-<text x='456' y='75' font-size='12' fill='#6b7783' font-weight='normal'>Which outcomes were measured, and in which tissue?</text>
+<text x='456' y='80' font-size='12' fill='#6b7783' font-weight='normal'>Which outcomes were measured, and in which tissue?</text>
+<path d='M26 64 H272' stroke='#c9d0d6'/>
 <text x='870' y='58' font-size='13' fill='#26323d' font-weight='600'>Papers</text>
 <path d='M20 118 H1050' stroke='#c9d0d6'/>
 <text x='26' y='138' font-size='13' fill='#26323d' font-weight='600'>Direct: 12</text>
@@ -33,7 +33,7 @@
 <text x='156' y='220' font-size='13' fill='#26323d' font-weight='normal'>all</text>
 <rect x='280' y='206' width='162' height='20' rx='3' fill='#d3e5fa'/>
 <text x='286' y='220' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
-<text x='456' y='220' font-size='13' fill='#26323d' font-weight='normal'>none on the list</text>
+<text x='456' y='220' font-size='13' fill='#26323d' font-weight='normal'>none in scope</text>
 <rect x='870' y='209' width='50.0' height='14' rx='2' fill='#257de0'/>
 <text x='926' y='220' font-size='12' fill='#6b7783' font-weight='normal'>8</text>
 <path d='M20 230 H1050' stroke='#c9d0d6'/>
@@ -222,6 +222,6 @@
 <text x='882' y='836' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <rect x='20' y='858' width='22' height='12' rx='2' fill='#d3e5fa'/>
 <text x='48' y='868' font-size='12' fill='#6b7783' font-weight='normal'>The target: what the claim is about. The other cells say what the papers had instead.</text>
-<text x='20' y='886' font-size='12' fill='#6b7783' font-weight='normal'>* Our addition, not part of GRADE. The intervention is a statin in every row; papers without one are excluded.</text>
+<text x='20' y='886' font-size='12' fill='#6b7783' font-weight='normal'>The intervention is a statin in every row: any statin, at any dose, given in the study or already taken by the people in it. Papers without one are out of scope.</text>
 <text x='20' y='904' font-size='12' fill='#6b7783' font-weight='normal'>What was studied, not what was found. Direct does not mean good evidence. Everything rests on the abstract.</text>
 </svg>

@@ -117,20 +117,34 @@ def load_prompts(prompt_dir: Path) -> list[dict]:
     return out
 
 
-def settings_fingerprint(cfg: dict, claim: dict | None = None) -> str:
-    """Fingerprint of everything that can change where a reference ends up: the questions, the answer format, the prompts,
-    the models, the number of repeats, the marks in claim.yaml and the code of the rules. When only the marks or the
-    rules have changed, the answers are in the cache and nothing is paid for again."""
-    claim = claim or load_claim()
+def _hash(parts: dict) -> str:
+    return hashlib.sha256(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def _asked(cfg: dict, claim: dict) -> dict:
     sc = cfg["screening"]
-    parts = {
+    return {
         "question": user_message(claim, {"title": "", "abstract": ""}), "schema": schema(claim),
         "prompts": {p["id"]: p["instructions"] for p in load_prompts(ROOT / cfg["prompts"]["out_dir"])},
         "models": sc["models"], "repeats": sc["repeats"], "max_tokens": sc["max_tokens"],
+    }
+
+
+def asked_fingerprint(cfg: dict, claim: dict) -> str:
+    """Fingerprint of what the models are asked: the questions, the answer format, the prompts, the models and the number of
+    repeats. While it is the same, the answers there are can be used."""
+    return _hash(_asked(cfg, claim))
+
+
+def settings_fingerprint(cfg: dict, claim: dict | None = None) -> str:
+    """Fingerprint of everything that can change where a reference ends up: what the models are asked, the marks in
+    claim.yaml and the code of the rules."""
+    claim = claim or load_claim()
+    return _hash({
+        **_asked(cfg, claim),
         "marks": {e: {n: [c["mark"], c.get("tissues", [])] for n, c in claim[e]["categories"].items()} for e in ELEMENTS},
         "rules": hashlib.sha256(Path(directness.__file__).read_bytes()).hexdigest(),
-    }
-    return hashlib.sha256(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+    })
 
 
 def current_settings() -> str:

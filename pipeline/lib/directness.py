@@ -5,11 +5,11 @@ from collections import Counter
 
 ELEMENTS = ("population", "condition", "comparison", "outcome")
 MARKS = ("target", "partly", "accepted", "off")  # from the highest to the lowest
-TIERS = ("direct", "provisionally_direct", "indirect", "separate", "no_own_data", "unresolved", "exclude")
+TIERS = ("direct", "provisionally_direct", "indirect", "separate", "no_own_data", "unresolved", "out_of_scope")
 UNCLEAR = "unclear"
 
 
-def off_list(marks: dict) -> list:
+def out_of_scope(marks: dict) -> list:
     return [e for e in ELEMENTS if marks[e] == "off"]
 
 
@@ -17,15 +17,15 @@ def tier(marks: dict, exposed: str = "yes", own_data: str = "yes", differ: str =
     """Where a study belongs. marks has one mark (or unclear) per element; differ is whether the groups differ in more
     than the exposure. These three are yes, no or unclear."""
     if exposed == "no":  # 1
-        return "exclude"
+        return "out_of_scope"
     if own_data == "no":  # 7
         return "no_own_data"
-    off = off_list(marks)
+    off = out_of_scope(marks)
     if title_only:
-        return "exclude" if "population" in off else "unresolved"
+        return "out_of_scope" if "population" in off else "unresolved"
     rest_is_target = all(marks[e] == "target" for e in ELEMENTS if e != "outcome")
     if off and not (off == ["outcome"] and rest_is_target and differ != "yes"):  # 2
-        return "exclude"
+        return "out_of_scope"
     if differ == "yes":  # 4
         return "separate"
     if any(m in ("partly", "accepted") for m in marks.values()):  # 3
@@ -45,7 +45,7 @@ def mark_of(claim: dict, element: str, category: str, tissue: str = "") -> str:
 
 
 def best(marks) -> str:
-    """The highest mark; unclear only beats off the list. Unclear if there are none."""
+    """The highest mark; unclear only beats out of scope. Unclear if there are none."""
     marks = set(marks)
     for m in (*MARKS[:-1], UNCLEAR, "off"):
         if m in marks:
@@ -87,7 +87,7 @@ def majority(values: list) -> str:
 
 
 def between(marks: list) -> str:
-    """One mark from one per model (5): the highest stated one, but off the list only if every model says so."""
+    """One mark from one per model (5): the highest stated one, but out of scope only if every model says so."""
     stated = [m for m in marks if m != UNCLEAR]
     if not stated or (set(stated) == {"off"} and len(stated) < len(marks)):
         return UNCLEAR
@@ -152,8 +152,8 @@ def reason(result: dict) -> str:
     def named(*which):
         return "; ".join(f"{e}: {', '.join(marks[e]['what']) or marks[e]['mark']}" for e in ELEMENTS if marks[e]["mark"] in which)
 
-    if t == "exclude":
-        return "Does not have the exposure." if result["exposed"] == "no" else f"Off the list ({named('off')})."
+    if t == "out_of_scope":
+        return "Does not have the exposure." if result["exposed"] == "no" else f"Out of scope ({named('off')})."
     if t == "no_own_data":
         return "Has no data of its own."
     if t == "unresolved":

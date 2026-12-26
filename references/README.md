@@ -17,9 +17,9 @@ never do.
 
 | Step | Outcomes |
 |---|---|
-| `screening` | `direct`, `provisionally_direct`, `indirect`, `separate`, `no_own_data`, `unresolved`, `exclude` ([the rules](../RULES.md)), `skipped`. Versions from before 2026-12-26 have `include` |
+| `screening` | `direct`, `provisionally_direct`, `indirect`, `separate`, `no_own_data`, `unresolved`, `out_of_scope` ([the rules](../RULES.md)), `skipped`. Older versions have `include` and `exclude` |
 | `fulltext` | `retrieved`, `not_retrieved`, `skipped` |
-| `eligibility` | `include`, `exclude`, `review` (used for citation searching) |
+| `eligibility` | `include`, `out_of_scope`, `review` (used for citation searching) |
 
 - **Best abstract:** PubMed's if it has the paper, otherwise the publisher's.
 - **Included** means `include` at eligibility or, until that is decided, `direct`, `provisionally_direct` or `indirect` at

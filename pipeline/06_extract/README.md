@@ -20,7 +20,7 @@ python pipeline/06_extract/extract_abstracts.py --yes
 - **Which references:** those that `extraction.select` picks by [where screening put them](../../RULES.md): the direct and
   provisionally direct ones, and studies in people that compare a statin with no statin and measure fitness, whoever
   trained. How the other indirect studies are extracted is not settled. A reference is read again if
-  its text, the definitions, the prompt or the model changes. If one is excluded later, its rows stay, so check its file in
+  its text, the definitions, the prompt or the model changes. If one turns out to be out of scope later, its rows stay, so check its file in
   [`references/`](../../references/) before using them.
 - **What comes out,** in `data/06_extract/`: `values.csv`, `checks.csv` and `calls.csv`. In `values.csv`, `location` holds the
   words in the abstract that the row rests on, and an `a` in the `id` means abstract.

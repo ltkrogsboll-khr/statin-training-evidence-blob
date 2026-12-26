@@ -40,10 +40,10 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "exclude"
+    outcome: "out_of_scope"
     date: "2026-12-26"
     by: "screener"
-    reason: "Off the list (comparison: no statin comparison)."
+    reason: "Out of scope (comparison: no statin comparison)."
     marks:
       population:
         mark: "target"
@@ -112,4 +112,4 @@ steps:
           unclear: 2
           'no': 1
     text: "d92c13836700"
-    settings: "22563bcf834a"
+    settings: "352d58e69a16"

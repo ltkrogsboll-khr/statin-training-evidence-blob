@@ -36,10 +36,10 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "exclude"
+    outcome: "out_of_scope"
     date: "2026-12-26"
     by: "screener"
-    reason: "Off the list (outcome: energy metabolism (liver), other)."
+    reason: "Out of scope (outcome: energy metabolism (liver), other)."
     marks:
       population:
         mark: "accepted"
@@ -101,4 +101,4 @@ steps:
         strength_training:
           'no': 3
     text: "c5d022f613ef"
-    settings: "22563bcf834a"
+    settings: "352d58e69a16"

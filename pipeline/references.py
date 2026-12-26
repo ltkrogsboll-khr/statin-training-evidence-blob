@@ -42,19 +42,20 @@ FLOW = ROOT / "docs" / "prisma-flow.md"
 
 # The steps in order, with the outcomes each can have.
 STEPS = {
-    "screening": (*TIERS, "skipped", "include"),  # include: only in versions from before the tiers (2026-12-26)
+    "screening": (*TIERS, "skipped", "include", "exclude"),  # the last two in older versions
     "fulltext": ("retrieved", "not_retrieved", "skipped"),
-    "eligibility": ("include", "exclude", "review"),
+    "eligibility": ("include", "out_of_scope", "review"),
 }
-STOPS = {("screening", "exclude"), ("screening", "separate"), ("screening", "no_own_data"),
+STOPS = {("screening", "out_of_scope"), ("screening", "exclude"), ("screening", "separate"), ("screening", "no_own_data"),
          ("fulltext", "not_retrieved")}  # nothing is due after these
-NEEDS_REASON = {("screening", "exclude"), ("screening", "skipped"), ("fulltext", "skipped"), ("eligibility", "exclude")}
+NEEDS_REASON = {("screening", "out_of_scope"), ("screening", "skipped"), ("fulltext", "skipped"),
+                ("eligibility", "out_of_scope")}
 KINDS = ("database", "other")
 FIELDS = ("id", "pmid", "doi", "url", "title", "authors", "year", "journal", "publication_types", "abstract", "found_by",
           "steps", "study")
 TIER_NAMES = {"direct": "Direct", "provisionally_direct": "Provisionally direct", "indirect": "Indirect",
               "separate": "Listed separately", "no_own_data": "No own data", "unresolved": "Unresolved",
-              "exclude": "Excluded"}
+              "out_of_scope": "Out of scope"}
 INCLUDED = ("direct", "provisionally_direct", "indirect", "include")  # screening outcomes that count as included
 NO_DATA_TYPES = {"Comment", "Editorial"}  # PubMed's labels; a letter can have data of its own, so it is not here
 
@@ -441,17 +442,18 @@ def cmd_check(a, folder):
 
 # ------------------------------------------------------------------ the flow diagram
 def standing(ref: dict, settings: str) -> tuple:
-    """Where a reference stands now, and what that rests on: (included, separate, unresolved, excluded, review or
+    """Where a reference stands now, and what that rests on: (included, separate, unresolved, out_of_scope, review or
     waiting; abstract or full text). Screening counts until eligibility has been decided."""
     steps = ref.get("steps", {})
     if due(ref, settings) == "screening":
         return "waiting", None
     if "eligibility" in steps:
         basis = "full text" if steps["fulltext"]["outcome"] == "retrieved" else "abstract"
-        return {"include": "included", "exclude": "excluded", "review": "review"}[steps["eligibility"]["outcome"]], basis
+        return {"include": "included", "out_of_scope": "out_of_scope", "review": "review"}[steps["eligibility"]["outcome"]], basis
     o = steps["screening"]["outcome"]
     return ("included" if o in INCLUDED else
-            {"exclude": "excluded", "separate": "separate", "no_own_data": "review"}.get(o, "unresolved")), "abstract"
+            {"out_of_scope": "out_of_scope", "exclude": "out_of_scope", "separate": "separate",
+             "no_own_data": "review"}.get(o, "unresolved")), "abstract"
 
 
 def count(refs: dict) -> tuple:
@@ -476,7 +478,7 @@ def count(refs: dict) -> tuple:
                 break
             outcome = steps[name]["outcome"]
             c[f"{name}_{outcome}"] += 1
-            if (name, outcome) == ("eligibility", "exclude"):
+            if (name, outcome) == ("eligibility", "out_of_scope"):
                 reasons[steps[name]["reason"]] += 1
             if (name, outcome) in STOPS:
                 break
@@ -505,14 +507,14 @@ flowchart TB
   OT["<b>Other sources</b><br/>first found here: {n('first_other')}<br/>found again: {n('again_other')}"]
   ALL["<b>References</b><br/>{n('total')}"]
   SW["Awaiting screening<br/>{n('screening_waiting')}"]
-  SX["Excluded at screening<br/>{n('screening_exclude')}"]
+  SX["Out of scope<br/>(excluded at screening)<br/>{n('screening_out_of_scope')}"]
   SS["Listed separately: the groups<br/>differ in more than the exposure<br/>{n('screening_separate')}"]
   SR["No own data, used for<br/>finding missed studies<br/>{n('screening_no_own_data')}"]
   ON["<b>Sent on</b><br/>{sent_on}<br/>{'<br/>'.join(included)}<br/>unresolved: {n('screening_unresolved')}<br/>skipped screening: {n('screening_skipped')}"]
   AB["<b>On the abstract for now</b><br/>{sent_on - assessed}<br/>awaiting full text: {n('fulltext_waiting')}<br/>full text not retrieved: {n('fulltext_not_retrieved')}<br/>awaiting eligibility: {n('eligibility_waiting')}"]
   EL["<b>Assessed for eligibility</b><br/>{assessed}"]
   UN["Unresolved<br/>{n('unresolved')}"]
-  EX["Excluded at eligibility<br/>{n('eligibility_exclude')}{why}"]
+  EX["Out of scope<br/>(excluded at eligibility)<br/>{n('eligibility_out_of_scope')}{why}"]
   RV["Found to have no own data<br/>{n('eligibility_review')}"]
   IN["<b>Included</b><br/>studies: {n_studies}<br/>reports: {n('included')}<br/>on the abstract: {n('included on abstract')}<br/>on the full text: {n('included on full text')}"]
 
@@ -535,6 +537,8 @@ flowchart TB
 ## Reading it
 - Each reference is counted once, where it was first found. "Found again" is what PRISMA calls duplicates.
 - "Awaiting" is work not done yet.
+- "Out of scope" is what PRISMA calls excluded. The references stay here with their descriptions and the reason, and can
+  come back if [what counts](../config/claim.yaml) is changed.
 - Direct, provisionally direct and indirect are [defined here](../RULES.md). All three count as included on the abstract
   until the full text has been assessed. Direct does not mean good evidence.
 - Several reports can be one study. Reports not yet linked to a study count as one each.

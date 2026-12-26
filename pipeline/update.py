@@ -1,8 +1,9 @@
-"""Update the tables and figures from the files in the repository. Calls no model and costs nothing.
+"""Sort the references again if a mark or a rule has changed, and update the tables and figures, from the files in the
+repository. Calls no model and costs nothing.
 
     python pipeline/update.py
 
-Redraws docs/overview/ and docs/prisma-flow.md, then lists what needs attention: references waiting for a step that
+Sorts by RULES.md and config/claim.yaml, writes data/03_screen_tiab/, redraws docs/overview/ and docs/prisma-flow.md, then lists what needs attention: references waiting for a step that
 calls a model, and outcome names nobody has looked at. The figure of what a run added (run_figure.py) belongs to that
 run and is not redrawn.
 """
@@ -11,7 +12,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "pipeline" / "03_screen_tiab")]
+import sort  # noqa: E402
+import summarise  # noqa: E402
 from pipeline import overview, references  # noqa: E402
 from pipeline.lib import describe, extraction  # noqa: E402
 
@@ -32,6 +35,8 @@ def waiting() -> list[str]:
 
 
 def main():
+    sort.main()
+    summarise.main()
     notes = overview.main()
     references.main(["flow"])
     notes += waiting()

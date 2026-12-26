@@ -26,7 +26,7 @@ It delivers the evidence as data that you, or your agent, can build your own tab
 ## Repository layout
 ```
 METHODS.md         the claim, what counts as evidence, and how the work is done
-RULES.md           how studies are sorted into direct, indirect and excluded
+RULES.md           how studies are sorted into direct, indirect and out of scope
 references/        one YAML file per reference
 config/            what is specific to the claim (claim.yaml), and the settings of each run
 prompts/           versioned prompts, one folder per stage

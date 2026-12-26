@@ -27,7 +27,7 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "exclude"
+    outcome: "out_of_scope"
     date: "2026-12-26"
     by: "screener"
     reason: "Does not have the exposure."
@@ -95,4 +95,4 @@ steps:
         strength_training:
           unclear: 3
     text: "8e5dcd11fb41"
-    settings: "22563bcf834a"
+    settings: "352d58e69a16"

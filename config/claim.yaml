@@ -5,7 +5,7 @@
 # mark:  target    what the claim is about
 #        partly    some of it is
 #        accepted  a substitute that can still tell something; needs a reason (why)
-#        off       off the list
+#        off       out of scope
 # "unclear" is added to every question by the code.
 claim: "Statins blunt the improvement in cardiorespiratory fitness produced by aerobic exercise training."
 
@@ -35,6 +35,7 @@ population:
     other cells: {mark: "off", means: "any other cells, tissue or cell parts, exposed outside the body"}
 
 condition:
+  name: training  # what the tables call it: "Population (training)"
   question: Who did aerobic training?
   means: >-
     Aerobic training is a programme of repeated aerobic exercise sessions during the study, before the result was
@@ -84,7 +85,7 @@ outcome:
       mark: accepted
       tissues: [skeletal muscle, heart, whole body during exercise]
       means: "oxygen consumption or mitochondrial respiration, ATP content or production, mitochondrial content or enzyme activity (such as citrate synthase), use of fat or glucose as fuel, glycogen or lactate; not oxidative stress, cell death or gene expression"
-      why: In skeletal muscle or heart it is the proposed mechanism. Fitness depends mainly on the heart, the blood and the working muscles, so other tissues are off the list. Whole-body measurements count only during exercise, when working muscle uses most of the fuel.
+      why: In skeletal muscle or heart it is the proposed mechanism. Fitness depends mainly on the heart, the blood and the working muscles, so other tissues are out of scope. Whole-body measurements count only during exercise, when working muscle uses most of the fuel.
     training adherence:
       mark: accepted
       means: "sessions attended, intensity reached, or dropping out of a training programme"
