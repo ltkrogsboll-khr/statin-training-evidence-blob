@@ -1,48 +1,44 @@
-# Which combinations there are
+# What the papers studied
 
 Drawn by `python pipeline/update.py`. Don't edit by hand.
 
-97 papers, sorted from their abstracts by [the rules](../../RULES.md). One row per combination of the four elements, for the comparison in each paper that is closest to the target. The table shows what exists, not what was found, and direct does not mean good evidence.
+![What the papers studied, by combination](combinations.svg)
 
-● target, ◐ partly, ○ accepted substitute, ? unclear, – off the list. What counts as each: [`config/claim.yaml`](../../config/claim.yaml).
+97 papers, sorted from their abstracts by [the rules](../../RULES.md), for the comparison in each paper that is closest to the target. It shows what was studied, not what was found, and direct does not mean good evidence. The headings are GRADE's, except condition, which is our addition. What counts as the target or an accepted substitute: [`config/claim.yaml`](../../config/claim.yaml).
 
-| Tier | Population | Condition | Comparison | Outcome | Papers |
-|---|---|---|---|---|---|
-| Direct | ● people | ● all | ● no statin | ● cardiorespiratory fitness | 12 |
-| Provisionally direct | ● people | ● all | ● no statin | – none on the list | 8 |
-| Indirect | ● people | ○ none | ● no statin | ○ exercise capacity | 18 |
-| Indirect | ● people | ○ none | ● no statin | ● cardiorespiratory fitness | 7 |
-| Indirect | ○ animals | ○ none | ● no statin | ○ energy metabolism (heart) | 5 |
-| Indirect | ○ animals | ○ none | ● no statin | ○ energy metabolism (skeletal muscle), exercise capacity | 5 |
-| Indirect | ● people | ○ none | ● no statin | ○ energy metabolism (whole body during exercise) | 4 |
-| Indirect | ○ animals | ○ none | ● no statin | ○ energy metabolism (skeletal muscle) | 3 |
-| Indirect | ○ skeletal muscle cells | ○ none | ● no statin | ○ energy metabolism (skeletal muscle) | 3 |
-| Indirect | ● people | ○ none | ○ before and after | ● cardiorespiratory fitness | 3 |
-| Indirect | ○ animals | ○ none | ● no statin | ○ exercise capacity | 2 |
-| Indirect | ○ animals | ○ none | ● no statin | ? unclear | 1 |
-| Indirect | ○ animals | ● all | ● no statin | ○ energy metabolism (skeletal muscle), exercise capacity | 1 |
-| Indirect | ○ animals | ● all | ● no statin | ○ energy metabolism (skeletal muscle), exercise capacity, training adherence | 1 |
-| Indirect | ○ heart cells | ○ none | ○ another statin or dose | ○ energy metabolism (heart) | 1 |
-| Indirect | ○ heart cells | ○ none | ● no statin | ○ energy metabolism (heart) | 1 |
-| Indirect | ○ skeletal muscle cells | ○ none | ○ another statin or dose | ○ energy metabolism (skeletal muscle) | 1 |
-| Indirect | ○ skeletal muscle cells | ○ none | ● no statin | ○ exercise capacity | 1 |
-| Indirect | ○ skeletal muscle cells | ● all | ● no statin | ○ energy metabolism (skeletal muscle) | 1 |
-| Indirect | ● people | ? unclear | ○ before and after | ● cardiorespiratory fitness | 1 |
-| Indirect | ● people | ? unclear | ● no statin | ○ exercise capacity | 1 |
-| Indirect | ● people | ○ none | ? unclear | ○ energy metabolism (whole body during exercise) | 1 |
-| Indirect | ● people | ○ none | ? unclear | ● cardiorespiratory fitness | 1 |
-| Indirect | ● people | ○ none | ○ another statin or dose | ○ exercise capacity | 1 |
-| Indirect | ● people | ○ none | ○ another statin or dose | ● cardiorespiratory fitness | 1 |
-| Indirect | ● people | ○ none | ○ before and after | ○ energy metabolism (skeletal muscle) | 1 |
-| Indirect | ● people | ○ none | ● no statin | ○ energy metabolism (skeletal muscle) | 1 |
-| Indirect | ● people | ○ none | ● no statin | ○ training adherence | 1 |
-| Indirect | ● people | ● all | ○ another statin or dose | ○ exercise capacity | 1 |
-| Indirect | ● people | ● all | ● no statin | ○ energy metabolism (skeletal muscle) | 1 |
-| Indirect | ● people | ● all | ● no statin | ○ exercise capacity | 1 |
-| Indirect | ● people | ● all | ● no statin | ○ exercise capacity, training adherence | 1 |
-| Indirect | ● people | ● all | ● no statin | ○ training adherence | 1 |
-| Listed separately | ● people | ○ none | ● no statin | ○ exercise capacity | 1 |
-| Listed separately | ● people | ○ none | ● no statin | ● cardiorespiratory fitness | 1 |
-| Listed separately | ● people | ● all | ○ before and after | ○ exercise capacity | 1 |
-| Listed separately | ● people | ◐ some | ● no statin | ○ exercise capacity | 1 |
-| Listed separately | ● people | ◐ some | ● no statin | ● cardiorespiratory fitness | 1 |
+A row with several outcomes covers papers that measured one or more of them. One row per paper, with the tissue and what the models differ on: [`papers.csv`](../../data/03_screen_tiab/papers.csv).
+
+Bold is the target:
+
+- **Population:** What was given the statin?
+- **Condition:** Who did aerobic training?
+- **Comparator:** What was the statin compared with?
+- **Outcome:** Which outcomes were measured, and in which tissue?
+
+| Result | Population | Condition | Comparator | Outcome | Number | Papers |
+|---|---|---|---|---|---|---|
+| Direct | **people** | **all** | **no statin** | **cardiorespiratory fitness** | 12 | [Wittke 1999](https://pubmed.ncbi.nlm.nih.gov/10368879/), [Mikus 2013](https://pubmed.ncbi.nlm.nih.gov/23583255/), [Ballard 2016](https://pubmed.ncbi.nlm.nih.gov/26738560/), [Kelly 2016](https://pubmed.ncbi.nlm.nih.gov/27395348/), [Singla 2017](https://pubmed.ncbi.nlm.nih.gov/28233459/), [Zanetti 2020](https://pubmed.ncbi.nlm.nih.gov/31834252/), [Morales-Palomo 2020](https://pubmed.ncbi.nlm.nih.gov/31875915/), [Slade 2021](https://pubmed.ncbi.nlm.nih.gov/34590057/), [Allard 2021](https://pubmed.ncbi.nlm.nih.gov/34794683/), [Kuhlman 2022](https://pubmed.ncbi.nlm.nih.gov/34891216/), [Alvarez-Jimenez 2023](https://pubmed.ncbi.nlm.nih.gov/36394519/), [Baptista 2026](https://pubmed.ncbi.nlm.nih.gov/42347439/) |
+| Provisionally direct | **people** | **all** | **no statin** | none on the list | 8 | [König 2005](https://pubmed.ncbi.nlm.nih.gov/16385847/), [Shin 2006](https://pubmed.ncbi.nlm.nih.gov/17106138/), [Riechman 2007](https://pubmed.ncbi.nlm.nih.gov/17921432/), [Jiang 2014](https://pubmed.ncbi.nlm.nih.gov/25151031/), [Baptista 2018](https://pubmed.ncbi.nlm.nih.gov/30137683/), [Zanetti 2020](https://pubmed.ncbi.nlm.nih.gov/33124791/), [Saillant 2021](https://pubmed.ncbi.nlm.nih.gov/33600874/), [Costa 2021](https://pubmed.ncbi.nlm.nih.gov/34495217/) |
+| Indirect | **people** | none | **no statin** | exercise capacity, energy metabolism, training adherence | 24 | [Nugent 1993](https://pubmed.ncbi.nlm.nih.gov/12959299/), [Eagles 1996](https://pubmed.ncbi.nlm.nih.gov/8735678/), [Riegger 1999](https://pubmed.ncbi.nlm.nih.gov/10381299/), [Laufs 2004](https://pubmed.ncbi.nlm.nih.gov/14963675/), [Guazzi 2007](https://pubmed.ncbi.nlm.nih.gov/17537152/), [Lee 2008](https://pubmed.ncbi.nlm.nih.gov/18312772/), [Castro 2008](https://pubmed.ncbi.nlm.nih.gov/18374881/), [Lee 2009](https://pubmed.ncbi.nlm.nih.gov/18831711/), [Liu 2009](https://pubmed.ncbi.nlm.nih.gov/19636689/), [Bielecka-Dabrowa 2009](https://pubmed.ncbi.nlm.nih.gov/19946241/), [Limprasertkul 2012](https://pubmed.ncbi.nlm.nih.gov/22661624/), [Parker 2013](https://pubmed.ncbi.nlm.nih.gov/23183941/), [Kokkinos 2013](https://pubmed.ncbi.nlm.nih.gov/23199849/), [Ballard 2013](https://pubmed.ncbi.nlm.nih.gov/23958263/), [Zhang 2014](https://pubmed.ncbi.nlm.nih.gov/24256699/), [Kokkinos 2014](https://pubmed.ncbi.nlm.nih.gov/24436326/), [Chogtu 2016](https://pubmed.ncbi.nlm.nih.gov/27721534/), [Morel 2017](https://pubmed.ncbi.nlm.nih.gov/28202686/), [Arao 2017](https://pubmed.ncbi.nlm.nih.gov/28466409/), [Shaya 2017](https://pubmed.ncbi.nlm.nih.gov/28716336/), [Zou 2018](https://pubmed.ncbi.nlm.nih.gov/30203770/), [Song 2018](https://pubmed.ncbi.nlm.nih.gov/30203771/), [Alvarez-Jimenez 2023](https://pubmed.ncbi.nlm.nih.gov/36809770/), [Jurišić 2026](https://pubmed.ncbi.nlm.nih.gov/42512884/) |
+| Indirect | animals | none | **no statin** | energy metabolism, exercise capacity | 15 | [Mital 2000](https://pubmed.ncbi.nlm.nih.gov/10942168/), [Mital 2000](https://pubmed.ncbi.nlm.nih.gov/11087217/), [Trochu 2003](https://pubmed.ncbi.nlm.nih.gov/14613854/), [Bouitbir 2011](https://pubmed.ncbi.nlm.nih.gov/21852406/), [Muraki 2012](https://pubmed.ncbi.nlm.nih.gov/22653988/), [Schroll 2013](https://pubmed.ncbi.nlm.nih.gov/23527830/), [D'Antona 2016](https://pubmed.ncbi.nlm.nih.gov/27245589/), [Wong 2016](https://pubmed.ncbi.nlm.nih.gov/27694473/), [Tissier 2018](https://pubmed.ncbi.nlm.nih.gov/30011375/), [Nonaka 2019](https://pubmed.ncbi.nlm.nih.gov/30536041/), [Huang 2019](https://pubmed.ncbi.nlm.nih.gov/31201144/), [Panajatovic 2020](https://pubmed.ncbi.nlm.nih.gov/31605661/), [Seo 2020](https://pubmed.ncbi.nlm.nih.gov/32707695/), [Zheng 2021](https://pubmed.ncbi.nlm.nih.gov/33891707/), [Yu 2024](https://pubmed.ncbi.nlm.nih.gov/38582266/) |
+| Indirect | **people** | none | **no statin** | **cardiorespiratory fitness** | 7 | [Phillips 2004](https://pubmed.ncbi.nlm.nih.gov/15488882/), [Chung 2008](https://pubmed.ncbi.nlm.nih.gov/17554242/), [Ye 2014](https://pubmed.ncbi.nlm.nih.gov/24998653/), [Taylor 2015](https://pubmed.ncbi.nlm.nih.gov/25545331/), [Bahls 2017](https://pubmed.ncbi.nlm.nih.gov/28617869/), [Allard 2018](https://pubmed.ncbi.nlm.nih.gov/29040646/), [Morville 2019](https://pubmed.ncbi.nlm.nih.gov/31210648/) |
+| Indirect | cells | none | **no statin** | energy metabolism, exercise capacity | 5 | [Kwak 2012](https://pubmed.ncbi.nlm.nih.gov/22080086/), [Bonifacio 2016](https://pubmed.ncbi.nlm.nih.gov/25300705/), [Mäkinen 2020](https://pubmed.ncbi.nlm.nih.gov/33295884/), [Fu 2021](https://pubmed.ncbi.nlm.nih.gov/33864447/), [Sanvee 2021](https://pubmed.ncbi.nlm.nih.gov/34111424/) |
+| Indirect | **people** | **all** | **no statin** | exercise capacity, training adherence, energy metabolism | 4 | [Meex 2010](https://pubmed.ncbi.nlm.nih.gov/20465545/), [Henderson 2016](https://pubmed.ncbi.nlm.nih.gov/26988662/), [Toyama 2017](https://pubmed.ncbi.nlm.nih.gov/28321063/), [Alturki 2021](https://pubmed.ncbi.nlm.nih.gov/33543410/) |
+| Indirect | **people** | none | before and after | **cardiorespiratory fitness** | 3 | [Yamada 2006](https://pubmed.ncbi.nlm.nih.gov/17170629/), [Traustadóttir 2008](https://pubmed.ncbi.nlm.nih.gov/19424852/), [Asping 2017](https://pubmed.ncbi.nlm.nih.gov/28246888/) |
+| Indirect | animals | **all** | **no statin** | energy metabolism, exercise capacity, training adherence | 2 | [Southern 2017](https://pubmed.ncbi.nlm.nih.gov/28207880/), [Song 2018](https://pubmed.ncbi.nlm.nih.gov/29152896/) |
+| Indirect | cells | none | another statin or dose | energy metabolism | 2 | [Godoy 2019](https://pubmed.ncbi.nlm.nih.gov/30169110/), [Moschetti 2021](https://pubmed.ncbi.nlm.nih.gov/34256063/) |
+| Indirect | animals | none | **no statin** | unclear | 1 | [Sakas 2026](https://pubmed.ncbi.nlm.nih.gov/41271519/) |
+| Indirect | cells | **all** | **no statin** | energy metabolism | 1 | [Bouitbir 2012](https://pubmed.ncbi.nlm.nih.gov/22907227/) |
+| Indirect | **people** | **all** | another statin or dose | exercise capacity | 1 | [Toyama 2011](https://pubmed.ncbi.nlm.nih.gov/21458815/) |
+| Indirect | **people** | none | another statin or dose | exercise capacity | 1 | [Lee 2014](https://pubmed.ncbi.nlm.nih.gov/25378974/) |
+| Indirect | **people** | none | another statin or dose | **cardiorespiratory fitness** | 1 | [Liu 2020](https://pubmed.ncbi.nlm.nih.gov/32571108/) |
+| Indirect | **people** | none | before and after | energy metabolism | 1 | [Ryan 2024](https://pubmed.ncbi.nlm.nih.gov/38385748/) |
+| Indirect | **people** | none | unclear | energy metabolism | 1 | [Fisher 2007](https://pubmed.ncbi.nlm.nih.gov/17410478/) |
+| Indirect | **people** | none | unclear | **cardiorespiratory fitness** | 1 | [Novaes 2024](https://pubmed.ncbi.nlm.nih.gov/39149614/) |
+| Indirect | **people** | unclear | before and after | **cardiorespiratory fitness** | 1 | [Kato 2012](https://pubmed.ncbi.nlm.nih.gov/22595892/) |
+| Indirect | **people** | unclear | **no statin** | exercise capacity | 1 | [Kerimkulova 2011](https://pubmed.ncbi.nlm.nih.gov/21183418/) |
+| Listed separately | **people** | **all** | before and after | exercise capacity | 1 | [Toyama 2012](https://pubmed.ncbi.nlm.nih.gov/22829944/) |
+| Listed separately | **people** | none | **no statin** | exercise capacity | 1 | [Hiatt 2010](https://pubmed.ncbi.nlm.nih.gov/20212073/) |
+| Listed separately | **people** | none | **no statin** | **cardiorespiratory fitness** | 1 | [West 2011](https://pubmed.ncbi.nlm.nih.gov/21867844/) |
+| Listed separately | **people** | some | **no statin** | exercise capacity | 1 | [Liu 2020](https://pubmed.ncbi.nlm.nih.gov/32173640/) |
+| Listed separately | **people** | some | **no statin** | **cardiorespiratory fitness** | 1 | [Allemann 2005](https://pubmed.ncbi.nlm.nih.gov/16079640/) |

@@ -3,9 +3,9 @@
 77 studies. A wrongly excluded study does not show up anywhere later, so this list is where to look for one. Those the models differ on come first.
 
 - [Aggressive lipid-lowering therapy compared with angioplasty in stable coronary artery disease. Atorvastatin versus Revascularization Treatment Investigators](https://pubmed.ncbi.nlm.nih.gov/10395630/)  
-  Off the list (outcome: blood lipids, disease events or death). The models differ on: comparison.
+  Off the list (outcome: blood lipids, disease events or death). The models differ on: comparator.
 - [Pravastatin down-regulates inflammatory mediators in human monocytes in vitro](https://pubmed.ncbi.nlm.nih.gov/11134659/)  
-  Off the list (population: other cells; outcome: energy metabolism (other), inflammation or oxidative stress, other). The models differ on: comparison.
+  Off the list (population: other cells; outcome: energy metabolism (other), inflammation or oxidative stress, other). The models differ on: comparator.
 - [Simvastatin reverses impaired regulation of renal oxygen consumption in congestive heart failure](https://pubmed.ncbi.nlm.nih.gov/11592937/)  
   Off the list (outcome: disease events or death, energy metabolism (other)). The models differ on: differ in more than the exposure.
 - [[Effect of long-term cardiac training on lipids concentration in patients with chronic heart ischemic disease treated with simvastatin]](https://pubmed.ncbi.nlm.nih.gov/17598652/)  
@@ -21,17 +21,17 @@
 - [Adding exercise training to rosuvastatin treatment: influence on serum lipids and biomarkers of muscle and liver damage](https://pubmed.ncbi.nlm.nih.gov/19411087/)  
   Off the list (outcome: blood lipids, muscle symptoms or damage, other). The models differ on: condition.
 - [Coronary plaque regression and lifestyle modification in patients treated with pravastatin. - Assessment mainly by daily aerobic exercise and an increase in the serum level of high-density lipoprotein cholesterol -](https://pubmed.ncbi.nlm.nih.gov/20234098/)  
-  Off the list (outcome: blood lipids, blood vessels or blood pressure, daily physical activity). The models differ on: comparison, differ in more than the exposure.
+  Off the list (outcome: blood lipids, blood vessels or blood pressure, daily physical activity). The models differ on: comparator, differ in more than the exposure.
 - [Adding exercise to rosuvastatin treatment: influence on C-reactive protein, monocyte toll-like receptor 4 expression, and inflammatory monocyte (CD14+CD16+) population](https://pubmed.ncbi.nlm.nih.gov/20580035/)  
-  Off the list (outcome: inflammation or oxidative stress). The models differ on: condition, comparison, differ in more than the exposure.
+  Off the list (outcome: inflammation or oxidative stress). The models differ on: condition, comparator, differ in more than the exposure.
 - [Clinical implications of switching from intensive to moderate statin therapy after acute coronary syndromes](https://pubmed.ncbi.nlm.nih.gov/20674999/)  
   Off the list (outcome: disease events or death, other). The models differ on: condition, differ in more than the exposure.
 - [Impact of coenzyme Q-10 on parameters of cardiorespiratory fitness and muscle performance in older athletes taking statins](https://pubmed.ncbi.nlm.nih.gov/23306418/)  
   Off the list (comparison: no statin comparison). The models differ on: outcome, differ in more than the exposure.
 - [Applications of oxygen polarography to drug stability testing and formulation development: solution-phase oxidation of hydroxymethylglutaryl coenzyme A (HMG-CoA) reductase inhibitors](https://pubmed.ncbi.nlm.nih.gov/2339104/)  
-  Does not have the exposure. The models differ on: condition, comparison.
+  Does not have the exposure. The models differ on: condition, comparator.
 - [Mice with RyR1 mutation (Y524S) undergo hypermetabolic response to simvastatin](https://pubmed.ncbi.nlm.nih.gov/24004537/)  
-  Off the list (outcome: energy metabolism (whole body), other). The models differ on: comparison, differ in more than the exposure.
+  Off the list (outcome: energy metabolism (whole body), other). The models differ on: comparator, differ in more than the exposure.
 - [Influence of peripheral artery disease and statin therapy on apolipoprotein profiles](https://pubmed.ncbi.nlm.nih.gov/24102029/)  
   Off the list (outcome: blood lipids). The models differ on: differ in more than the exposure.
 - [Coenzyme Q10 supplementation improves metabolic parameters, liver function and mitochondrial respiration in rats with high doses of atorvastatin and a cholesterol-rich diet](https://pubmed.ncbi.nlm.nih.gov/24460631/)  
@@ -43,17 +43,17 @@
 - [Effects of simvastatin, ezetimibe and simvastatin/ezetimibe on mitochondrial function and leukocyte/endothelial cell interactions in patients with hypercholesterolemia](https://pubmed.ncbi.nlm.nih.gov/26868507/)  
   Off the list (outcome: blood lipids, energy metabolism (blood), inflammation or oxidative stress, other). The models differ on: differ in more than the exposure.
 - [Effect of Simvastatin, Coenzyme Q10, Resveratrol, Acetylcysteine and Acetylcarnitine on Mitochondrial Respiration](https://pubmed.ncbi.nlm.nih.gov/27187037/)  
-  Off the list (population: other cells; outcome: energy metabolism (brain)). The models differ on: comparison, differ in more than the exposure.
+  Off the list (population: other cells; outcome: energy metabolism (brain)). The models differ on: comparator, differ in more than the exposure.
 - [Adherence to High-Intensity Statins Following a Myocardial Infarction Hospitalization Among Medicare Beneficiaries](https://pubmed.ncbi.nlm.nih.gov/28423147/)  
   Off the list (comparison: no statin comparison; outcome: other). The models differ on: condition, differ in more than the exposure.
 - [Trends in Use of High-Intensity Statin Therapy After Myocardial Infarction, 2011 to 2014](https://pubmed.ncbi.nlm.nih.gov/28571633/)  
-  Off the list (outcome: other). The models differ on: comparison, differ in more than the exposure.
+  Off the list (outcome: other). The models differ on: comparator, differ in more than the exposure.
 - [Statins and Musculoskeletal Conditions in U.S. Air Force Active Duty Service Members](https://pubmed.ncbi.nlm.nih.gov/28885959/)  
   Off the list (outcome: muscle symptoms or damage, other). The models differ on: differ in more than the exposure.
 - [Achieving Guideline-Driven High-Intensity Statin Dose in Cardiac Rehabilitation Patients With Coronary Artery Disease](https://pubmed.ncbi.nlm.nih.gov/29762264/)  
   Off the list (outcome: other). The models differ on: condition.
 - [Effects of a common pharmaceutical, atorvastatin, on energy metabolism and detoxification mechanisms of a marine bivalve Mytilus edulis](https://pubmed.ncbi.nlm.nih.gov/30610964/)  
-  Off the list (outcome: energy metabolism (other), energy metabolism (whole body), other). The models differ on: comparison.
+  Off the list (outcome: energy metabolism (other), energy metabolism (whole body), other). The models differ on: comparator.
 - [Cell-Permeable Succinate Rescues Mitochondrial Respiration in Cellular Models of Statin Toxicity](https://pubmed.ncbi.nlm.nih.gov/33401621/)  
   Off the list (population: other cells; outcome: energy metabolism (blood), energy metabolism (other)). The models differ on: differ in more than the exposure.
 - [Autophagy inhibitors increase the susceptibility of KRAS-mutant human colorectal cancer cells to a combined treatment of 2-deoxy-D-glucose and lovastatin](https://pubmed.ncbi.nlm.nih.gov/33608672/)  
@@ -61,7 +61,7 @@
 - [The beneficial effects of exercise on glucose and lipid metabolism during statin therapy is partially mediated by changes of the intestinal flora](https://pubmed.ncbi.nlm.nih.gov/35854693/)  
   Off the list (outcome: blood lipids, disease events or death, glucose or insulin, other). The models differ on: condition, differ in more than the exposure.
 - [Statins Alleviate Tumor Hypoxia in Prostate Cancer Models by Decreasing Oxygen Consumption: An Opportunity for Radiosensitization?](https://pubmed.ncbi.nlm.nih.gov/36291627/)  
-  Off the list (outcome: energy metabolism (other), inflammation or oxidative stress, other). The models differ on: population, comparison, differ in more than the exposure.
+  Off the list (outcome: energy metabolism (other), inflammation or oxidative stress, other). The models differ on: population, comparator, differ in more than the exposure.
 - [Progression to Insulin Therapy in Patients With Type 2 Diabetes According to Cardiorespiratory Fitness, Body Mass Index, and Statin Therapy](https://pubmed.ncbi.nlm.nih.gov/37389516/)  
   Off the list (outcome: glucose or insulin). The models differ on: differ in more than the exposure.
 - [Minimum effective dose of a multicomponent behaviour change intervention to increase the physical activity of individuals on primary statin therapy: an adaptive study using the time-to-event continual reassessment method (TiTE-CRM)](https://pubmed.ncbi.nlm.nih.gov/40764069/)  
@@ -69,7 +69,7 @@
 - [Diabetes Incidence According to Statin Intensity Regimen, Body Mass Index, and Cardiorespiratory Fitness](https://pubmed.ncbi.nlm.nih.gov/41031997/)  
   Off the list (outcome: disease events or death, glucose or insulin). The models differ on: differ in more than the exposure.
 - [Atorvastatin Induces Bioenergetic Impairment and Oxidative Stress Through Reverse Electron Transport](https://pubmed.ncbi.nlm.nih.gov/41154456/)  
-  Off the list (population: other cells; outcome: energy metabolism (other), inflammation or oxidative stress). The models differ on: comparison, differ in more than the exposure.
+  Off the list (population: other cells; outcome: energy metabolism (other), inflammation or oxidative stress). The models differ on: comparator, differ in more than the exposure.
 - [Changes in statin therapy following discharge in those with cardiovascular disease in Ireland](https://pubmed.ncbi.nlm.nih.gov/42766087/)  
   Off the list (outcome: blood lipids, other). The models differ on: differ in more than the exposure.
 - [Medical therapy versus revascularization: the atorvastatin versus revascularization treatment AVERT trial](https://pubmed.ncbi.nlm.nih.gov/10653925/)  

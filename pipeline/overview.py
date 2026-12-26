@@ -5,7 +5,8 @@
 Reads references/, data/06_extract/values.csv and config/outcome_names.csv. Writes to docs/overview/:
   studies.md       one row per study: people, statin, training
   designs.md       one row per study paper: what its design has and lacks; with designs.svg
-  combinations.md  one row per combination of population, condition, comparison and outcome, from screening
+  combinations.md  which combinations of population, condition, comparator and outcome were studied, from
+                   screening; with combinations.svg
   comparisons.md   one row per statin comparison: how the statin was assigned, who trained; with comparisons.svg
 
 The overviews show what the studies are, not what they add up to (AGENTS.md). Nothing is pooled, converted or resolved.
@@ -15,6 +16,7 @@ References excluded at a later step are left out.
 import csv
 import re
 import sys
+import textwrap
 from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
@@ -48,6 +50,8 @@ PEOPLE = {"n_screened": "screened", "n_randomised": "randomised", "n_completed":
           "n": ""}
 NUMBERS = {"mean", "median", "change_pct", "difference", "difference_adjusted", "difference_pct", "ratio", "range"}
 NOT_RESULTS = {"measurement", "primary_outcome"}
+SHOWN = [t for t in TIERS if t in ("direct", "provisionally_direct", "indirect", "separate")]
+HEADINGS = dict(zip(ELEMENTS, ("Population", "Condition", "Comparator", "Outcome")))
 HEAD = "Drawn by `python pipeline/update.py`. Don't edit by hand."
 
 
@@ -289,32 +293,85 @@ def comparisons(d: Data) -> str:
         *table(["Paper", "Comparison", "Statin", "Who trained", "Statin assignment", "Design"], rows)]) + "\n"
 
 
-def combinations(d: Data) -> str:
-    """One row per combination of the four elements among the references screened in tiers."""
-    marks = {"target": "●", "partly": "◐", "accepted": "○", "unclear": "?", "off": "–"}
-    shown = [t for t in TIERS if t in ("direct", "provisionally_direct", "indirect", "separate")]
-    rows = Counter()
+def grouped(d: Data) -> list[tuple]:
+    """The papers screened in tiers, grouped by tier, population, condition, comparison and the mark of the outcome:
+    (tier, [the four cells], [whether each is the target], [ids]), the largest groups first within a tier."""
+    groups, named = defaultdict(list), defaultdict(Counter)
     for i, r in d.refs.items():
         s = r.get("steps", {}).get("screening", {})
-        if d.status[i] == "waiting" or s.get("outcome") not in shown or "marks" not in s:
+        if d.status[i] == "waiting" or s.get("outcome") not in SHOWN or "marks" not in s:
             continue
+        m = s["marks"]
+        what = [(m[e]["what"] or ["unclear"])[0] for e in ELEMENTS[:-1]]
+        what[0] = "cells" if what[0].endswith(" cells") else what[0]  # which cells is in papers.csv
+        key = (SHOWN.index(s["outcome"]), *what, *(m[e]["mark"] for e in ELEMENTS))
+        groups[key].append(i)
+        named[key].update({o.split(" (")[0] for o in m["outcome"]["what"]})  # the tissue is in papers.csv
+    out = []
+    for key, ids in sorted(groups.items(), key=lambda x: (x[0][0], -len(x[1]), x[0])):
+        marks = key[4:]
+        outcome = {"off": "none on the list", "unclear": "unclear"}.get(marks[-1]) or ", ".join(
+            o for o, _ in sorted(named[key].items(), key=lambda x: (-x[1], x[0])))
+        out.append((SHOWN[key[0]], [*key[1:4], outcome], [m == "target" for m in marks],
+                    sorted(ids, key=lambda i: (d.refs[i].get("year", ""), i))))
+    return out
 
-        def cell(e):
-            m = s["marks"][e]
-            what = {"unclear": "unclear", "off": "none on the list"}.get(m["mark"]) or ", ".join(m["what"])
-            return f"{marks[m['mark']]} {what}"
 
-        rows[(shown.index(s["outcome"]), *(cell(e) for e in ELEMENTS))] += 1
-    ordered = sorted(rows.items(), key=lambda x: (x[0][0], -x[1], x[0]))
+def combinations(d: Data, claim: dict) -> str:
+    """The figure, and the papers behind each of its rows."""
+    rows = grouped(d)
+    head = ["Result", *HEADINGS.values(), "Number", "Papers"]
     return "\n".join([
-        "# Which combinations there are", "", HEAD, "",
-        f"{sum(rows.values())} papers, sorted from their abstracts by [the rules](../../RULES.md). One row per combination of "
-        "the four elements, for the comparison in each paper that is closest to the target. The table shows what exists, not "
-        "what was found, and direct does not mean good evidence.", "",
-        f"{marks['target']} target, {marks['partly']} partly, {marks['accepted']} accepted substitute, {marks['unclear']} "
-        f"unclear, {marks['off']} off the list. What counts as each: [`config/claim.yaml`](../../config/claim.yaml).", "",
-        *table(["Tier", *(e.capitalize() for e in ELEMENTS), "Papers"],
-               [[references.TIER_NAMES[shown[k[0]]], *map(md, k[1:]), str(n)] for k, n in ordered])]) + "\n"
+        "# What the papers studied", "", HEAD, "", "![What the papers studied, by combination](combinations.svg)", "",
+        f"{sum(len(ids) for *_, ids in rows)} papers, sorted from their abstracts by [the rules](../../RULES.md), for the "
+        "comparison in each paper that is closest to the target. It shows what was studied, not what was found, and direct does "
+        "not mean good evidence. The headings are GRADE's, except condition, which is our addition. What counts as the target "
+        "or an accepted substitute: [`config/claim.yaml`](../../config/claim.yaml).", "",
+        "A row with several outcomes covers papers that measured one or more of them. One row per paper, with the tissue and "
+        "what the models differ on: [`papers.csv`](../../data/03_screen_tiab/papers.csv).", "",
+        "Bold is the target:", "",
+        *(f"- **{HEADINGS[e]}:** {claim[e]['question']}" for e in ELEMENTS), "",
+        *table(head, [[references.TIER_NAMES[t], *(f"**{md(c)}**" if hit else md(c) for c, hit in zip(cells, target)),
+                       str(len(ids)), ", ".join(f"[{md(name(d.refs[i]))}]({link(d.refs[i])})" for i in ids)]
+                      for t, cells, target, ids in rows])]) + "\n"
+
+
+def combination_figure(d: Data, claim: dict) -> str:
+    rows = grouped(d)
+    xs, widths, x_bar, width, step = [20, 150, 280, 450], [122, 122, 162, 400], 870, 1070, 24
+    unit = 150 / max((len(ids) for *_, ids in rows), default=1)
+    parts, y, last = [], 116, None
+
+    def text(x, y, s, size=13, color=INK, weight="normal"):
+        parts.append(f"<text x='{x}' y='{y}' font-size='{size}' fill='{color}' font-weight='{weight}'>{escape(s)}</text>")
+
+    text(20, 28, "What the papers studied", 17, weight="600")
+    for x, w, e in zip(xs, widths, ELEMENTS):
+        text(x + 6, 58, HEADINGS[e] + "*" * (e == "condition"), weight="600")
+        for n, line in enumerate(textwrap.wrap(claim[e]["question"], w // 6)):
+            text(x + 6, 75 + 15 * n, line, 12, MUTED)
+    text(x_bar, 58, "Papers", weight="600")
+    for t, cells, target, ids in rows:
+        if t != last:
+            last = t
+            y += 8
+            parts.append(f"<path d='M20 {y - 6} H{width - 20}' stroke='#c9d0d6'/>")
+            text(26, y + 14, f"{references.TIER_NAMES[t]}: {sum(len(r[3]) for r in rows if r[0] == t)}", weight="600")
+            y += step
+        for x, w, cell, hit in zip(xs, widths, cells, target):
+            if hit:
+                parts.append(f"<rect x='{x}' y='{y + 2}' width='{w}' height='{step - 4}' rx='3' fill='#d3e5fa'/>")
+            text(x + 6, y + 16, cell)
+        parts.append(f"<rect x='{x_bar}' y='{y + 5}' width='{len(ids) * unit:.1f}' height='14' rx='2' fill='{NEW}'/>")
+        text(round(x_bar + len(ids) * unit + 6), y + 16, str(len(ids)), 12, MUTED)
+        y += step
+    parts.append(f"<rect x='20' y='{y + 14}' width='22' height='12' rx='2' fill='#d3e5fa'/>")
+    text(48, y + 24, "The target: what the claim is about. The other cells say what the papers had instead.", 12, MUTED)
+    text(20, y + 42, f"* Our addition, not part of GRADE. The intervention is a {claim['exposure']['name']} in every row; papers "
+         "without one are excluded.", 12, MUTED)
+    text(20, y + 60, "What was studied, not what was found. Direct does not mean good evidence. Everything rests on the abstract.",
+         12, MUTED)
+    return svg(width, y + 76, parts)
 
 
 # ------------------------------------------------------------------ the figure
@@ -416,7 +473,7 @@ def figure(d: Data) -> str:
 
 def main() -> list[str]:
     """Draw everything; returns what needs a person's attention."""
-    d, notes = Data(), []
+    d, notes, claim = Data(), [], describe.load_claim()
     listed = {r["outcome"]: r["fitness"] for r in read(NAMES)}
     bad = sorted(o for o, f in listed.items() if f not in ("yes", "no", "unsure"))
     if bad:
@@ -436,7 +493,7 @@ def main() -> list[str]:
     if CORRECTIONS.exists():
         notes.append("corrections.csv exists, but the tables don't use it yet: they show the uncorrected values")
     OUT.mkdir(parents=True, exist_ok=True)
-    for file, content in {"studies.md": studies(d), "designs.md": designs(d, listed), "combinations.md": combinations(d),
+    for file, content in {"studies.md": studies(d), "designs.md": designs(d, listed), "combinations.md": combinations(d, claim), "combinations.svg": combination_figure(d, claim),
                           "designs.svg": design_figure(d, listed), "comparisons.md": comparisons(d),
                           "comparisons.svg": figure(d)}.items():
         (OUT / file).write_text(content, encoding="utf-8")

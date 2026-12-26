@@ -228,9 +228,10 @@ class WholeRun(unittest.TestCase):
         d = D()
         d.refs, d.status = refs, {i: references.standing(r, r.get("steps", {}).get("screening", {}).get("settings"))[0]
                                   for i, r in refs.items()}
-        table = overview.combinations(d)
-        self.assertIn("| Direct | ● people | ● all | ● no statin | ● cardiorespiratory fitness | 2 |", table)
-        self.assertIn("| Indirect | ● people | ○ none | ● no statin | ● cardiorespiratory fitness | 1 |", table)
+        table = overview.combinations(d, CLAIM)
+        self.assertIn("| Direct | **people** | **all** | **no statin** | **cardiorespiratory fitness** | 2 | [No author", table)
+        self.assertIn("| Indirect | **people** | none | **no statin** | **cardiorespiratory fitness** | 1 |", table)
+        self.assertIn("Indirect: 1<", overview.combination_figure(d, CLAIM))
         entries = run_figure.compare({}, refs)
         self.assertIn("2 direct, 1 indirect", run_figure.draw("t", entries, run_figure.Counter(), True, 0))
 

@@ -41,6 +41,8 @@ The first version had 18 prompts. In that run a change of model changed the answ
 - `data/03_screen_tiab/answers.csv`: one row per record × model × prompt, with the whole answer (`answer`), the comparison
   closest to the target, its marks, and how many quotes are not in the text word for word. Rows from earlier texts and
   settings stay.
+- `data/03_screen_tiab/papers.csv`: one row per reference: where it is and why, what it studied, and what the models differ
+  on. The place to look up single papers, or to sort and filter them.
 - `data/03_screen_tiab/summary.md`: how many studies are where, how often the answers agree on each question, and where the
   models differ.
 - `data/03_screen_tiab/excluded.md`: every excluded study with the reason, those the models differ on first. A wrongly
@@ -49,8 +51,8 @@ The first version had 18 prompts. In that run a change of model changed the answ
 - `data/03_screen_tiab/calls.csv`: one row per model call, with its fingerprint (`METHODS.md` section 4). The calls
   themselves are in `data/raw/03_screen_tiab.jsonl`, kept by the author.
 - `data/03_screen_tiab/decisions.csv`: the answers of the first version, kept as they were.
-- [`docs/overview/combinations.md`](../../docs/overview/combinations.md): which combinations of the four elements there
-  are, and how many papers have each.
+- [`docs/overview/combinations.md`](../../docs/overview/combinations.md): the same as a figure, with the
+  papers behind each combination.
 
 ## This is an experiment
 No human-labelled validation set is planned. Quality rests on the variation above and on everything being open:

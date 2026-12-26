@@ -2,6 +2,7 @@
 changes no reference. Covers the references screened with the current settings and text. Writes to data/03_screen_tiab/:
   summary.md   how many studies are in each tier, how often the answers agree on each question, and what the models
                differ on
+  papers.csv   one row per reference: where it is and why, what it studied, and what the models differ on
   excluded.md  every excluded study with the reason, those the models differ on first
 
 Usage:
@@ -21,10 +22,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from pipeline import references  # noqa: E402
 from pipeline.lib import describe, directness  # noqa: E402
-from pipeline.run_figure import link  # noqa: E402
+from pipeline.overview import HEADINGS  # noqa: E402
+from pipeline.run_figure import link, name  # noqa: E402
 
 QUESTIONS = {"exposed": "Has the exposure", "own_data": "Own data", "population": "Population", "condition": "Condition",
-             "comparison": "Comparison", "outcome": "Outcome", "differ": "Differ in more than the exposure"}
+             "comparison": "Comparator", "outcome": "Outcome", "differ": "Differ in more than the exposure"}
 
 
 def pct(a: int, b: int) -> str:
@@ -56,6 +58,18 @@ def said(step: dict, q: str) -> str:
 def entry(ref: dict) -> str:
     title = " ".join(ref["title"].split()).rstrip(".")
     return f"- [{title}]({link(ref)})" + (" (title only)" if ref["abstract"] == "none" else "")
+
+
+def paper(ref: dict) -> dict:
+    """One reference as a row. The mark columns say whether what is beside them is the target or a substitute."""
+    s = ref["steps"]["screening"]
+    row = {"reference": ref["id"], "paper": name(ref), "title": " ".join(ref["title"].split()), "result": s["outcome"],
+           "reason": s["reason"]}
+    for e, m in s["marks"].items():
+        head = HEADINGS[e].lower()
+        row |= {head: "; ".join(m["what"]) or "unclear", f"{head}_mark": m["mark"]}
+    return {**row, "disease": s["tags"].get("disease", ""), "strength_training": s["tags"]["strength_training"],
+            "models_differ_on": "; ".join(QUESTIONS[q].lower() for q in s["models_differ"]), "link": link(ref)}
 
 
 def main():
@@ -107,6 +121,13 @@ def main():
         s += [f"  - {QUESTIONS[q]}: {said(steps[i], q)}" for q in steps[i]["models_differ"]]
     (out_dir / "summary.md").write_text("\n".join(s) + "\n", encoding="utf-8")
 
+    papers = [paper(refs[i]) for i in sorted(refs, key=lambda i: (directness.TIERS.index(steps[i]["outcome"]),
+                                                                  refs[i].get("year", ""), i))]
+    with (out_dir / "papers.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, list(papers[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(papers)
+
     out = sorted((i for i in refs if steps[i]["outcome"] == "exclude"), key=lambda i: (not steps[i]["models_differ"], i))
     lines = ["# Excluded at title/abstract screening", "",
              f"{len(out)} studies. A wrongly excluded study does not show up anywhere later, so this list is where to look "
@@ -116,7 +137,7 @@ def main():
                      + (f" The models differ on: {', '.join(QUESTIONS[q].lower() for q in steps[i]['models_differ'])}."
                         if steps[i]["models_differ"] else ""))
     (out_dir / "excluded.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"wrote summary.md and excluded.md to {out_dir}")
+    print(f"wrote summary.md, papers.csv and excluded.md to {out_dir}")
 
 
 if __name__ == "__main__":
