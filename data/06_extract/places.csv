@@ -1,0 +1,80 @@
+reference,population,condition,comparison,outcome,tissue,tier,status,found_by
+pmid-10381299,people,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-10942168,animals,none,no statin,energy metabolism,heart,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-11087217,animals,none,before and after,energy metabolism,heart,indirect,uncertain,gpt-6-luna
+pmid-11087217,animals,none,no statin,energy metabolism,heart,indirect,uncertain,haiku-5-5
+pmid-12959299,people,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-14613854,animals,none,no statin,energy metabolism,heart,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-14963675,people,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-17170629,people,none,before and after,cardiorespiratory fitness,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-17410478,people,none,no statin,energy metabolism,whole body during exercise,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-17537152,people,none,no statin,energy metabolism,whole body during exercise,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-18312772,people,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-18374881,people,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-18831711,people,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-19424852,people,none,before and after,cardiorespiratory fitness,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-19424852,people,none,before and after,energy metabolism,whole body during exercise,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-19424852,people,none,before and after,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-19636689,people,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-19946241,people,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-20465545,people,all,no statin,energy metabolism,unclear,provisionally_direct,agreed,gpt-6-luna; haiku-5-5
+pmid-20465545,people,all,no statin,energy metabolism,whole body,provisionally_direct,uncertain,haiku-5-5
+pmid-21183418,people,all,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-21458815,people,all,another statin or dose,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-21852406,animals,none,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-21852406,animals,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-22080086,skeletal muscle cells,none,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-22653988,animals,none,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-22653988,animals,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-22653988,unclear,none,no statin,energy metabolism,unclear,indirect,uncertain,gpt-6-luna
+pmid-22661624,people,none,no statin,energy metabolism,whole body during exercise,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-22907227,skeletal muscle cells,none,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-23183941,people,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-23527830,animals,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-24256699,people,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-25300705,animals,none,no statin,energy metabolism,heart,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-25300705,heart cells,none,no statin,energy metabolism,heart,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-25378974,people,none,another statin or dose,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-26988662,people,all,no statin,training adherence,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-27694473,animals,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-27721534,people,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-28202686,animals,none,no statin,energy metabolism,heart,indirect,uncertain,gpt-6-luna
+pmid-28202686,animals,none,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-28207880,animals,all,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-28207880,animals,all,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-28207880,animals,all,no statin,training adherence,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-28207880,animals,none,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-28207880,animals,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-28246888,people,none,before and after,cardiorespiratory fitness,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-28246888,people,none,before and after,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-28466409,people,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-28716336,people,none,no statin,exercise capacity,,indirect,uncertain,gpt-6-luna
+pmid-29152896,animals,all,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-29152896,animals,all,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-30011375,animals,none,no statin,energy metabolism,heart,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-30169110,heart cells,none,no statin,energy metabolism,heart,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-31201144,animals,none,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-31201144,animals,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-31201144,skeletal muscle cells,none,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-31605661,animals,none,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-31605661,animals,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-32571108,people,none,another statin or dose,cardiorespiratory fitness,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-32571108,people,none,another statin or dose,exercise capacity,,indirect,uncertain,gpt-6-luna
+pmid-32707695,animals,none,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-33295884,skeletal muscle cells,none,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-33543410,people,none,no statin,exercise capacity,,indirect,uncertain,gpt-6-luna
+pmid-33543410,people,none,no statin,training adherence,,indirect,uncertain,gpt-6-luna
+pmid-33543410,people,some,no statin,training adherence,,indirect,uncertain,haiku-5-5
+pmid-33864447,animals,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-33891707,animals,none,no statin,energy metabolism,heart,indirect,uncertain,gpt-6-luna
+pmid-33891707,heart cells,none,no statin,energy metabolism,heart,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-34111424,skeletal muscle cells,none,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-34256063,skeletal muscle cells,none,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-36809770,people,none,no statin,energy metabolism,whole body,out_of_scope,agreed,gpt-6-luna; haiku-5-5
+pmid-36809770,people,none,no statin,energy metabolism,whole body during exercise,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-38385748,people,none,before and after,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-38385748,skeletal muscle cells,none,no statin,energy metabolism,skeletal muscle,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-38582266,animals,none,no statin,energy metabolism,unclear,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-38582266,animals,none,no statin,exercise capacity,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-39149614,people,none,no statin,cardiorespiratory fitness,,indirect,agreed,gpt-6-luna; haiku-5-5
+pmid-8735678,people,none,no statin,energy metabolism,whole body during exercise,indirect,agreed,gpt-6-luna; haiku-5-5

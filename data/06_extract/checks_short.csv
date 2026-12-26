@@ -1,0 +1,58 @@
+reference,by,reading,problem,where
+pmid-17170629,haiku-5-5,1,number is not in the abstract: n,groups 1
+pmid-17170629,gpt-6-luna,1,number is not in the abstract: n,groups 1
+pmid-17170629,gpt-6-luna,1,number is not in the abstract: n,groups 2
+pmid-22595892,haiku-5-5,1,"nothing to extract, says the model",
+pmid-22595892,gpt-6-luna,1,"nothing to extract, says the model",
+pmid-22653988,haiku-5-5,1,no quote,groups 3
+pmid-23199849,haiku-5-5,1,"nothing to extract, says the model",
+pmid-23199849,gpt-6-luna,1,"nothing to extract, says the model",
+pmid-23958263,haiku-5-5,1,"nothing to extract, says the model",
+pmid-23958263,gpt-6-luna,1,"nothing to extract, says the model",
+pmid-24436326,haiku-5-5,1,"nothing to extract, says the model",
+pmid-24436326,gpt-6-luna,1,"nothing to extract, says the model",
+pmid-25300705,haiku-5-5,1,no quote,groups 2
+pmid-25300705,haiku-5-5,1,no quote,groups 4
+pmid-25300705,gpt-6-luna,1,no quote,groups 2
+pmid-25300705,gpt-6-luna,1,no quote,groups 4
+pmid-27245589,haiku-5-5,1,"nothing to extract, says the model",
+pmid-27245589,gpt-6-luna,1,"nothing to extract, says the model",
+pmid-28246888,haiku-5-5,1,quote is not in the abstract,comparisons 2
+pmid-28246888,gpt-6-luna,1,quote is not in the abstract,groups 2
+pmid-28246888,gpt-6-luna,1,quote is not in the abstract,comparisons 2
+pmid-28321063,haiku-5-5,1,"nothing to extract, says the model",
+pmid-28321063,gpt-6-luna,1,"nothing to extract, says the model",
+pmid-28716336,haiku-5-5,1,"nothing to extract, says the model",
+pmid-30169110,haiku-5-5,1,no quote,groups 3
+pmid-30169110,haiku-5-5,1,no quote,groups 6
+pmid-30169110,haiku-5-5,1,no quote,groups 9
+pmid-30169110,gpt-6-luna,1,no quote,groups 2
+pmid-30203770,haiku-5-5,1,"nothing to extract, says the model",
+pmid-30203770,gpt-6-luna,1,"nothing to extract, says the model",
+pmid-30203771,haiku-5-5,1,"nothing to extract, says the model",
+pmid-30203771,gpt-6-luna,1,"nothing to extract, says the model",
+pmid-30536041,haiku-5-5,1,"nothing to extract, says the model",
+pmid-30536041,gpt-6-luna,1,"nothing to extract, says the model",
+pmid-33295884,haiku-5-5,1,no quote,groups 3
+pmid-33295884,gpt-6-luna,1,no quote,groups 2
+pmid-33295884,gpt-6-luna,1,no quote,groups 4
+pmid-33891707,gpt-6-luna,1,quote is not in the abstract,subjects 2
+pmid-34111424,haiku-5-5,1,no quote,groups 2
+pmid-34111424,haiku-5-5,1,no quote,groups 4
+pmid-34111424,gpt-6-luna,1,quote is not in the abstract,groups 1
+pmid-34111424,gpt-6-luna,1,no quote,groups 2
+pmid-34111424,gpt-6-luna,1,no quote,groups 4
+pmid-34256063,gpt-6-luna,1,no quote,groups 2
+pmid-38385748,haiku-5-5,1,number is not in the abstract: n,groups 1
+pmid-38385748,haiku-5-5,1,no quote,groups 4
+pmid-38385748,gpt-6-luna,1,number is not in the abstract: n,groups 1
+pmid-38385748,gpt-6-luna,1,number is not in the abstract: n,groups 2
+pmid-38385748,gpt-6-luna,1,no quote,groups 4
+pmid-38582266,haiku-5-5,1,no quote,groups 2
+pmid-39149614,haiku-5-5,1,number is not in the quote: p,results 2
+pmid-39149614,haiku-5-5,1,number is not in the quote: p,results 3
+pmid-39149614,gpt-6-luna,1,no quote,groups 2
+pmid-41271519,haiku-5-5,1,"nothing to extract, says the model",
+pmid-41271519,gpt-6-luna,1,"nothing to extract, says the model",
+pmid-42512884,haiku-5-5,1,"nothing to extract, says the model",
+pmid-42512884,gpt-6-luna,1,"nothing to extract, says the model",

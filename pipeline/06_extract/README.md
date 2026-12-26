@@ -38,7 +38,8 @@ python pipeline/06_extract/extract_abstracts.py --yes
   that for the method, not for each value. Readings by other models can be added later without redoing this one.
 
 ## Short extraction, for the other indirect studies
-**Status, 2026-12-26:** built, not yet run.
+**Status, 2026-12-26:** run on the 65 indirect studies that the comprehensive extraction doesn't cover. The answers of an
+earlier version of the form were replaced: they recorded changes in one group as differences between two.
 
 Two small models, Claude Haiku 5.5 and GPT-6 Luna, each read the abstract once and fill in
 [a form](../../prompts/06_extract/short/form.md): what was compared, with which statin and dose, who trained, and the results
