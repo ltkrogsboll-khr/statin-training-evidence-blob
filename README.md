@@ -1,6 +1,6 @@
 # Do statins blunt the fitness gains from aerobic training?
 
-An open-source evidence blob for one claim, built by LLM agents and kept up to date:
+An open-source evidence blob for one claim, built by LLM agents:
 
 > **Statins blunt the improvement in cardiorespiratory fitness produced by aerobic exercise training.**
 
