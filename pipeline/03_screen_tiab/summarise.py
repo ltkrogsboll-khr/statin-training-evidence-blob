@@ -72,10 +72,11 @@ def entry(ref: dict) -> str:
 
 
 def paper(ref: dict) -> dict:
-    """One reference as a row. The mark columns say whether what is beside them is the target or a substitute."""
+    """One reference as a row. The mark columns say whether what is beside them is the target or a substitute. Papers of one
+    study have the same `study`; a paper not linked to another has its own id there, so that each value is one study."""
     s = ref["steps"]["screening"]
-    row = {"reference": ref["id"], "paper": name(ref), "title": " ".join(ref["title"].split()), "result": s["outcome"],
-           "reason": reason(s)}
+    row = {"reference": ref["id"], "study": ref.get("study") or ref["id"], "paper": name(ref),
+           "title": " ".join(ref["title"].split()), "result": s["outcome"], "reason": reason(s)}
     for e, m in s["marks"].items():
         head = HEADINGS[e].lower().replace(" (", "_").rstrip(")")
         row |= {head: "; ".join(m["what"]) or "unclear", f"{head}_mark": m["mark"]}

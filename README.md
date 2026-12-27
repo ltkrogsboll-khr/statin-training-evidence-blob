@@ -40,6 +40,21 @@ Sorted by code from what models read in the abstracts ([the rules](RULES.md)). A
 - The extracted values: [in detail](data/06_extract/values_corrected.csv) and [in short form](data/06_extract/values_short_corrected.csv)
   ([format](pipeline/06_extract/README.md)), with [corrections](docs/overview/corrections.md) put in
 
+## For agents
+You don't need to clone anything. Join two files on `reference`:
+
+- [`papers.csv`](data/03_screen_tiab/papers.csv): one row per paper. Start with those where `result` is `direct`.
+- [`values_corrected.csv`](data/06_extract/values_corrected.csv): one row per extracted value, with the quote it rests on in
+  `location`. Use only papers you picked from the first file, since it also has rows for papers that are out of scope.
+
+Before you tell anyone what a study found:
+
+- **Count studies, not papers.** Papers with the same `study` appear to report the same people.
+- **Read the comparison's tags.** In the rows of a comparison, `field` is `tag_training` for who trained and
+  `tag_statin_assignment` for how people came to be on the statin. Give both with the result, along with the number of people.
+- **Say that it rests on the abstract,** when `source` is `abstract`.
+- **Don't count papers by direction or significance,** and don't give an answer to the claim as if it came from here.
+
 ## How it works
 - [`METHODS.md`](METHODS.md): the claim, what counts as evidence, and how the work is done
 - [`RULES.md`](RULES.md): how studies are sorted, filled in for this claim by [`config/claim.yaml`](config/claim.yaml)
