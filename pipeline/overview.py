@@ -520,7 +520,7 @@ def main() -> list[str]:
         notes.append(f"Animal or cell studies are mixed with the human ones in the tables and figures: {', '.join(other)}. "
                      "The plan for showing them separately is in pipeline/README.md")
     if CORRECTIONS.exists():
-        notes.append("corrections.csv exists, but the tables don't use it yet: they show the uncorrected values")
+        notes.append("corrections.csv exists, but the tables and the website don't use it yet: they show the uncorrected values")
     OUT.mkdir(parents=True, exist_ok=True)
     for file, content in {"studies.md": studies(d), "designs.md": designs(d, listed), "combinations.md": combinations(d, claim), "combinations.svg": combination_figure(d, claim),
                           "designs.svg": design_figure(d, listed), "comparisons.md": comparisons(d),

@@ -8,6 +8,8 @@ Shared code is in `lib/`: model calls with their cache (`llm.py`), what the scre
 question, kept for the pilots (`screening.py`). `pilot/` holds pilot-only helpers.
 `update.py` sorts the screened references again if a mark or a rule has changed, and redraws the [overview tables](../docs/overview/)
 the flow diagram and the status in the [README](../README.md), without calling a model.
+`website.py` makes the [website](https://ltkrogsboll-khr.github.io/statin-training-evidence-blob/) from the README and the data;
+every push to `main` publishes it again.
 Formats will be fixed as each stage is built; the intended shape:
 
 | Stage | Main output file | One row per |

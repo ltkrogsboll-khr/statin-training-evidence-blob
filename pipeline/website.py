@@ -1,0 +1,271 @@
+"""The website: a front page made from README.md, and one page per included paper. Calls no model.
+
+    pip install -r requirements.txt
+    python pipeline/website.py        writes to _site/, which is not committed
+
+On every push to main, .github/workflows/website.yml runs this and publishes the result on GitHub Pages. Everything on
+the pages comes from the files in the repository, so change those and not the pages. A page shows what one paper studied and
+reported; no page lines up what several papers found (AGENTS.md).
+"""
+
+import os
+import re
+import shutil
+import subprocess
+import sys
+from collections import defaultdict
+from html import escape
+from itertools import groupby
+from pathlib import Path
+
+import markdown
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from pipeline import overview, references  # noqa: E402
+from pipeline.lib import describe  # noqa: E402
+from pipeline.lib.directness import ELEMENTS  # noqa: E402
+from pipeline.run_figure import link, name  # noqa: E402
+from pipeline.status import END  # noqa: E402
+
+OUT = ROOT / "_site"
+TARGET = {"target": "yes", "partly": "partly", "accepted": "no, but accepted as a substitute", "off": "no, out of scope",
+          "unclear": "unclear"}
+# names of fields where the name in the data doesn't explain itself; the others are shown with spaces for underscores
+FIELDS = {"n": "number", "n_screened": "number screened", "n_randomised": "number randomised", "n_completed": "number who completed",
+          "n_analysed": "number analysed", "n_studies": "number of studies", "co_intervention": "other treatment",
+          "duration": "training duration", "change_pct": "change in percent", "difference_pct": "difference in percent",
+          "difference_adjusted": "adjusted difference", "p_within": "p, within the group", "p_between": "p, between groups",
+          "p_time": "p, all groups together", "p_trend": "p for trend", "tag_subjects": "Subjects", "tag_design": "Design",
+          "tag_statin_assignment": "How the groups came to differ", "tag_training": "Who trained", "tag_population": "Subjects",
+          "tag_condition": "Who trained", "tag_comparison": "Compared with"}
+STYLE = """
+body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #1f2933; background: #fff;
+       max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { font-size: 1.7rem; line-height: 1.25; } h2 { font-size: 1.25rem; margin-top: 2.2rem; } h3 { font-size: 1.05rem; margin-top: 1.8rem; }
+a { color: #1a5fa8; } img { max-width: 100%; height: auto; } code { font-size: .9em; }
+.wide { overflow-x: auto; } table { border-collapse: collapse; margin: .8rem 0; }
+th, td { text-align: left; vertical-align: top; padding: .35rem .8rem .35rem 0; border-bottom: 1px solid #dde3e8; overflow-wrap: break-word; }
+.quote td { border-bottom: 0; padding-top: .8rem; color: #52606d; font-style: italic; }
+.note { background: #f3f6f9; padding: .7rem 1rem; border-radius: 4px; } .quiet, footer { color: #52606d; font-size: .92rem; }
+blockquote { margin-left: 0; padding-left: 1rem; border-left: 3px solid #c9d0d6; } footer { margin-top: 3rem; border-top: 1px solid #dde3e8; }
+"""
+
+
+def repository() -> str:
+    """owner/name on GitHub: given by the workflow, otherwise read from the git remote."""
+    if os.environ.get("GITHUB_REPOSITORY"):
+        return os.environ["GITHUB_REPOSITORY"]
+    remote = subprocess.run(["git", "remote", "get-url", "origin"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return re.search(r"github\.com[:/](.+?/.+?)(?:\.git)?\s*$", remote).group(1)
+
+
+REPO = repository()
+GITHUB = f"https://github.com/{REPO}"
+SITE = "https://{}.github.io/{}/".format(*REPO.split("/"))
+
+
+# ------------------------------------------------------------------ html
+def table(head: list[str], rows: list[list[str]]) -> str:
+    """Cells are html already."""
+    def line(tag, cells):
+        return "<tr>" + "".join(f"<{tag}>{c}</{tag}>" for c in cells) + "</tr>"
+    return f"<div class='wide'><table>{line('th', head)}{''.join(line('td', r) for r in rows)}</table></div>"
+
+
+def page(title: str, description: str, path: str, body: str) -> str:
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(description)}">
+<link rel="canonical" href="{SITE}{path}">
+<style>{STYLE}</style>
+</head>
+<body>
+{body}
+<footer><p>Made from <a href="{GITHUB}">the files on GitHub</a>, where errors can be
+<a href="{GITHUB}/blob/main/CONTRIBUTING.md">reported</a>. Free to use with attribution
+(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p></footer>
+</body>
+</html>
+"""
+
+
+def label(field: str) -> str:
+    return FIELDS.get(field, field.replace("_", " "))
+
+
+def value(r: dict) -> str:
+    """The value as reported, with its unit and spread."""
+    words = r["outcome"] and not re.search(r"\d", r["value"])  # a result in words has no unit
+    out = "no number given" if r["value"] == "no_number" else overview.show({**r, "unit": ""} if words else r)
+    if r["spread"]:
+        kind = {"not stated": "type of spread not stated", "CI95": "95% CI"}.get(r["spread_type"], r["spread_type"])
+        out += f" ({r['spread']}, {kind})"
+    if r["n"]:
+        out += f", n = {r['n']}"
+    return escape(out + (" (cited from another study)" if r["origin"] == "cited" else ""))
+
+
+# ------------------------------------------------------------------ one paper
+def relation(ref: dict, claim: dict) -> str:
+    """What the paper studied, against what the claim is about."""
+    s, rows = ref["steps"]["screening"], []
+    for e in ELEMENTS:
+        m = s["marks"][e]
+        whys = [claim[e]["categories"].get(w.split(" (")[0], {}).get("why") for w in m["what"]]
+        rows.append([f"{overview.HEADINGS[e]}<br><span class='quiet'>{escape(claim[e]['question'])}</span>", escape(", ".join(m["what"]) or "unclear"), TARGET[m["mark"]],
+                     escape(" ".join(dict.fromkeys(w for w in whys if w)))])
+    differ = [overview.HEADINGS[e].lower() for e in s.get("models_differ", []) if e in ELEMENTS]
+    head = ["", "In this paper", "What the claim is about?", "What a substitute can show"]
+    if not any(r[-1] for r in rows):
+        head, rows = head[:-1], [r[:-1] for r in rows]
+    return (table(head, rows) + "<p class='quiet'>From screening. The extraction below is a separate reading and can differ.</p>"
+            + (f"<p class='quiet'>The models that read the abstract differed on: {escape(', '.join(differ))}.</p>" if differ else ""))
+
+
+def extracted(rows: list[dict]) -> str:
+    """One reading of a paper: the study first, then its groups, its comparisons and the results."""
+    parts = []
+    facts = [r for r in rows if not r["outcome"] and not r["field"].startswith("tag_")]
+    tags = [r for r in rows if r["field"].startswith("tag_") and r["field"] not in ("tag_document_type", "tag_outcome")]
+    results = [r for r in rows if r["outcome"]]
+
+    def by_arm(rs):
+        arms = defaultdict(lambda: defaultdict(list))
+        for r in rs:
+            arms[r["arm"]][r["field"]].append(value(r))
+        return arms
+
+    if facts:
+        parts += ["<h3>People and groups</h3>",
+                  table(["Group", "What", "Value"],
+                        [[escape(arm), escape(label(f)), "; ".join(v)]
+                         for arm, fields in by_arm(facts).items() for f, v in fields.items()])]
+    if tags:
+        names = list(dict.fromkeys(r["field"] for r in tags))
+        parts += ["<h3>Comparisons</h3>", table(["Comparison", *(escape(label(f)) for f in names)],
+                                               [[escape(arm), *("; ".join(fields.get(f, [""])) for f in names)]
+                                                for arm, fields in by_arm(tags).items()])]
+    if results:
+        parts.append("<h3>What the abstract reports</h3>")
+        outcomes = defaultdict(list)
+        for r in results:
+            outcomes[r["outcome"]].append(r)
+        for outcome, rs in outcomes.items():
+            lines = []
+            shown = [r for r in rs if r["field"] not in ("tag_outcome", "tissue")]
+            for quote, same in groupby(shown, key=lambda r: r["location"]):
+                lines.append(f"<tr class='quote'><td colspan='5'>“{escape(quote)}”</td></tr>")
+                lines += ["<tr>" + "".join(f"<td>{c}</td>" for c in (
+                    escape(r["arm"]), escape(r["time"]), escape(label(r["field"])), value(r), escape(r["note"]))) + "</tr>" for r in same]
+            parts.append(f"<h4>{escape(outcome)}</h4><div class='wide'><table><tr><th>Group</th><th>When</th><th>What</th>"
+                         f"<th>Value</th><th>Note by the model</th></tr>{''.join(lines)}</table></div>")
+    else:
+        parts.append("<p>No result was found for an outcome that bears on the claim.</p>")
+    return "\n".join(parts)
+
+
+def study(i: str, d: overview.Data, short: dict, claim: dict, question: str) -> str:
+    ref = d.refs[i]
+    tier = references.TIER_NAMES[ref["steps"]["screening"]["outcome"]]
+    rows = d.rows.get(i) or short.get(i, [])
+    detailed = i in d.rows
+    kind = d.kind.get(i, "study")
+    authors = ref.get("authors", [])
+    who = ", ".join(authors[:6]) + (" et al." if len(authors) > 6 else "")
+    links = [f"<a href='{escape(link(ref))}'>{'PubMed ' + ref['pmid'] if ref.get('pmid') else 'The paper'}</a>"]
+    if ref.get("doi") and ref.get("pmid"):
+        links.append(f"<a href='https://doi.org/{escape(ref['doi'])}'>doi:{escape(ref['doi'])}</a>")
+    models = list(dict.fromkeys(r["by"] for r in rows))
+    sources = sorted({r["source"] for r in rows})
+    basis = "the abstract alone, not the full paper" if sources in ([], ["abstract"]) else ", ".join(sources)
+    file = "values.csv" if detailed else "values_short.csv"
+    body = [f"<p><a href='../../'>{escape(question)}</a></p>", f"<h1>{escape(ref['title'].rstrip('.'))}</h1>",
+            f"<p>{escape(' '.join(x for x in (who.rstrip('.') + '.' if who else '', ref.get('journal', ''), ref.get('year', '')) if x))}<br>"
+            f"{' · '.join(links)}</p>",
+            f"<p class='note'>This page describes one paper{'' if kind in ('study', 'not stated') else f' (a {escape(kind)})'} in a collection about the claim "
+            f"“{escape(claim['claim'])}” It rests on {escape(basis)}, read by language models, so check the quotes and the paper before relying on it.</p>",
+            f"<h2>How it relates to the claim: {tier.lower()}</h2>", relation(ref, claim)]
+    if not rows:
+        body.append("<h2>What was extracted</h2><p>Nothing has been extracted from this paper yet.</p>")
+    elif detailed:
+        body += [f"<h2>Detailed extraction</h2><p class='quiet'>By {escape(', '.join(models))}.</p>", extracted(rows)]
+    else:
+        body.append("<h2>Short extraction</h2><p class='quiet'>Only the outcomes that bear on the claim are included; the paper may have "
+                    f"measured others. {len(models)} model{'s' * (len(models) != 1)} read the abstract separately, and nothing is settled between them.</p>")
+        for m in models:
+            body += [f"<h2>As read by {escape(m)}</h2>", extracted([r for r in rows if r["by"] == m])]
+    body.append(f"<h2>Data</h2><p><a href='{GITHUB}/blob/main/references/{i}.yaml'>This paper's file</a>, with the abstract and how it was "
+                f"screened · <a href='{GITHUB}/blob/main/data/06_extract/{file}'>All extracted values</a> "
+                f"(<a href='{GITHUB}/blob/main/pipeline/06_extract/README.md'>format</a>)</p>")
+    what = "; ".join(f"{overview.HEADINGS[e].lower()}: {', '.join(m['what']) or 'unclear'}" for e, m in ref["steps"]["screening"]["marks"].items())
+    return page(f"{name(ref)}: {ref['title'].rstrip('.')}", f"What this paper studied and reported. {what[0].upper()}{what[1:]}.",
+                f"studies/{i}/", "\n".join(body))
+
+
+# ------------------------------------------------------------------ the front page
+def study_list(d: overview.Data, ids: list[str], claim: dict) -> str:
+    """The papers by tier, with what each studied. Their titles are left out, since many state the finding."""
+    out = ["<h2 id='papers'>The papers</h2>",
+           "<p>Each has a page with its design, the values extracted and the words they rest on. To compare papers, look first "
+           f"at who did the {claim['condition']['name']}, how people came to be on the {claim['exposure']['name']} and how many they were. Counting how many papers point each way "
+           "does not answer the question.</p>",
+           f"<p>{overview.HEADINGS['condition']} answers: {claim['condition']['question']}</p>"]
+    for t in references.TIER_NAMES:
+        of_tier = sorted((i for i in ids if d.refs[i]["steps"]["screening"]["outcome"] == t),
+                         key=lambda i: (d.refs[i].get("year", ""), i))
+        if not of_tier:
+            continue
+        rows = []
+        for i in of_tier:
+            marks = d.refs[i]["steps"]["screening"]["marks"]
+            rows.append([f"<a href='studies/{i}/'>{escape(d.label(i) if i in d.kind else name(d.refs[i]))}</a>"
+                         + (f" ({d.kind[i]})" if d.kind.get(i) in ("review", "guideline") else ""),
+                         *(escape(", ".join(marks[e]["what"]) or "unclear") for e in ELEMENTS),
+                         "detailed" if i in d.rows else "short" if i in d.short else "none yet"])
+        out += [f"<h3>{references.TIER_NAMES[t]}: {len(of_tier)}</h3>",
+                table(["Paper", *(overview.HEADINGS[e] for e in ELEMENTS), "Extraction"], rows)]
+    return "\n".join(out)
+
+
+def front(d: overview.Data, ids: list[str], question: str, claim: dict) -> str:
+    def convert(text):
+        html = markdown.markdown(text, extensions=["tables"])
+        html = re.sub(r'src="(?!https?:)([^"]+)"', lambda m: f'src="{Path(m[1]).name}"', html)
+        html = re.sub(r'href="(?!https?:|#)([^"]+)"', rf'href="{GITHUB}/blob/main/\1"', html)
+        return html.replace("<table>", "<div class='wide'><table>").replace("</table>", "</table></div>")
+
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    for image in re.findall(r"!\[[^\]]*\]\((?!https?:)([^)]+)\)", text):
+        shutil.copy(ROOT / image, OUT / Path(image).name)
+    before, after = text.split(END)
+    return page(question, f"The evidence on the claim: {claim['claim']} {len(ids)} papers, each with its design, extracted values and quotes.",
+                "", "\n".join([convert(before), study_list(d, ids, claim), convert(after)]))
+
+
+def main():
+    d, claim = overview.Data(), describe.load_claim()
+    short = defaultdict(list)
+    for r in overview.read(overview.SHORT):
+        short[r["reference"]].append(r)
+    ids = [i for i, s in d.status.items() if s == "included"]
+    question = re.search(r"^# (.+)$", (ROOT / "README.md").read_text(encoding="utf-8"), flags=re.M).group(1)
+    shutil.rmtree(OUT, ignore_errors=True)
+    OUT.mkdir()
+    (OUT / "index.html").write_text(front(d, ids, question, claim), encoding="utf-8")
+    for i in ids:
+        folder = OUT / "studies" / i
+        folder.mkdir(parents=True)
+        (folder / "index.html").write_text(study(i, d, short, claim, question), encoding="utf-8")
+    urls = "".join(f"<url><loc>{SITE}{p}</loc></url>\n" for p in ["", *(f"studies/{i}/" for i in ids)])
+    (OUT / "sitemap.xml").write_text("<?xml version='1.0' encoding='UTF-8'?>\n<urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>\n"
+                                     f"{urls}</urlset>\n", encoding="utf-8")
+    print(f"wrote the front page and {len(ids)} papers to {OUT.name}/")
+
+
+if __name__ == "__main__":
+    main()
