@@ -173,7 +173,7 @@ Reported following PRISMA 2020 with the PRISMA-trAIce items for AI use. Planned 
   alongside the others, labelled as such. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Releases:** each version of the data or an analysis that is reported is a tagged release, archived with a DOI.
 - **Living updates:** searches are re-run on a schedule and when someone reports a new study.
-- **Corrections:** anyone can correct a value by pull request, giving the reason and where in the paper it is found.
+- **Corrections:** anyone can correct, remove or add a value by pull request, giving the reason and where in the paper it is found.
   The correction takes precedence and the original value stays visible. Errors that recur across studies are fixed in
   the pipeline, and the stage is re-run. At screening, what the models read is corrected and the rules then sort the study
   again. Risk-of-bias descriptions can be challenged the same way. The author decides which corrections are merged.

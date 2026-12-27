@@ -2,12 +2,15 @@
 
     python pipeline/overview.py        (or pipeline/update.py, which also redraws the flow diagram)
 
-Reads references/, data/06_extract/values.csv and config/outcome_names.csv. Writes to docs/overview/:
+Reads references/, the extracted values and their corrections in data/06_extract/, and config/outcome_names.csv. Writes to
+docs/overview/:
   studies.md       one row per study: people, statin, training
   designs.md       one row per study paper: what its design has and lacks; with designs.svg
   combinations.md  which combinations of population, condition, comparator and outcome were studied, from
                    screening; with combinations.svg
   comparisons.md   one row per statin comparison: how the statin was assigned, who trained; with comparisons.svg
+  corrections.md   every correction of an extracted value, with what the model said
+and to data/06_extract/ the values with the corrections put in: values_corrected.csv and values_short_corrected.csv.
 
 The overviews show what the studies are, not what they add up to (AGENTS.md). Nothing is pooled, converted or resolved.
 References found to be out of scope at a later step are left out.
@@ -24,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pipeline import references  # noqa: E402
-from pipeline.lib import describe, extraction  # noqa: E402
+from pipeline.lib import corrected_values, describe, extraction  # noqa: E402
 from pipeline.lib.directness import ELEMENTS, TIERS  # noqa: E402
 from pipeline.run_figure import INK, MUTED, NEW, OLD, link, name  # noqa: E402
 
@@ -63,18 +66,33 @@ def read(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def read_columns(path: Path) -> list[str]:
+    with path.open(newline="", encoding="utf-8") as f:
+        return next(csv.reader(f))
+
+
 class Data:
     def __init__(self):
         settings = describe.current_settings()
         self.refs = references.load_all(references.REFS)
         self.status = {i: references.standing(r, settings)[0] for i, r in self.refs.items()}
         self.rows, self.left_out = defaultdict(list), set()
-        for r in read(VALUES):
+        claim = describe.load_claim()
+        rows, fixes, stale = corrected_values.load(CORRECTIONS, self.refs, claim), [], []
+        self.values = {}
+        for path, short in ((VALUES, False), (SHORT, True)):
+            self.values[path], used, notes = corrected_values.apply(read(path), [c for c in rows if corrected_values.is_short(c["id"]) == short])
+            fixes, stale = fixes + used, stale + notes
+        self.stale = stale
+        self.corrections = defaultdict(list)  # those in use, by reference
+        for c in fixes:
+            self.corrections[c["reference"]].append(c)
+        for r in self.values[VALUES]:
             if self.status.get(r["reference"], "out_of_scope") == "out_of_scope":
                 self.left_out.add(r["reference"])
             else:
                 self.rows[r["reference"]].append(r)
-        self.short = {r["reference"] for r in read(SHORT)}
+        self.short = {r["reference"] for r in self.values[SHORT]}
         self.kind = {i: next((r["value"] for r in rs if r["field"] == "tag_document_type"), "not stated")
                      for i, rs in self.rows.items()}
         self.comparisons = self._comparisons()
@@ -128,7 +146,8 @@ class Data:
         return name(self.refs[i]) + (f" ({', '.join(marks)})" if marks else "")
 
     def linked(self, i: str) -> str:
-        return f"[{md(self.label(i))}]({link(self.refs[i])})" + corrected(self.refs[i])
+        return f"[{md(self.label(i))}]({link(self.refs[i])})" + corrected(self.refs[i]) \
+            + " ([values corrected](corrections.md))" * bool(self.corrections.get(i))
 
     def statin(self, i: str, arm: str) -> str:
         """Statin and dose of one group."""
@@ -151,7 +170,7 @@ def show(r: dict) -> str:
 
 def corrected(ref: dict) -> str:
     """A mark after a paper whose screening answers someone corrected."""
-    return " ([corrected](../../data/03_screen_tiab/summary.md#corrections))" * bool(ref["steps"]["screening"].get("corrected"))
+    return " ([screening corrected](../../data/03_screen_tiab/summary.md#corrections))" * bool(ref["steps"]["screening"].get("corrected"))
 
 
 def table(head: list[str], rows: list[list[str]]) -> list[str]:
@@ -321,6 +340,43 @@ def comparisons(d: Data) -> str:
         f"{len(rows)} comparisons, sorted by who trained and then by how people came to be on the statin. The tags are "
         "defined in [the extraction stage](../../pipeline/06_extract/README.md#design-tags).", "",
         *table(["Paper", "Comparison", "Statin", "Who trained", "Statin assignment", "Design"], rows)]) + "\n"
+
+
+def was(c: dict) -> str:
+    """What the model said, for a corrected row; the unit only if it was changed."""
+    old = c.get("was")
+    return "" if not old else show(old) if old["unit"] != c["unit"] else old["value"]
+
+
+def corrections(d: Data) -> str:
+    by_id = {r["id"]: r["corrected"] for rows in d.values.values() for r in rows if "corrected" in r}
+    out = []
+    for i in sorted(d.corrections, key=lambda i: (d.refs[i].get("year", ""), i)):
+        for c in d.corrections[i]:
+            what = corrected_values.kind(c)
+            out.append([f"[{md(name(d.refs[i]))}]({link(d.refs[i])})", md(c["arm"]), md(" ".join(x for x in (c["field"].replace("_", " "),
+                        f"of {c['outcome']}" * bool(c["outcome"])) if x)),
+                        {"added": "nothing", "removed": md(c["replaces"])}.get(what) or md(was(by_id[c["id"]])),
+                        "removed" if what == "removed" else md(show(c)), md(c["reason"]), f"{md(c['by'])}, {c['date']}"])
+    return "\n".join([
+        "# Corrected values", "", HEAD, "",
+        f"{len(out)} extracted rows in {len(d.corrections)} papers, from [`corrections.csv`](../../data/06_extract/corrections.csv). "
+        "[How to make one](../../CONTRIBUTING.md#correcting-an-error). Corrections at screening are "
+        "[listed there](../../data/03_screen_tiab/summary.md#corrections).", "",
+        *table(["Paper", "Group or comparison", "What", "The model said", "Corrected to", "Why", "By"], out)]) + "\n"
+
+
+def write_corrected(path: Path, rows: list[dict]):
+    """The values with the corrections put in, next to the file they come from. The last column says what was corrected."""
+    def mark(r):
+        c = r.get("corrected")
+        return "" if not c else f"{f'was: {was(c)}' if 'was' in c else 'added'}. {c['reason']} ({c['by']}, {c['date']})"
+
+    columns = [*read_columns(path), "corrected"]
+    with path.with_name(f"{path.stem}_corrected.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, columns, restval="", extrasaction="ignore", lineterminator="\n")
+        w.writeheader()
+        w.writerows({**r, "corrected": mark(r)} for r in rows)
 
 
 def grouped(d: Data) -> list[tuple]:
@@ -524,11 +580,12 @@ def main() -> list[str]:
     if other:
         notes.append(f"Animal or cell studies are mixed with the human ones in the tables and figures: {', '.join(other)}. "
                      "The plan for showing them separately is in pipeline/README.md")
-    if CORRECTIONS.exists():
-        notes.append("corrections.csv exists, but the tables and the website don't use it yet: they show the uncorrected values")
+    notes += [f"Correction {s}" for s in d.stale]
+    for path, rows in d.values.items():
+        write_corrected(path, rows)
     OUT.mkdir(parents=True, exist_ok=True)
     for file, content in {"studies.md": studies(d), "designs.md": designs(d, listed), "combinations.md": combinations(d, claim), "combinations.svg": combination_figure(d, claim),
-                          "designs.svg": design_figure(d, listed), "comparisons.md": comparisons(d),
+                          "designs.svg": design_figure(d, listed), "comparisons.md": comparisons(d), "corrections.md": corrections(d),
                           "comparisons.svg": figure(d)}.items():
         (OUT / file).write_text(content, encoding="utf-8")
     print(f"wrote the tables and figures to {OUT.relative_to(ROOT)}")

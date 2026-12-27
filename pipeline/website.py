@@ -23,7 +23,7 @@ import markdown
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pipeline import overview, references  # noqa: E402
-from pipeline.lib import describe  # noqa: E402
+from pipeline.lib import corrected_values, describe  # noqa: E402
 from pipeline.lib.directness import ELEMENTS  # noqa: E402
 from pipeline.run_figure import link, name  # noqa: E402
 from pipeline.status import END  # noqa: E402
@@ -107,6 +107,8 @@ def value(r: dict) -> str:
         out += f" ({r['spread']}, {kind})"
     if r["n"]:
         out += f", n = {r['n']}"
+    if "corrected" in r:
+        out += f" (corrected; the model said {overview.was(r['corrected'])})" if "was" in r["corrected"] else " (added as a correction)"
     return escape(out + (" (cited from another study)" if r["origin"] == "cited" else ""))
 
 
@@ -123,7 +125,10 @@ def relation(ref: dict, claim: dict) -> str:
     head = ["", "In this paper", "What the claim is about?", "What a substitute can show"]
     if not any(r[-1] for r in rows):
         head, rows = head[:-1], [r[:-1] for r in rows]
-    return (table(head, rows) + "<p class='quiet'>From screening. The extraction below is a separate reading and can differ.</p>"
+    fixed = "".join(f"<p class='note'>Corrected after screening. {escape(overview.HEADINGS.get(c['question'], c['question'].replace('_', ' ')))}: "
+                    f"{escape(c['correct'])}, where the models said {escape(c['models_said'])}. {escape(c['reason'])} ({escape(c['by'])}, "
+                    f"{c['date']})</p>" for c in s.get("corrected", []))
+    return (table(head, rows) + fixed + "<p class='quiet'>From screening. The extraction below is a separate reading and can differ.</p>"
             + (f"<p class='quiet'>The models that read the abstract differed on: {escape(', '.join(differ))}.</p>" if differ else ""))
 
 
@@ -169,6 +174,14 @@ def extracted(rows: list[dict]) -> str:
     return "\n".join(parts)
 
 
+def value_corrections(rows: list[dict]) -> str:
+    """The corrections of a paper's extracted values, with the reasons."""
+    items = [f"<li>{escape(c['arm'])}, {escape(label(c['field']))}{escape(' of ' + c['outcome']) if c['outcome'] else ''}: "
+             + {"added": "added", "changed": "changed", "removed": f"removed (the model said {escape(c['replaces'])})"}[corrected_values.kind(c)]
+             + f". {escape(c['reason'])} ({escape(c['by'])}, {c['date']})</li>" for c in rows]
+    return f"<h2>Corrected values</h2><ul>{''.join(items)}</ul>" if items else ""
+
+
 def study(i: str, d: overview.Data, short: dict, claim: dict, question: str) -> str:
     ref = d.refs[i]
     tier = references.TIER_NAMES[ref["steps"]["screening"]["outcome"]]
@@ -180,10 +193,10 @@ def study(i: str, d: overview.Data, short: dict, claim: dict, question: str) -> 
     links = [f"<a href='{escape(link(ref))}'>{'PubMed ' + ref['pmid'] if ref.get('pmid') else 'The paper'}</a>"]
     if ref.get("doi") and ref.get("pmid"):
         links.append(f"<a href='https://doi.org/{escape(ref['doi'])}'>doi:{escape(ref['doi'])}</a>")
-    models = list(dict.fromkeys(r["by"] for r in rows))
+    models = list(dict.fromkeys(r["by"] for r in rows if "corrected" not in r or "was" in r["corrected"]))
     sources = sorted({r["source"] for r in rows})
     basis = "the abstract alone, not the full paper" if sources in ([], ["abstract"]) else ", ".join(sources)
-    file = "values.csv" if detailed else "values_short.csv"
+    file = "values_corrected.csv" if detailed else "values_short_corrected.csv"
     body = [f"<p><a href='../../'>{escape(question)}</a></p>", f"<h1>{escape(ref['title'].rstrip('.'))}</h1>",
             f"<p>{escape(' '.join(x for x in (who.rstrip('.') + '.' if who else '', ref.get('journal', ''), ref.get('year', '')) if x))}<br>"
             f"{' · '.join(links)}</p>",
@@ -199,6 +212,10 @@ def study(i: str, d: overview.Data, short: dict, claim: dict, question: str) -> 
                     f"measured others. {len(models)} model{'s' * (len(models) != 1)} read the abstract separately, and nothing is settled between them.</p>")
         for m in models:
             body += [f"<h2>As read by {escape(m)}</h2>", extracted([r for r in rows if r["by"] == m])]
+        added = [r for r in rows if r["by"] not in models]
+        if added:
+            body += ["<h2>Added as corrections</h2>", extracted(added)]
+    body.append(value_corrections([c for c in d.corrections.get(i, []) if corrected_values.is_short(c["id"]) != detailed]))
     body.append(f"<h2>Data</h2><p><a href='{GITHUB}/blob/main/references/{i}.yaml'>This paper's file</a>, with the abstract and how it was "
                 f"screened · <a href='{GITHUB}/blob/main/data/06_extract/{file}'>All extracted values</a> "
                 f"(<a href='{GITHUB}/blob/main/pipeline/06_extract/README.md'>format</a>)</p>")
@@ -250,7 +267,7 @@ def front(d: overview.Data, ids: list[str], question: str, claim: dict) -> str:
 def main():
     d, claim = overview.Data(), describe.load_claim()
     short = defaultdict(list)
-    for r in overview.read(overview.SHORT):
+    for r in d.values[overview.SHORT]:
         short[r["reference"]].append(r)
     ids = [i for i, s in d.status.items() if s == "included"]
     question = re.search(r"^# (.+)$", (ROOT / "README.md").read_text(encoding="utf-8"), flags=re.M).group(1)

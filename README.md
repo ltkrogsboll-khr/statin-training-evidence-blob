@@ -12,8 +12,8 @@ It delivers the evidence as data that you, or your agent, can build your own tab
 | Step | Status |
 |---|---|
 | [Search](pipeline/01_search/README.md) | 222 references: 182 from 1 database search, 40 from other sources |
-| [Screening](data/03_screen_tiab/summary.md) | 221 done on title and abstract, 1 waiting; 91 papers included ([flow diagram](docs/prisma-flow.md)); 2 [corrected](data/03_screen_tiab/summary.md#corrections) |
-| [Extraction](pipeline/06_extract/README.md) | 91 of the 91 included papers: 34 in detail, 57 in short form |
+| [Screening](data/03_screen_tiab/summary.md) | 221 done on title and abstract, 1 waiting; 91 papers included ([flow diagram](docs/prisma-flow.md)); 3 [corrected](data/03_screen_tiab/summary.md#corrections) |
+| [Extraction](pipeline/06_extract/README.md) | 91 of the 91 included papers: 34 in detail, 57 in short form; 4 with [corrected values](docs/overview/corrections.md) |
 | Full texts | not started |
 | Risk of bias | not started |
 | Synthesis | not started |
@@ -37,8 +37,8 @@ Sorted by code from what models read in the abstracts ([the rules](RULES.md)). D
 - [Designs](docs/overview/designs.md): what each study's design has and lacks
 - [Statin comparisons](docs/overview/comparisons.md): who trained, and how people came to be on the statin
 - [What the papers studied](docs/overview/combinations.md): the papers behind the figure above
-- The extracted values: [in detail](data/06_extract/values.csv) and [in short form](data/06_extract/values_short.csv)
-  ([format](pipeline/06_extract/README.md))
+- The extracted values: [in detail](data/06_extract/values_corrected.csv) and [in short form](data/06_extract/values_short_corrected.csv)
+  ([format](pipeline/06_extract/README.md)), with [corrections](docs/overview/corrections.md) put in
 
 ## How it works
 - [`METHODS.md`](METHODS.md): the claim, what counts as evidence, and how the work is done

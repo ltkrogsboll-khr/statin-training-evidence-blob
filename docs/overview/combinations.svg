@@ -23,8 +23,8 @@
 <text x='286' y='164' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <rect x='450' y='150' width='400' height='20' rx='3' fill='#d3e5fa'/>
 <text x='456' y='164' font-size='13' fill='#26323d' font-weight='normal'>cardiorespiratory fitness</text>
-<rect x='870' y='153' width='68.8' height='14' rx='2' fill='#257de0'/>
-<text x='945' y='164' font-size='12' fill='#6b7783' font-weight='normal'>11</text>
+<rect x='870' y='153' width='66.0' height='14' rx='2' fill='#257de0'/>
+<text x='942' y='164' font-size='12' fill='#6b7783' font-weight='normal'>11</text>
 <path d='M20 174 H1050' stroke='#c9d0d6'/>
 <text x='26' y='194' font-size='13' fill='#26323d' font-weight='600'>Provisionally direct: 7</text>
 <rect x='20' y='206' width='122' height='20' rx='3' fill='#d3e5fa'/>
@@ -34,8 +34,8 @@
 <rect x='280' y='206' width='162' height='20' rx='3' fill='#d3e5fa'/>
 <text x='286' y='220' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <text x='456' y='220' font-size='13' fill='#26323d' font-weight='normal'>none in scope</text>
-<rect x='870' y='209' width='43.8' height='14' rx='2' fill='#257de0'/>
-<text x='920' y='220' font-size='12' fill='#6b7783' font-weight='normal'>7</text>
+<rect x='870' y='209' width='42.0' height='14' rx='2' fill='#257de0'/>
+<text x='918' y='220' font-size='12' fill='#6b7783' font-weight='normal'>7</text>
 <path d='M20 230 H1050' stroke='#c9d0d6'/>
 <text x='26' y='250' font-size='13' fill='#26323d' font-weight='600'>Indirect: 73</text>
 <rect x='20' y='262' width='122' height='20' rx='3' fill='#d3e5fa'/>
@@ -45,14 +45,14 @@
 <text x='286' y='276' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <text x='456' y='276' font-size='13' fill='#26323d' font-weight='normal'>exercise capacity, energy metabolism, training adherence</text>
 <rect x='870' y='265' width='150.0' height='14' rx='2' fill='#257de0'/>
-<text x='1026' y='276' font-size='12' fill='#6b7783' font-weight='normal'>24</text>
+<text x='1026' y='276' font-size='12' fill='#6b7783' font-weight='normal'>25</text>
 <text x='26' y='300' font-size='13' fill='#26323d' font-weight='normal'>animals</text>
 <text x='156' y='300' font-size='13' fill='#26323d' font-weight='normal'>none</text>
 <rect x='280' y='286' width='162' height='20' rx='3' fill='#d3e5fa'/>
 <text x='286' y='300' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <text x='456' y='300' font-size='13' fill='#26323d' font-weight='normal'>energy metabolism, exercise capacity</text>
-<rect x='870' y='289' width='93.8' height='14' rx='2' fill='#257de0'/>
-<text x='970' y='300' font-size='12' fill='#6b7783' font-weight='normal'>15</text>
+<rect x='870' y='289' width='90.0' height='14' rx='2' fill='#257de0'/>
+<text x='966' y='300' font-size='12' fill='#6b7783' font-weight='normal'>15</text>
 <rect x='20' y='310' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='324' font-size='13' fill='#26323d' font-weight='normal'>people</text>
 <text x='156' y='324' font-size='13' fill='#26323d' font-weight='normal'>none</text>
@@ -60,52 +60,52 @@
 <text x='286' y='324' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <rect x='450' y='310' width='400' height='20' rx='3' fill='#d3e5fa'/>
 <text x='456' y='324' font-size='13' fill='#26323d' font-weight='normal'>cardiorespiratory fitness</text>
-<rect x='870' y='313' width='50.0' height='14' rx='2' fill='#257de0'/>
-<text x='926' y='324' font-size='12' fill='#6b7783' font-weight='normal'>8</text>
+<rect x='870' y='313' width='48.0' height='14' rx='2' fill='#257de0'/>
+<text x='924' y='324' font-size='12' fill='#6b7783' font-weight='normal'>8</text>
 <text x='26' y='348' font-size='13' fill='#26323d' font-weight='normal'>cells</text>
 <text x='156' y='348' font-size='13' fill='#26323d' font-weight='normal'>none</text>
 <rect x='280' y='334' width='162' height='20' rx='3' fill='#d3e5fa'/>
 <text x='286' y='348' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <text x='456' y='348' font-size='13' fill='#26323d' font-weight='normal'>energy metabolism, exercise capacity</text>
-<rect x='870' y='337' width='31.2' height='14' rx='2' fill='#257de0'/>
-<text x='907' y='348' font-size='12' fill='#6b7783' font-weight='normal'>5</text>
+<rect x='870' y='337' width='30.0' height='14' rx='2' fill='#257de0'/>
+<text x='906' y='348' font-size='12' fill='#6b7783' font-weight='normal'>5</text>
 <rect x='20' y='358' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='372' font-size='13' fill='#26323d' font-weight='normal'>people</text>
 <rect x='150' y='358' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='156' y='372' font-size='13' fill='#26323d' font-weight='normal'>all</text>
 <rect x='280' y='358' width='162' height='20' rx='3' fill='#d3e5fa'/>
 <text x='286' y='372' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
-<text x='456' y='372' font-size='13' fill='#26323d' font-weight='normal'>exercise capacity, training adherence, energy metabolism</text>
-<rect x='870' y='361' width='25.0' height='14' rx='2' fill='#257de0'/>
-<text x='901' y='372' font-size='12' fill='#6b7783' font-weight='normal'>4</text>
+<text x='456' y='372' font-size='13' fill='#26323d' font-weight='normal'>energy metabolism, exercise capacity, training adherence</text>
+<rect x='870' y='361' width='18.0' height='14' rx='2' fill='#257de0'/>
+<text x='894' y='372' font-size='12' fill='#6b7783' font-weight='normal'>3</text>
 <rect x='20' y='382' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='396' font-size='13' fill='#26323d' font-weight='normal'>people</text>
 <text x='156' y='396' font-size='13' fill='#26323d' font-weight='normal'>none</text>
 <text x='286' y='396' font-size='13' fill='#26323d' font-weight='normal'>before and after</text>
 <rect x='450' y='382' width='400' height='20' rx='3' fill='#d3e5fa'/>
 <text x='456' y='396' font-size='13' fill='#26323d' font-weight='normal'>cardiorespiratory fitness</text>
-<rect x='870' y='385' width='18.8' height='14' rx='2' fill='#257de0'/>
-<text x='895' y='396' font-size='12' fill='#6b7783' font-weight='normal'>3</text>
+<rect x='870' y='385' width='18.0' height='14' rx='2' fill='#257de0'/>
+<text x='894' y='396' font-size='12' fill='#6b7783' font-weight='normal'>3</text>
 <text x='26' y='420' font-size='13' fill='#26323d' font-weight='normal'>animals</text>
 <rect x='150' y='406' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='156' y='420' font-size='13' fill='#26323d' font-weight='normal'>all</text>
 <rect x='280' y='406' width='162' height='20' rx='3' fill='#d3e5fa'/>
 <text x='286' y='420' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <text x='456' y='420' font-size='13' fill='#26323d' font-weight='normal'>energy metabolism, exercise capacity, training adherence</text>
-<rect x='870' y='409' width='12.5' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='409' width='12.0' height='14' rx='2' fill='#257de0'/>
 <text x='888' y='420' font-size='12' fill='#6b7783' font-weight='normal'>2</text>
 <text x='26' y='444' font-size='13' fill='#26323d' font-weight='normal'>cells</text>
 <text x='156' y='444' font-size='13' fill='#26323d' font-weight='normal'>none</text>
 <text x='286' y='444' font-size='13' fill='#26323d' font-weight='normal'>another statin or dose</text>
 <text x='456' y='444' font-size='13' fill='#26323d' font-weight='normal'>energy metabolism</text>
-<rect x='870' y='433' width='12.5' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='433' width='12.0' height='14' rx='2' fill='#257de0'/>
 <text x='888' y='444' font-size='12' fill='#6b7783' font-weight='normal'>2</text>
 <text x='26' y='468' font-size='13' fill='#26323d' font-weight='normal'>animals</text>
 <text x='156' y='468' font-size='13' fill='#26323d' font-weight='normal'>none</text>
 <rect x='280' y='454' width='162' height='20' rx='3' fill='#d3e5fa'/>
 <text x='286' y='468' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <text x='456' y='468' font-size='13' fill='#26323d' font-weight='normal'>unclear</text>
-<rect x='870' y='457' width='6.2' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='457' width='6.0' height='14' rx='2' fill='#257de0'/>
 <text x='882' y='468' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <text x='26' y='492' font-size='13' fill='#26323d' font-weight='normal'>cells</text>
 <rect x='150' y='478' width='122' height='20' rx='3' fill='#d3e5fa'/>
@@ -113,7 +113,7 @@
 <rect x='280' y='478' width='162' height='20' rx='3' fill='#d3e5fa'/>
 <text x='286' y='492' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <text x='456' y='492' font-size='13' fill='#26323d' font-weight='normal'>energy metabolism</text>
-<rect x='870' y='481' width='6.2' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='481' width='6.0' height='14' rx='2' fill='#257de0'/>
 <text x='882' y='492' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <rect x='20' y='502' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='516' font-size='13' fill='#26323d' font-weight='normal'>people</text>
@@ -121,14 +121,14 @@
 <text x='156' y='516' font-size='13' fill='#26323d' font-weight='normal'>all</text>
 <text x='286' y='516' font-size='13' fill='#26323d' font-weight='normal'>another statin or dose</text>
 <text x='456' y='516' font-size='13' fill='#26323d' font-weight='normal'>exercise capacity</text>
-<rect x='870' y='505' width='6.2' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='505' width='6.0' height='14' rx='2' fill='#257de0'/>
 <text x='882' y='516' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <rect x='20' y='526' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='540' font-size='13' fill='#26323d' font-weight='normal'>people</text>
 <text x='156' y='540' font-size='13' fill='#26323d' font-weight='normal'>none</text>
 <text x='286' y='540' font-size='13' fill='#26323d' font-weight='normal'>another statin or dose</text>
 <text x='456' y='540' font-size='13' fill='#26323d' font-weight='normal'>exercise capacity</text>
-<rect x='870' y='529' width='6.2' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='529' width='6.0' height='14' rx='2' fill='#257de0'/>
 <text x='882' y='540' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <rect x='20' y='550' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='564' font-size='13' fill='#26323d' font-weight='normal'>people</text>
@@ -136,21 +136,21 @@
 <text x='286' y='564' font-size='13' fill='#26323d' font-weight='normal'>another statin or dose</text>
 <rect x='450' y='550' width='400' height='20' rx='3' fill='#d3e5fa'/>
 <text x='456' y='564' font-size='13' fill='#26323d' font-weight='normal'>cardiorespiratory fitness</text>
-<rect x='870' y='553' width='6.2' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='553' width='6.0' height='14' rx='2' fill='#257de0'/>
 <text x='882' y='564' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <rect x='20' y='574' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='588' font-size='13' fill='#26323d' font-weight='normal'>people</text>
 <text x='156' y='588' font-size='13' fill='#26323d' font-weight='normal'>none</text>
 <text x='286' y='588' font-size='13' fill='#26323d' font-weight='normal'>before and after</text>
 <text x='456' y='588' font-size='13' fill='#26323d' font-weight='normal'>energy metabolism</text>
-<rect x='870' y='577' width='6.2' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='577' width='6.0' height='14' rx='2' fill='#257de0'/>
 <text x='882' y='588' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <rect x='20' y='598' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='612' font-size='13' fill='#26323d' font-weight='normal'>people</text>
 <text x='156' y='612' font-size='13' fill='#26323d' font-weight='normal'>none</text>
 <text x='286' y='612' font-size='13' fill='#26323d' font-weight='normal'>unclear</text>
 <text x='456' y='612' font-size='13' fill='#26323d' font-weight='normal'>energy metabolism</text>
-<rect x='870' y='601' width='6.2' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='601' width='6.0' height='14' rx='2' fill='#257de0'/>
 <text x='882' y='612' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <rect x='20' y='622' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='636' font-size='13' fill='#26323d' font-weight='normal'>people</text>
@@ -158,7 +158,7 @@
 <text x='286' y='636' font-size='13' fill='#26323d' font-weight='normal'>unclear</text>
 <rect x='450' y='622' width='400' height='20' rx='3' fill='#d3e5fa'/>
 <text x='456' y='636' font-size='13' fill='#26323d' font-weight='normal'>cardiorespiratory fitness</text>
-<rect x='870' y='625' width='6.2' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='625' width='6.0' height='14' rx='2' fill='#257de0'/>
 <text x='882' y='636' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <rect x='20' y='646' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='660' font-size='13' fill='#26323d' font-weight='normal'>people</text>
@@ -166,7 +166,7 @@
 <text x='286' y='660' font-size='13' fill='#26323d' font-weight='normal'>before and after</text>
 <rect x='450' y='646' width='400' height='20' rx='3' fill='#d3e5fa'/>
 <text x='456' y='660' font-size='13' fill='#26323d' font-weight='normal'>cardiorespiratory fitness</text>
-<rect x='870' y='649' width='6.2' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='649' width='6.0' height='14' rx='2' fill='#257de0'/>
 <text x='882' y='660' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <rect x='20' y='670' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='684' font-size='13' fill='#26323d' font-weight='normal'>people</text>
@@ -174,7 +174,7 @@
 <rect x='280' y='670' width='162' height='20' rx='3' fill='#d3e5fa'/>
 <text x='286' y='684' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <text x='456' y='684' font-size='13' fill='#26323d' font-weight='normal'>exercise capacity</text>
-<rect x='870' y='673' width='6.2' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='673' width='6.0' height='14' rx='2' fill='#257de0'/>
 <text x='882' y='684' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <path d='M20 694 H1050' stroke='#c9d0d6'/>
 <text x='26' y='714' font-size='13' fill='#26323d' font-weight='600'>Listed separately: 5</text>
@@ -184,7 +184,7 @@
 <text x='156' y='740' font-size='13' fill='#26323d' font-weight='normal'>all</text>
 <text x='286' y='740' font-size='13' fill='#26323d' font-weight='normal'>before and after</text>
 <text x='456' y='740' font-size='13' fill='#26323d' font-weight='normal'>exercise capacity</text>
-<rect x='870' y='729' width='6.2' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='729' width='6.0' height='14' rx='2' fill='#257de0'/>
 <text x='882' y='740' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <rect x='20' y='750' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='764' font-size='13' fill='#26323d' font-weight='normal'>people</text>
@@ -192,7 +192,7 @@
 <rect x='280' y='750' width='162' height='20' rx='3' fill='#d3e5fa'/>
 <text x='286' y='764' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <text x='456' y='764' font-size='13' fill='#26323d' font-weight='normal'>exercise capacity</text>
-<rect x='870' y='753' width='6.2' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='753' width='6.0' height='14' rx='2' fill='#257de0'/>
 <text x='882' y='764' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <rect x='20' y='774' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='788' font-size='13' fill='#26323d' font-weight='normal'>people</text>
@@ -201,7 +201,7 @@
 <text x='286' y='788' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <rect x='450' y='774' width='400' height='20' rx='3' fill='#d3e5fa'/>
 <text x='456' y='788' font-size='13' fill='#26323d' font-weight='normal'>cardiorespiratory fitness</text>
-<rect x='870' y='777' width='6.2' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='777' width='6.0' height='14' rx='2' fill='#257de0'/>
 <text x='882' y='788' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <rect x='20' y='798' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='812' font-size='13' fill='#26323d' font-weight='normal'>people</text>
@@ -209,7 +209,7 @@
 <rect x='280' y='798' width='162' height='20' rx='3' fill='#d3e5fa'/>
 <text x='286' y='812' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <text x='456' y='812' font-size='13' fill='#26323d' font-weight='normal'>exercise capacity</text>
-<rect x='870' y='801' width='6.2' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='801' width='6.0' height='14' rx='2' fill='#257de0'/>
 <text x='882' y='812' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <rect x='20' y='822' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='836' font-size='13' fill='#26323d' font-weight='normal'>people</text>
@@ -218,7 +218,7 @@
 <text x='286' y='836' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <rect x='450' y='822' width='400' height='20' rx='3' fill='#d3e5fa'/>
 <text x='456' y='836' font-size='13' fill='#26323d' font-weight='normal'>cardiorespiratory fitness</text>
-<rect x='870' y='825' width='6.2' height='14' rx='2' fill='#257de0'/>
+<rect x='870' y='825' width='6.0' height='14' rx='2' fill='#257de0'/>
 <text x='882' y='836' font-size='12' fill='#6b7783' font-weight='normal'>1</text>
 <rect x='20' y='858' width='22' height='12' rx='2' fill='#d3e5fa'/>
 <text x='48' y='868' font-size='12' fill='#6b7783' font-weight='normal'>The target: what the claim is about. The other cells say what the papers had instead.</text>

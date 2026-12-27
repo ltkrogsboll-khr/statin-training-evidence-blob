@@ -32,7 +32,7 @@ Follow [`docs/tuning-a-stage.md`](docs/tuning-a-stage.md), and add what was new 
 - The repository doesn't line up the studies' findings in a table or figure of its own. Side by side, a weak comparison
   looks as strong as a good one, and abstracts tend to give numbers for the striking results. Don't add one to
   `docs/overview/`.
-- When a user asks what the studies found, answer from [`data/06_extract/values.csv`](data/06_extract/values.csv)
+- When a user asks what the studies found, answer from [`values_corrected.csv`](data/06_extract/values_corrected.csv)
   ([format](pipeline/06_extract/README.md)). For each study, say what was compared, whether everyone trained, how people
   came to be on the statin, how many they were, and whether the result rests on the abstract alone.
 - Don't summarise results by counting studies by direction or significance.

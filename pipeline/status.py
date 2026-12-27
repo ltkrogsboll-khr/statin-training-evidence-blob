@@ -28,11 +28,11 @@ def started(stage: str) -> bool:
     return any(not p.name.startswith(".") for p in (ROOT / "data" / stage).iterdir())
 
 
-def last_change(refs: dict, calls: list[dict]) -> str:
+def last_change(refs: dict, calls: list[dict], corrections: list[dict]) -> str:
     """The date of the latest work on the data, so that redrawing alone changes nothing."""
     return max([f["date"] for r in refs.values() for f in r["found_by"]]
                + [s["date"] for r in refs.values() for s in r.get("steps", {}).values()]
-               + [c["created"][:10] for c in calls])
+               + [c["created"][:10] for c in calls] + [c["date"] for c in corrections])
 
 
 def block() -> str:
@@ -53,14 +53,15 @@ def block() -> str:
          f"waiting; {len(included)} papers included ([flow diagram](docs/prisma-flow.md))"
          + f"; {fixed} [corrected](data/03_screen_tiab/summary.md#corrections)" * bool(fixed)],
         ["[Extraction](pipeline/06_extract/README.md)", f"{len(detailed) + len(short)} of the {len(included)} included papers: "
-         f"{len(detailed)} in detail, {len(short)} in short form"],
+         f"{len(detailed)} in detail, {len(short)} in short form"
+         + f"; {len(d.corrections)} with [corrected values](docs/overview/corrections.md)" * bool(d.corrections)],
         ["Full texts", f"{read} of {len(included)} read" if read else "not started"],
         *([name, f"[started](data/{stage}/)" if started(stage) else "not started"]
           for name, stage in (("Risk of bias", "07_risk_of_bias"), ("Synthesis", "08_synthesis")))]
     tiers = {t: sum(len(ids) for tier, *_, ids in overview.grouped(d) if tier == t) for t in MEANING}
     answer = "" if started("08_synthesis") else "There is no answer to the claim yet. "
     return "\n".join([
-        f"**Status, {last_change(d.refs, calls)}.** {answer}{d.basis()}", "",
+        f"**Status, {last_change(d.refs, calls, [c for cs in d.corrections.values() for c in cs])}.** {answer}{d.basis()}", "",
         *overview.table(["Step", "Status"], steps), "",
         "## What evidence there is", "",
         *overview.table(["", "Papers", "What they are"],
