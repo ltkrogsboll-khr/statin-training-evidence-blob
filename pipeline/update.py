@@ -1,4 +1,4 @@
-"""Sort the references again if a mark or a rule has changed, and update the tables and figures, from the files in the
+"""Sort the references again if a mark, a rule or a correction has changed, and update the tables and figures, from the files in the
 repository. Calls no model and costs nothing.
 
     python pipeline/update.py
@@ -24,15 +24,19 @@ def waiting() -> list[str]:
     refs, settings = references.load_all(references.REFS), describe.current_settings()
     extracted = {r["reference"] for r in overview.read(overview.VALUES)}
     select = extraction.selection()
-    screen, extract = [], []
+    screen, extract, other = [], [], []
     for i, r in refs.items():
         stands, _ = references.standing(r, settings)
+        for c in r.get("steps", {}).get("screening", {}).get("corrected", []):
+            if "models_now" in c:
+                other.append(f"{i}: the correction of {c['question']} was made when the models said {c['models_said']!r}; now they "
+                             f"say {c['models_now']!r}. Look at it again, then change models_said or remove the row")
         if stands == "waiting":
             screen.append(i + ("" if "abstract" in r else " (no abstract found yet)"))
         elif extraction.selected(r, select) and i not in extracted and isinstance(r.get("abstract"), dict):
             extract.append(i)
     return [f"{len(ids)} waiting for {step}: {', '.join(ids)}"
-            for step, ids in (("screening", screen), ("extraction", extract)) if ids]
+            for step, ids in (("screening", screen), ("extraction", extract)) if ids] + other
 
 
 def main():

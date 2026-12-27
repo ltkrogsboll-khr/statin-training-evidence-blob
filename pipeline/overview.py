@@ -128,7 +128,7 @@ class Data:
         return name(self.refs[i]) + (f" ({', '.join(marks)})" if marks else "")
 
     def linked(self, i: str) -> str:
-        return f"[{md(self.label(i))}]({link(self.refs[i])})"
+        return f"[{md(self.label(i))}]({link(self.refs[i])})" + corrected(self.refs[i])
 
     def statin(self, i: str, arm: str) -> str:
         """Statin and dose of one group."""
@@ -147,6 +147,11 @@ def show(r: dict) -> str:
         return "not stated"
     unit = r["unit"]
     return r["value"] + (unit if unit == "%" else f" {unit}" if unit else "")
+
+
+def corrected(ref: dict) -> str:
+    """A mark after a paper whose screening answers someone corrected."""
+    return " ([corrected](../../data/03_screen_tiab/summary.md#corrections))" * bool(ref["steps"]["screening"].get("corrected"))
 
 
 def table(head: list[str], rows: list[list[str]]) -> list[str]:
@@ -358,7 +363,7 @@ def combinations(d: Data, claim: dict) -> str:
         "Bold is the target:", "",
         *(f"- **{HEADINGS[e]}:** {claim[e]['question']}" for e in ELEMENTS), "",
         *table(head, [[references.TIER_NAMES[t], *(f"**{md(c)}**" if hit else md(c) for c, hit in zip(cells, target)),
-                       str(len(ids)), ", ".join(f"[{md(name(d.refs[i]))}]({link(d.refs[i])})" for i in ids)]
+                       str(len(ids)), ", ".join(f"[{md(name(d.refs[i]))}]({link(d.refs[i])})" + corrected(d.refs[i]) for i in ids)]
                       for t, cells, target, ids in rows])]) + "\n"
 
 

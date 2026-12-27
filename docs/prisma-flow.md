@@ -8,16 +8,16 @@ flowchart TB
   OT["<b>Other sources</b><br/>first found here: 40<br/>found again: 0"]
   ALL["<b>References</b><br/>222"]
   SW["Awaiting screening<br/>1"]
-  SX["Out of scope<br/>(excluded at screening)<br/>77"]
+  SX["Out of scope<br/>(excluded at screening)<br/>78"]
   SS["Listed separately: the groups<br/>differ in more than the exposure<br/>5"]
   SR["No own data, used for<br/>finding missed studies<br/>42"]
-  ON["<b>Sent on</b><br/>97<br/>direct: 12<br/>provisionally direct: 8<br/>indirect: 72<br/>unresolved: 5<br/>skipped screening: 0"]
-  AB["<b>On the abstract for now</b><br/>97<br/>awaiting full text: 97<br/>full text not retrieved: 0<br/>awaiting eligibility: 0"]
+  ON["<b>Sent on</b><br/>96<br/>direct: 11<br/>provisionally direct: 7<br/>indirect: 73<br/>unresolved: 5<br/>skipped screening: 0"]
+  AB["<b>On the abstract for now</b><br/>96<br/>awaiting full text: 96<br/>full text not retrieved: 0<br/>awaiting eligibility: 0"]
   EL["<b>Assessed for eligibility</b><br/>0"]
   UN["Unresolved<br/>5"]
   EX["Out of scope<br/>(excluded at eligibility)<br/>0"]
   RV["Found to have no own data<br/>0"]
-  IN["<b>Included</b><br/>studies: 91<br/>reports: 92<br/>on the abstract: 92<br/>on the full text: 0"]
+  IN["<b>Included</b><br/>studies: 90<br/>reports: 91<br/>on the abstract: 91<br/>on the full text: 0"]
 
   DB --> ALL
   OT --> ALL

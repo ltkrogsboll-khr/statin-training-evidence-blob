@@ -175,8 +175,9 @@ Reported following PRISMA 2020 with the PRISMA-trAIce items for AI use. Planned 
 - **Living updates:** searches are re-run on a schedule and when someone reports a new study.
 - **Corrections:** anyone can correct a value by pull request, giving the reason and where in the paper it is found.
   The correction takes precedence and the original value stays visible. Errors that recur across studies are fixed in
-  the pipeline, and the stage is re-run. Screening decisions and risk-of-bias descriptions can be challenged the same
-  way; the author decides those, with a logged reason. Errors can also be reported as GitHub issues.
+  the pipeline, and the stage is re-run. At screening, what the models read is corrected and the rules then sort the study
+  again. Risk-of-bias descriptions can be challenged the same way. The author decides which corrections are merged.
+  [How to correct an error](CONTRIBUTING.md#correcting-an-error).
 - **Licence:** code under MIT ([LICENSE](LICENSE)); this document, prompts, data and results under CC BY 4.0
   ([LICENSE-content](LICENSE-content)).
 

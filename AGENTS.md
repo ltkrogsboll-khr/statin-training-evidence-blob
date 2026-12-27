@@ -10,7 +10,7 @@ python pipeline/update.py
 ```
 
 It calls no model and costs nothing. If a mark in `config/claim.yaml` or a rule has changed, it also sorts all references
-again, which changes their files; tell the user which ones moved. Then:
+again, and after a correction the study it is about, which changes their files; tell the user which ones moved. Then:
 
 1. Look at `git diff docs/ README.md` and tell the user what changed in the tables. Never edit files in
    `docs/overview/` or the status in `README.md` by hand.
@@ -20,6 +20,10 @@ again, which changes their files; tell the user which ones moved. Then:
    - **References waiting for screening or extraction:** these steps call models and cost money. Don't run them unless the
      user asks; the commands are in [`pipeline/`](pipeline/README.md).
 3. Don't commit or push unless the user asks.
+
+## Correcting an error
+Follow [`CONTRIBUTING.md`](CONTRIBUTING.md#correcting-an-error). Add a correction only when the user agrees, and say in `by`
+that an agent found it. Tell the user which studies moved.
 
 ## Changing a form or prompt
 Follow [`docs/tuning-a-stage.md`](docs/tuning-a-stage.md), and add what was new to it afterwards.

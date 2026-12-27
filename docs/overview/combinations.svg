@@ -14,7 +14,7 @@
 <path d='M26 64 H272' stroke='#c9d0d6'/>
 <text x='870' y='58' font-size='13' fill='#26323d' font-weight='600'>Papers</text>
 <path d='M20 118 H1050' stroke='#c9d0d6'/>
-<text x='26' y='138' font-size='13' fill='#26323d' font-weight='600'>Direct: 12</text>
+<text x='26' y='138' font-size='13' fill='#26323d' font-weight='600'>Direct: 11</text>
 <rect x='20' y='150' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='164' font-size='13' fill='#26323d' font-weight='normal'>people</text>
 <rect x='150' y='150' width='122' height='20' rx='3' fill='#d3e5fa'/>
@@ -23,10 +23,10 @@
 <text x='286' y='164' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <rect x='450' y='150' width='400' height='20' rx='3' fill='#d3e5fa'/>
 <text x='456' y='164' font-size='13' fill='#26323d' font-weight='normal'>cardiorespiratory fitness</text>
-<rect x='870' y='153' width='75.0' height='14' rx='2' fill='#257de0'/>
-<text x='951' y='164' font-size='12' fill='#6b7783' font-weight='normal'>12</text>
+<rect x='870' y='153' width='68.8' height='14' rx='2' fill='#257de0'/>
+<text x='945' y='164' font-size='12' fill='#6b7783' font-weight='normal'>11</text>
 <path d='M20 174 H1050' stroke='#c9d0d6'/>
-<text x='26' y='194' font-size='13' fill='#26323d' font-weight='600'>Provisionally direct: 8</text>
+<text x='26' y='194' font-size='13' fill='#26323d' font-weight='600'>Provisionally direct: 7</text>
 <rect x='20' y='206' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='220' font-size='13' fill='#26323d' font-weight='normal'>people</text>
 <rect x='150' y='206' width='122' height='20' rx='3' fill='#d3e5fa'/>
@@ -34,10 +34,10 @@
 <rect x='280' y='206' width='162' height='20' rx='3' fill='#d3e5fa'/>
 <text x='286' y='220' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <text x='456' y='220' font-size='13' fill='#26323d' font-weight='normal'>none in scope</text>
-<rect x='870' y='209' width='50.0' height='14' rx='2' fill='#257de0'/>
-<text x='926' y='220' font-size='12' fill='#6b7783' font-weight='normal'>8</text>
+<rect x='870' y='209' width='43.8' height='14' rx='2' fill='#257de0'/>
+<text x='920' y='220' font-size='12' fill='#6b7783' font-weight='normal'>7</text>
 <path d='M20 230 H1050' stroke='#c9d0d6'/>
-<text x='26' y='250' font-size='13' fill='#26323d' font-weight='600'>Indirect: 72</text>
+<text x='26' y='250' font-size='13' fill='#26323d' font-weight='600'>Indirect: 73</text>
 <rect x='20' y='262' width='122' height='20' rx='3' fill='#d3e5fa'/>
 <text x='26' y='276' font-size='13' fill='#26323d' font-weight='normal'>people</text>
 <text x='156' y='276' font-size='13' fill='#26323d' font-weight='normal'>none</text>
@@ -60,8 +60,8 @@
 <text x='286' y='324' font-size='13' fill='#26323d' font-weight='normal'>no statin</text>
 <rect x='450' y='310' width='400' height='20' rx='3' fill='#d3e5fa'/>
 <text x='456' y='324' font-size='13' fill='#26323d' font-weight='normal'>cardiorespiratory fitness</text>
-<rect x='870' y='313' width='43.8' height='14' rx='2' fill='#257de0'/>
-<text x='920' y='324' font-size='12' fill='#6b7783' font-weight='normal'>7</text>
+<rect x='870' y='313' width='50.0' height='14' rx='2' fill='#257de0'/>
+<text x='926' y='324' font-size='12' fill='#6b7783' font-weight='normal'>8</text>
 <text x='26' y='348' font-size='13' fill='#26323d' font-weight='normal'>cells</text>
 <text x='156' y='348' font-size='13' fill='#26323d' font-weight='normal'>none</text>
 <rect x='280' y='334' width='162' height='20' rx='3' fill='#d3e5fa'/>

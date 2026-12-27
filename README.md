@@ -7,13 +7,13 @@ An open-source evidence blob for one claim, built by LLM agents and kept up to d
 It delivers the evidence as data that you, or your agent, can build your own tables and analyses from.
 
 <!-- status: written by pipeline/update.py, don't edit by hand -->
-**Status, 2026-12-26.** There is no answer to the claim yet. Everything rests on the abstract.
+**Status, 2026-12-27.** There is no answer to the claim yet. Everything rests on the abstract.
 
 | Step | Status |
 |---|---|
 | [Search](pipeline/01_search/README.md) | 222 references: 182 from 1 database search, 40 from other sources |
-| [Screening](data/03_screen_tiab/summary.md) | 221 done on title and abstract, 1 waiting; 92 papers included ([flow diagram](docs/prisma-flow.md)) |
-| [Extraction](pipeline/06_extract/README.md) | 92 of the 92 included papers: 35 in detail, 57 in short form |
+| [Screening](data/03_screen_tiab/summary.md) | 221 done on title and abstract, 1 waiting; 91 papers included ([flow diagram](docs/prisma-flow.md)); 2 [corrected](data/03_screen_tiab/summary.md#corrections) |
+| [Extraction](pipeline/06_extract/README.md) | 91 of the 91 included papers: 34 in detail, 57 in short form |
 | Full texts | not started |
 | Risk of bias | not started |
 | Synthesis | not started |
@@ -22,9 +22,9 @@ It delivers the evidence as data that you, or your agent, can build your own tab
 
 |  | Papers | What they are |
 |---|---|---|
-| Direct | 12 | People, all of them training, on a statin or not, with cardiorespiratory fitness measured |
-| Provisionally direct | 8 | The same, but the abstract names no outcome in scope or leaves something unclear |
-| Indirect | 72 | Differs on at least one point: animals or cells, no training, another comparison or another outcome |
+| Direct | 11 | People, all of them training, on a statin or not, with cardiorespiratory fitness measured |
+| Provisionally direct | 7 | The same, but the abstract names no outcome in scope or leaves something unclear |
+| Indirect | 73 | Differs on at least one point: animals or cells, no training, another comparison or another outcome |
 | Listed separately | 5 | The groups differ in more than the statin |
 
 Sorted by code from what models read in the abstracts ([the rules](RULES.md)). Direct does not mean good evidence.

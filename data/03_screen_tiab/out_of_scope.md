@@ -1,6 +1,6 @@
 # Out of scope, by title and abstract
 
-77 studies. They stay in the collection, but nothing is extracted from them. A study that is here by mistake does not show up anywhere later, so this list is where to look for one. Those the models differ on come first. What counts is set in [`config/claim.yaml`](../../config/claim.yaml), and anyone can change it.
+78 studies. They stay in the collection, but nothing is extracted from them. A study that is here by mistake does not show up anywhere later, so this list is where to look for one. Those the models differ on come first. What counts is set in [`config/claim.yaml`](../../config/claim.yaml), and anyone can change it.
 
 - [Aggressive lipid-lowering therapy compared with angioplasty in stable coronary artery disease. Atorvastatin versus Revascularization Treatment Investigators](https://pubmed.ncbi.nlm.nih.gov/10395630/)  
   Out of scope (outcome: blood lipids, disease events or death). The models differ on: comparator.
@@ -10,6 +10,8 @@
   Out of scope (outcome: disease events or death, energy metabolism (other)). The models differ on: differ in more than the exposure.
 - [[Effect of long-term cardiac training on lipids concentration in patients with chronic heart ischemic disease treated with simvastatin]](https://pubmed.ncbi.nlm.nih.gov/17598652/)  
   Out of scope (comparator: no statin comparison). The models differ on: outcome.
+- [Statins and dietary and serum cholesterol are associated with increased lean mass following resistance training](https://pubmed.ncbi.nlm.nih.gov/17921432/)  
+  Out of scope (outcome: blood vessels or blood pressure, body weight or composition, inflammation or oxidative stress). Corrected, population (training): none (the models: all). The models differ on: population (training), differ in more than the exposure.
 - [Hepatocyte mitochondrion electron-transport chain alterations in CCl(4) and alcohol induced hepatitis in rats and their correction with simvastatin](https://pubmed.ncbi.nlm.nih.gov/18224432/)  
   Out of scope (outcome: energy metabolism (liver)). The models differ on: differ in more than the exposure.
 - [Simvastatin and ezetimibe in addition to nonpharmacological risk factor modification for achieving new low-density lipoprotein cholesterol targets](https://pubmed.ncbi.nlm.nih.gov/18773156/)  

@@ -4,11 +4,11 @@ Drawn by `python pipeline/update.py`. Don't edit by hand.
 
 ![Which comparisons there are](comparisons.svg)
 
-38 papers: 35 of the 92 included, 2 listed separately, 1 protocol. Another 57 included papers have only the [short extraction](../../pipeline/06_extract/README.md#short-extraction-for-the-other-indirect-studies) and are not shown here.
+37 papers: 34 of the 91 included, 2 listed separately, 1 protocol. Another 57 included papers have only the [short extraction](../../pipeline/06_extract/README.md#short-extraction-for-the-other-indirect-studies) and are not shown here.
 
 A paper is in every cell where it has a comparison, so it can appear more than once. Everything rests on the abstract.
 
-75 comparisons, sorted by who trained and then by how people came to be on the statin. The tags are defined in [the extraction stage](../../pipeline/06_extract/README.md#design-tags).
+74 comparisons, sorted by who trained and then by how people came to be on the statin. The tags are defined in [the extraction stage](../../pipeline/06_extract/README.md#design-tags).
 
 | Paper | Comparison | Statin | Who trained | Statin assignment | Design |
 |---|---|---|---|---|---|
@@ -24,7 +24,6 @@ A paper is in every cell where it has a comparison, so it can appear more than o
 | [Wittke 1999](https://pubmed.ncbi.nlm.nih.gov/10368879/) | pretreatment group vs control group | fluvastatin, 20 mg/day vs none | all groups trained | already on it or not | cohort |
 | [Wittke 1999](https://pubmed.ncbi.nlm.nih.gov/10368879/) | treatment group vs pretreatment group | fluvastatin, 20 mg/day vs fluvastatin, 20 mg/day | all groups trained | already on it or not | cohort |
 | [König 2005](https://pubmed.ncbi.nlm.nih.gov/16385847/) | LLD vs no LLD | lipid lowering drug therapy (LLD) vs none | all groups trained | already on it or not | cross-sectional |
-| [Riechman 2007](https://pubmed.ncbi.nlm.nih.gov/17921432/) | statin vs no statin | statin vs none | all groups trained | already on it or not | cohort |
 | [Morales-Palomo 2020](https://pubmed.ncbi.nlm.nih.gov/31875915/) | statin group vs control group | statin vs none | all groups trained | already on it or not | cohort |
 | [Costa 2021](https://pubmed.ncbi.nlm.nih.gov/34495217/) | WR simvastatin users vs WR non-users | not stated vs not stated | all groups trained | already on it or not | cohort |
 | [Slade 2021](https://pubmed.ncbi.nlm.nih.gov/34590057/) | EX statin vs EX no statin | statin vs none | all groups trained | already on it or not | cohort |
@@ -59,7 +58,7 @@ A paper is in every cell where it has a comparison, so it can appear more than o
 | [Sjúrðarson 2025 (protocol)](https://pubmed.ncbi.nlm.nih.gov/40473295/) | atorvastatin vs placebo | atorvastatin, 80 mg/day vs none | none trained | randomised | randomised parallel |
 | [West 2011](https://pubmed.ncbi.nlm.nih.gov/21867844/) | simvastatin 40 mg vs ezetimibe 10 mg | simvastatin, 40 mg vs a statin (type not stated) | none trained | already on it or not | cohort |
 | [West 2011](https://pubmed.ncbi.nlm.nih.gov/21867844/) | simvastatin 40 mg/ezetimibe 10 mg vs ezetimibe 10 mg | simvastatin, 40 mg vs a statin (type not stated) | none trained | already on it or not | cohort |
-| [Ballard 2016](https://pubmed.ncbi.nlm.nih.gov/26738560/) | statin users vs controls | statin therapy vs none | none trained | already on it or not | cohort |
+| [Ballard 2016](https://pubmed.ncbi.nlm.nih.gov/26738560/) ([corrected](../../data/03_screen_tiab/summary.md#corrections)) | statin users vs controls | statin therapy vs none | none trained | already on it or not | cohort |
 | [Bahls 2017](https://pubmed.ncbi.nlm.nih.gov/28617869/) | statin males vs no statin males | statin vs none | none trained | already on it or not | cross-sectional |
 | [Bahls 2017](https://pubmed.ncbi.nlm.nih.gov/28617869/) | statin females vs no statin females | statin vs none | none trained | already on it or not | cross-sectional |
 | [Allard 2018](https://pubmed.ncbi.nlm.nih.gov/29040646/) | symptomatic statin users vs control | statin vs none | none trained | already on it or not | cross-sectional |
@@ -75,7 +74,7 @@ A paper is in every cell where it has a comparison, so it can appear more than o
 | [Jiang 2014](https://pubmed.ncbi.nlm.nih.gov/25151031/) | STAT (before and after) | simvastatin, 40 mg/day | none trained | assigned without randomisation | single group before–after |
 | [Taylor 2015](https://pubmed.ncbi.nlm.nih.gov/25545331/) | simvastatin + CoQ10 (before and after) | simvastatin, 20 mg/d | none trained | assigned without randomisation | single group before–after |
 | [Taylor 2015](https://pubmed.ncbi.nlm.nih.gov/25545331/) | simvastatin + placebo (before and after) | simvastatin, 20 mg/d | none trained | assigned without randomisation | single group before–after |
-| [Ballard 2016](https://pubmed.ncbi.nlm.nih.gov/26738560/) | statin users (before and after) | statin therapy | none trained | assigned without randomisation | single group before–after |
+| [Ballard 2016](https://pubmed.ncbi.nlm.nih.gov/26738560/) ([corrected](../../data/03_screen_tiab/summary.md#corrections)) | statin users (before and after) | statin therapy | none trained | assigned without randomisation | single group before–after |
 | [Asping 2017](https://pubmed.ncbi.nlm.nih.gov/28246888/) | simvastatin (before and after) | simvastatin | none trained | assigned without randomisation | single group before–after |
 | [Asping 2017](https://pubmed.ncbi.nlm.nih.gov/28246888/) | pravastatin (before and after) | pravastatin | none trained | assigned without randomisation | single group before–after |
 | [Slade 2021](https://pubmed.ncbi.nlm.nih.gov/34590057/) | Study 1 atorvastatin (before and after) | atorvastatin, 80 mg | none trained | assigned without randomisation | single group before–after |
