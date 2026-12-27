@@ -4,6 +4,8 @@ Drawn by `python pipeline/update.py`. Don't edit by hand.
 
 ![Which comparisons there are](comparisons.svg)
 
+38 papers: 35 of the 92 included, 2 listed separately, 1 protocol. Another 57 included papers have only the [short extraction](../../pipeline/06_extract/README.md#short-extraction-for-the-other-indirect-studies) and are not shown here.
+
 A paper is in every cell where it has a comparison, so it can appear more than once. Everything rests on the abstract.
 
 75 comparisons, sorted by who trained and then by how people came to be on the statin. The tags are defined in [the extraction stage](../../pipeline/06_extract/README.md#design-tags).

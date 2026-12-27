@@ -4,7 +4,7 @@ Drawn by `python pipeline/update.py`. Don't edit by hand.
 
 ![What each study's design has](designs.svg)
 
-37 papers with results of their own. Everything rests on the abstract.
+37 papers: 35 of the 92 included, 2 listed separately. Another 57 included papers have only the [short extraction](../../pipeline/06_extract/README.md#short-extraction-for-the-other-indirect-studies) and are not shown here. Everything rests on the abstract.
 
 - **Marks:** ● yes, ◐ some groups, ○ no, ? not stated. The marks are not added up: this is a description, not a rating.
 - **One comparison per paper,** the one that bears most directly on the claim: training first, then a group without statin, then how the statin was assigned. The others are in [the comparisons](comparisons.md).

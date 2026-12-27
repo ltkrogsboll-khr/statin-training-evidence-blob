@@ -6,36 +6,49 @@ An open-source evidence blob for one claim, built by LLM agents and kept up to d
 
 It delivers the evidence as data that you, or your agent, can build your own tables and analyses from.
 
-**Status (2026-12-26):** methods draft v0.3. The scoping references and the hits of a first,
-[focused search](pipeline/01_search/README.md) are in and screened on title and abstract.
+<!-- status: written by pipeline/update.py, don't edit by hand -->
+**Status, 2026-12-26.** There is no answer to the claim yet. Everything rests on the abstract.
 
-| | |
+| Step | Status |
 |---|---|
-| **Methods** | [`METHODS.md`](METHODS.md) (the git history shows every change) |
-| **What is included** | [`RULES.md`](RULES.md), filled in for this claim by [`config/claim.yaml`](config/claim.yaml) |
-| **Pipeline** | [`pipeline/`](pipeline/README.md), one folder per PRISMA stage |
-| **Run settings** | [`config/`](config/) |
-| **Results** | [`data/`](data/), so far the [screening](data/03_screen_tiab/summary.md) |
-| **Overview** | [studies](docs/overview/studies.md), [designs](docs/overview/designs.md), [statin comparisons](docs/overview/comparisons.md), [combinations](docs/overview/combinations.md) |
-| **References** | [`references/`](references/README.md), one file each |
-| **What each run added** | [`docs/runs/`](docs/runs/), one figure and list per run |
-| **Flow diagram** | [`docs/prisma-flow.md`](docs/prisma-flow.md), drawn from the references |
-| **Author vs agents** | [`docs/disagreements.md`](docs/disagreements.md): where they disagree, and what was decided |
-| **Glossary** | [`docs/glossary.md`](docs/glossary.md): review methods ↔ ML terms |
-| **For another claim** | [`docs/tuning-a-stage.md`](docs/tuning-a-stage.md): how to get a stage to work, and what we learned doing it |
+| [Search](pipeline/01_search/README.md) | 222 references: 182 from 1 database search, 40 from other sources |
+| [Screening](data/03_screen_tiab/summary.md) | 221 done on title and abstract, 1 waiting; 92 papers included ([flow diagram](docs/prisma-flow.md)) |
+| [Extraction](pipeline/06_extract/README.md) | 92 of the 92 included papers: 35 in detail, 57 in short form |
+| Full texts | not started |
+| Risk of bias | not started |
+| Synthesis | not started |
 
-## Repository layout
-```
-METHODS.md         the claim, what counts as evidence, and how the work is done
-RULES.md           how studies are sorted into direct, indirect and out of scope
-references/        one YAML file per reference
-config/            what is specific to the claim (claim.yaml), and the settings of each run
-prompts/           versioned prompts, one folder per stage
-pipeline/NN_stage/ code and methods for each stage
-data/NN_stage/     output of each stage, committed
-data/raw/          cached model calls (JSON Lines), kept by the author; each stage commits a trace (calls.csv)
-tests/             tests that call no model
-docs/              overview tables, flow diagram, what each run added, disagreement log, glossary
-```
+## What evidence there is
+
+|  | Papers | What they are |
+|---|---|---|
+| Direct | 12 | People, all of them training, on a statin or not, with cardiorespiratory fitness measured |
+| Provisionally direct | 8 | The same, but the abstract names no outcome in scope or leaves something unclear |
+| Indirect | 72 | Differs on at least one point: animals or cells, no training, another comparison or another outcome |
+| Listed separately | 5 | The groups differ in more than the statin |
+
+Sorted by code from what models read in the abstracts ([the rules](RULES.md)). Direct does not mean good evidence.
+
+[![What the papers studied](docs/overview/combinations.svg)](docs/overview/combinations.md)
+<!-- end of status -->
+
+## Look closer
+- [Studies](docs/overview/studies.md): people, numbers, statin and training in each
+- [Designs](docs/overview/designs.md): what each study's design has and lacks
+- [Statin comparisons](docs/overview/comparisons.md): who trained, and how people came to be on the statin
+- [What the papers studied](docs/overview/combinations.md): the papers behind the figure above
+- The extracted values: [in detail](data/06_extract/values.csv) and [in short form](data/06_extract/values_short.csv)
+  ([format](pipeline/06_extract/README.md))
+
+## How it works
+- [`METHODS.md`](METHODS.md): the claim, what counts as evidence, and how the work is done
+- [`RULES.md`](RULES.md): how studies are sorted, filled in for this claim by [`config/claim.yaml`](config/claim.yaml)
+- [`references/`](references/README.md): one file per reference
+- [`pipeline/`](pipeline/README.md): code and methods, one folder per PRISMA stage; [`data/`](data/) has the output of each,
+  [`prompts/`](prompts/) the prompts, [`config/`](config/) the settings of each run and [`tests/`](tests/) the tests
+- [`docs/runs/`](docs/runs/): what each run added
+- [`docs/disagreements.md`](docs/disagreements.md): where author and agents disagree, and what was decided
+- [`docs/glossary.md`](docs/glossary.md): review methods ↔ ML terms
+- [`docs/tuning-a-stage.md`](docs/tuning-a-stage.md): how to get a stage to work for another claim
 
 To report an error or propose a variant, see [CONTRIBUTING.md](CONTRIBUTING.md).

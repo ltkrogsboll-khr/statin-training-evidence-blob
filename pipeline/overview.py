@@ -29,6 +29,7 @@ from pipeline.lib.directness import ELEMENTS, TIERS  # noqa: E402
 from pipeline.run_figure import INK, MUTED, NEW, OLD, link, name  # noqa: E402
 
 VALUES = ROOT / "data" / "06_extract" / "values.csv"
+SHORT = VALUES.with_name("values_short.csv")
 CORRECTIONS = VALUES.with_name("corrections.csv")
 NAMES = ROOT / "config" / "outcome_names.csv"
 OUT = ROOT / "docs" / "overview"
@@ -73,6 +74,7 @@ class Data:
                 self.left_out.add(r["reference"])
             else:
                 self.rows[r["reference"]].append(r)
+        self.short = {r["reference"] for r in read(SHORT)}
         self.kind = {i: next((r["value"] for r in rs if r["field"] == "tag_document_type"), "not stated")
                      for i, rs in self.rows.items()}
         self.comparisons = self._comparisons()
@@ -103,6 +105,22 @@ class Data:
         sources = {r["source"] for rows in self.rows.values() for r in rows}
         return ("Everything rests on the abstract." if sources == {"abstract"} else
                 f"The values come from: {', '.join(sorted(sources))}.")
+
+    def coverage(self, shown) -> str:
+        """Which papers a table built on values.csv shows, and which it leaves out."""
+        shown = set(shown)
+        included = {i for i, s in self.status.items() if s == "included"}
+        others = Counter("protocol" if self.kind[i] == "protocol" else
+                         {"separate": "listed separately"}.get(self.status[i], self.status[i]) for i in shown - included)
+        rest = included - shown
+        out = f"{len(shown)} papers: {len(shown & included)} of the {len(included)} included"
+        out += "".join(f", {n} {what}" for what, n in sorted(others.items())) + "."
+        if rest & self.short:
+            out += (f" Another {len(rest & self.short)} included papers have only the [short extraction]"
+                    "(../../pipeline/06_extract/README.md#short-extraction-for-the-other-indirect-studies) and are not shown here.")
+        if rest - self.short:
+            out += f" {len(rest - self.short)} included papers have nothing extracted for this table."
+        return out
 
     def label(self, i: str) -> str:
         """Name and year, marked if it is not an ordinary included study."""
@@ -156,7 +174,7 @@ def studies(d: Data) -> str:
     def cell(items):
         return "<br>".join(md(x) for x in items) or "not stated"
 
-    rows, others = [], []
+    rows, others, shown = [], [], []
     for i in d.order:
         rs = d.rows[i]
         if d.kind[i] not in ("study", "protocol"):
@@ -165,11 +183,13 @@ def studies(d: Data) -> str:
         population = [("" if r["arm"] == "all" else f"{r['arm']}: ") + show(r) for r in rs if r["field"] == "population"]
         training = by_group(rs, ("training", "training_frequency", "session_length", "training_intensity", "duration"))
         trained = {c["training"] for c in d.comparisons if c["ref"] == i}
+        shown.append(i)
         rows.append([d.linked(i), cell(population), cell(people(rs)),
                      cell(by_group(rs, ("statin", "dose", "statin_duration"))),
                      "none" if trained == {"none trained"} and not training else cell(training)])
     out = ["# Studies", "", HEAD, "",
-           f"{len(rows)} papers, in the order of [the comparisons](comparisons.md). {d.basis()} "
+           d.coverage(shown), "",
+           f"In the order of [the comparisons](comparisons.md). {d.basis()} "
            "A number without a word after it is one the paper doesn't explain (randomised, completed or analysed). "
            "Two papers can report the same study.", "",
            *table(["Paper", "People", "Number", "Statin, by group", "Training"], rows)]
@@ -269,7 +289,7 @@ def designs(d: Data, names: dict) -> str:
              f["fitness"], f["people"]] for f in features(d, names)]
     return "\n".join([
         "# What each study's design has", "", HEAD, "", "![What each study's design has](designs.svg)", "",
-        f"{len(rows)} papers with results of their own. {d.basis()}", "",
+        f"{d.coverage(f['ref'] for f in features(d, names))} {d.basis()}", "",
         f"- **Marks:** {MARKS['yes']} yes, {MARKS['some']} some groups, {MARKS['no']} no, {MARKS['not stated']} not "
         "stated. The marks are not added up: this is a description, not a rating.",
         "- **One comparison per paper,** the one that bears most directly on the claim: training first, then a group "
@@ -290,6 +310,7 @@ def comparisons(d: Data) -> str:
                      ASSIGNMENT[c["assignment"]].lower(), c["design"].replace("not_in_text", "not stated")])
     return "\n".join([
         "# Statin comparisons", "", HEAD, "", "![Which comparisons there are](comparisons.svg)", "",
+        d.coverage(c["ref"] for c in d.comparisons), "",
         "A paper is in every cell where it has a comparison, so it can appear more than once. "
         + d.basis(), "",
         f"{len(rows)} comparisons, sorted by who trained and then by how people came to be on the statin. The tags are "
@@ -327,7 +348,8 @@ def combinations(d: Data, claim: dict) -> str:
     head = ["Result", *HEADINGS.values(), "Number", "Papers"]
     return "\n".join([
         "# What the papers studied", "", HEAD, "", "![What the papers studied, by combination](combinations.svg)", "",
-        f"{sum(len(ids) for *_, ids in rows)} papers, sorted from their abstracts by [the rules](../../RULES.md), for the "
+        f"{sum(len(ids) for *_, ids in rows)} papers: the {sum(len(r[3]) for r in rows if r[0] != 'separate')} included and "
+        f"{sum(len(r[3]) for r in rows if r[0] == 'separate')} listed separately. They are sorted from their abstracts by [the rules](../../RULES.md), for the "
         "comparison in each paper that is closest to the target. It shows what was studied, not what was found, and direct does "
         "not mean good evidence. What counts as the target "
         "or an accepted substitute: [`config/claim.yaml`](../../config/claim.yaml).", "",

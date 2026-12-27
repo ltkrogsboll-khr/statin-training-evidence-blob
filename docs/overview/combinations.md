@@ -4,7 +4,7 @@ Drawn by `python pipeline/update.py`. Don't edit by hand.
 
 ![What the papers studied, by combination](combinations.svg)
 
-97 papers, sorted from their abstracts by [the rules](../../RULES.md), for the comparison in each paper that is closest to the target. It shows what was studied, not what was found, and direct does not mean good evidence. What counts as the target or an accepted substitute: [`config/claim.yaml`](../../config/claim.yaml).
+97 papers: the 92 included and 5 listed separately. They are sorted from their abstracts by [the rules](../../RULES.md), for the comparison in each paper that is closest to the target. It shows what was studied, not what was found, and direct does not mean good evidence. What counts as the target or an accepted substitute: [`config/claim.yaml`](../../config/claim.yaml).
 
 A row with several outcomes covers papers that measured one or more of them. One row per paper, with the tissue and what the models differ on: [`papers.csv`](../../data/03_screen_tiab/papers.csv).
 

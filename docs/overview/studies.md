@@ -2,7 +2,9 @@
 
 Drawn by `python pipeline/update.py`. Don't edit by hand.
 
-38 papers, in the order of [the comparisons](comparisons.md). Everything rests on the abstract. A number without a word after it is one the paper doesn't explain (randomised, completed or analysed). Two papers can report the same study.
+38 papers: 35 of the 92 included, 2 listed separately, 1 protocol. Another 57 included papers have only the [short extraction](../../pipeline/06_extract/README.md#short-extraction-for-the-other-indirect-studies) and are not shown here.
+
+In the order of [the comparisons](comparisons.md). Everything rests on the abstract. A number without a word after it is one the paper doesn't explain (randomised, completed or analysed). Two papers can report the same study.
 
 | Paper | People | Number | Statin, by group | Training |
 |---|---|---|---|---|

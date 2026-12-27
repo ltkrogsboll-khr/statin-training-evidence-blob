@@ -3,7 +3,8 @@ repository. Calls no model and costs nothing.
 
     python pipeline/update.py
 
-Sorts by RULES.md and config/claim.yaml, writes data/03_screen_tiab/, redraws docs/overview/ and docs/prisma-flow.md, then lists what needs attention: references waiting for a step that
+Sorts by RULES.md and config/claim.yaml, writes data/03_screen_tiab/, redraws docs/overview/ and
+docs/prisma-flow.md, writes the status in README.md, then lists what needs attention: references waiting for a step that
 calls a model, and outcome names nobody has looked at. The figure of what a run added (run_figure.py) belongs to that
 run and is not redrawn.
 """
@@ -15,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "pipeline" / "03_screen_tiab")]
 import sort  # noqa: E402
 import summarise  # noqa: E402
-from pipeline import overview, references  # noqa: E402
+from pipeline import overview, references, status  # noqa: E402
 from pipeline.lib import describe, extraction  # noqa: E402
 
 
@@ -25,8 +26,8 @@ def waiting() -> list[str]:
     select = extraction.selection()
     screen, extract = [], []
     for i, r in refs.items():
-        status, _ = references.standing(r, settings)
-        if status == "waiting":
+        stands, _ = references.standing(r, settings)
+        if stands == "waiting":
             screen.append(i + ("" if "abstract" in r else " (no abstract found yet)"))
         elif extraction.selected(r, select) and i not in extracted and isinstance(r.get("abstract"), dict):
             extract.append(i)
@@ -39,6 +40,7 @@ def main():
     summarise.main()
     notes = overview.main()
     references.main(["flow"])
+    status.main()
     notes += waiting()
     print("\nNeeds attention:" if notes else "\nNothing needs attention.")
     for n in notes:

@@ -12,7 +12,8 @@ python pipeline/update.py
 It calls no model and costs nothing. If a mark in `config/claim.yaml` or a rule has changed, it also sorts all references
 again, which changes their files; tell the user which ones moved. Then:
 
-1. Look at `git diff docs/` and tell the user what changed in the tables. Never edit files in `docs/overview/` by hand.
+1. Look at `git diff docs/ README.md` and tell the user what changed in the tables. Never edit files in
+   `docs/overview/` or the status in `README.md` by hand.
 2. Tell the user everything the command lists under "Needs attention".
    - **Outcome names not in `config/outcome_names.csv`:** propose `yes`, `no` or `unsure` for each (does it mean maximal or
      peak oxygen uptake?), add them when the user agrees, and run the command again.
