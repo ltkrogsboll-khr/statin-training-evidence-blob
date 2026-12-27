@@ -17,7 +17,7 @@ flowchart TB
   UN["Unresolved<br/>5"]
   EX["Out of scope<br/>(excluded at eligibility)<br/>0"]
   RV["Found to have no own data<br/>0"]
-  IN["<b>Included</b><br/>studies: 90<br/>reports: 91<br/>on the abstract: 91<br/>on the full text: 0"]
+  IN["<b>Included</b><br/>studies: 88<br/>reports: 91<br/>on the abstract: 91<br/>on the full text: 0"]
 
   DB --> ALL
   OT --> ALL

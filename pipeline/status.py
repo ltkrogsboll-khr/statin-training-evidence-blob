@@ -28,6 +28,11 @@ def started(stage: str) -> bool:
     return any(not p.name.startswith(".") for p in (ROOT / "data" / stage).iterdir())
 
 
+def answer() -> str:
+    """Whether there is an answer yet, also for the website's description in search results."""
+    return "" if started("08_synthesis") else "There is no answer to the claim yet. "
+
+
 def last_change(refs: dict, calls: list[dict], corrections: list[dict]) -> str:
     """The date of the latest work on the data, so that redrawing alone changes nothing."""
     return max([f["date"] for r in refs.values() for f in r["found_by"]]
@@ -59,14 +64,14 @@ def block() -> str:
         *([name, f"[started](data/{stage}/)" if started(stage) else "not started"]
           for name, stage in (("Risk of bias", "07_risk_of_bias"), ("Synthesis", "08_synthesis")))]
     tiers = {t: sum(len(ids) for tier, *_, ids in overview.grouped(d) if tier == t) for t in MEANING}
-    answer = "" if started("08_synthesis") else "There is no answer to the claim yet. "
     return "\n".join([
-        f"**Status, {last_change(d.refs, calls, [c for cs in d.corrections.values() for c in cs])}.** {answer}{d.basis()}", "",
+        f"**Status, {last_change(d.refs, calls, [c for cs in d.corrections.values() for c in cs])}.** {answer()}{d.basis()}", "",
         *overview.table(["Step", "Status"], steps), "",
         "## What evidence there is", "",
         *overview.table(["", "Papers", "What they are"],
                         [[references.TIER_NAMES[t], str(tiers[t]), MEANING[t]] for t in MEANING]), "",
-        "Sorted by code from what models read in the abstracts ([the rules](RULES.md)). Direct does not mean good evidence.", "",
+        "Sorted by code from what models read in the abstracts ([the rules](RULES.md)). A paper is sorted by its comparison closest "
+        "to the claim, so it can also have groups that didn't train. Direct does not mean good evidence.", "",
         "[![What the papers studied](docs/overview/combinations.svg)](docs/overview/combinations.md)"])
 
 

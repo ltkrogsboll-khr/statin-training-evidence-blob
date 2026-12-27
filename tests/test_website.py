@@ -35,8 +35,19 @@ class Website(unittest.TestCase):
         for p, html in self.pages.items():
             for target in re.findall(r"""(?:href|src)=["'](?!https?:|#)([^"']+)["']""", html):
                 self.assertTrue((p.parent / target).exists(), f"{p}: {target}")
-            for file in re.findall(rf"{website.GITHUB}/blob/main/([^\"'#]+)", html):
+            for file in re.findall(rf"(?:{website.GITHUB}/blob/main|{website.RAW})/([^\"'#]+)", html):
                 self.assertTrue((ROOT / file).exists(), f"{p}: {file}")
+
+    def test_papers_of_one_study_link_to_each_other(self):
+        d = overview.Data()
+        for i, r in d.refs.items():
+            for o, other in d.refs.items():
+                if i != o and r.get("study") and r["study"] == other.get("study") and {d.status[i], d.status[o]} == {"included"}:
+                    self.assertIn(f"href='../{o}/'", self.pages[self.out / "studies" / i / "index.html"])
+
+    def test_the_description_says_there_is_no_answer(self):
+        description = re.search(r'name="description" content="([^"]+)"', self.pages[self.out / "index.html"])[1]
+        self.assertIn(website.status.answer(), description)
 
     def test_every_value_is_on_its_page(self):
         d = overview.Data()

@@ -27,7 +27,7 @@ It delivers the evidence as data that you, or your agent, can build your own tab
 | Indirect | 73 | Differs on at least one point: animals or cells, no training, another comparison or another outcome |
 | Listed separately | 5 | The groups differ in more than the statin |
 
-Sorted by code from what models read in the abstracts ([the rules](RULES.md)). Direct does not mean good evidence.
+Sorted by code from what models read in the abstracts ([the rules](RULES.md)). A paper is sorted by its comparison closest to the claim, so it can also have groups that didn't train. Direct does not mean good evidence.
 
 [![What the papers studied](docs/overview/combinations.svg)](docs/overview/combinations.md)
 <!-- end of status -->

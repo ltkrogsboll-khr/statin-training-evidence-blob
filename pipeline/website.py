@@ -22,11 +22,10 @@ import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from pipeline import overview, references  # noqa: E402
+from pipeline import overview, references, status  # noqa: E402
 from pipeline.lib import corrected_values, describe  # noqa: E402
 from pipeline.lib.directness import ELEMENTS  # noqa: E402
 from pipeline.run_figure import link, name  # noqa: E402
-from pipeline.status import END  # noqa: E402
 
 OUT = ROOT / "_site"
 TARGET = {"target": "yes", "partly": "partly", "accepted": "no, but accepted as a substitute", "off": "no, out of scope",
@@ -62,6 +61,7 @@ def repository() -> str:
 
 REPO = repository()
 GITHUB = f"https://github.com/{REPO}"
+RAW = f"https://raw.githubusercontent.com/{REPO}/main"  # the files themselves, for links to data
 SITE = "https://{}.github.io/{}/".format(*REPO.split("/"))
 
 
@@ -182,6 +182,14 @@ def value_corrections(rows: list[dict]) -> str:
     return f"<h2>Corrected values</h2><ul>{''.join(items)}</ul>" if items else ""
 
 
+def same_study(d: overview.Data, i: str, folder: str) -> str:
+    """Links to the other included papers that report the same study, by `study` in their files."""
+    shared = d.refs[i].get("study")
+    others = [o for o, r in d.refs.items() if shared and o != i and r.get("study") == shared and d.status[o] == "included"]
+    return ", ".join(f"<a href='{folder}{o}/'>{escape(name(d.refs[o]))}</a>"
+                     + f" (PubMed {d.refs[o].get('pmid')})" * (name(d.refs[o]) == name(d.refs[i])) for o in others)
+
+
 def study(i: str, d: overview.Data, short: dict, claim: dict, question: str) -> str:
     ref = d.refs[i]
     tier = references.TIER_NAMES[ref["steps"]["screening"]["outcome"]]
@@ -203,6 +211,8 @@ def study(i: str, d: overview.Data, short: dict, claim: dict, question: str) -> 
             f"<p class='note'>This page describes one paper{'' if kind in ('study', 'not stated') else f' (a {escape(kind)})'} in a collection about the claim "
             f"“{escape(claim['claim'])}” It rests on {escape(basis)}, read by language models, so check the quotes and the paper before relying on it.</p>",
             f"<h2>How it relates to the claim: {tier.lower()}</h2>", relation(ref, claim)]
+    if same := same_study(d, i, "../"):
+        body.insert(4, f"<p class='note'>Appears to report the same study as {same}. Count them once.</p>")
     if not rows:
         body.append("<h2>What was extracted</h2><p>Nothing has been extracted from this paper yet.</p>")
     elif detailed:
@@ -217,7 +227,7 @@ def study(i: str, d: overview.Data, short: dict, claim: dict, question: str) -> 
             body += ["<h2>Added as corrections</h2>", extracted(added)]
     body.append(value_corrections([c for c in d.corrections.get(i, []) if corrected_values.is_short(c["id"]) != detailed]))
     body.append(f"<h2>Data</h2><p><a href='{GITHUB}/blob/main/references/{i}.yaml'>This paper's file</a>, with the abstract and how it was "
-                f"screened · <a href='{GITHUB}/blob/main/data/06_extract/{file}'>All extracted values</a> "
+                f"screened · <a href='{RAW}/data/06_extract/{file}'>All extracted values</a> "
                 f"(<a href='{GITHUB}/blob/main/pipeline/06_extract/README.md'>format</a>)</p>")
     what = "; ".join(f"{overview.HEADINGS[e].lower()}: {', '.join(m['what']) or 'unclear'}" for e, m in ref["steps"]["screening"]["marks"].items())
     return page(f"{name(ref)}: {ref['title'].rstrip('.')}", f"What this paper studied and reported. {what[0].upper()}{what[1:]}.",
@@ -225,27 +235,53 @@ def study(i: str, d: overview.Data, short: dict, claim: dict, question: str) -> 
 
 
 # ------------------------------------------------------------------ the front page
+def assigned(f: dict | None) -> list[str]:
+    """How people came to be on the statin in the comparison closest to the claim, and the number of people in the paper."""
+    if not f:
+        return ["not stated", "not stated"]
+    c = f["comparison"]
+    some = "" if c["training"] == "all groups trained" else f" ({overview.TRAINING[c['training']].lower()})"
+    return [escape(overview.ASSIGNMENT[c["assignment"]].lower() + some), f["people"].replace("?", "not stated")]
+
+
 def study_list(d: overview.Data, ids: list[str], claim: dict) -> str:
     """The papers by tier, with what each studied. Their titles are left out, since many state the finding."""
     out = ["<h2 id='papers'>The papers</h2>",
            "<p>Each has a page with its design, the values extracted and the words they rest on. To compare papers, look first "
            f"at who did the {claim['condition']['name']}, how people came to be on the {claim['exposure']['name']} and how many they were. Counting how many papers point each way "
-           "does not answer the question.</p>",
-           f"<p>{overview.HEADINGS['condition']} answers: {claim['condition']['question']}</p>"]
+           "does not answer the question.</p>"]
+    best = {f["ref"]: f for f in overview.features(d, {})}  # the comparison closest to the claim; its fitness column isn't used
+    explained = False
     for t in references.TIER_NAMES:
         of_tier = sorted((i for i in ids if d.refs[i]["steps"]["screening"]["outcome"] == t),
                          key=lambda i: (d.refs[i].get("year", ""), i))
         if not of_tier:
             continue
-        rows = []
+        close, rows = t in ("direct", "provisionally_direct"), []
         for i in of_tier:
             marks = d.refs[i]["steps"]["screening"]["marks"]
+            same = same_study(d, i, "studies/")
             rows.append([f"<a href='studies/{i}/'>{escape(d.label(i) if i in d.kind else name(d.refs[i]))}</a>"
-                         + (f" ({d.kind[i]})" if d.kind.get(i) in ("review", "guideline") else ""),
+                         + (f" ({d.kind[i]})" if d.kind.get(i) in ("review", "guideline") else "")
+                         + (f"<br><span class='quiet'>appears to be the same study as {same}</span>" if same else ""),
+                         *(assigned(best.get(i)) if close else []),
                          *(escape(", ".join(marks[e]["what"]) or "unclear") for e in ELEMENTS),
                          "detailed" if i in d.rows else "short" if i in d.short else "none yet"])
-        out += [f"<h3>{references.TIER_NAMES[t]}: {len(of_tier)}</h3>",
-                table(["Paper", *(overview.HEADINGS[e] for e in ELEMENTS), "Extraction"], rows)]
+        head = ["Paper", *([f"How people came to be on the {claim['exposure']['name']}", "People in the paper"] if close else []),
+                *(overview.HEADINGS[e] for e in ELEMENTS), "Extraction"]
+        out.append(f"<h3>{references.TIER_NAMES[t]}: {len(of_tier)}</h3>")
+        if close:  # leave out what is the same for every paper, which the tier already says
+            keep = [n for n in range(len(head)) if n < 3 or len({r[n] for r in rows}) > 1]
+            head, rows = [head[n] for n in keep], [[r[n] for n in keep] for r in rows]
+        if overview.HEADINGS["condition"] in head and not explained:
+            explained = True
+            out.append(f"<p>{overview.HEADINGS['condition']} answers: {claim['condition']['question']}</p>")
+        out.append(table(head, rows))
+    apart = sorted((i for i, r in d.refs.items() if d.status[i] == "separate"), key=lambda i: (d.refs[i].get("year", ""), i))
+    if apart:
+        out += [f"<h3>{references.TIER_NAMES['separate']}: {len(apart)}</h3>",
+                f"<p>{status.MEANING['separate']}. They have no page here: "
+                + ", ".join(f"<a href='{escape(link(d.refs[i]))}'>{escape(name(d.refs[i]))}</a>" for i in apart) + ".</p>"]
     return "\n".join(out)
 
 
@@ -253,15 +289,16 @@ def front(d: overview.Data, ids: list[str], question: str, claim: dict) -> str:
     def convert(text):
         html = markdown.markdown(text, extensions=["tables"])
         html = re.sub(r'src="(?!https?:)([^"]+)"', lambda m: f'src="{Path(m[1]).name}"', html)
+        html = re.sub(r'href="(?!https?:|#)([^"]+\.csv)"', rf'href="{RAW}/\1"', html)
         html = re.sub(r'href="(?!https?:|#)([^"]+)"', rf'href="{GITHUB}/blob/main/\1"', html)
         return html.replace("<table>", "<div class='wide'><table>").replace("</table>", "</table></div>")
 
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     for image in re.findall(r"!\[[^\]]*\]\((?!https?:)([^)]+)\)", text):
         shutil.copy(ROOT / image, OUT / Path(image).name)
-    before, after = text.split(END)
-    return page(question, f"The evidence on the claim: {claim['claim']} {len(ids)} papers, each with its design, extracted values and quotes.",
-                "", "\n".join([convert(before), study_list(d, ids, claim), convert(after)]))
+    before, after = text.split(status.END)
+    return page(question, f"{question} {status.answer()}{len(ids)} papers sorted by what they studied, each with its design, extracted "
+                f"values and quotes. {d.basis()}", "", "\n".join([convert(before), study_list(d, ids, claim), convert(after)]))
 
 
 def main():
