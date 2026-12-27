@@ -19,14 +19,14 @@ Drawn by `python pipeline/update.py`. Don't edit by hand.
 | [Zanetti 2020](https://pubmed.ncbi.nlm.nih.gov/31834252/) | STAET vs PLET | randomised, parallel | ● | ● | ● | ● | no | 83 |
 | [Zanetti 2020](https://pubmed.ncbi.nlm.nih.gov/33124791/) | STAET vs PLET | randomised, parallel | ● | ● | ● | ● | no | 83 |
 | [Kuhlman 2022](https://pubmed.ncbi.nlm.nih.gov/34891216/) | S + Q vs Pl + Pl | randomised, parallel | ● | ● | ● | ● | no | 26 |
-| [Wittke 1999](https://pubmed.ncbi.nlm.nih.gov/10368879/) | pretreatment group vs control group | cohort | ○ | ● | ● | ? | no | 18 |
+| [Wittke 1999](https://pubmed.ncbi.nlm.nih.gov/10368879/) ([values corrected](corrections.md)) | pretreatment group vs control group | cohort | ○ | ● | ● | ? | no | 18 |
 | [König 2005](https://pubmed.ncbi.nlm.nih.gov/16385847/) | LLD vs no LLD | cross-sectional | ○ | ● | ● | ? | no | 436 |
 | [Morales-Palomo 2020](https://pubmed.ncbi.nlm.nih.gov/31875915/) | statin group vs control group | cohort | ○ | ● | ● | ? | in numbers | 106 |
-| [Costa 2021](https://pubmed.ncbi.nlm.nih.gov/34495217/) | WR simvastatin users vs WR non-users | cohort | ○ | ? | ● | ? | no | 69 |
+| [Costa 2021](https://pubmed.ncbi.nlm.nih.gov/34495217/) ([values corrected](corrections.md)) | WR simvastatin users vs WR non-users | cohort | ○ | ● | ● | ? | no | 69 |
 | [Slade 2021](https://pubmed.ncbi.nlm.nih.gov/34590057/) | EX statin vs EX no statin | cohort | ○ | ● | ● | ? | no | ? |
 | [Allard 2021](https://pubmed.ncbi.nlm.nih.gov/34794683/) | symptomatic statin users vs control | cohort | ○ | ● | ● | ? | in words or p-value | 52 |
 | [Alvarez-Jimenez 2023](https://pubmed.ncbi.nlm.nih.gov/36394519/) | statin group vs control group | cohort | ○ | ● | ● | ? | in numbers | 106 |
-| [Shin 2006](https://pubmed.ncbi.nlm.nih.gov/17106138/) | COM vs CRT | not stated | ? | ● | ● | ? | no | 39 |
+| [Shin 2006](https://pubmed.ncbi.nlm.nih.gov/17106138/) ([values corrected](corrections.md)) | COM vs CRT | not stated | ? | ● | ● | ? | no | 39 |
 | [Baptista 2018](https://pubmed.ncbi.nlm.nih.gov/30137683/) | ST+EX vs EX | not stated | ? | ● | ● | ? | no | 981 |
 | [Baptista 2026](https://pubmed.ncbi.nlm.nih.gov/42347439/) | STMEX vs MEX | cohort | ○ | ● | ● | ? | in numbers | 981 |
 | [Allemann 2005](https://pubmed.ncbi.nlm.nih.gov/16079640/) | pravastatin vs exercise training | randomised, parallel | ● | ● | ◐ | ? | in words or p-value | 28 |
@@ -34,10 +34,10 @@ Drawn by `python pipeline/update.py`. Don't edit by hand.
 | [Saillant 2021](https://pubmed.ncbi.nlm.nih.gov/33600874/) | statin users vs non-users | cohort | ○ | ● | ◐ | ? | no | 144 |
 | [Guazzi 2007](https://pubmed.ncbi.nlm.nih.gov/17537152/) | atorvastatin vs placebo | randomised, cross-over | ● | ● | ○ | ● | no | 18 |
 | [Chung 2008](https://pubmed.ncbi.nlm.nih.gov/17554242/) | atorvastatin vs placebo | randomised, parallel | ● | ● | ○ | ● | in words or p-value | 28 |
-| [Ye 2014](https://pubmed.ncbi.nlm.nih.gov/24998653/) | atorvastatin vs placebo | randomised, parallel | ● | ● | ○ | ● | in words or p-value | 60 |
+| [Ye 2014](https://pubmed.ncbi.nlm.nih.gov/24998653/) ([values corrected](corrections.md)) | atorvastatin vs placebo | randomised, parallel | ● | ● | ○ | ● | in words or p-value | 60 |
 | [Taylor 2015](https://pubmed.ncbi.nlm.nih.gov/25545331/) | simvastatin (confirmation phase) vs placebo (confirmation phase) | randomised, cross-over | ● | ● | ○ | ● | no | 120 |
 | [West 2011](https://pubmed.ncbi.nlm.nih.gov/21867844/) | simvastatin 40 mg vs ezetimibe 10 mg | cohort | ○ | ○ | ○ | ? | no | 68 |
-| [Ballard 2016](https://pubmed.ncbi.nlm.nih.gov/26738560/) ([corrected](../../data/03_screen_tiab/summary.md#corrections)) | statin users vs controls | cohort | ○ | ● | ○ | ? | in numbers | 35 |
+| [Ballard 2016](https://pubmed.ncbi.nlm.nih.gov/26738560/) ([screening corrected](../../data/03_screen_tiab/summary.md#corrections)) | statin users vs controls | cohort | ○ | ● | ○ | ? | in numbers | 35 |
 | [Bahls 2017](https://pubmed.ncbi.nlm.nih.gov/28617869/) | statin males vs no statin males | cross-sectional | ○ | ● | ○ | ? | in numbers | 3,500 |
 | [Allard 2018](https://pubmed.ncbi.nlm.nih.gov/29040646/) | symptomatic statin users vs control | cross-sectional | ○ | ● | ○ | ? | in words or p-value | 30 |
 | [Morville 2019](https://pubmed.ncbi.nlm.nih.gov/31210648/) | M vs C | cross-sectional | ○ | ● | ○ | ? | in numbers | 82 |

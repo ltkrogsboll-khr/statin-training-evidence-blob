@@ -22,7 +22,7 @@ Decided by code from the answers ([the rules](../../RULES.md)), after [correctio
 
 ## Corrections
 
-2 references have an answer that someone corrected ([how to](../../pipeline/03_screen_tiab/README.md#corrections)). The models' own answers are not changed, and the agreement below is about those.
+3 references have an answer that someone corrected ([how to](../../pipeline/03_screen_tiab/README.md#corrections)). The models' own answers are not changed, and the agreement below is about those.
 
 - [Statins and dietary and serum cholesterol are associated with increased lean mass following resistance training](https://pubmed.ncbi.nlm.nih.gov/17921432/): out of scope
   - Population (training): none (the models: all). The programme was resistance training only. Strength training alone doesn't count as aerobic training. (abstract, methods; Claude Opus 5.6, agreed by Lasse Krogsbøll, 2026-12-27)
@@ -30,6 +30,9 @@ Decided by code from the answers ([the rules](../../RULES.md)), after [correctio
 - [Short-term cessation of statin therapy does not alter aerobic exercise performance in physically active middle-aged adults](https://pubmed.ncbi.nlm.nih.gov/26738560/): indirect
   - Population (training): none (the models: all). The participants already exercised regularly; the study gave them no training programme. People's usual activity doesn't count as training. (abstract, objectives and methods; Claude Opus 5.6, agreed by Lasse Krogsbøll, 2026-12-27)
   - Each model on population (training): haiku-5-5: all (2), none (1); gpt-6-luna: none (2), all (1)
+- [Effect of Antihypertensive and Statin Medication Use on Muscle Performance in Community-Dwelling Older Adults Performing Strength Training](https://pubmed.ncbi.nlm.nih.gov/33543410/): indirect
+  - Population (training): none (the models: all). The two training programmes were strength training and strength endurance training. Strength training alone doesn't count as aerobic training. (abstract, intervention; Claude Opus 5.6, agreed by Lasse Krogsbøll, 2026-12-27)
+  - Each model on population (training): haiku-5-5: all (2), none (1); gpt-6-luna: none (3)
 
 ## How often the answers agree
 

@@ -59,18 +59,18 @@ found_by:
 steps:
   screening:
     outcome: "indirect"
-    date: "2026-12-26"
+    date: "2026-12-27"
     by: "screener"
-    reason: "Not the target (outcome: exercise capacity, training adherence)."
+    reason: "Not the target (condition: none; outcome: exercise capacity, training adherence)."
     marks:
       population:
         mark: "target"
         what:
           - "people"
       condition:
-        mark: "target"
+        mark: "accepted"
         what:
-          - "all"
+          - "none"
       comparison:
         mark: "target"
         what:
@@ -82,6 +82,15 @@ steps:
           - "training adherence"
     tags:
       strength_training: "yes"
+    corrected:
+      - question: "condition"
+        models_said: "all"
+        correct: "none"
+        reason: "The two training programmes were strength training and strength endurance training. Strength training\
+          \ alone doesn't count as aerobic training."
+        location: "abstract, intervention"
+        by: "Claude Opus 5.6, agreed by Lasse Krogsbøll"
+        date: "2026-12-27"
     models_differ:
       - "condition"
     answers:

@@ -89,7 +89,7 @@
 <text x='20' y='351.5' font-size='13' fill='#26323d' font-weight='normal' text-anchor='start'>Costa 2021</text>
 <text x='215' y='351.5' font-size='13' fill='#6b7783' font-weight='normal' text-anchor='start'>cohort</text>
 <circle cx='425' cy='347.5' r='6.5' fill='#ffffff' stroke='#878787' stroke-width='1.5'/>
-<text x='509' y='352.5' font-size='13' fill='#6b7783' font-weight='normal' text-anchor='middle'>?</text>
+<circle cx='509' cy='347.5' r='6.5' fill='#257de0' stroke='#257de0' stroke-width='1.5'/>
 <circle cx='593' cy='347.5' r='6.5' fill='#257de0' stroke='#257de0' stroke-width='1.5'/>
 <text x='677' y='352.5' font-size='13' fill='#6b7783' font-weight='normal' text-anchor='middle'>?</text>
 <text x='752' y='351.5' font-size='13' fill='#6b7783' font-weight='normal' text-anchor='start'>no</text>
