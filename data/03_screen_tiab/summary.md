@@ -8,17 +8,28 @@ The latest run; [its page](../../docs/runs/2026-12-26.md) links to every study i
 
 ## Where the studies are
 
-Decided by code from the answers ([the rules](../../RULES.md)).
+Decided by code from the answers ([the rules](../../RULES.md)), after [corrections](#corrections).
 
 | Tier | References | The models differ on at least one question |
 |---|---|---|
-| Direct | 12 | 5 |
-| Provisionally direct | 8 | 7 |
-| Indirect | 72 | 31 |
+| Direct | 11 | 4 |
+| Provisionally direct | 7 | 6 |
+| Indirect | 73 | 32 |
 | Listed separately | 5 | 3 |
 | No own data | 42 | 23 |
 | Unresolved | 5 | 4 |
-| Out of scope | 77 | 35 |
+| Out of scope | 78 | 36 |
+
+## Corrections
+
+2 references have an answer that someone corrected ([how to](../../pipeline/03_screen_tiab/README.md#corrections)). The models' own answers are not changed, and the agreement below is about those.
+
+- [Statins and dietary and serum cholesterol are associated with increased lean mass following resistance training](https://pubmed.ncbi.nlm.nih.gov/17921432/): out of scope
+  - Population (training): none (the models: all). The programme was resistance training only. Strength training alone doesn't count as aerobic training. (abstract, methods; Claude Opus 5.6, agreed by Lasse Krogsbøll, 2026-12-27)
+  - Each model on population (training): haiku-5-5: none (2), all (1); gpt-6-luna: all (2), none (1)
+- [Short-term cessation of statin therapy does not alter aerobic exercise performance in physically active middle-aged adults](https://pubmed.ncbi.nlm.nih.gov/26738560/): indirect
+  - Population (training): none (the models: all). The participants already exercised regularly; the study gave them no training programme. People's usual activity doesn't count as training. (abstract, objectives and methods; Claude Opus 5.6, agreed by Lasse Krogsbøll, 2026-12-27)
+  - Each model on population (training): haiku-5-5: all (2), none (1); gpt-6-luna: none (2), all (1)
 
 ## How often the answers agree
 
@@ -40,8 +51,6 @@ The number of each model's answers is in brackets.
 
 - [Effect of fluvastatin in combination with moderate endurance training on parameters of lipid metabolism](https://pubmed.ncbi.nlm.nih.gov/10368879/): direct
   - Outcome: haiku-5-5: blood lipids (3); gpt-6-luna: blood lipids (3), cardiorespiratory fitness (3)
-- [Short-term cessation of statin therapy does not alter aerobic exercise performance in physically active middle-aged adults](https://pubmed.ncbi.nlm.nih.gov/26738560/): direct
-  - Population (training): haiku-5-5: all (2), none (1); gpt-6-luna: none (2), all (1)
 - [Vitamin D supplementation improves simvastatin-mediated decline in exercise performance: A randomized double-blind placebo-controlled study](https://pubmed.ncbi.nlm.nih.gov/28233459/): direct
   - Differ in more than the exposure: haiku-5-5: no (3); gpt-6-luna: yes (2), no (1)
 - [Effects of Exercise Training and Statin Use in People Living with Human Immunodeficiency Virus with Dyslipidemia](https://pubmed.ncbi.nlm.nih.gov/31834252/): direct
@@ -52,9 +61,6 @@ The number of each model's answers is in brackets.
   - Population (training): haiku-5-5: all (2), unclear (1); gpt-6-luna: unclear (3)
 - [Effect of cardiac rehabilitation and statin treatment on anti-HSP antibody titers in patients with coronary artery disease after percutaneous coronary intervention](https://pubmed.ncbi.nlm.nih.gov/17106138/): provisionally direct
   - Population (training): haiku-5-5: all (2), some (1); gpt-6-luna: unclear (2), none (1)
-- [Statins and dietary and serum cholesterol are associated with increased lean mass following resistance training](https://pubmed.ncbi.nlm.nih.gov/17921432/): provisionally direct
-  - Population (training): haiku-5-5: none (2), all (1); gpt-6-luna: all (2), none (1)
-  - Differ in more than the exposure: haiku-5-5: unclear (2), no (1); gpt-6-luna: no (3)
 - [Statin combined with exercise training is more effective to improve functional status in dyslipidemic older adults](https://pubmed.ncbi.nlm.nih.gov/30137683/): provisionally direct
   - Population (training): haiku-5-5: all (3); gpt-6-luna: unclear (2), all (1)
   - Differ in more than the exposure: haiku-5-5: no (2), unclear (1); gpt-6-luna: yes (2), no (1)
@@ -91,6 +97,8 @@ The number of each model's answers is in brackets.
   - Comparator: haiku-5-5: no statin (2), unclear (1); gpt-6-luna: unclear (2), no statin comparison (1)
 - [Effects of intensive versus mild lipid lowering by statins in patients with ischemic congestive heart failure: Korean Pitavastatin Heart Failure (SAPHIRE) study](https://pubmed.ncbi.nlm.nih.gov/25378974/): indirect
   - Differ in more than the exposure: haiku-5-5: unclear (2), no (1); gpt-6-luna: no (3)
+- [Short-term cessation of statin therapy does not alter aerobic exercise performance in physically active middle-aged adults](https://pubmed.ncbi.nlm.nih.gov/26738560/): indirect
+  - Population (training): haiku-5-5: all (2), none (1); gpt-6-luna: none (2), all (1)
 - [A Peculiar Formula of Essential Amino Acids Prevents Rosuvastatin Myopathy in Mice](https://pubmed.ncbi.nlm.nih.gov/27245589/): indirect
   - Comparator: haiku-5-5: no statin (2), no statin comparison (1); gpt-6-luna: no statin comparison (3)
   - Differ in more than the exposure: haiku-5-5: no (2), yes (1); gpt-6-luna: yes (3)
@@ -216,6 +224,9 @@ The number of each model's answers is in brackets.
   - Differ in more than the exposure: haiku-5-5: unclear (3); gpt-6-luna: no (3)
 - [[Effect of long-term cardiac training on lipids concentration in patients with chronic heart ischemic disease treated with simvastatin]](https://pubmed.ncbi.nlm.nih.gov/17598652/): out of scope
   - Outcome: haiku-5-5: blood lipids (3); gpt-6-luna: blood lipids (3), exercise capacity (2)
+- [Statins and dietary and serum cholesterol are associated with increased lean mass following resistance training](https://pubmed.ncbi.nlm.nih.gov/17921432/): out of scope
+  - Population (training): haiku-5-5: none (2), all (1); gpt-6-luna: all (2), none (1)
+  - Differ in more than the exposure: haiku-5-5: unclear (2), no (1); gpt-6-luna: no (3)
 - [Hepatocyte mitochondrion electron-transport chain alterations in CCl(4) and alcohol induced hepatitis in rats and their correction with simvastatin](https://pubmed.ncbi.nlm.nih.gov/18224432/): out of scope
   - Differ in more than the exposure: haiku-5-5: unclear (2), no (1); gpt-6-luna: no (2), unclear (1)
 - [Simvastatin and ezetimibe in addition to nonpharmacological risk factor modification for achieving new low-density lipoprotein cholesterol targets](https://pubmed.ncbi.nlm.nih.gov/18773156/): out of scope

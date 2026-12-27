@@ -1,7 +1,8 @@
 """Sort the described references by the rules in RULES.md and the marks in config/claim.yaml.
 
-Reads the models' answers from data/03_screen_tiab/answers.csv, so it calls no model, costs nothing and needs only what is
-in the repository. After a change of a mark or a rule, every reference is sorted again. Writes where each study belongs,
+Reads the models' answers from data/03_screen_tiab/answers.csv and the corrections of them from corrections.csv, so it calls no model, costs nothing and needs only what is
+in the repository. After a change of a mark or a rule, every reference is sorted again; after a
+correction, the one it is about. Writes where each study belongs,
 and why, to its reference's file.
 
     python pipeline/03_screen_tiab/sort.py
@@ -20,7 +21,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from pipeline import references  # noqa: E402
-from pipeline.lib import describe, directness  # noqa: E402
+from pipeline.lib import corrections, describe, directness  # noqa: E402
 
 
 def read_answers(cfg: dict, claim: dict) -> dict:
@@ -49,11 +50,12 @@ def disease(answers: list) -> str:
     return min(named, key=lambda d: (-named[d], len(d), d)) if named else ""
 
 
-def sort_study(ref: dict, per_model: dict, claim: dict) -> dict:
-    """The screening step of one reference, from {model: [answer, ...]}."""
+def sort_study(ref: dict, per_model: dict, claim: dict, corrected: list = ()) -> dict:
+    """The screening step of one reference, from {model: [answer, ...]} and the corrections of it."""
     title_only = not isinstance(ref["abstract"], dict)
     result = directness.combine({m: [directness.reading(a, claim) for a in answers] for m, answers in per_model.items()},
                                 title_only)
+    result = corrections.apply(result, corrected, claim, title_only)
     why = directness.reason(result)
     if result["tier"] == "unresolved" and set(ref.get("publication_types", [])) & references.NO_DATA_TYPES:
         # a comment often has the title of the study it is about, so the title alone can't show it
@@ -62,6 +64,7 @@ def sort_study(ref: dict, per_model: dict, claim: dict) -> dict:
     ill = disease([a for answers in per_model.values() for a in answers])
     return {"outcome": result["tier"], "date": references.today(), "by": "screener", "reason": why,
             "marks": result["marks"], "tags": {**tags, **({"disease": ill} if ill else {})},
+            **({"corrected": result["corrected"]} if "corrected" in result else {}),
             "models_differ": result["models_differ"], "answers": result["answers"]}
 
 
@@ -70,8 +73,12 @@ def main() -> int:
     cfg, claim = yaml.safe_load(describe.DEFAULT_CONFIG.read_text()), describe.load_claim()
     settings, answers, needed = describe.settings_fingerprint(cfg, claim), read_answers(cfg, claim), expected(cfg)
     done, moved, waiting = Counter(), Counter(), 0
-    for ref in references.load_all(references.REFS).values():
-        if references.due(ref, settings) != "screening" or "abstract" not in ref:
+    refs = references.load_all(references.REFS)
+    corrected = corrections.load(ROOT / cfg["screening"]["out_dir"] / "corrections.csv", claim, refs)
+    for ref in refs.values():
+        rows, step = corrected.get(ref["id"], []), ref.get("steps", {}).get("screening", {})
+        changed = bool(step) and not corrections.current(step, rows)
+        if "abstract" not in ref or not (references.due(ref, settings) == "screening" or changed):
             continue
         text = references.fingerprint(ref)
         mine, per_model = answers.get((ref["id"], text), {}), defaultdict(list)
@@ -82,7 +89,7 @@ def main() -> int:
             waiting += 1
             continue
         before = ref.get("steps", {}).get("screening", {}).get("outcome")
-        step = {**sort_study(ref, per_model, claim), "text": text, "settings": settings}
+        step = {**sort_study(ref, per_model, claim, rows), "text": text, "settings": settings}
         ref["steps"] = {**ref.get("steps", {}), "screening": step}
         ref["steps"] = {k: ref["steps"][k] for k in references.STEPS if k in ref["steps"]}
         references.save(ref, references.REFS)

@@ -19,6 +19,26 @@ are `accepted`, and run `python pipeline/update.py`. It sorts every reference ag
 redraws the tables and figures, with no model, API key or cost. Changing a question or adding a category means asking the
 models again.
 
+## Corrections
+Anyone can correct what the models read, by a row in
+[`corrections.csv`](../../data/03_screen_tiab/corrections.csv) and a pull request ([how](../../CONTRIBUTING.md#correcting-an-error)).
+Then run `python pipeline/update.py`: the rules sort the study again from the corrected answer, so nobody sets a tier by hand.
+
+| Column | What it holds |
+|---|---|
+| `reference` | the id |
+| `question` | `population`, `condition` (who trained), `comparison`, `outcome`, `differ` (the groups differ in more than the exposure), `exposed` or `own_data` |
+| `models_said` | the answer it replaces, as in `papers.csv` for the four elements; `yes`, `no` or `unclear` for the other three |
+| `correct` | the right answer: a category from [`config/claim.yaml`](../../config/claim.yaml), `unclear`, or `yes` or `no`. For `outcome`, all of them, separated by `;`, with the tissue in brackets where the category has one: `energy metabolism (liver)` |
+| `reason`, `location` | why, and where in the paper it is found |
+| `by`, `date` | who, and when |
+
+For population, condition, comparison and `differ`, the answer is about the comparison closest to the target, as in rule 6 of
+[the rules](../../RULES.md). The models' answers stay in `answers.csv` and in the reference's file, so how often they were
+wrong can still be counted. A corrected paper is marked in the tables, and [the summary](../../data/03_screen_tiab/summary.md#corrections)
+lists every correction. If the models are asked again and give another answer than `models_said`, the correction still counts
+and `update.py` asks for another look at it.
+
 ## Input
 The references waiting for screening ([`references/`](../../references/README.md)), whether one or thousands, from every
 source alike. A reference waits until it is screened, and again if its title, its abstract, the settings or the rules
@@ -50,6 +70,7 @@ The first version had 18 prompts. In that run a change of model changed the answ
 - `data/03_screen_tiab/out_of_scope.md`: every study out of scope with the reason, those the models differ on first. One
   that is there by mistake does not show up anywhere downstream, so the list is kept easy to browse for anyone who knows a study that
   should be there.
+- `data/03_screen_tiab/corrections.csv`: [corrections](#corrections), written by people and never by the code.
 - `data/03_screen_tiab/calls.csv`: one row per model call, with its fingerprint (`METHODS.md` section 4). The calls
   themselves are in `data/raw/03_screen_tiab.jsonl`, kept by the author.
 - `data/03_screen_tiab/decisions.csv`: the answers of the first version, kept as they were.

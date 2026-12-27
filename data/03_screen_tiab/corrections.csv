@@ -1,0 +1,3 @@
+reference,question,models_said,correct,reason,location,by,date
+pmid-26738560,condition,all,none,"The participants already exercised regularly; the study gave them no training programme. People's usual activity doesn't count as training.","abstract, objectives and methods","Claude Opus 5.6, agreed by Lasse Krogsbøll",2026-12-27
+pmid-17921432,condition,all,none,"The programme was resistance training only. Strength training alone doesn't count as aerobic training.","abstract, methods","Claude Opus 5.6, agreed by Lasse Krogsbøll",2026-12-27

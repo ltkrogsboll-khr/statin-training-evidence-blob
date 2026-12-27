@@ -43,19 +43,19 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "direct"
-    date: "2026-12-26"
+    outcome: "indirect"
+    date: "2026-12-27"
     by: "screener"
-    reason: "All four elements are the target."
+    reason: "Not the target (condition: none)."
     marks:
       population:
         mark: "target"
         what:
           - "people"
       condition:
-        mark: "target"
+        mark: "accepted"
         what:
-          - "all"
+          - "none"
       comparison:
         mark: "target"
         what:
@@ -66,6 +66,15 @@ steps:
           - "cardiorespiratory fitness"
     tags:
       strength_training: "no"
+    corrected:
+      - question: "condition"
+        models_said: "all"
+        correct: "none"
+        reason: "The participants already exercised regularly; the study gave them no training programme. People's\
+          \ usual activity doesn't count as training."
+        location: "abstract, objectives and methods"
+        by: "Claude Opus 5.6, agreed by Lasse Krogsbøll"
+        date: "2026-12-27"
     models_differ:
       - "condition"
     answers:

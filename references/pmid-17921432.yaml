@@ -41,20 +41,20 @@ found_by:
     how: "PubMed search: focused"
 steps:
   screening:
-    outcome: "provisionally_direct"
-    date: "2026-12-26"
+    outcome: "out_of_scope"
+    date: "2026-12-27"
     by: "screener"
-    reason: "Everything else is the target (outcome: blood vessels or blood pressure, body weight or composition,\
-      \ inflammation or oxidative stress)."
+    reason: "Out of scope (outcome: blood vessels or blood pressure, body weight or composition, inflammation or\
+      \ oxidative stress)."
     marks:
       population:
         mark: "target"
         what:
           - "people"
       condition:
-        mark: "target"
+        mark: "accepted"
         what:
-          - "all"
+          - "none"
       comparison:
         mark: "target"
         what:
@@ -67,6 +67,14 @@ steps:
           - "inflammation or oxidative stress"
     tags:
       strength_training: "yes"
+    corrected:
+      - question: "condition"
+        models_said: "all"
+        correct: "none"
+        reason: "The programme was resistance training only. Strength training alone doesn't count as aerobic training."
+        location: "abstract, methods"
+        by: "Claude Opus 5.6, agreed by Lasse Krogsbøll"
+        date: "2026-12-27"
     models_differ:
       - "condition"
       - "differ"

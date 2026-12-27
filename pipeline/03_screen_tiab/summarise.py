@@ -29,9 +29,15 @@ from pipeline.run_figure import link, name  # noqa: E402
 QUESTIONS = {"exposed": "Has the exposure", "own_data": "Own data", **HEADINGS, "differ": "Differ in more than the exposure"}
 
 
+def corrected(step: dict) -> list[str]:
+    """Each corrected answer: the question, what the models said together and what it was corrected to."""
+    return [f"{QUESTIONS[c['question']].lower()}: {c['correct']} (the models: {c['models_said']})" for c in step.get("corrected", [])]
+
+
 def reason(step: dict) -> str:
     """The reason, with the elements called what the tables call them."""
-    return re.sub(r"\b(condition|comparison)(?=: )", lambda m: HEADINGS[m[1]].lower(), step["reason"])
+    why = re.sub(r"\b(condition|comparison)(?=: )", lambda m: HEADINGS[m[1]].lower(), step["reason"])
+    return why + "".join(f" Corrected, {c}." for c in corrected(step))
 
 
 def pct(a: int, b: int) -> str:
@@ -74,6 +80,7 @@ def paper(ref: dict) -> dict:
         head = HEADINGS[e].lower().replace(" (", "_").rstrip(")")
         row |= {head: "; ".join(m["what"]) or "unclear", f"{head}_mark": m["mark"]}
     return {**row, "disease": s["tags"].get("disease", ""), "strength_training": s["tags"]["strength_training"],
+            "corrected": "; ".join(corrected(s)),
             "models_differ_on": "; ".join(QUESTIONS[q].lower() for q in s["models_differ"]), "link": link(ref)}
 
 
@@ -109,11 +116,20 @@ def main():
               "screened with the current settings.", ""]
     s += [f"{len(refs)} references, {n_answers} answers ({unusable} unusable). In {missing} answers at least one quote is not "
           "in the text word for word.", "",
-          "## Where the studies are", "", "Decided by code from the answers ([the rules](../../RULES.md)).", "",
+          "## Where the studies are", "", "Decided by code from the answers ([the rules](../../RULES.md)), after [corrections](#corrections).", "",
           "| Tier | References | The models differ on at least one question |", "|---|---|---|"]
     for t in directness.TIERS:
         differ = sum(1 for x in steps.values() if x["outcome"] == t and x["models_differ"])
         s.append(f"| {references.TIER_NAMES[t]} | {tiers[t]} | {differ} |")
+    fixed = [i for i in sorted(refs) if steps[i].get("corrected")]
+    s += ["", "## Corrections", "",
+          f"{len(fixed)} references have an answer that someone corrected ([how to](../../pipeline/03_screen_tiab/README.md#corrections)). "
+          "The models' own answers are not changed, and the agreement below is about those.", ""]
+    for i in fixed:
+        s.append(entry(refs[i]) + f": {references.TIER_NAMES[steps[i]['outcome']].lower()}")
+        s += [f"  - {text[0].upper()}{text[1:]}. {c['reason']} ({c['location']}; {c['by']}, {c['date']})"
+              for text, c in zip(corrected(steps[i]), steps[i]["corrected"])]
+        s += [f"  - Each model on {QUESTIONS[c['question']].lower()}: {said(steps[i], c['question'])}" for c in steps[i]["corrected"]]
     s += ["", "## How often the answers agree", "",
           "Agreement, not accuracy: both models can be wrong in the same way.", "",
           "| Question | The two models agree | Two prompts of the same model agree |", "|---|---|---|"]

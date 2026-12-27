@@ -4,6 +4,7 @@
 """
 
 import copy
+import csv
 import json
 import re
 import sys
@@ -23,7 +24,7 @@ import screen  # noqa: E402
 import sort as sort_step  # noqa: E402
 import summarise  # noqa: E402
 from pipeline import overview, references, run_figure  # noqa: E402
-from pipeline.lib import describe, directness, extraction, llm, screening  # noqa: E402
+from pipeline.lib import corrections, describe, directness, extraction, llm, screening  # noqa: E402
 
 CLAIM = describe.load_claim()
 FITNESS = ("cardiorespiratory fitness", "whole body")
@@ -121,6 +122,50 @@ class Rules(unittest.TestCase):
             self.assertTrue(directness.reason({"tier": t, "marks": m, "exposed": "yes"}))
 
 
+def correction(question="condition", said="all", correct="none", **kw):
+    return {"reference": "pmid-1", "question": question, "models_said": said, "correct": correct, "reason": "r",
+            "location": "abstract", "by": "someone", "date": "2026-12-27", **kw}
+
+
+class Corrections(unittest.TestCase):
+    def applied(self, *rows, models=None):
+        result = sort(*(models or [[answer(comparison())] * 3] * 2))
+        return result, corrections.apply(result, [{k: v for k, v in r.items() if k != "reference"} for r in rows], CLAIM)
+
+    def test_the_rules_sort_again_from_the_corrected_answer(self):
+        for want, row in [("indirect", correction()),
+                          ("indirect", correction("outcome", FITNESS[0], "energy metabolism (skeletal muscle); blood lipids")),
+                          ("provisionally_direct", correction("outcome", FITNESS[0], "blood lipids")),
+                          ("provisionally_direct", correction(correct="unclear")),
+                          ("separate", correction("differ", "no", "yes")),
+                          ("no_own_data", correction("own_data", "yes", "no")),
+                          ("out_of_scope", correction("exposed", "yes", "no"))]:
+            self.assertEqual(corrections.problem(row, CLAIM), "", row)
+            self.assertEqual(self.applied(row)[1]["tier"], want, row)
+
+    def test_the_models_answers_are_kept(self):
+        before, after = self.applied(correction())
+        self.assertEqual((before["tier"], before["marks"]["condition"]["what"]), ("direct", ["all"]))
+        self.assertEqual((after["answers"], after["models_differ"]), (before["answers"], before["models_differ"]))
+        self.assertNotIn("models_now", after["corrected"][0])
+
+    def test_a_correction_is_flagged_when_the_models_answer_something_else(self):
+        _, after = self.applied(correction(), models=[[answer(comparison(condition="some"))] * 3] * 2)
+        self.assertEqual((after["tier"], after["corrected"][0]["models_now"]), ("indirect", "some"))
+
+    def test_a_row_that_cannot_be_used_stops(self):
+        for bad in (correction(correct="maybe"), correction("tier", "direct", "indirect"), correction(reason=""),
+                    correction("differ", "no", "all"), correction(date="27/12"), correction(correct="all; none"),
+                    correction("outcome", FITNESS[0], "energy metabolism"), correction("outcome", "x", "energy metabolism (tail)")):
+            self.assertTrue(corrections.problem(bad, CLAIM), bad)
+
+    def test_the_file_in_the_repository_can_be_used(self):
+        refs = references.load_all(references.REFS)
+        rows = corrections.load(ROOT / "data" / "03_screen_tiab" / "corrections.csv", CLAIM, refs)
+        for i, mine in rows.items():
+            self.assertTrue(corrections.current(refs[i]["steps"]["screening"], mine), f"{i}: run pipeline/update.py")
+
+
 class Question(unittest.TestCase):
     def test_the_screeners_see_neither_the_claim_nor_the_marks(self):
         text = describe.user_message(CLAIM, {"title": "", "abstract": ""}) + json.dumps(describe.schema(CLAIM))
@@ -202,7 +247,19 @@ class WholeRun(unittest.TestCase):
                     sort_step.main()
                     self.resorted = {i: r["steps"]["screening"]["outcome"] for i, r in references.load_all(tmp / "refs").items()
                                      if "steps" in r}
+                with (tmp / "out" / "corrections.csv").open("w", newline="") as f:  # a correction moves only its own study
+                    w = csv.DictWriter(f, corrections.COLUMNS)
+                    w.writeheader()
+                    w.writerow(correction())
+                sort_step.main()
+                self.corrected = {i: r["steps"]["screening"]["outcome"] for i, r in references.load_all(tmp / "refs").items()
+                                  if "steps" in r}
+                summarise.main()
+                self.corrected_summary = (tmp / "out" / "summary.md").read_text()
+                self.sorted_twice = sort_step.main()
+                (tmp / "out" / "corrections.csv").unlink()
                 sort_step.main()  # and back
+                summarise.main()
                 refs = references.load_all(tmp / "refs")
                 settings = describe.current_settings()
                 return refs, {i: references.due(r, settings) for i, r in refs.items()}, references.flow_markdown(refs), \
@@ -228,6 +285,9 @@ class WholeRun(unittest.TestCase):
                                "pmid-5": "no_own_data", "pmid-6": "unresolved", "pmid-7": "separate", "pmid-8": None,
                                "pmid-9": "indirect"})
         self.assertEqual(self.resorted, {i: "out_of_scope" if i == "pmid-9" else o for i, o in got.items() if o})
+        self.assertEqual(self.corrected, {i: "indirect" if i == "pmid-1" else o for i, o in got.items() if o})
+        self.assertIn("none (the models: all). r (abstract; someone, 2026-12-27)", self.corrected_summary)
+        self.assertEqual(self.sorted_twice, 0)
         self.assertEqual({i for i, d in due.items() if d == "screening"}, {"pmid-8"})
         self.assertIsNone(due["pmid-5"])
         for line in ("direct: 2<", "indirect: 1<", "unresolved: 2<", "Awaiting screening<br/>1", "exposure<br/>1"):
