@@ -6,8 +6,11 @@ An open-source evidence blob: studies on statins, VO2max and training adaptation
 
 It delivers the evidence as data that you, or your agent, can build your own tables and analyses from.
 
+**Agents:** start with [the list of papers](https://ltkrogsboll-khr.github.io/statin-training-evidence-blob/papers.md) and open the direct
+papers one at a time, also those read only as abstracts.
+
 <!-- status: written by pipeline/update.py, don't edit by hand -->
-**Status, 2026-12-29.** There is no answer to the claim yet. The tables and figures rest on the abstracts. 3 papers have also been read in full, with the values in [a file of their own](data/04_extract/values_fulltext.csv).
+**Status, 2026-12-29.** There is no answer to the claim yet. The tables and figures rest on the abstracts. 3 papers have also been [read in full](docs/overview/reading-depth.md).
 
 | Step | Status |
 |---|---|

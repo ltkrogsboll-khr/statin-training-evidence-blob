@@ -40,8 +40,8 @@ def answer() -> str:
 
 def basis(d: overview.Data) -> str:
     n = len(d.full)
-    return (f"The tables and figures rest on the abstracts. {n} paper{'s have' if n > 1 else ' has'} also been read in full, with the values in "
-            "[a file of their own](data/04_extract/values_fulltext.csv)." if n else d.basis())
+    return (f"The tables and figures rest on the abstracts. {n} paper{'s have' if n > 1 else ' has'} also been "
+            "[read in full](docs/overview/reading-depth.md)." if n else d.basis())
 
 
 def last_change(refs: dict, calls: list[dict], corrections: list[dict]) -> str:
