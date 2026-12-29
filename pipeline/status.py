@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from pipeline import overview, references  # noqa: E402
+from pipeline import overview, reading_depth, references  # noqa: E402
 
 README = ROOT / "README.md"
 START, END = "<!-- status: written by pipeline/update.py, don't edit by hand -->", "<!-- end of status -->"
@@ -49,7 +49,8 @@ def block() -> str:
     calls = [c for f in ("calls.csv", "calls_short.csv") for c in overview.read(overview.VALUES.with_name(f))]
     searches = len(overview.read(ROOT / "data" / "01_search" / "searches.csv"))
     n = lambda k: counts.get(k, 0)  # noqa: E731
-    waiting, read = n("screening_waiting"), n("included on full text")
+    waiting = n("screening_waiting")
+    depth = [p for rows in reading_depth.papers(d).values() for p in rows]
     steps = [
         ["[Search](pipeline/01_search/README.md)", f"{n('total')} references: {n('first_database')} from {searches} database "
          f"search{'es' * (searches != 1)}, {n('first_other')} from other sources"],
@@ -57,13 +58,18 @@ def block() -> str:
          f"waiting; {len(included)} papers included ([flow diagram](docs/prisma-flow.md))"],
         ["[Extraction](pipeline/06_extract/README.md)", f"{len(detailed) + len(short)} of the {len(included)} included papers: "
          f"{len(detailed)} in detail, {len(short)} in short form"],
-        ["Full texts", f"{read} of {len(included)} read" if read else "not started"],
+        ["[Full texts](docs/overview/reading-depth.md)", f"{sum(p['pdf'] for p in depth)} PDFs; values extracted from "
+         f"{reading_depth.full_text_count(depth)}"],
         *([name, f"[started](data/{stage}/)" if started(stage) else "not started"]
           for name, stage in (("Risk of bias", "07_risk_of_bias"), ("Synthesis", "08_synthesis")))]
     tiers = {t: sum(len(ids) for tier, *_, ids in overview.grouped(d) if tier == t) for t in MEANING}
+    date = max([last_change(d.refs, calls, [c for cs in d.corrections.values() for c in cs])]
+               + [r["date"] for r in reading_depth.read(reading_depth.RETRIEVED)])
     return "\n".join([
-        f"**Status, {last_change(d.refs, calls, [c for cs in d.corrections.values() for c in cs])}.** {answer()}{d.basis()}", "",
+        f"**Status, {date}.** {answer()}{d.basis()}", "",
         *overview.table(["Step", "Status"], steps), "",
+        "## How deeply it has been read", "",
+        "[![One square per paper, by how deeply it has been read](docs/overview/reading-depth.svg)](docs/overview/reading-depth.md)", "",
         "## What evidence there is", "",
         *overview.table(["", "Papers", "What they are"],
                         [[references.TIER_NAMES[t], str(tiers[t]), MEANING[t]] for t in MEANING]), "",

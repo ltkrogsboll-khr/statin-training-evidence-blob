@@ -7,16 +7,20 @@ An open-source evidence blob: studies on statins, VO2max and training adaptation
 It delivers the evidence as data that you, or your agent, can build your own tables and analyses from.
 
 <!-- status: written by pipeline/update.py, don't edit by hand -->
-**Status, 2026-12-27.** There is no answer to the claim yet. Everything rests on the abstract.
+**Status, 2026-12-29.** There is no answer to the claim yet. Everything rests on the abstract.
 
 | Step | Status |
 |---|---|
 | [Search](pipeline/01_search/README.md) | 222 references: 182 from 1 database search, 40 from other sources |
 | [Screening](data/03_screen_tiab/summary.md) | 221 done on title and abstract, 1 waiting; 91 papers included ([flow diagram](docs/prisma-flow.md)) |
 | [Extraction](pipeline/06_extract/README.md) | 91 of the 91 included papers: 34 in detail, 57 in short form |
-| Full texts | not started |
+| [Full texts](docs/overview/reading-depth.md) | 3 PDFs; values extracted from 0 (+3 in a pilot) |
 | Risk of bias | not started |
 | Synthesis | not started |
+
+## How deeply it has been read
+
+[![One square per paper, by how deeply it has been read](docs/overview/reading-depth.svg)](docs/overview/reading-depth.md)
 
 ## What evidence there is
 
@@ -36,6 +40,7 @@ Sorted by code from what models read in the abstracts ([the rules](RULES.md)). A
 - [The website](https://ltkrogsboll-khr.github.io/statin-training-evidence-blob/): a page for each paper, with its design, the extracted
   values and the quotes they rest on
 - [Studies](docs/overview/studies.md): people, numbers, statin and training in each
+- [How deeply each paper has been read](docs/overview/reading-depth.md): abstract, PDF and what was extracted from each
 - [Designs](docs/overview/designs.md): what each study's design has and lacks
 - [Statin comparisons](docs/overview/comparisons.md): who trained, and how people came to be on the statin
 - [What the papers studied](docs/overview/combinations.md): the papers behind the figure above
