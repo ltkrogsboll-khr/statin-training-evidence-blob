@@ -48,8 +48,9 @@ notice 51 of 54, and 6 rows are sent back. In the first pilot it is still 50 of 
   same papers, so finding no error doesn't give an error rate.
 
 ## Next
-- **The run for the blob.** For every paper, `data/04_extract/papers_fulltext.csv` will say how many rows Luna agreed with and how many
-  were changed or are disputed. Agreement is not proof that a row is right.
+- **The run for the blob.** So far it has the same three papers, with the answers of the second pilot. For every paper,
+  [`papers_fulltext.csv`](../data/04_extract/papers_fulltext.csv) says how many rows Luna agreed with and how many were changed or are
+  disputed. Agreement is not proof that a row is right.
 
 ## Count again, or go further
 Everything but the papers' own words is in the repository, for each run:

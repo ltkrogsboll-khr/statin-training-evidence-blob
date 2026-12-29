@@ -38,6 +38,12 @@ def answer() -> str:
     return "" if analyses() else "There is no answer to the claim yet. "
 
 
+def basis(d: overview.Data) -> str:
+    n = len(d.full)
+    return (f"The tables and figures rest on the abstracts. {n} paper{'s have' if n > 1 else ' has'} also been read in full, with the values in "
+            "[a file of their own](data/04_extract/values_fulltext.csv)." if n else d.basis())
+
+
 def last_change(refs: dict, calls: list[dict], corrections: list[dict]) -> str:
     """The date of the latest work on the data, so that redrawing alone changes nothing."""
     return max([f["date"] for r in refs.values() for f in r["found_by"]]
@@ -71,7 +77,7 @@ def block() -> str:
     date = max([last_change(d.refs, calls, [c for cs in d.corrections.values() for c in cs])]
                + [r["date"] for r in reading_depth.read(reading_depth.RETRIEVED)])
     return "\n".join([
-        f"**Status, {date}.** {answer()}{d.basis()}", "",
+        f"**Status, {date}.** {answer()}{basis(d)}", "",
         *overview.table(["Step", "Status"], steps), "",
         "## How deeply it has been read", "",
         "[![One square per paper, by how deeply it has been read](docs/overview/reading-depth.svg)](docs/overview/reading-depth.md)", "",

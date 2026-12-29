@@ -15,9 +15,9 @@ Drawn by `python pipeline/update.py`. Don't edit by hand.
 
 | Paper | Abstract | PDF | From the abstract | From the full text |
 |---|---|---|---|---|
-| [Mikus 2013](https://pubmed.ncbi.nlm.nih.gov/23583255/) | yes | yes | in detail | in a pilot |
-| [Morales-Palomo 2020](https://pubmed.ncbi.nlm.nih.gov/31875915/) | yes | yes | in detail | in a pilot |
-| [Slade 2021](https://pubmed.ncbi.nlm.nih.gov/34590057/) | yes | yes | in detail | in a pilot |
+| [Mikus 2013](https://pubmed.ncbi.nlm.nih.gov/23583255/) | yes | yes | in detail | yes |
+| [Morales-Palomo 2020](https://pubmed.ncbi.nlm.nih.gov/31875915/) | yes | yes | in detail | yes |
+| [Slade 2021](https://pubmed.ncbi.nlm.nih.gov/34590057/) | yes | yes | in detail | yes |
 | [Wittke 1999](https://pubmed.ncbi.nlm.nih.gov/10368879/) | yes | no | in detail | no |
 | [Kelly 2016](https://pubmed.ncbi.nlm.nih.gov/27395348/) | yes | no | in detail | no |
 | [Singla 2017](https://pubmed.ncbi.nlm.nih.gov/28233459/) | yes | no | in detail | no |

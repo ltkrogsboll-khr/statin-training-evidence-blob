@@ -223,5 +223,5 @@
 <rect x='20' y='858' width='22' height='12' rx='2' fill='#d3e5fa'/>
 <text x='48' y='868' font-size='12' fill='#6b7783' font-weight='normal'>The target: what the claim is about. The other cells say what the papers had instead.</text>
 <text x='20' y='886' font-size='12' fill='#6b7783' font-weight='normal'>The intervention is a statin in every row: any statin, at any dose, given in the study or already taken by the people in it. Papers without one are out of scope.</text>
-<text x='20' y='904' font-size='12' fill='#6b7783' font-weight='normal'>What was studied, not what was found. Direct does not mean good evidence. Everything rests on the abstract.</text>
+<text x='20' y='904' font-size='12' fill='#6b7783' font-weight='normal'>What was studied, not what was found. Direct does not mean good evidence. Sorted from the abstracts.</text>
 </svg>

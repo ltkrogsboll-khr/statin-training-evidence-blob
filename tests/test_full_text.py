@@ -291,6 +291,11 @@ class Runs(unittest.TestCase):
         self.assertIn("Done: 2 papers", said)
         self.extract("--yes")
         self.assertEqual(len(self.sent), n)  # the second time everything came from the cache
+        files = {f: f.read_bytes() for f in (self.d / "out").iterdir()}
+        (self.d / "out" / "values.csv").unlink()
+        self.assertIn("Run with --yes to write", self.extract())  # an estimate writes nothing, also when nothing has to be sent
+        self.assertEqual({f: f.read_bytes() for f in (self.d / "out").iterdir()}, {f: b for f, b in files.items() if f.name != "values.csv"})
+        self.extract("--yes")
         values = {r["id"]: r for r in self.out("values.csv")}
         self.assertEqual((values["r-f001"]["value"], len(values)), ("27.0", 2 * len(ROWS)))
         self.assertEqual({r["id"]: r["status"] for r in self.out("checks.csv") if r["status"]}["r-f001"], "changed")
@@ -369,7 +374,13 @@ class Sorting(Runs):
         with mock.patch.object(sort_full_text, "selected", return_value=refs):
             said = self.go(sort_full_text), self.sent[:], self.go(sort_full_text, "--yes")
         self.assertEqual(said[1], [])
-        return self.out("sorted_fulltext.csv")
+        path = self.d / "out" / "sorted_fulltext.csv"
+        rows = self.out("sorted_fulltext.csv")
+        path.unlink()
+        with mock.patch.object(sort_full_text, "selected", return_value=refs):
+            self.assertIn("Run with --yes to write", self.go(sort_full_text))
+        self.assertFalse(path.exists())
+        return rows
 
     def test_direct(self):
         rows = self.sort("cardiorespiratory fitness")

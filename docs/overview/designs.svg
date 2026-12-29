@@ -309,5 +309,5 @@
 <text x='752' y='1019.5' font-size='13' fill='#6b7783' font-weight='normal' text-anchor='start'>no</text>
 <text x='945' y='1019.5' font-size='13' fill='#26323d' font-weight='normal' text-anchor='end'>549</text>
 <text x='20' y='1054' font-size='12' fill='#6b7783' font-weight='normal' text-anchor='start'>Filled: yes. Half: some groups. Empty: no. ?: not stated. One comparison per paper, the most direct one. A description, not a rating.</text>
-<text x='20' y='1072' font-size='12' fill='#6b7783' font-weight='normal' text-anchor='start'>Everything rests on the abstract.</text>
+<text x='20' y='1072' font-size='12' fill='#6b7783' font-weight='normal' text-anchor='start'>This rests on the abstracts. The values from the full texts of 3 papers are kept apart and not used here yet.</text>
 </svg>

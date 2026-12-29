@@ -17,6 +17,9 @@ TIMEOUT = 1200  # seconds for a direct call; a whole paper takes longer than an 
 RUNS = ["date", "commit", "uncommitted_changes", "settings", "calls_sent", "cost", "done", "left_out"]
 
 
+NOTHING_TO_SEND = "Every answer is already here. Run with --yes to write the results; nothing will be sent."
+
+
 class Stop(Exception):
     """Nothing more can be done in this run."""
 
@@ -116,9 +119,9 @@ class Calls:
         if sent:
             llm.write_log(self.cache, sent, path, keep=keep)
 
-    def log_run(self, path: Path, settings: str, done: list[str], spent_before: float) -> None:
-        """Add a line about this run, if it sent anything. The commit says which code, prompts and settings it used."""
-        if not self.sent:
+    def log_run(self, path: Path, settings: str, done: list[str], spent_before: float, new: bool = False) -> None:
+        """Add a line about this run, if it sent anything or its results are new. The commit says which code, prompts and settings it used."""
+        if not self.sent and not new:
             return
         git = lambda *a: subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True).stdout.strip()  # noqa: E731
         changed = git("status", "--porcelain", "--", "config", "prompts", "pipeline")

@@ -66,7 +66,8 @@ python pipeline/04_extract/extract_short.py --yes
   comprehensive rows for them from then on; `places.csv` and the short rows stay as they were.
 
 ## Extraction from full texts
-**Status, 2026-12-29:** built, and piloted in an earlier form. Not yet run for the blob.
+**Status, 2026-12-29:** built and piloted. Run for the three papers of the pilot, whose answers were used again; the others wait
+for their PDFs.
 
 One strong model, Claude Opus 5.6, reads the whole PDF once and extracts. A small one from another company, GPT-6 Luna, then checks
 every row three times. Settings: `full_text` in [`config/default.yaml`](../../config/default.yaml).

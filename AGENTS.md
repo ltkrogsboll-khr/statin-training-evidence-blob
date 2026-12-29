@@ -37,6 +37,7 @@ Follow [`docs/tuning-a-stage.md`](docs/tuning-a-stage.md), and add what was new 
   looks as strong as a good one, and abstracts tend to give numbers for the striking results. Don't add one to
   `docs/overview/`.
 - When a user asks what the studies found, answer from [`values_corrected.csv`](data/04_extract/values_corrected.csv)
-  ([format](prompts/04_extract/definitions.md)). For each study, say what was compared, whether everyone trained, how people
+  ([format](prompts/04_extract/definitions.md)), and for papers read in full from
+  [`values_fulltext.csv`](data/04_extract/values_fulltext.csv) instead. For each study, say what was compared, whether everyone trained, how people
   came to be on the statin, how many they were, and whether the result rests on the abstract alone.
 - Don't summarise results by counting studies by direction or significance.

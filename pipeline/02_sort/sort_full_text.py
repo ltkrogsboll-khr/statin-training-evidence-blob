@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from pipeline.lib import describe, directness  # noqa: E402
 from pipeline.lib import full_text as ft  # noqa: E402
-from pipeline.lib.full_text_calls import Calls, Stop, read, selected, show_left_out, tier, write  # noqa: E402
+from pipeline.lib.full_text_calls import NOTHING_TO_SEND, Calls, Stop, read, selected, show_left_out, tier, write  # noqa: E402
 
 ANSWERS = ["reference", "model_id", "reading", "answer", "key"]
 SORTED = ["reference", "before", "tier", "reason", *directness.ELEMENTS, "differ", "models_differ", "sha256"]
@@ -85,6 +85,8 @@ def main():
     out = ROOT / el["out_dir"]
     try:
         got = run.answers("Sorting", make, el["est_output_tokens"], lambda *_: True)
+        if not a.yes:
+            raise Stop(NOTHING_TO_SEND)
     except Stop as e:
         print(e)
         return

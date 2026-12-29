@@ -33,6 +33,7 @@ from pipeline.run_figure import INK, MUTED, NEW, OLD, link, name  # noqa: E402
 
 VALUES = ROOT / "data" / "04_extract" / "values.csv"
 SHORT = VALUES.with_name("values_short.csv")
+FULL = VALUES.with_name("values_fulltext.csv")
 CORRECTIONS = VALUES.with_name("corrections.csv")
 NAMES = ROOT / "config" / "outcome_names.csv"
 OUT = ROOT / "docs" / "overview"
@@ -93,6 +94,7 @@ class Data:
             else:
                 self.rows[r["reference"]].append(r)
         self.short = {r["reference"] for r in self.values[SHORT]}
+        self.full = {r["reference"] for r in read(FULL)} if FULL.exists() else set()
         self.kind = {i: next((r["value"] for r in rs if r["field"] == "tag_document_type"), "not stated")
                      for i, rs in self.rows.items()}
         self.comparisons = self._comparisons()
@@ -121,6 +123,10 @@ class Data:
 
     def basis(self) -> str:
         sources = {r["source"] for rows in self.rows.values() for r in rows}
+        n = len(self.full)
+        if n and sources == {"abstract"}:
+            return (f"This rests on the abstracts. The values from the full text{'s' * (n > 1)} of {n} paper{'s' * (n > 1)} are kept apart and "
+                    "not used here yet.")
         return ("Everything rests on the abstract." if sources == {"abstract"} else
                 f"The values come from: {', '.join(sorted(sources))}.")
 
@@ -459,7 +465,7 @@ def combination_figure(d: Data, claim: dict) -> str:
     means = claim["exposure"]["means"].strip().rstrip(".")
     text(20, y + 42, f"The intervention is a {claim['exposure']['name']} in every row: {means[0].lower()}{means[1:]}. Papers without "
          "one are out of scope.", 12, MUTED)
-    text(20, y + 60, "What was studied, not what was found. Direct does not mean good evidence. Everything rests on the abstract.",
+    text(20, y + 60, "What was studied, not what was found. Direct does not mean good evidence. Sorted from the abstracts.",
          12, MUTED)
     return svg(width, y + 76, parts)
 

@@ -6,7 +6,7 @@ Drawn by `python pipeline/update.py`. Don't edit by hand.
 
 37 papers: 34 of the 91 included, 2 listed separately, 1 protocol. Another 57 included papers have only the [short extraction](../../pipeline/04_extract/methods.md#short-extraction-for-the-other-indirect-studies) and are not shown here.
 
-A paper is in every cell where it has a comparison, so it can appear more than once. Everything rests on the abstract.
+A paper is in every cell where it has a comparison, so it can appear more than once. This rests on the abstracts. The values from the full texts of 3 papers are kept apart and not used here yet.
 
 77 comparisons, sorted by who trained and then by how people came to be on the statin. The tags are defined in [the extraction stage](../../prompts/04_extract/definitions.md#design-tags).
 

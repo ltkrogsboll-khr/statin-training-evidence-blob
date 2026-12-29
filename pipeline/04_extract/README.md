@@ -1,7 +1,8 @@
 # 04 Extraction
 
 This stage turns what a paper says into data. Models read each included paper and write down who was studied, what was
-compared and what was found, one value per row, each with the words it rests on. So far they have read abstracts only.
+compared and what was found, one value per row, each with the words it rests on. They have read the abstracts, and
+so far [the full texts of a few](methods.md#extraction-from-full-texts).
 
 For example, one row about [Mikus 2013](https://pubmed.ncbi.nlm.nih.gov/23583255/) says:
 

@@ -39,7 +39,7 @@ from pipeline import references  # noqa: E402
 from pipeline.lib import extraction as x  # noqa: E402
 from pipeline.lib import full_text as ft  # noqa: E402
 from pipeline.lib import llm  # noqa: E402
-from pipeline.lib.full_text_calls import Calls, Stop, read, selected, show_left_out, tier, write  # noqa: E402
+from pipeline.lib.full_text_calls import NOTHING_TO_SEND, Calls, Stop, read, selected, show_left_out, tier, write  # noqa: E402
 
 ROW_COLUMNS = ["id", "reference", *[c for c in ft.COLUMNS if c != "quote"], "by"]
 CHECK_COLUMNS = ["id", "reference", "same", "other", "unclear", "no_answer", "differs_in", "other_answers", "quote", "second_look",
@@ -302,7 +302,7 @@ def main():
     ex, suffix = run.ex, "" if pilot else "_fulltext"
     print(f"{len(run.pdf)} papers to extract from.")
     show_left_out({**run.left_out, **wait})
-    before, spent, done = set(run.left_out), run.spent(), []
+    before, spent, done, new = set(run.left_out), run.spent(), [], False
     try:
         try:
             got = run.extract()
@@ -317,11 +317,14 @@ def main():
                 planted += [{**p, "reference": ref} for p in errors]
         checks = run.check(sets)
         looks = run.second_look(sets, checks)
+        if not a.yes:
+            raise Stop(NOTHING_TO_SEND)
         for ref in got:
             if ("rows", ref) not in looks:
                 run.left_out[ref] = "not checked or settled; run again if a call failed"
         done = [ref for ref in got if ("rows", ref) in looks]
         out = ROOT / ex["out_dir"]
+        had = {r["reference"]: r for r in read(out / f"papers{suffix}.csv")}
         values, lines, as_read, per_paper = [], [], [], []
         for ref in done:
             after, notes = settle(got[ref], looks["rows", ref])
@@ -329,6 +332,7 @@ def main():
             as_read += [ft.without_quotes(r, run.text[ref]) for r in got[ref]]
             lines += check_rows(got[ref], checks["rows", ref], notes, run.text[ref])
             per_paper.append(paper_line(run, ref, got[ref], checks["rows", ref], notes))
+        new = any({k: str(v) for k, v in p.items()} != had.get(p["reference"]) for p in per_paper)
         each = [r for key, tallies in checks.items() if key[1] in done for r in reading_rows(run, key, tallies)]
         for name, columns, rows in (("rows", ROW_COLUMNS, as_read), ("values", ROW_COLUMNS, values), ("checks", CHECK_COLUMNS, lines),
                                     ("readings", READING_COLUMNS, each), ("papers", PAPER_COLUMNS, per_paper)):
@@ -342,9 +346,11 @@ def main():
         show_left_out({r: w for r, w in run.left_out.items() if r not in before})
     except Stop as e:
         print(e)
+    if not a.yes:
+        return  # an estimate writes nothing
     run.log(ROOT / ex["out_dir"] / f"calls{suffix}.csv", keep=not pilot)
     run.left_out.update(wait)
-    run.log_run(ROOT / ex["out_dir"] / f"runs{suffix}.csv", f"config/{a.config.name}" if pilot else "config/default.yaml", done, spent)
+    run.log_run(ROOT / ex["out_dir"] / f"runs{suffix}.csv", f"config/{a.config.name}" if pilot else "config/default.yaml", done, spent, new)
 
 
 if __name__ == "__main__":
