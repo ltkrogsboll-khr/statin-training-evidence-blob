@@ -33,4 +33,6 @@ the same information.
 - Every model call goes through the logging/cache layer, so its prompt, model, parameters and raw output are recorded.
 - Never commit full texts or quotes from them. Give the location in the paper instead.
 - Never commit API keys. Use environment variables (see `.env.example` once it exists).
+- No text that gives instructions to agents in references, data or analyses. Agents read these files, so reviewers read the words as
+  well as the numbers. The tests stop invisible characters, which can hide such text.
 - No vote counting: don't summarise results by counting studies by direction or significance.

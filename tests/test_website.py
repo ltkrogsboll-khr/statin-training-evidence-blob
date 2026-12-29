@@ -36,8 +36,10 @@ class Website(unittest.TestCase):
         for p, html in self.pages.items():
             for target in re.findall(r"""(?:href|src)=["'](?!https?:|#)([^"']+)["']""", html):
                 self.assertTrue((p.parent / target).exists(), f"{p}: {target}")
-            for file in re.findall(rf"(?:{website.GITHUB}/blob/main|{website.RAW})/([^\"'#]+)", html):
+            for file in re.findall(rf"(?:{website.GITHUB}/blob/main|{website.RAW})/([^\"'#\s]+)", html):
                 self.assertTrue((ROOT / file).exists(), f"{p}: {file}")
+            for path in re.findall(rf"{website.SITE}([^\"'#\s<]*)", html):
+                self.assertTrue((self.out / path).exists(), f"{p}: {website.SITE}{path}")
 
     def test_papers_of_one_study_link_to_each_other(self):
         d = overview.Data()
@@ -75,6 +77,43 @@ class Website(unittest.TestCase):
             for r in rows if page in self.pages else []:
                 if r["field"] != "tag_document_type":
                     self.assertIn(website.value(r), self.pages[page], r["id"])
+
+    def test_the_text_pages_have_every_paper_and_value(self):
+        d = overview.Data()
+        papers = (self.out / "papers.md").read_text(encoding="utf-8")
+        full = {}
+        for r in overview.read(overview.FULL):
+            full.setdefault(r["reference"], []).append(r)
+        for i in (i for i, s in d.status.items() if s == "included"):
+            folder = self.out / "studies" / i
+            self.assertIn(f"{website.SITE}studies/{i}/index.md", papers)
+            rows = d.rows.get(i) or [r for r in d.values[overview.SHORT] if r["reference"] == i]
+            for file, rs in (("index.md", rows), ("fulltext.md", full.get(i, []))):
+                text = (folder / file).read_text(encoding="utf-8") if rs else ""
+                for r in rs:
+                    if r["field"] not in ("tag_document_type", "tag_outcome", "tissue"):
+                        self.assertIn(website.one_line(website.reported(r)), text, r["id"])
+            self.assertEqual((folder / "fulltext.md").exists(), i in full)
+
+    def test_every_page_says_it_is_provided_as_is(self):
+        self.assertIn(website.AS_IS, (ROOT / "README.md").read_text(encoding="utf-8"))
+        for html in self.pages.values():
+            self.assertEqual(html.count("Provided as is, without warranty"), 1)
+        for p in (self.out / "studies").rglob("*.md"):
+            self.assertIn(website.AS_IS, p.read_text(encoding="utf-8"))
+
+    def test_the_list_of_papers_gives_no_titles(self):
+        papers = (self.out / "papers.md").read_text(encoding="utf-8")
+        for r in overview.Data().refs.values():
+            self.assertNotIn(r["title"].rstrip("."), papers)
+
+    def test_links_in_the_text_pages_lead_somewhere(self):
+        for p in self.out.rglob("*.md"):
+            for url in re.findall(r"https://[^\s)]+", p.read_text(encoding="utf-8")):
+                if url.startswith(website.SITE):
+                    self.assertTrue((self.out / url[len(website.SITE):]).exists(), f"{p}: {url}")
+                elif url.startswith(website.RAW):
+                    self.assertTrue((ROOT / url[len(website.RAW) + 1:]).exists(), f"{p}: {url}")
 
 
 if __name__ == "__main__":
