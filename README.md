@@ -89,7 +89,8 @@ Titles, abstracts, quotes and analyses were written by other people. They are ma
 - [`RULES.md`](RULES.md): how studies are sorted, filled in for this claim by [`config/claim.yaml`](config/claim.yaml)
 - [`references/`](references/README.md): one file per reference
 - [`pipeline/`](pipeline/README.md): code and methods, one folder per stage; [`data/`](data/) has the output of each,
-  [`prompts/`](prompts/) the prompts, [`config/`](config/) the settings of each run and [`tests/`](tests/) the tests
+  [`prompts/`](prompts/) the prompts (numbered by stage; search and retrieval have none),
+  [`config/`](config/) the settings of each run and [`tests/`](tests/) the tests
 - [`pilots/`](pilots/README.md): tests of the method, one folder each, apart from the blob's own data
 - [`docs/runs/`](docs/runs/): what each run added
 - [`docs/disagreements.md`](docs/disagreements.md): where author and agents disagree, and what was decided
