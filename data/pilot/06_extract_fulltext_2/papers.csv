@@ -1,0 +1,4 @@
+reference,sha256,pages,extracted_by,checked_by,rows,asked_blind,blind_all_same,asked_as_statement,statement_all_same,sent_back,changed,removed,disputed,call
+pmid-23583255,c697f2035a0e370ab6bf9c8764159ee160f1824eb94a954dc3ed255aa1078cec,12,claude-opus-5-6,gpt-6-luna,136,72,69,64,64,1,0,0,1,5a9e0cc01113e90a9b3ffb90ea148930fc9e01089d28985849dc7a34d9fbe5d7
+pmid-31875915,96d4800c8bbd1afc53e90a865bc860f066da6fe8b177d5fbe1eec68a70adbca2,10,claude-opus-5-6,gpt-6-luna,196,130,115,66,63,6,0,0,6,8920ff60057b4aee97539be039a04e7e6b13e4794781355201c2fa45b7a693e4
+pmid-34590057,2b002536413e7dfd6e523cf704504352aeba0f6840e4fbe623bd71358bdaa1a8,7,claude-opus-5-6,gpt-6-luna,207,126,113,81,80,0,0,0,0,0ea150b38abe66c259cb14c5ade9f55b58e0faa69f1175bba7e5ee27d5f5f0fd

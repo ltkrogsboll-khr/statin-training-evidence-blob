@@ -3,7 +3,7 @@
 **2026-12-29.** A Claude agent that had not taken part in the pilot compared Opus's rows with the PDFs, as part of a review of the plan
 for the full run. It could see the pilot's results. It is from the same company as the extractor, and no person has checked its work.
 
-**238 rows compared,** by their number in [`rows.csv`](rows.csv):
+**238 rows compared,** by their number in [`rows.csv`](opus-5-6/rows.csv):
 
 | Paper | Rows | About |
 |---|---|---|

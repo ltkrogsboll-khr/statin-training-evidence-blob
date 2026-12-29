@@ -1,0 +1,2 @@
+date,commit,uncommitted_changes,settings,calls_sent,cost,done,left_out
+2026-12-29T17:49:09+00:00,512887028c8464b48ae2e8483509820fe01a28f3,no,config/pilot-06_extract-fulltext-2.yaml,23,0.71,pmid-23583255 pmid-34590057 pmid-31875915,

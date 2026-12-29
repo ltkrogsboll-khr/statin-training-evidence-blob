@@ -194,7 +194,8 @@ def second_look_message(defs: dict, ex: dict, disputes: list[dict], abstract_rea
 
 def signed(value: str) -> tuple[str, tuple[float, ...]]:
     """The sign or < or > a value starts with, and its numbers."""
-    v = re.sub(r"^[pP]\s*(?=[<>=])", "", x.clean(value))
+    v = re.sub(r"^\s*[pP]\s*(?=[<>=])", "", x.clean(value))
+    v = re.sub(r"^\s*(?:[~≈]|(?:about|around|roughly|circa|ca\.?|approx\.?|approximately)\s)\s*", "", v, flags=re.I)
     m = re.match(r"\s*([<>]=?|-)", v)
     return (m.group(1) if m else ""), tuple(n for _, n in x.numbers(v))
 
