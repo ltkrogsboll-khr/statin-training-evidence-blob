@@ -1,6 +1,7 @@
 # 03 Full texts
 
-**Status, 2026-12-29:** draft. No code; the PDFs are put in the folder by hand.
+**Status, 2026-12-29:** draft. The PDFs are put in the folder by hand, and [`update.py`](../update.py) notes new ones in the list
+below. `source`, `version` and `supplement` are filled in by hand.
 
 Finds the PDF of each paper that `full_text.select` in [`config/default.yaml`](../../config/default.yaml) picks: the direct
 and provisionally direct ones, and those that could not be sorted because they have only a title.

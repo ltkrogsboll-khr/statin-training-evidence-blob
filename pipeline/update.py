@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "pipeline" / "02_sort")]
 import sort  # noqa: E402
 import summarise  # noqa: E402
-from pipeline import overview, references, status  # noqa: E402
+from pipeline import overview, reading_depth, references, status  # noqa: E402
 from pipeline.lib import describe, extraction  # noqa: E402
 
 
@@ -43,6 +43,7 @@ def main():
     sort.main()
     summarise.main()
     notes = overview.main()
+    reading_depth.main()
     references.main(["flow"])
     status.main()
     notes += waiting()
