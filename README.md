@@ -71,6 +71,7 @@ Before you tell anyone what a study found:
 - [`references/`](references/README.md): one file per reference
 - [`pipeline/`](pipeline/README.md): code and methods, one folder per stage; [`data/`](data/) has the output of each,
   [`prompts/`](prompts/) the prompts, [`config/`](config/) the settings of each run and [`tests/`](tests/) the tests
+- [`pilots/`](pilots/README.md): tests of the method, one folder each, apart from the blob's own data
 - [`docs/runs/`](docs/runs/): what each run added
 - [`docs/disagreements.md`](docs/disagreements.md): where author and agents disagree, and what was decided
 - [`docs/glossary.md`](docs/glossary.md): review methods ↔ ML terms

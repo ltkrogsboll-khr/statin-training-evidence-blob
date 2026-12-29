@@ -9,7 +9,7 @@ Sources:
 The 10 excluded at scoping without a PMID are left out.
 
 Usage:
-  python pipeline/pilot/build_records.py --library <path to library/records> --out data/pilot/records.csv
+  python pipeline/pilot/build_records.py --library <path to library/records> --out pilots/records.csv
 """
 
 import argparse

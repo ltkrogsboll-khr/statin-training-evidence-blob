@@ -1,7 +1,7 @@
 """Draw the pilot's answers per record (strip.svg): one bar per record, split into include / unsure / exclude,
 sorted from unanimous include to most contested. Reads combined.csv and records.csv.
 
-Usage: python data/pilot/figures/strip.py
+Usage: python pilots/02_sort-1/figures/strip.py
 """
 
 import csv
@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
-cfg = yaml.safe_load((ROOT / "config/pilot-02_sort.yaml").read_text())
+cfg = yaml.safe_load((ROOT / "pilots/02_sort-1/config.yaml").read_text())
 sc = cfg["screening"]
 with (ROOT / sc["out_dir"] / "combined.csv").open() as f:
     rows = list(csv.DictReader(f))

@@ -1,7 +1,7 @@
 """Draw the pilot run as a fan-out / fan-in diagram (fan.svg), from the run's own files:
 the settings, the prompt manifest, the combined results and the call traces.
 
-Usage: python data/pilot/figures/fan.py
+Usage: python pilots/02_sort-1/figures/fan.py
 """
 
 import csv
@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from pipeline.lib.llm import PRICES  # noqa: E402
 
-cfg = yaml.safe_load((ROOT / "config/pilot-02_sort.yaml").read_text())
+cfg = yaml.safe_load((ROOT / "pilots/02_sort-1/config.yaml").read_text())
 pc, sc, rules = cfg["prompts"], cfg["screening"], cfg["combine"]["rules"]
 manifest = json.loads((ROOT / pc["out_dir"] / "manifest.json").read_text())
 with (ROOT / sc["out_dir"] / "combined.csv").open() as f:

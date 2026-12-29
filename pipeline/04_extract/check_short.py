@@ -1,6 +1,6 @@
 """Check the pilot of the short extraction against the list of right answers. Calls no model.
 
-    python pipeline/04_extract/check_short.py --config config/pilot-04_extract-short.yaml
+    python pipeline/04_extract/check_short.py --config pilots/04_extract-short/config.yaml
 
 The list has one row for each place where a study has a result (expected), or could have (optional), and rows for numbers
 that should not be taken (none). `a / b` means that either is right. Writes right_answers.md next to the values:

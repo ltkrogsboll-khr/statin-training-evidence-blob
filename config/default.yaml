@@ -57,7 +57,7 @@ extraction:
   select:                # which references, by where sorting put them. One line that fits is enough
     - {tiers: [direct, provisionally_direct, skipped]}
     - {tiers: [indirect], population: [people], comparison: [no statin], outcome: [cardiorespiratory fitness]}
-  prompt: prompts/04_extract/pilot-3/whole/opus-5-6.md
+  prompt: pilots/04_extract-abstracts-3-approaches/prompts/whole/opus-5-6.md
   model: {id: opus-5-6, model: claude-opus-5-6, effort: medium}
   attempts: 2            # one reading; a second is asked for only if the answer has no rows
   mode: batch

@@ -25,7 +25,7 @@ from pipeline.lib import describe, directness, extraction, llm, short  # noqa: E
 
 CLAIM = describe.load_claim()
 TEXT = "Rats got drug (10 mg/kg, n = 8) or nothing. Respiration was 39% lower with drug (P < 0.05)."
-PILOT = ROOT / "config" / "pilot-04_extract-short.yaml"
+PILOT = ROOT / "pilots" / "04_extract-short" / "config.yaml"
 
 
 def comparison(population="animals", condition="none", comparison="no statin", a="D", b="C"):

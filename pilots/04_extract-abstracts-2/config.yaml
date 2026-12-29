@@ -2,8 +2,8 @@
 # Not extraction for the blob. The definitions are read from prompts/04_extract/definitions.md, not from here.
 
 prompts:
-  out_dir: prompts/04_extract/pilot-2
-  cache: data/pilot/raw/04_prompts-2.jsonl
+  out_dir: pilots/04_extract-abstracts-2/prompts
+  cache: pilots/raw/04_prompts-2.jsonl
   max_attempts: 5
   max_tokens: 16000
   concurrency: 4
@@ -13,7 +13,7 @@ prompts:
     {model: claude-opus-5-6, effort: high}
 
 extraction:
-  records: data/pilot/records.csv
+  records: pilots/records.csv
   only:                  # and why each was chosen
     - pmid-23583255      # randomised, both groups trained; in the draft
     - pmid-34891216      # three groups; in the draft
@@ -32,9 +32,9 @@ extraction:
     - pmid-31210648      # type of spread named once, at the end
     - pmid-42347439      # cohort with results by sex
     - pmid-25545331      # a cross-over followed by a randomised trial
-  cache: data/pilot/raw/04_extract-2.jsonl
-  batch_state: data/pilot/raw/04_extract-2_batches.json
-  out_dir: data/pilot/04_extract_abstracts-2
+  cache: pilots/raw/04_extract-2.jsonl
+  batch_state: pilots/raw/04_extract-2_batches.json
+  out_dir: pilots/04_extract-abstracts-2/results
   mode: batch            # batch (half price) or direct; a model can have its own
   concurrency: 8         # direct mode only
   max_tokens: 40000
@@ -49,6 +49,6 @@ extraction:
     - {id: many-cheap, models: [haiku-5-5, gpt-6-luna]}
 
 check:                   # against a list of right answers, next to iteration 1
-  right_answers: data/pilot/04_extract_right_answers.csv
-  before: config/pilot-04_extract.yaml
+  right_answers: pilots/04_extract-abstracts-2/right_answers.csv
+  before: pilots/04_extract-abstracts-1/config.yaml
   prompt: opus-5-6

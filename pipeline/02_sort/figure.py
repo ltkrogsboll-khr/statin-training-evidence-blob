@@ -6,7 +6,7 @@
 Records have the same order everywhere: by outcome, then from most include to most exclude answers.
 
 Usage:
-  python pipeline/02_sort/figure.py --config config/pilot-two-models.yaml [--border 10]
+  python pipeline/02_sort/figure.py --config pilots/02_sort-2-two-models/config.yaml [--border 10]
   python pipeline/02_sort/figure.py --config ... --outcome exclude   # with titles, all records with one outcome, in
                                                                # exclude.svg; unanimous excludes are only counted
 """

@@ -7,7 +7,7 @@ Reads decisions.csv (from screen.py); calls no model. Writes:
   summary.md    counts per rule, and how far the answers spread by framing, generator, prompt and repeat
 
 Usage:
-  python pipeline/02_sort/combine.py --config config/pilot-two-models.yaml
+  python pipeline/02_sort/combine.py --config pilots/02_sort-2-two-models/config.yaml
 """
 
 import argparse

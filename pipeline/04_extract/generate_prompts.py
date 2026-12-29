@@ -5,7 +5,7 @@ it and answers pass or fail; it never rewrites. A failed prompt is set aside and
 without seeing the failure, up to max_attempts. Neither model is told the claim.
 
 Usage:
-  python pipeline/04_extract/generate_prompts.py --config config/pilot-04_extract.yaml [--yes]
+  python pipeline/04_extract/generate_prompts.py --config pilots/04_extract-abstracts-1/config.yaml [--yes]
 If the settings list `steps`, a set of prompts is written for each, in a folder of its own.
 Without --yes it only shows what would be sent and what it would cost.
 """

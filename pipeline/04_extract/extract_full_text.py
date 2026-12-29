@@ -350,7 +350,7 @@ def main():
         return  # an estimate writes nothing
     run.log(ROOT / ex["out_dir"] / f"calls{suffix}.csv", keep=not pilot)
     run.left_out.update(wait)
-    run.log_run(ROOT / ex["out_dir"] / f"runs{suffix}.csv", f"config/{a.config.name}" if pilot else "config/default.yaml", done, spent, new)
+    run.log_run(ROOT / ex["out_dir"] / f"runs{suffix}.csv", str(a.config.resolve().relative_to(ROOT)) if pilot else "config/default.yaml", done, spent, new)
 
 
 if __name__ == "__main__":

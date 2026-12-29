@@ -1,6 +1,6 @@
 """Check an extraction run against the list of right answers, next to an earlier run. Calls no model.
 
-    python pipeline/04_extract/check.py --config config/pilot-04_extract-2.yaml
+    python pipeline/04_extract/check.py --config pilots/04_extract-abstracts-2/config.yaml
 
 The settings name the list, the earlier run and the prompt both runs share. Writes right_answers.md next to values.csv.
 

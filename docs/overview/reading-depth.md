@@ -9,7 +9,7 @@ Drawn by `python pipeline/update.py`. Don't edit by hand.
 - **Abstract:** no means that only the title was found.
 - **PDF:** the author has it. The files are not in the repository; [`fulltext.csv`](../../data/03_retrieve/fulltext.csv) lists them.
 - **From the abstract:** what was extracted from it, [in detail or in short form](../../pipeline/04_extract/methods.md).
-- **From the full text:** in a pilot means that the values are in [`data/pilot/`](../../data/pilot/), and not yet among the blob's own. [How precise that extraction is](../full-text-precision.md).
+- **From the full text:** in a pilot means that the values are in [`pilots/`](../../pilots/README.md), and not yet among the blob's own. [How precise that extraction is](../full-text-precision.md).
 
 ## Direct: 11
 

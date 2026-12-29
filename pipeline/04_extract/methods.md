@@ -27,7 +27,7 @@ python pipeline/04_extract/extract_abstracts.py --yes
   allowed value. Rows that fail stay in `values.csv` and are listed in `checks.csv`. An answer without rows is asked for
   once more, then listed.
 
-- **Why:** in the [pilot of three approaches](../../data/pilot/README.md#pilot-three-approaches-to-extraction) it was right
+- **Why:** in the [pilot of three approaches](../../pilots/04_extract-abstracts-3-approaches/README.md) it was right
   most often, and a second reading agreed with the first on 99% of the items. Many cheap readings found the same numbers
   but were weaker on what the numbers are and on the design tags.
 - **Typical errors:** the time a value belongs to, and design tags in reviews.
@@ -52,7 +52,7 @@ python pipeline/04_extract/extract_short.py --yes
 
 - **Why small models:** there are many of these studies, and a few scattered mistakes matter less among many. Mistakes that
   both models make every time matter more, since they don't show up as disagreement. The
-  [pilot](../../config/pilot-04_extract-short.yaml) looks for those.
+  [pilot](../../pilots/04_extract-short/config.yaml) looks for those.
 - **What comes out,** in `data/04_extract/`: `values_short.csv` has the columns of `values.csv`, plus `reading`, and keeps the
   rows from both models. It has some fields of its own (`tag_population`, `tag_condition`, `tag_comparison`, `tag_outcome` and
   `tissue`), and `tag_design` and `tag_statin_assignment` have a few more values, for experiments that don't say how animals
@@ -127,12 +127,12 @@ It needs `pdftotext` and `pdfinfo` (poppler), and stops before a step that could
 
 **How precise it seems to be,** and what that rests on: [docs/full-text-precision.md](../../docs/full-text-precision.md).
 
-**Why this set-up:** the [first pilot](../../config/pilot-04_extract-fulltext.yaml) compared two extractors, Opus and Fable, checked by
-Haiku and Luna ([results](../../data/pilot/04_extract_fulltext/summary.md)). Both extractors had nearly every right answer, and Opus cost
+**Why this set-up:** the [first pilot](../../pilots/04_extract-fulltext-1/config.yaml) compared two extractors, Opus and Fable, checked by
+Haiku and Luna ([results](../../pilots/04_extract-fulltext-1/results/summary.md)). Both extractors had nearly every right answer, and Opus cost
 half as much. Luna alone caught as many errors as both checkers together.
 
 ## Planned files
-Tried in the [first draft](../../data/pilot/04_extract/), not made for the blob yet.
+Tried in the [first draft](../../pilots/04_extract-draft/), not made for the blob yet.
 
 ### Calculated values: `derived.csv`
 Written by `derive.py`, never by hand or by a model, and rebuilt when `values.csv` changes. Same columns, plus `formula`
@@ -140,17 +140,17 @@ and `from` (the id of the row it was calculated from). Only calculations that ne
 deviation from standard error and n.
 
 ## Pilots
-The format was first tried in a [draft](../../data/pilot/04_extract/) with 315 values from three papers. The pilots below then used abstracts.
+The format was first tried in a [draft](../../pilots/04_extract-draft/) with 315 values from three papers. The pilots below then used abstracts.
 
 They measure how much agents differ when they extract from the same abstract. They test the method and are not extraction for
 the blob. Settings, with the abstracts and why each was chosen, and what it showed:
-- Iteration 1: [settings](../../config/pilot-04_extract.yaml),
-  [results](../../data/pilot/README.md#pilot-extraction-from-abstracts-iteration-1)
+- Iteration 1: [settings](../../pilots/04_extract-abstracts-1/config.yaml),
+  [results](../../pilots/04_extract-abstracts-1/README.md)
 - Iteration 2, with the definitions in [definitions.md](../../prompts/04_extract/definitions.md) except the rules for `n` and for one statement about several groups, which came
-  out of it: [settings](../../config/pilot-04_extract-2.yaml),
-  [results](../../data/pilot/README.md#pilot-extraction-from-abstracts-iteration-2)
-- Three approaches, with those definitions: [settings](../../config/pilot-04_extract-3.yaml),
-  [results](../../data/pilot/README.md#pilot-three-approaches-to-extraction)
+  out of it: [settings](../../pilots/04_extract-abstracts-2/config.yaml),
+  [results](../../pilots/04_extract-abstracts-2/README.md)
+- Three approaches, with those definitions: [settings](../../pilots/04_extract-abstracts-3-approaches/config.yaml),
+  [results](../../pilots/04_extract-abstracts-3-approaches/README.md)
 
 How it works:
 
@@ -165,12 +165,12 @@ How it works:
 - **Numbers nobody extracted** are listed, since an omission shared by all agents gives no disagreement.
 
 ```bash
-python pipeline/04_extract/generate_prompts.py --config config/pilot-04_extract-2.yaml   # write and check the prompts
-python pipeline/04_extract/extract.py --config config/pilot-04_extract-2.yaml            # extract
-python pipeline/04_extract/compare.py --config config/pilot-04_extract-2.yaml            # compare the answers
-python pipeline/04_extract/check.py --config config/pilot-04_extract-2.yaml              # check them against the right answers
+python pipeline/04_extract/generate_prompts.py --config pilots/04_extract-abstracts-2/config.yaml   # write and check the prompts
+python pipeline/04_extract/extract.py --config pilots/04_extract-abstracts-2/config.yaml            # extract
+python pipeline/04_extract/compare.py --config pilots/04_extract-abstracts-2/config.yaml            # compare the answers
+python pipeline/04_extract/check.py --config pilots/04_extract-abstracts-2/config.yaml              # check them against the right answers
 ```
 The first two show the number of calls and the cost, and send nothing without `--yes`.
 
 `approaches.py` runs several approaches on the same abstracts and `compare_approaches.py` sets them side by side, with
-`config/pilot-04_extract-3.yaml`.
+`pilots/04_extract-abstracts-3-approaches/config.yaml`.

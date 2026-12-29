@@ -25,7 +25,7 @@ class Depth(unittest.TestCase):
                      "f": paper("out_of_scope"), "g": paper("no_own_data"), "h": {"title": "T"}}
         status = dict(zip("abcdefgh", ["included"] * 4 + ["unresolved", "out_of_scope", "review", "waiting"]))
         self.d = types.SimpleNamespace(refs=self.refs, status=status, rows={"a": [], "b": [], "c": []}, short={"d"})
-        pilot = self.dir / "data" / "pilot" / "04_extract_fulltext_2"
+        pilot = self.dir / "pilots" / "04_extract-fulltext-2" / "results"
         pilot.mkdir(parents=True)
         (pilot / "papers.csv").write_text("reference\na\nb\n")
         (self.dir / "full.csv").write_text("reference\na\n")

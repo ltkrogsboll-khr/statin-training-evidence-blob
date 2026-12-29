@@ -72,5 +72,5 @@ and its descriptions together. For example:
   the rule it used. `not_in_text` means that the text is silent, not that the study did it badly.
 
 ## Draft
-[`data/pilot/05_risk_of_bias/descriptions.csv`](../../data/pilot/05_risk_of_bias/descriptions.csv): the same three papers
+[`pilots/05_risk_of_bias-draft/descriptions.csv`](../../pilots/05_risk_of_bias-draft/descriptions.csv): the same three papers
 as the extraction draft, described by Claude Opus 5.6 in one session to test the format. Not descriptions for the blob.

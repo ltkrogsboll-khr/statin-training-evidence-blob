@@ -26,7 +26,7 @@ short_extraction:
   concurrency: 16
   max_tokens: 16000
   est_output_tokens: 3500
-  cache: data/pilot/raw/04_extract_short.jsonl
-  batch_state: data/pilot/raw/04_extract_short_batches.json
-  out_dir: data/pilot/04_extract_short
-  right_answers: data/pilot/04_extract_short_right_answers.csv
+  cache: pilots/raw/04_extract_short.jsonl
+  batch_state: pilots/raw/04_extract_short_batches.json
+  out_dir: pilots/04_extract-short/results
+  right_answers: pilots/04_extract-short/right_answers.csv

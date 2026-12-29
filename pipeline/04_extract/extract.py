@@ -4,7 +4,7 @@ The system prompt is a checked prompt from generate_prompts.py. The user message
 for word from prompts/04_extract/definitions.md, the rules for the task, and the title and abstract.
 
 Usage:
-  python pipeline/04_extract/extract.py --config config/pilot-04_extract.yaml [--yes]
+  python pipeline/04_extract/extract.py --config pilots/04_extract-abstracts-1/config.yaml [--yes]
 Without --yes it only counts the calls and estimates the cost. Pilot only: it reads a table of records and leaves the
 reference files alone.
 """

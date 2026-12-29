@@ -1,6 +1,6 @@
 """Figures in the write-up of iteration 2 that are not in summary.md or right_answers.md. Calls no model.
 
-    python data/pilot/04_extract_abstracts-2/findings.py
+    python pilots/04_extract-abstracts-2/results/findings.py
 
 Both iterations, the prompt written by Opus, two answers per model and abstract.
 """
@@ -23,13 +23,13 @@ def read(path):
         return list(csv.DictReader(f))
 
 
-TEXT = {r["record_id"]: r["title"] + "\n" + r["abstract"] for r in read("data/pilot/records.csv")}
+TEXT = {r["record_id"]: r["title"] + "\n" + r["abstract"] for r in read("pilots/records.csv")}
 
 
 def load(folder):
     """(reference, model, repeat) -> place in the abstract -> row; and rows with a spread called SD."""
     found, sd = defaultdict(dict), Counter()
-    for r in read(f"data/pilot/{folder}/values.csv"):
+    for r in read(f"pilots/{folder}/results/values.csv"):
         if r["prompt_id"] == "opus-5-6":
             sd[r["model_id"]] += r["spread_type"] == "SD"
             status, places = x.locate(TEXT[r["reference"]], r["quote"], r["value"])
@@ -38,7 +38,7 @@ def load(folder):
     return found, sd
 
 
-(before, sd_before), (after, sd_after) = load("04_extract_abstracts"), load("04_extract_abstracts-2")
+(before, sd_before), (after, sd_after) = load("04_extract-abstracts-1"), load("04_extract-abstracts-2")
 old = {k[0] for k in before}
 wanted = []  # result numbers that at least a third of iteration 1's answers found
 for ref in old:

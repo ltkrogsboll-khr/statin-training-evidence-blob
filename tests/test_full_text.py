@@ -20,7 +20,7 @@ import sort_full_text  # noqa: E402
 from pipeline.lib import describe, extraction, llm  # noqa: E402
 from pipeline.lib import full_text as ft  # noqa: E402
 
-PILOT = ROOT / "config" / "pilot-04_extract-fulltext-2.yaml"
+PILOT = ROOT / "pilots" / "04_extract-fulltext-2" / "config.yaml"
 DEFS = extraction.definitions()
 TAGS = DEFS["tags"]
 PAPER = ("Fitness rose from 26.1 (SD 4.0) to 28.7 (SD 4.2) with exercise. With statin it was 25.4 (SD 3.9) before and 25.8 "

@@ -3,7 +3,7 @@
 Two answers have found the same value if they point at the same number in the abstract. What they say about it (field,
 group, time, ...) is compared separately, for the numbers both found.
 
-    python pipeline/04_extract/compare.py --config config/pilot-04_extract.yaml
+    python pipeline/04_extract/compare.py --config pilots/04_extract-abstracts-1/config.yaml
 
 Writes, next to values.csv: places.csv (one row per number in each abstract: how many answers found it and what they
 called it), variation.csv (how much answers differ when only the repeat, the prompt or the model changes), summary.md.

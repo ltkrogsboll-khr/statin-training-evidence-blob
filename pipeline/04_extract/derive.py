@@ -1,6 +1,6 @@
 """Calculate values that follow from the reported ones without assumptions: values.csv -> derived.csv.
 
-    python pipeline/04_extract/derive.py data/pilot/04_extract
+    python pipeline/04_extract/derive.py pilots/04_extract-draft
 
 So far: standard deviation from standard error and n. The file is rewritten on every run.
 """

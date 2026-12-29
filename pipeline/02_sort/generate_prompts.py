@@ -7,7 +7,7 @@ failure, up to max_attempts. Rejected prompts and the checker's reasons are kept
 
 Usage:
   python pipeline/02_sort/generate_prompts.py [--yes]
-Without --yes it only shows what would be sent and what it would cost. With --config config/pilot-02_sort.yaml it
+Without --yes it only shows what would be sent and what it would cost. With --config pilots/02_sort-1/config.yaml it
 replays the prompts of the first pilot, which had another question.
 """
 

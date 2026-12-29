@@ -7,6 +7,7 @@ __pycache__/
 
 # Model-call caches (full requests and responses) are kept by the author; a public trace is in calls.csv
 data/**/raw/
+pilots/raw/
 
 # The website, built by pipeline/website.py
 _site/

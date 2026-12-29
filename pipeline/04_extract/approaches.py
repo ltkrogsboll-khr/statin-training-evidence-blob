@@ -1,6 +1,6 @@
 """Run several approaches to extraction on the same abstracts.
 
-    python pipeline/04_extract/approaches.py --config config/pilot-04_extract-3.yaml [--yes]
+    python pipeline/04_extract/approaches.py --config pilots/04_extract-abstracts-3-approaches/config.yaml [--yes]
 
 An approach is a set of models and prompts, a number of readings, and either the whole task in one call or two steps: first the study
 and its groups, then the results. Both steps see the whole text. All readings in the second step get the same list of

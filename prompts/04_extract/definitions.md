@@ -89,6 +89,6 @@ Tags only this claim needs are in [`config/default.yaml`](../../config/default.y
 
 ## Shared outcome names
 A step of its own, after extraction, not built yet. An agent that sees one paper can't know what the others call the same
-outcome: in the [pilot](../../data/pilot/README.md#pilot-extraction-from-abstracts-iteration-1) this was what agents
+outcome: in the [pilot](../../pilots/04_extract-abstracts-1/README.md) this was what agents
 agreed on least. Here an agent sees every outcome in the blob at once and gives those that are the same one name. It is a
 judgement, so agents can disagree on it, and the spread is measured like any other.

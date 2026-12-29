@@ -60,12 +60,12 @@ Each point has the case it comes from.
 | Specific to the claim | Meant to carry over |
 |---|---|
 | `config/claim.yaml`: the exposure, the categories and what they mean | `prompts/04_extract/short/form.md` |
-| The pilot's abstracts, in `config/pilot-04_extract-short.yaml` | `pipeline/lib/short.py`, `extract_short.py` and `check_short.py` |
-| The right answers, in `data/pilot/` | The steps above |
+| The pilot's abstracts, in `pilots/04_extract-short/config.yaml` | `pipeline/lib/short.py`, `extract_short.py` and `check_short.py` |
+| The right answers, in `pilots/04_extract-short/right_answers.csv` | The steps above |
 
 Look out for what this claim never tested. The form assumes that one group had the exposure and another did not, or that one
 group was measured before and after. Claims about a dose, a test or a risk factor may need other questions.
 
 ## Adding to this guide
 After tuning a stage, add what was new, with the study it came from. Correct or remove a point that turns out not to hold.
-Results of pilots go in [`data/pilot/README.md`](../data/pilot/README.md), not here.
+Results of pilots go in [`pilots/`](../pilots/README.md), not here.

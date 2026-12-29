@@ -23,7 +23,7 @@ PDFS = ROOT / "data" / "raw" / "03_fulltext"
 RETRIEVED = ROOT / "data" / "03_retrieve" / "fulltext.csv"
 RETRIEVED_COLUMNS = ["reference", "outcome", "source", "version", "sha256", "supplement", "date"]
 FULL_TEXT = ROOT / "data" / "04_extract" / "papers_fulltext.csv"
-PILOTS = "04_extract_fulltext*/papers.csv"  # in data/pilot/
+PILOTS = "04_extract-fulltext-*/results/papers.csv"  # in pilots/
 
 GROUPS = {"direct": "", "provisionally_direct": "", "unresolved": "too little to sort them", "separate": "differ in more than the statin",
           "indirect": ""}  # the order of the rows, with a word on those whose name doesn't say it
@@ -62,7 +62,7 @@ def papers(d: overview.Data) -> dict[str, list[dict]]:
     """Group -> its papers, the most deeply read first: what we have of each, and what was extracted."""
     pdfs = {r["reference"] for r in read(RETRIEVED) if r["outcome"] == "retrieved"}
     full = {r["reference"] for r in read(FULL_TEXT)}
-    pilot = {r["reference"] for p in sorted((ROOT / "data" / "pilot").glob(PILOTS)) for r in read(p)}
+    pilot = {r["reference"] for p in sorted((ROOT / "pilots").glob(PILOTS)) for r in read(p)}
     out = {g: [] for g in GROUPS}
     for i, r in d.refs.items():
         group = d.status[i] if d.status[i] != "included" else r["steps"]["screening"]["outcome"]
@@ -152,7 +152,7 @@ def page(d: overview.Data, groups: dict) -> str:
            "- **Abstract:** no means that only the title was found.",
            "- **PDF:** the author has it. The files are not in the repository; [`fulltext.csv`](../../data/03_retrieve/fulltext.csv) lists them.",
            "- **From the abstract:** what was extracted from it, [in detail or in short form](../../pipeline/04_extract/methods.md).",
-           "- **From the full text:** in a pilot means that the values are in [`data/pilot/`](../../data/pilot/), and not yet among the blob's "
+           "- **From the full text:** in a pilot means that the values are in [`pilots/`](../../pilots/README.md), and not yet among the blob's "
            "own. [How precise that extraction is](../full-text-precision.md).", ""]
     for g, rows in groups.items():
         if rows:

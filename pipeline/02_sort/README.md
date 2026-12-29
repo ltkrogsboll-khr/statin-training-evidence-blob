@@ -134,8 +134,8 @@ Credentials: Anthropic from `ANTHROPIC_API_KEY` or an `ant auth login` sign-in; 
 Mac, the Keychain item `openai-evidence-blob`.
 
 ## Pilots of the first version
-[`data/pilot/`](../../data/pilot/README.md) has two, on 56 records from the scoping collection. `--config
-config/<pilot>.yaml` replays them from the cache; `combine.py` and `figure.py` are only for them.
+[`pilots/`](../../pilots/README.md) has two, on 56 records from the scoping collection. `--config
+pilots/<pilot>/config.yaml` replays them from the cache; `combine.py` and `figure.py` are only for them.
 
 ## What may need adjusting
 - The models agree least on whether the groups differ in more than the statin (76% of the references), then on who trained

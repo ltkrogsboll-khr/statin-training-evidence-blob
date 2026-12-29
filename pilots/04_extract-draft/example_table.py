@@ -1,6 +1,6 @@
 """Example of a table made from the data: change in VO2max with training, in every way each paper reports it.
 
-    python data/pilot/04_extract/example_table.py
+    python pilots/04_extract-draft/example_table.py
 
 Writes example_vo2max.md next to this file. An illustration, not a result.
 """

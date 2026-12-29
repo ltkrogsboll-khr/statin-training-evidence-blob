@@ -1,15 +1,15 @@
 # Second pilot of title/abstract screening: GPT-6 Luna next to Haiku 5.5 on the same 56 records and 18 prompts.
 # It uses the screening settings of config/default.yaml. Haiku's answers are the first repeat of the first pilot
-# (config/pilot-02_sort.yaml), replayed from its cache.
+# (pilots/02_sort-1/config.yaml), replayed from its cache.
 
 prompts:
-  out_dir: prompts/02_sort/pilot
+  out_dir: pilots/02_sort-1/prompts
 
 screening:
-  records: data/pilot/records.csv
-  cache: data/pilot/raw/02_sort.jsonl
-  batch_state: data/pilot/raw/02_sort_batches.json
-  out_dir: data/pilot/02_sort_two_models
+  records: pilots/records.csv
+  cache: pilots/raw/02_sort.jsonl
+  batch_state: pilots/raw/02_sort_batches.json
+  out_dir: pilots/02_sort-2-two-models/results
   mode: batch            # batch (half price) or direct
   concurrency: 16        # direct mode only
   max_tokens: 8000

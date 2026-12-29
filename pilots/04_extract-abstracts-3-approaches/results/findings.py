@@ -1,6 +1,6 @@
 """Figures in the write-up of the three approaches that are not in approaches.md. Calls no model.
 
-    python data/pilot/04_extract_approaches/findings.py
+    python pilots/04_extract-abstracts-3-approaches/results/findings.py
 """
 
 import csv

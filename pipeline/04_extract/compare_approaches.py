@@ -1,6 +1,6 @@
 """Describe approaches to extraction in the same terms, and list where they differ. Calls no model.
 
-    python pipeline/04_extract/compare_approaches.py --config config/pilot-04_extract-3.yaml
+    python pipeline/04_extract/compare_approaches.py --config pilots/04_extract-abstracts-3-approaches/config.yaml
 
 For each approach, every number in an abstract gets the most common answer among the approach's readings (value, field,
 group, time, spread type, origin) and the share of all readings that gave it. No approach is the right answer: the places

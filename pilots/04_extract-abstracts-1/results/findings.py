@@ -1,6 +1,6 @@
-"""The figures in the write-up of the extraction pilot (data/pilot/README.md) that summary.md doesn't give.
+"""The figures in the write-up of the extraction pilot (README.md in the folder above) that summary.md doesn't give.
 
-    python data/pilot/04_extract_abstracts/findings.py
+    python pilots/04_extract-abstracts-1/results/findings.py
 
 Reads values.csv and the abstracts; calls no model.
 """
@@ -30,7 +30,7 @@ def read(path):
         return list(csv.DictReader(f))
 
 
-text = {r["record_id"]: x.clean(r["title"] + "\n" + r["abstract"]) for r in read(HERE.parent / "records.csv")}
+text = {r["record_id"]: x.clean(r["title"] + "\n" + r["abstract"]) for r in read(HERE.parents[1] / "records.csv")}
 rows = read(HERE / "values.csv")
 at, found, tags = defaultdict(list), defaultdict(lambda: defaultdict(list)), defaultdict(lambda: defaultdict(set))
 for r in rows:
