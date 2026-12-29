@@ -15,6 +15,7 @@ OPENAI_API_KEY or, on a Mac, from the Keychain item "openai-evidence-blob". It i
 """
 
 import asyncio
+import base64
 import hashlib
 import json
 import os
@@ -34,7 +35,9 @@ PRICES = {
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-opus-5-5": (4.00, 20.00),
     "claude-opus-5-6": (4.00, 20.00),
+    "claude-fable-5-2": (8.00, 40.00),
     "gpt-6-luna": (0.10, 0.50),
+    "gpt-6.3-astra": (8.00, 40.00),
 }
 CALL_TIMEOUT = 180  # seconds before a direct call is given up and tried again
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
@@ -77,6 +80,66 @@ def build_params(model: str, system: str, user: str, schema: dict, effort: str,
         p["betas"] = [FALLBACK_BETA]
         p["fallbacks"] = fallbacks
     return p
+
+
+# ---------------------------------------------------------------- PDFs
+
+PDFS: dict[str, tuple[Path, int]] = {}  # hash of a file -> where it is and its number of pages
+PDF_PAGE_TOKENS = 4500                  # text and image of one page, for the cost estimate
+
+
+def add_pdf(path: Path, pages: int) -> str:
+    """Make a PDF known, so that a call can refer to it by its hash."""
+    digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    PDFS[digest] = (Path(path), pages)
+    return digest
+
+
+def pdf_params(params: dict, digest: str) -> dict:
+    """The same call with a PDF before the message. Only the hash is in the parameters, so neither the fingerprint nor the
+    cache holds the file; it is put in when the call is sent."""
+    p = dict(params)
+    if is_openai(p):
+        p["input"] = [{"role": "user", "content": [{"type": "pdf", "sha256": digest},
+                                                   {"type": "input_text", "text": p["input"]}]}]
+    else:
+        p["messages"] = [{"role": "user", "content": [{"type": "pdf", "sha256": digest},
+                                                      {"type": "text", "text": p["messages"][0]["content"]}]}]
+    return p
+
+
+def sendable(params: dict) -> dict:
+    """The parameters as the provider gets them, with the file in place of its hash."""
+    where = "input" if is_openai(params) else "messages"
+    if not isinstance(params[where], list) or not isinstance(params[where][0]["content"], list):
+        return params
+
+    def block(b):
+        if b["type"] != "pdf":
+            return b
+        data = Path(PDFS[b["sha256"]][0]).read_bytes()
+        if hashlib.sha256(data).hexdigest() != b["sha256"]:
+            raise SystemExit(f"{PDFS[b['sha256']][0]} has changed since the call was made")
+        text = base64.standard_b64encode(data).decode("ascii")
+        if is_openai(params):
+            return {"type": "input_file", "filename": "paper.pdf", "file_data": f"data:application/pdf;base64,{text}"}
+        return {"type": "document", "source": {"type": "base64", "media_type": "application/pdf", "data": text}}
+
+    return {**params, where: [{**m, "content": [block(b) for b in m["content"]]} for m in params[where]]}
+
+
+def _size(content) -> tuple[int, int]:
+    """Characters of text and pages of PDF in a message."""
+    if isinstance(content, str):
+        return len(content), 0
+    return (sum(len(b.get("text", "")) for b in content),
+            sum(PDFS[b["sha256"]][1] for b in content if b["type"] == "pdf"))
+
+
+def actual_cost(rec: dict) -> float:
+    """What a cached call cost, by the list prices above."""
+    u, (pin, pout) = rec.get("usage") or {}, PRICES.get(rec["params"]["model"], (float("nan"), float("nan")))
+    return ((u.get("input_tokens") or 0) * pin + (u.get("output_tokens") or 0) * pout) / 1e6 * (0.5 if rec["mode"] == "batch" else 1)
 
 
 def call_key(params: dict, repeat: int) -> str:
@@ -185,11 +248,13 @@ def estimate_cost(jobs: list[dict], out_tokens: int, batch: bool) -> tuple[float
     for j in jobs:
         p = j["params"]
         if is_openai(p):
-            chars = len(p["instructions"]) + len(p["input"]) + len(json.dumps(p["text"]))
+            sizes = [_size(p["input"])] if isinstance(p["input"], str) else [_size(m["content"]) for m in p["input"]]
+            chars = len(p["instructions"]) + len(json.dumps(p["text"]))
         else:
-            chars = (len(p["system"]) + sum(len(m["content"]) for m in p["messages"])
-                     + len(json.dumps(p["output_config"])))
-        tin, tout = chars / 3.5, out_tokens
+            sizes = [_size(m["content"]) for m in p["messages"]]
+            chars = len(p["system"]) + len(json.dumps(p["output_config"]))
+        chars += sum(c for c, _ in sizes)
+        tin, tout = chars / 3.5 + PDF_PAGE_TOKENS * sum(n for _, n in sizes), out_tokens
         pin, pout = PRICES.get(p["model"], (float("nan"), float("nan")))
         cost = (tin * pin + tout * pout) / 1e6 * (0.5 if batch else 1.0)
         acc = by_model.setdefault(p["model"], [0, 0.0])
@@ -200,19 +265,19 @@ def estimate_cost(jobs: list[dict], out_tokens: int, batch: bool) -> tuple[float
 
 # ---------------------------------------------------------------- direct
 
-async def _run_direct(jobs: list[dict], cache: Cache, concurrency: int) -> int:
+async def _run_direct(jobs: list[dict], cache: Cache, concurrency: int, timeout: int) -> int:
     client = oai = None
     if any(not is_openai(j["params"]) for j in jobs):
-        client = anthropic.AsyncAnthropic(max_retries=6, timeout=CALL_TIMEOUT)
+        client = anthropic.AsyncAnthropic(max_retries=6, timeout=timeout)
     if any(is_openai(j["params"]) for j in jobs):
-        oai = openai_client(openai.AsyncOpenAI).with_options(timeout=CALL_TIMEOUT)
+        oai = openai_client(openai.AsyncOpenAI).with_options(timeout=timeout)
     sem = asyncio.Semaphore(concurrency)
     done = failed = 0
 
     async def one(job):
         nonlocal done, failed
         async with sem:
-            p = dict(job["params"])
+            p = dict(sendable(job["params"]))
             try:
                 if is_openai(p):
                     msg = await oai.responses.create(**p)
@@ -234,9 +299,9 @@ async def _run_direct(jobs: list[dict], cache: Cache, concurrency: int) -> int:
     return failed
 
 
-def run_direct(jobs: list[dict], cache: Cache, concurrency: int = 16) -> int:
+def run_direct(jobs: list[dict], cache: Cache, concurrency: int = 16, timeout: int = CALL_TIMEOUT) -> int:
     """Send jobs concurrently; returns the number that failed (not cached)."""
-    return asyncio.run(_run_direct(jobs, cache, concurrency)) if jobs else 0
+    return asyncio.run(_run_direct(jobs, cache, concurrency, timeout)) if jobs else 0
 
 
 # ---------------------------------------------------------------- batch
@@ -247,7 +312,7 @@ class _AnthropicBatches:
 
     def submit(self, jobs):
         return self.client.messages.batches.create(
-            requests=[{"custom_id": j["key"], "params": j["params"]} for j in jobs]).id
+            requests=[{"custom_id": j["key"], "params": sendable(j["params"])} for j in jobs]).id
 
     def progress(self, batch_id):
         """None when finished, otherwise a line about how far it is."""
@@ -268,7 +333,7 @@ class _OpenAIBatches:
 
     def submit(self, jobs):
         lines = "\n".join(json.dumps({"custom_id": j["key"], "method": "POST", "url": "/v1/responses",
-                                      "body": j["params"]}, ensure_ascii=False) for j in jobs)
+                                      "body": sendable(j["params"])}, ensure_ascii=False) for j in jobs)
         f = self.client.files.create(file=("batch.jsonl", lines.encode("utf-8")), purpose="batch")
         return self.client.batches.create(input_file_id=f.id, endpoint="/v1/responses", completion_window="24h").id
 

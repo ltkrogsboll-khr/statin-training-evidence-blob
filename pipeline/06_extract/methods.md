@@ -1,7 +1,7 @@
 # How the values are extracted
 
-The two extractions from abstracts, how to run them, and the pilots behind them. For an introduction, see the
-[README](README.md). How full texts are read is not settled.
+The two extractions from abstracts, how to run them, and the pilots behind them, and the plan for
+[full texts](#extraction-from-full-texts). For an introduction, see the [README](README.md).
 
 ## Detailed extraction: one call to a strong model
 Run on the 27 references that `extraction.select` picked at the time; `values.csv` also keeps rows for 20 that an earlier
@@ -65,6 +65,65 @@ python pipeline/06_extract/extract_short.py --yes
   `extraction.select`. Choose the group by what the studies are, never by what they found, and take all of it. Use the
   comprehensive rows for them from then on; `places.csv` and the short rows stay as they were.
 
+## Extraction from full texts
+**Status, 2026-12-29:** built for the pilot, which has not been run. The run for the blob is added after it.
+
+One strong model, Claude Opus 5.6, reads the whole PDF once and extracts. Two small ones, Claude Haiku 5.5 and GPT-6 Luna, then
+check every row three times each, without seeing its value. Settings: `full_text` in
+[`config/default.yaml`](../../config/default.yaml).
+
+- **Which papers:** the direct ones, and those that are direct or still provisionally direct
+  [on the full text](../05_eligibility/README.md).
+- **What is taken out:** the design, the groups, the statin, the training, adherence, who left and why, and every result for
+  the outcomes in scope. Other outcomes are listed by name (`measured_only`), so it shows that they were measured. The
+  [definitions](../../prompts/06_extract/definitions.md) otherwise take every outcome; the
+  [instructions](../../prompts/06_extract/full_text/reader.md) say what differs for full texts. They are a file of
+  their own because a change in the definitions makes every abstract due again.
+- **Not told the claim,** but the list of outcomes to take in full shows the model what the blob is about.
+
+How the rows are checked:
+
+1. **Looking up.** The small models get the paper and, for each row, what it is about but not its value: "VO2peak, statin
+   group, after, mean". They find the value themselves and code compares, so they can't just agree. Rows in words, such as
+   the kind of training, can't be compared by code. Those are shown, and the question is whether the paper supports them
+   ([prompt](../../prompts/06_extract/full_text/look_up.md)).
+2. **Gaps.** In a call of their own they get the list of what was taken, without values, and look for what is missing
+   ([prompt](../../prompts/06_extract/full_text/gaps.md)).
+3. **A second look.** A row that at least 4 of the 6 checks answer differently, and a missing value that at least 2 find, goes
+   back to Opus with the paper and the other answers. It keeps, changes, removes or adds the row, or says that the paper
+   doesn't settle it ([prompt](../../prompts/06_extract/full_text/second_look.md)).
+4. **Still disputed.** A row that Opus keeps against the checks, or can't settle, is marked `disputed`, and the author looks
+   at it.
+
+Code also looks for each quote in the text of the PDF. Tables often come out scrambled and figures not at all, so a quote that
+isn't found there is noted and not treated as an error. It also checks that no published field holds a stretch of the
+paper's text.
+
+| File in `data/06_extract/` | Content |
+|---|---|
+| `values.csv` | the rows after the second look, next to those from the abstract, with an `f` in the `id`. `location` is the place, such as "Table 2" |
+| `checks_fulltext.csv` | for each row: how many of the 6 checks gave the same answer, the other answers, whether the quote was found, what the second look did, and `disputed` |
+
+**What it can't show:** a mistake that the small models make too. In the pilots on abstracts they found the same numbers as
+Opus but were weaker on what a number is and on design tags, so agreement says more about values than about those. Opus
+also judges the objections to its own work, which is why the disputed rows stay marked.
+
+Units are not compared either, since the same unit is written in many ways.
+
+**Pilot:** Opus and Fable compared on three papers, with errors put in to see how many the checks catch
+([settings](../../config/pilot-06_extract-fulltext.yaml)). Before any run, two models each listed difficult
+places in the papers with the right answers:
+[GPT-6.3 Astra](../../data/pilot/06_extract_fulltext_right_answers_astra.csv), which is not otherwise in the pilot, and
+[Claude Opus 5.6](../../data/pilot/06_extract_fulltext_right_answers_opus.csv), the same model as one of the two. Neither saw the
+other's list. Astra's is the one that counts; Opus's is scored separately, to see whether that matters.
+
+```bash
+python pipeline/06_extract/write_right_answers.py --config config/pilot-06_extract-fulltext.yaml --yes  # Astra's list
+python pipeline/06_extract/extract_full_text.py --config config/pilot-06_extract-fulltext.yaml          # shows the cost, sends nothing
+python pipeline/06_extract/extract_full_text.py --config config/pilot-06_extract-fulltext.yaml --yes
+```
+It needs `pdftotext` and `pdfinfo` (poppler), and stops before a step that could take the total above `max_cost`.
+
 ## Planned files
 Tried in the [first draft](../../data/pilot/06_extract/), not made for the blob yet.
 
@@ -72,13 +131,6 @@ Tried in the [first draft](../../data/pilot/06_extract/), not made for the blob 
 Written by `derive.py`, never by hand or by a model, and rebuilt when `values.csv` changes. Same columns, plus `formula`
 and `from` (the id of the row it was calculated from). Only calculations that need no assumptions; so far, standard
 deviation from standard error and n.
-
-### One row per reference: `texts.csv`
-| Column | Content |
-|---|---|
-| `have` | `abstract only`, `full text only` (it has no abstract) or `both` |
-| `supplement` | `none found`, `have it`, `exists but missing` or `unknown` |
-| `version` | which version of the full text, for example the author manuscript |
 
 ## Pilots
 The format was first tried in a [draft](../../data/pilot/06_extract/) with 315 values from three papers. The pilots below then used abstracts.

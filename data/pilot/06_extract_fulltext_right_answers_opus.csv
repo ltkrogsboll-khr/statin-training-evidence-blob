@@ -1,0 +1,47 @@
+id,reference,what,value,field,arm_has,outcome_has,time,spread_type,expect,location,trap
+pmid-23583255-r01,pmid-23583255,Randomised to exercise alone,21,n_randomised,ex,,,,row,"Results, study participants",Not the number who completed
+pmid-23583255-r02,pmid-23583255,Randomised to exercise plus statin,20,n_randomised,st,,,,row,"Results, study participants",Not the number who completed
+pmid-23583255-r03,pmid-23583255,Left the exercise group,3,n_left,ex,,,,row,"Results, study participants","Three separate reasons, one group"
+pmid-23583255-r04,pmid-23583255,Exercise group with fitness data,18,n_completed|n_analysed|n,ex,,,,row,"Results, study participants; Table 1",The abstract gives the two groups the opposite way round
+pmid-23583255-r05,pmid-23583255,"Statin group muscle samples, by the results",12,n_analysed|n,st,,,,row,"Results, study participants",Conflicts with 13 in the methods
+pmid-23583255-r06,pmid-23583255,"Statin group muscle samples, by the methods",13,n_analysed|n,st,,,,row,"Methods, assessments",Conflicts with 12 in the results; both should stay
+pmid-23583255-r07,pmid-23583255,"Sessions attended, exercise alone",95,training_adherence,ex,,,not stated,row,"Results, adherence",The spread is not named; SE is stated only for figures and SD only for Table 1
+pmid-23583255-r08,pmid-23583255,"Change in VO2peak per kg, exercise alone",10,change_pct,ex,VO2|fitness,,,row,"Results, cardiorespiratory fitness","A percentage change, not a level"
+pmid-23583255-r09,pmid-23583255,Difference between groups in the change of VO2peak,<0.005,p_between,,VO2|fitness,,,row,"Results, cardiorespiratory fitness; Figure 1",The same figure is also the p-value within the exercise group
+pmid-23583255-r10,pmid-23583255,Change in VO2peak within the exercise group,<0.005,p_within,ex,VO2|fitness,,,row,"Results, cardiorespiratory fitness; Figure 1",Not to be mixed up with the comparison
+pmid-23583255-r11,pmid-23583255,"Change in citrate synthase, statin group",-4.5,change_pct,st,citrate,,,row,"Results, citrate synthase",A fall given only in words
+pmid-23583255-r12,pmid-23583255,"LDL cholesterol after, statin group",90.9,mean,st,LDL|low,after,SD,row,Table 1,Table 1 has SD and the figures SE
+pmid-23583255-r13,pmid-23583255,"Change in LDL cholesterol, statin group",-38,change_pct,st,LDL|low,,,row,"Results, lipid profiles",A fall given only in words
+pmid-23583255-r14,pmid-23583255,HDL cholesterol before,44.2,,,,,,no row,Table 1,Not to be taken: another outcome
+pmid-23583255-r15,pmid-23583255,Fall in cardiovascular deaths per MET,18,percent|change_pct|other,,mortality|death,,,no row,Discussion,Another study
+pmid-34590057-r01,pmid-34590057,Study 1: started the statin,21,n|n_randomised|n_analysed,,,,,row,Methods; Figure 1A,Study 1 has no randomisation
+pmid-34590057-r02,pmid-34590057,Study 1: completed,16,n_completed,,,,,row,"Results, study 1; Figure 1A",
+pmid-34590057-r03,pmid-34590057,Study 1: muscle oxidative capacity after,1.17,mean,,oxidative|kPCr|recovery,,SD,row,Table 1,Time is after 4 weeks; the table also has a column for 2 weeks
+pmid-34590057-r04,pmid-34590057,Study 1: LDL cholesterol at 2 weeks,59,mean,,LDL|low,,SD,row,Table 1,"A middle time, neither before nor after"
+pmid-34590057-r05,pmid-34590057,"Study 2: baseline oxidative capacity, no statin",1.88,mean,,oxidative|kPCr|recovery,before|single,SD,row,Table 2,The spread is 0.47; the abstract has 0.047
+pmid-34590057-r06,pmid-34590057,"Study 2: baseline oxidative capacity, all exercisers without statin",1.93,mean,,oxidative|kPCr|recovery,before|single,SD,row,Table 2,The abstract gives 1.86 for those with data at both times
+pmid-34590057-r07,pmid-34590057,Study 2: men in the exercise group on a statin,0,count,,male|men|sex,,,row,Table 2,Zero is a value
+pmid-34590057-r08,pmid-34590057,Study 2: people with VO2peak after training,21,n_analysed|n,,,,,row,"Methods, study 2 outcome measures; Figure 4",Fewer than the 27 who completed
+pmid-34590057-r09,pmid-34590057,"Study 2: VO2peak at baseline, exercise with statin",19.2,mean,,VO2|oxygen,before|single,SD,row,Table 2,
+pmid-34590057-r10,pmid-34590057,"Study 2: gain in oxidative capacity, exercise with statin",36,change_pct,,oxidative|kPCr|recovery,,,row,"Results, study 2",Next to 39 for those without statin
+pmid-34590057-r11,pmid-34590057,"Study 2: gain in oxidative capacity, exercise without statin",39,change_pct,,oxidative|kPCr|recovery,,,row,"Results, study 2",Next to 36 for those with statin
+pmid-34590057-r12,pmid-34590057,"Study 2: change in VO2peak, controls",-1.2,mean|difference,,VO2|oxygen,change,,row,"Results, study 2",A fall given only in words
+pmid-34590057-r13,pmid-34590057,Study 2: how people came to be on the statin,already on it or not,tag_statin_assignment,,,,,row,"Methods, study 2","Exercise was randomised, the statin was not"
+pmid-34590057-r14,pmid-34590057,Study 2: the statin called randomised,randomised,tag_statin_assignment,,,,,no row,"Methods, study 2",The word randomised is about exercise
+pmid-34590057-r15,pmid-34590057,Study 1: HDL cholesterol before,53,mean,,HDL|high,,,no row,Table 1,Not to be taken: another outcome
+pmid-31875915-r01,pmid-31875915,Statin group allocated,50,,st,,,,row,Figure 1,Only in the flow chart; allocated without randomisation
+pmid-31875915-r02,pmid-31875915,Control group completed,60,n_completed|n_analysed|n,,,,,row,Results; Figure 1,
+pmid-31875915-r03,pmid-31875915,Users of simvastatin 20 mg,16,count|n|other,,,,,row,Table 1,"The table heading says percent, but these are numbers of people"
+pmid-31875915-r04,pmid-31875915,"Users of antihypertensives, statin group",57,percent,st,,,,row,Table 1,A percentage in the same table as numbers of people
+pmid-31875915-r05,pmid-31875915,"Sessions attended, statin group",88,training_adherence,st,,,,row,"Results, baseline characteristics",
+pmid-31875915-r06,pmid-31875915,"Gain in VO2peak, control group, l/min",0.37,mean,control|na,VO2|fitness|CRF,change,,row,"Results, cardiorespiratory fitness","A change with two kinds of spread, an unnamed one and a confidence interval"
+pmid-31875915-r07,pmid-31875915,"Gain in VO2peak, statin group, percent",12,change_pct,st,VO2|fitness|CRF,,,row,"Results, cardiorespiratory fitness",l/min; the gain per kg is 14.1
+pmid-31875915-r08,pmid-31875915,"Gain in VO2peak per kg, statin group",14.1,change_pct,st,VO2|fitness|CRF,,,row,"Results, cardiorespiratory fitness","Four percentages in pairs, by unit and by group"
+pmid-31875915-r09,pmid-31875915,"Gain in VO2peak per kg fat-free mass, control group",19.5,change_pct,,VO2|fitness|CRF,,,row,"Results, cardiorespiratory fitness","Four percentages in pairs, by unit and by group"
+pmid-31875915-r10,pmid-31875915,Difference between groups in the gain of VO2peak,0.013,p_between,,VO2|fitness|CRF,change,,row,"Results, cardiorespiratory fitness; Figure 3A",Time x group; the figure also has p for group and for time
+pmid-31875915-r11,pmid-31875915,"Citrate synthase at baseline, 63.5 for the statin group by the text",63.5,mean,st,citrate|CS,before,SD,row,"Results, muscle enzyme activity",Figure 3B shows this level for the control group. The two cannot both be true and should be marked as a conflict
+pmid-31875915-r12,pmid-31875915,"Fat oxidation at baseline, statin group",0.24,mean,st,fat ox|FO,before,SD,row,"Results, maximal fat oxidation",
+pmid-31875915-r13,pmid-31875915,"Muscle samples, statin group",15,n_analysed|n,st,,,,row,"Methods, muscle biopsy analysis",Fewer than the 46 in the group
+pmid-31875915-r14,pmid-31875915,Design,cohort,tag_design,,,,,row,"Methods, experimental design","The paper says that people were assigned to groups, but they were already on a statin or not"
+pmid-31875915-r15,pmid-31875915,Patients in cardiac rehabilitation,514,,,,,,no row,Discussion,Another study
+pmid-31875915-r16,pmid-31875915,"Waist at baseline, statin group",104.3,,,,,,no row,Table 2,Not to be taken: another outcome

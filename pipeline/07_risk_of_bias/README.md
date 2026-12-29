@@ -1,6 +1,6 @@
 # 07 Risk of bias
 
-**Status, 2026-12-23:** draft of the format, tried on three papers. The stage itself is not built.
+**Status, 2026-12-29:** draft of the format, tried on three papers. The stage itself is not built.
 
 Each study is described, not rated. For every domain the blob records what was done and why it matters for this claim,
 so that readers and their agents can weigh the study themselves.
@@ -57,6 +57,9 @@ the tools ask, in our own words, so that a formal rating can be made without goi
 - Every domain that applies gets a row for every comparison, so it is visible that the text is silent, and not that
   nobody looked.
 - `why_it_matters` is interpretation, and agents will differ. Their descriptions are published side by side, not merged.
+- It is a reading of its own, apart from extraction, which only copies. How many models read, and how the facts are checked,
+  is decided after the pilot of [extraction from full texts](../06_extract/methods.md#extraction-from-full-texts). There is a
+  [draft of the instructions](../../prompts/07_risk_of_bias/reader.md).
 
 ## Using the descriptions
 `reference` and `comparison` match `reference` and `arm` in `values.csv`, so an agent can put a result, its design tags
