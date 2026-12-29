@@ -79,14 +79,14 @@ def block() -> str:
     return "\n".join([
         f"**Status, {date}.** {answer()}{basis(d)}", "",
         *overview.table(["Step", "Status"], steps), "",
-        "## How deeply it has been read", "",
-        "[![One square per paper, by how deeply it has been read](docs/overview/reading-depth.svg)](docs/overview/reading-depth.md)", "",
         "## What evidence there is", "",
         *overview.table(["", "Papers", "What they are"],
                         [[references.TIER_NAMES[t], str(tiers[t]), MEANING[t]] for t in MEANING]), "",
         "Sorted by code from what models read in the abstracts ([the rules](RULES.md)). A paper is sorted by its comparison closest "
         "to the claim, so it can also have groups that didn't train. Direct does not mean good evidence.", "",
-        "[![What the papers studied](docs/overview/combinations.svg)](docs/overview/combinations.md)"])
+        "[![What the papers studied](docs/overview/combinations.svg)](docs/overview/combinations.md)", "",
+        "## How deeply it has been read", "",
+        "[![One square per paper, by how deeply it has been read](docs/overview/reading-depth.svg)](docs/overview/reading-depth.md)"])
 
 
 def main():

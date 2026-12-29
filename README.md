@@ -18,10 +18,6 @@ It delivers the evidence as data that you, or your agent, can build your own tab
 | Risk of bias | not started |
 | [Analyses](analyses/README.md) | none yet |
 
-## How deeply it has been read
-
-[![One square per paper, by how deeply it has been read](docs/overview/reading-depth.svg)](docs/overview/reading-depth.md)
-
 ## What evidence there is
 
 |  | Papers | What they are |
@@ -34,6 +30,10 @@ It delivers the evidence as data that you, or your agent, can build your own tab
 Sorted by code from what models read in the abstracts ([the rules](RULES.md)). A paper is sorted by its comparison closest to the claim, so it can also have groups that didn't train. Direct does not mean good evidence.
 
 [![What the papers studied](docs/overview/combinations.svg)](docs/overview/combinations.md)
+
+## How deeply it has been read
+
+[![One square per paper, by how deeply it has been read](docs/overview/reading-depth.svg)](docs/overview/reading-depth.md)
 <!-- end of status -->
 
 ## Look closer
@@ -43,7 +43,7 @@ Sorted by code from what models read in the abstracts ([the rules](RULES.md)). A
 - [How deeply each paper has been read](docs/overview/reading-depth.md): abstract, PDF and what was extracted from each
 - [Designs](docs/overview/designs.md): what each study's design has and lacks
 - [Statin comparisons](docs/overview/comparisons.md): who trained, and how people came to be on the statin
-- [What the papers studied](docs/overview/combinations.md): the papers behind the figure above
+- [What the papers studied](docs/overview/combinations.md): the papers behind the figure of the evidence
 - The extracted values: [in detail](data/04_extract/values_corrected.csv) and [in short form](data/04_extract/values_short_corrected.csv)
   ([format](prompts/04_extract/definitions.md)), with [corrections](docs/overview/corrections.md) put in
 - [Analyses](analyses/README.md): what people have made of the data, and how to add yours
