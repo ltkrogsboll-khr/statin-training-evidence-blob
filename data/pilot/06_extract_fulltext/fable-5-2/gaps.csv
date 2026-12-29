@@ -1,0 +1,13 @@
+reference,found_by,arm,outcome,time,field,value,unit,spread,spread_type,n,origin,conflict,note,source,location,second_look,reason
+pmid-23583255,2,all,randomisation method,,other,"block-randomised, stratified by age, gender and BMI",,,not stated,,own,,"How participants were allocated to groups: block randomisation stratified by age, sex and BMI.",text,"Methods, Study design, p. 3",,
+pmid-23583255,3,all,supervised aerobic exercise training,first and second weeks,session_length,30,minutes,,none,,own,,The initial session length differs from the 45-minute sessions later in the program.,text,"Study Design, p. 3",,
+pmid-34590057,3,Study1,,,n_left,19,people,,not stated,,own,,Excluded at screening for high physical activity; not enrolled.,figure,"Fig. 1A, p. 3",,
+pmid-34590057,3,Study1,,,n_left,33,people,,not stated,,own,,Excluded at screening for chronic health condition; not enrolled.,figure,"Fig. 1A, p. 3",,
+pmid-34590057,3,Study1,,,n_left,16,people,,not stated,,own,,Excluded at screening for time commitment; not enrolled.,figure,"Fig. 1A, p. 3",,
+pmid-34590057,3,Study1,,,n_left,25,people,,not stated,,own,,Excluded at screening for other reasons; not enrolled.,figure,"Fig. 1A, p. 3",,
+pmid-34590057,3,all,,,n_left,45,people,,not stated,,own,,Study 2: excluded at screening for high physical activity; not enrolled.,figure,"Fig. 1B, p. 3",,
+pmid-34590057,3,all,,,n_left,24,people,,not stated,,own,,Study 2: excluded at screening for chronic health condition; not enrolled.,figure,"Fig. 1B, p. 3",,
+pmid-34590057,3,all,,,n_left,16,people,,not stated,,own,,Study 2: excluded at screening for time commitment; not enrolled.,figure,"Fig. 1B, p. 3",,
+pmid-34590057,3,all,,,n_left,4,people,,not stated,,own,,Study 2: excluded at screening for other reasons; not enrolled.,figure,"Fig. 1B, p. 3",,
+pmid-34590057,2,Study1,eligibility exclusions,,n,109,participants,,none,,own,,Excluded before baseline testing.,figure,"Fig. 1, p. 3",,
+pmid-34590057,2,all,eligibility exclusions,,n,95,participants,,none,,own,,Study 2 participants excluded before baseline testing.,figure,"Fig. 1, p. 3",,

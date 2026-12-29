@@ -83,23 +83,26 @@ short_extraction:
   batch_state: data/raw/06_extract_short_batches.json
   out_dir: data/06_extract
 
-# 04 to 06 on full texts. Draft, not yet run. One strong model extracts, and small models check it without seeing its values.
+# 04 to 06 on full texts. Not yet run. One strong model extracts, and a small one checks it without seeing its values.
 full_text:
   select:                  # unresolved: only the title was known, so screening could not sort them
     - {tiers: [direct, provisionally_direct, unresolved]}
   files: data/raw/04_fulltext   # <reference id>.pdf, never committed
-  small_models:            # sort in 05 and check in 06
-    - {id: haiku-5-5, model: claude-haiku-5-5, effort: medium}
-    - {id: gpt-6-luna, model: gpt-6-luna, effort: medium}
-  mode: direct             # batch is half price but can take hours
+  mode: batch              # half price; can take hours
   concurrency: 8
   eligibility:
     tiers: [provisionally_direct, unresolved]   # those the abstract could not settle
     prompt: prompts/05_eligibility/reader.md
-    readings: 3            # by each small model
+    models:                # the same two as at screening
+      - {id: haiku-5-5, model: claude-haiku-5-5, effort: medium}
+      - {id: gpt-6-luna, model: gpt-6-luna, effort: medium}
+    readings: 3            # by each
     extract: [direct, provisionally_direct]     # where the full text must put a study for it to go on to 06
     max_tokens: 16000
+    est_output_tokens: 4000   # for the cost estimate; includes thinking
+    max_cost: 2            # dollars in all; stops before a step that could take the total above it
     cache: data/raw/05_eligibility.jsonl
+    batch_state: data/raw/05_eligibility_batches.json
     out_dir: data/05_eligibility
   extraction:
     prompt: prompts/06_extract/full_text/reader.md
@@ -110,17 +113,20 @@ full_text:
       - "Signs of whether the statin was taken: tablets counted, and LDL cholesterol before and after."
       - "Muscle symptoms, and people who left because of them."
     max_tokens: 100000
-    est_output_tokens: 25000   # a guess until the pilot has run; includes thinking
+    est_output_tokens: 28000   # as in the pilot; includes thinking
     checks:
       look_up_prompt: prompts/06_extract/full_text/look_up.md
-      gaps_prompt: prompts/06_extract/full_text/gaps.md
-      readings: 3          # by each small model, so 6 checks of every row
-      object_at: 4         # a row goes back to the extractor if this many of the 6 give another answer
-      gap_at: 2            # so does a value it doesn't have, if this many find it
+      model: {id: gpt-6-luna, model: gpt-6-luna, effort: medium}   # from another company than the extractor
+      readings: 3
+      object_at: 3         # a row goes back to the extractor if this many give another answer
       figure_tolerance: 0.1   # values read off a figure count as the same within 10%
       max_tokens: 60000
+      est_output_tokens: 6000
     second_look_prompt: prompts/06_extract/full_text/second_look.md
+    est_second_look_tokens: 6000
+    max_cost: 15           # dollars in all; stops before a step that could take the total above it
     cache: data/raw/06_extract_fulltext.jsonl
+    batch_state: data/raw/06_extract_fulltext_batches.json
     out_dir: data/06_extract
 
 # 06 and 07: what is specific to this claim. The general part is in the README of each stage. Draft, not yet run.

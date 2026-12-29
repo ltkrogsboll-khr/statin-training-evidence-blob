@@ -1,5 +1,6 @@
 # Pilot of extraction from full texts: Opus and Fable compared on three papers. A test of the method, not extraction for the
-# blob. Not yet run. Prompts, small models and what to take: `full_text` in config/default.yaml. Only what differs is here.
+# blob. Run on 2026-12-29 with the code and prompts of commit 6c7c24e (extract_full_text.py and write_right_answers.py),
+# which have changed since. Prompts, small models and what to take: `full_text` in config/default.yaml. Only what differs is here.
 full_text:
   only:                  # if three are too few to tell the two apart, add pmid-27395348 (Kelly) and pmid-34495217 (Costa)
     - pmid-23583255   # Mikus 2013: a trial that randomised the statin; author manuscript; results in figures

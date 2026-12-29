@@ -18,8 +18,8 @@ Formats will be fixed as each stage is built; the intended shape:
 | 02_dedup | — (a `found_by` line in the reference) | — |
 | 03_screen_tiab | `answers.csv` | record × model × prompt × run (the description, with quotes) |
 | 04_retrieve | `fulltext.csv` | record (source, version, file hash, supplement, or not retrievable) |
-| 05_eligibility | `answers.csv` | study × model × run (the description, with locations) |
-| 06_extract | `values.csv`; with corrections put in, `values_corrected.csv` | study × arm × outcome × time × field × pipeline (value, source, location); also `derived.csv` (calculated values) |
+| 05_eligibility | `answers.csv`; `sorted.csv` | study × model × run (the description, with locations); study (where it belongs, and why) |
+| 06_extract | `values.csv`; with corrections put in, `values_corrected.csv`; from full texts, `values_fulltext.csv` | study × arm × outcome × time × field × pipeline (value, source, location); also `derived.csv` (calculated values) |
 | 07_risk_of_bias | `descriptions.csv` | study × comparison × domain × pipeline (what was done, why it matters, location; no rating) |
 | 08_synthesis | `estimates.csv`, `spec_curve.csv` | analysis specification |
 | 09_certainty | `certainty.md` | body of evidence |

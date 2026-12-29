@@ -14,12 +14,13 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "pipeline" / "06_extract")]
+sys.path[:0] = [str(ROOT), str(ROOT / "pipeline" / "06_extract"), str(ROOT / "pipeline" / "05_eligibility")]
 import extract_full_text as run_ft  # noqa: E402
-from pipeline.lib import extraction, llm  # noqa: E402
+import sort_full_text  # noqa: E402
+from pipeline.lib import describe, extraction, llm  # noqa: E402
 from pipeline.lib import full_text as ft  # noqa: E402
 
-PILOT = ROOT / "config" / "pilot-06_extract-fulltext.yaml"
+PILOT = ROOT / "config" / "pilot-06_extract-fulltext-2.yaml"
 DEFS = extraction.definitions()
 TAGS = DEFS["tags"]
 PAPER = ("Fitness rose from 26.1 (SD 4.0) to 28.7 (SD 4.2) with exercise. With statin it was 25.4 (SD 3.9) before and 25.8 "
@@ -86,11 +87,33 @@ class Asking(unittest.TestCase):
         rows = numbered()
         message = ft.look_up_message(DEFS, rows, ft.questions(rows, TAGS))
         asked = message[message.index("Values to look up"):message.index("Statements to check")]
-        gaps = ft.gaps_message(DEFS, ft.settings(PILOT)["extraction"], rows)
-        gaps = gaps[gaps.index("What was taken, without"):]  # the definitions have numbers of their own
         for v in ("26.1", "28.7", "25.4", "25.8", "0.005"):
             self.assertNotIn(v, asked)
-            self.assertNotIn(v, gaps)
+
+    def test_rows_that_ask_the_same(self):
+        def dose(value, note, **more):
+            return row("statin", "", value, "", "dose", "", unit="mg/day", note=note, **more)
+        kinds = lambda rows: [(q["kind"], len(q["rows"])) for q in ft.questions(numbered(rows), TAGS).values()]  # noqa: E731
+        # told apart by the drug, and the question doesn't show a number that is in a note
+        rows = [dose("40", "simvastatin"), dose("20", "atorvastatin")]
+        self.assertEqual(kinds(rows), [("value", 1)] * 2)
+        self.assertIn("about: atorvastatin", str(ft.questions(numbered(rows), TAGS)))
+        self.assertNotIn("about", ft.questions(numbered([dose("40", "40 mg in the abstract")]), TAGS)["v1"]["text"])
+        # the same drug twice, and a value with two spreads: shown as statements, with what sets them apart
+        self.assertEqual(kinds([dose("10", "simvastatin"), dose("20", "simvastatin")]), [("statement", 1)] * 2)
+        two = [row(spread="4.0"), row(spread="24.1 to 28.1", spread_type="CI95")]
+        self.assertEqual(kinds(two), [("statement", 1)] * 2)
+        self.assertIn("spread 24.1 to 28.1 (CI95)", str(ft.questions(numbered(two), TAGS)))
+        # two values that contradict each other share a question
+        self.assertEqual(kinds([row(conflict="a"), row(value="27", conflict="a")]), [("value", 2)])
+
+    def test_abstract_that_has_not_been_read(self):
+        self.assertNotIn("has not been read", ft.reader_message(DEFS))
+        self.assertIn("has not been read", ft.reader_message(DEFS, False))
+        ex = ft.settings(PILOT)["extraction"]
+        d = [{"number": "1", "row": numbered()[0], "others": ["27"]}]
+        self.assertNotIn("has not been read", ft.second_look_message(DEFS, ex, d))
+        self.assertIn("has not been read", ft.second_look_message(DEFS, ex, d, False))
 
     def test_prompts_are_filled_in(self):
         ex = ft.settings(PILOT)["extraction"]
@@ -117,16 +140,15 @@ class Comparing(unittest.TestCase):
         self.assertEqual(ft.compare(p, self.answer(value="0.005", spread="", spread_type="none"), 0.1), ("other", "sign"))
 
     def test_two_values_in_the_paper(self):
-        rows = numbered([row(value="18", spread="", field="n_completed"), row(value="19", spread="", field="n_completed")])
+        rows = numbered([row(value="18", spread="", field="n_completed", conflict="n"), row(value="19", spread="", field="n_completed", conflict="n")])
         t = ft.tally(ft.questions(rows, TAGS), [looked_up(rows)] * 6, 0.1)
         self.assertEqual((t["r-f001"]["same"], t["r-f002"]["unclear"], t["r-f002"]["other"]), (6, 6, 0))
 
-    def test_gaps(self):
+    def test_a_skipped_question_is_not_an_answer(self):
         rows = numbered()
-        new = row("statin", "after", "95", "", "training_adherence", "sessions attended")
-        answers = [{"rows": [new, ROWS[0]]}, {"rows": [new]}, {"rows": [row(value="7")]}, None]
-        found = ft.find_gaps(rows, answers, 2)
-        self.assertEqual([g["row"]["value"] for g in found], ["95"])
+        a = looked_up(rows)
+        t = ft.tally(ft.questions(rows, TAGS), [a, {**a, "values": a["values"][1:]}], 0.1)["r-f001"]
+        self.assertEqual((t["same"], t["no_answer"], t["other"]), (1, 1, 0))
 
 
 class Planting(unittest.TestCase):
@@ -134,7 +156,7 @@ class Planting(unittest.TestCase):
         rows = numbered()
         wrong, planted = ft.plant(rows, TAGS, 6, "seed")
         self.assertEqual(rows, numbered())
-        self.assertGreaterEqual(len({p["kind"] for p in planted}), 5)
+        self.assertGreaterEqual(len({p["kind"] for p in planted}), 4)
         used = [i for p in planted for i in p["rows"]]
         self.assertEqual(len(used), len(set(used)))
         truth = {r["id"]: r for r in rows}
@@ -150,10 +172,12 @@ class Planting(unittest.TestCase):
                 else:
                     a["statements"].append({"number": n, "answer": "supported" if r["value"] == t["value"] else "contradicted", "location": "", "note": ""})
             answers.append(a)
-        gaps = ft.find_gaps(wrong, [{"rows": rows}] * 6, 2)
         tallies = ft.tally(qs, answers, 0.1)
         for p in planted:
-            self.assertTrue(ft.caught(p, tallies, gaps, 4), p["kind"])
+            self.assertTrue(ft.caught(p, tallies, 3), p["kind"])
+            self.assertTrue(ft.corrected(p, truth), p["kind"])
+            self.assertFalse(ft.corrected(p, {r["id"]: r for r in wrong}), p["kind"])
+            self.assertFalse(ft.corrected(p, {}), p["kind"])
 
 
 class Pairing(unittest.TestCase):
@@ -176,74 +200,194 @@ class Publishing(unittest.TestCase):
         self.assertNotIn("quote", out)
         self.assertIn("removed", out["note"])
 
+    def test_no_quotes_deep_in_an_answer(self):
+        a = {"paper": "own data", "paper_quote": "x", "outcomes": [{"quote": "y", "location": "p. 3", "name": PAPER}]}
+        self.assertEqual(ft.without_quotes(a, PAPER), {"paper": "own data", "outcomes": [
+            {"location": "p. 3", "name": "[removed: words from the paper]"}]})
+
+    def test_scans_are_refused(self):
+        self.assertTrue(ft.no_text(" \n 12", 1))
+        self.assertTrue(ft.no_text("x" * 600, 10))
+        self.assertFalse(ft.no_text("x" * 6000, 10))
+
     def test_quote_status(self):
         self.assertEqual(ft.quote_status(row(quote="rose from 26.1 (SD 4.0)"), PAPER), "quote found")
         self.assertEqual(ft.quote_status(row(quote="rose from 26.2"), PAPER), "quote not found")
 
 
-class WholeRun(unittest.TestCase):
-    """The pilot from start to end, with a stand-in for the models."""
-
-    def test_run(self):
-        sent = []
-
-        def reply(job):
-            m, rows = job["meta"], numbered()
-            if m["step"] == "extract":
-                return {"rows": ROWS if m["model_id"] == "opus-5-6" else ROWS[:-1]}
-            if m["step"] == "look up":
-                # all checks say 27.0 for the first row; the questions are the same with errors put in, but the rows may not be
-                return looked_up(rows, {"r-f001": "27.0"})
-            if m["step"] == "gaps":
-                return {"rows": [row("statin", "after", "95", "", "training_adherence", "sessions attended")]}
-            return {"rulings": [{"number": "1", "ruling": "change", "reason": "why", "location": "p. 3", "row": [row(value="27.0")]},
-                                {"number": "2", "ruling": "add", "reason": "why", "location": "p. 3",
-                                 "row": [row("statin", "after", "95", "", "training_adherence", "sessions attended")]}]}
-
-        def send(jobs, cache, *_):
-            for j in jobs:
-                sent.append(j)
-                cache.put({"key": j["key"], "created": "", "mode": "batch", "batch_id": None, "repeat": j["repeat"], "meta": j["meta"],
-                           "params": j["params"], "served_model": "", "stop_reason": "end_turn", "parsed": reply(j),
-                           "usage": {"input_tokens": 1000, "output_tokens": 100}})
-            return 0
-
+class Batches(unittest.TestCase):
+    def test_split_by_size(self):
         with tempfile.TemporaryDirectory() as d:
-            d = Path(d)
-            (d / "r.pdf").write_bytes(b"%PDF made up")
-            cfg = ft.settings(PILOT)
-            cfg.update(only=["r"], files=str(d))
-            cfg["extraction"].update(cache=str(d / "c.jsonl"), batch_state=str(d / "b.json"), out_dir=str(d / "out"),
-                                     right_answers={"x": str(d / "none.csv")}, planted_errors={"in": "opus-5-6", "per_paper": 2})
-            with (mock.patch.object(ft, "settings", return_value=cfg), mock.patch.object(ft, "pages", return_value=1),
-                  mock.patch.object(ft, "pdf_text", return_value=PAPER), mock.patch.object(llm, "run_direct", send),
-                  mock.patch.object(llm, "run_batch", send), redirect_stdout(StringIO()) as said):
-                with mock.patch.object(sys, "argv", ["x", "--config", str(PILOT)]):
-                    run_ft.main()
-                self.assertEqual(sent, [])
-                with mock.patch.object(sys, "argv", ["x", "--config", str(PILOT), "--yes"]):
-                    run_ft.main()
-                    first = len(sent)
-                    run_ft.main()
-            self.assertEqual(len(sent), first)  # the second time everything came from the cache
-            self.assertIn("Done.", said.getvalue())
-            values = (d / "out" / "opus-5-6" / "values.csv").read_text()
-            self.assertIn("27.0", values)
-            self.assertIn("training_adherence", values)
-            self.assertFalse((d / "out" / "fable-5-2" / "values.csv").exists())
-            self.assertIn("opus-5-6", (d / "out" / "summary.md").read_text())
-            self.assertIn("design tag", (d / "out" / "differences.csv").read_text())
+            path = Path(d) / "a.pdf"
+            path.write_bytes(b"%PDF" + b"x" * 96)
+            digest = llm.add_pdf(path, 1)
+            jobs = [llm.make_job(llm.pdf_params(llm.build_params("gpt-6-luna", "s", "q", {}, "medium"), digest), n, {}) for n in range(5)]
+            jobs.append(llm.make_job(llm.build_params("gpt-6-luna", "s", "no file", {}, "medium"), 1, {}))
+            with mock.patch.object(llm, "MAX_BATCH_BYTES", 250):
+                self.assertEqual([len(p) for p in llm._parts(jobs, 100)], [2, 2, 2])
+            self.assertEqual([len(p) for p in llm._parts(jobs, 4)], [4, 2])
+
+
+class Runs(unittest.TestCase):
+    """Whole runs with a stand-in for the models."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.d = Path(tmp.name)
+        self.sent = []
+        for ref in ("r", "s"):
+            (self.d / f"{ref}.pdf").write_bytes(b"%PDF made up " + ref.encode())
+        self.cfg = ft.settings(PILOT)
+        self.cfg.update(only=["r", "s", "missing"], files=str(self.d))
+        paths = {"cache": str(self.d / "c.jsonl"), "batch_state": str(self.d / "b.json"), "out_dir": str(self.d / "out")}
+        self.cfg["extraction"].update(**paths, right_answers={}, planted_errors=4)
+        self.cfg["eligibility"].update(**paths)
+
+    def reply(self, job):
+        m, rows = job["meta"], numbered()
+        if m["step"] == "extract":
+            return {"rows": ROWS}
+        if m["step"] == "look up":
+            return looked_up(rows, {"r-f001": "27.0"})  # all say 27.0 for the first row
+        # as many rulings as asked for; the first is about the first row
+        asked = json.dumps(job["params"]).count("The extracted row:")
+        return {"rulings": [{"number": str(n), "ruling": "change" if n == 1 else "keep", "reason": "why", "location": "p. 3",
+                             "row": [row(value="27.0")] if n == 1 else []} for n in range(1, asked + 1)]}
+
+    def send(self, jobs, cache, *_):
+        for j in jobs:
+            self.sent.append(j)
+            parsed = self.reply(j)
+            if parsed != "failed":
+                cache.put({"key": j["key"], "created": "", "mode": "batch", "batch_id": None, "repeat": j["repeat"], "meta": j["meta"],
+                           "params": j["params"], "served_model": "", "stop_reason": "end_turn", "parsed": parsed,
+                           "usage": {"input_tokens": 1000, "output_tokens": 100}})
+        return 0
+
+    def go(self, module, *args):
+        said = StringIO()
+        with (mock.patch.object(ft, "settings", side_effect=lambda path=None: self.cfg if path or module is sort_full_text else
+                                {"extraction": {"out_dir": "x"}}),
+              mock.patch.object(ft, "pages", return_value=1), mock.patch.object(ft, "pdf_text", return_value=PAPER * 5),
+              mock.patch.object(llm, "run_direct", self.send), mock.patch.object(llm, "run_batch", self.send),
+              mock.patch.object(sys, "argv", ["x", *args]), redirect_stdout(said)):
+            module.main()
+        return said.getvalue()
+
+    def extract(self, *args):
+        return self.go(run_ft, "--config", str(PILOT), *args)
+
+    def out(self, name):
+        return run_ft.read(self.d / "out" / name)
+
+    def test_extraction(self):
+        said = self.extract()
+        self.assertEqual(self.sent, [])
+        self.assertIn("no PDF: missing", said)
+        self.assertIn("After that, checks", said)
+        said = self.extract("--yes")
+        n = len(self.sent)
+        self.assertIn("Done: 2 papers", said)
+        self.extract("--yes")
+        self.assertEqual(len(self.sent), n)  # the second time everything came from the cache
+        values = {r["id"]: r for r in self.out("values.csv")}
+        self.assertEqual((values["r-f001"]["value"], len(values)), ("27.0", 2 * len(ROWS)))
+        self.assertEqual({r["id"]: r["status"] for r in self.out("checks.csv") if r["status"]}["r-f001"], "changed")
+        self.assertNotIn("quote", values["r-f001"])
+        self.assertEqual(self.out("checks.csv")[0]["quote"], "quote found")
+        self.assertEqual(len(self.out("planted.csv")), 8)
+        # what is needed to count again: the row before it was changed, every reading, and the version
+        self.assertEqual({r["id"]: r["value"] for r in self.out("rows.csv")}["r-f001"], "26.1")
+        readings = [r for r in self.out("readings.csv") if r["rows_of"] == "rows"]
+        self.assertEqual(len(readings), 2 * 3 * len(ROWS))
+        first = [r for r in readings if r["id"] == "r-f001"]
+        self.assertEqual([(r["value"], r["result"], r["differs_in"]) for r in first], [("27.0", "other", "value")] * 3)
+        self.assertLessEqual({r["call"] for r in readings}, {c["key"] for c in self.out("calls.csv")})
+        paper = self.out("papers.csv")[0]
+        self.assertEqual((paper["reference"], paper["sent_back"], paper["changed"]), ("r", "1", "1"))
+        self.assertEqual(int(paper["blind_all_same"]), int(paper["asked_blind"]) - 1)
+        runs = self.out("runs.csv")
+        self.assertEqual(len(runs), 1)  # the second run sent nothing
+        self.assertEqual((runs[0]["done"], len(runs[0]["commit"])), ("r s", 40))
+        self.assertIn("missing: no PDF", runs[0]["left_out"])
+        self.assertIn("Corrected by the second look", (self.d / "out" / "summary.md").read_text())
+
+    def test_one_bad_paper_does_not_stop_the_others(self):
+        good = self.reply
+        self.reply = lambda j: None if j["meta"]["step"] == "extract" and j["meta"]["record_id"] == "s" else good(j)
+        said = self.extract("--yes")
+        self.assertEqual(sum(j["meta"]["step"] == "extract" and j["meta"]["record_id"] == "s" for j in self.sent), 2)  # asked again once
+        self.assertIn("Done: 1 papers", said)
+        self.assertIn("no usable extraction", said)
+        self.assertEqual({r["reference"] for r in self.out("values.csv")}, {"r"})
+
+    def test_a_check_without_an_answer(self):
+        good = self.reply
+        # cut off the first time: asked again, and then it counts
+        self.reply = lambda j: None if j["meta"]["step"] == "look up" and j["repeat"] == 2 else good(j)
+        self.assertIn("Done: 2 papers", self.extract("--yes"))
+        self.assertEqual({r["no_answer"] for r in self.out("checks.csv")}, {"0"})
+
+    def test_a_call_that_fails(self):
+        good = self.reply
+        self.reply = lambda j: "failed" if j["meta"]["step"] == "look up" and j["meta"]["record_id"] == "s" else good(j)
+        said = self.extract("--yes")
+        self.assertIn("Done: 1 papers", said)  # a paper is not let through with fewer checks
+        self.assertIn("not checked or settled", said)
+        self.reply = good
+        self.assertIn("Done: 2 papers", self.extract("--yes"))
+        self.assertEqual({r["reference"] for r in self.out("values.csv")}, {"r", "s"})
 
     def test_stops_at_max_cost(self):
-        with tempfile.TemporaryDirectory() as d:
-            (Path(d) / "r.pdf").write_bytes(b"%PDF made up")
-            cfg = ft.settings(PILOT)
-            cfg.update(only=["r"], files=d, max_cost=0.01)
-            cfg["extraction"]["cache"] = str(Path(d) / "c.jsonl")
-            with (mock.patch.object(ft, "pages", return_value=10), mock.patch.object(ft, "pdf_text", return_value=PAPER),
-                  mock.patch.object(llm, "run_batch", side_effect=AssertionError("sent")), redirect_stdout(StringIO())):
-                with self.assertRaises(run_ft.Stop):
-                    run_ft.Run(cfg, True).extract(cfg["extraction"]["compare"])
+        self.cfg["extraction"]["max_cost"] = 0.01
+        self.assertIn("Nothing sent", self.extract("--yes"))
+        self.assertEqual(self.sent, [])
+
+    def test_scan(self):
+        with mock.patch.object(ft, "MIN_PAGE_TEXT", 10 ** 6):
+            self.assertIn("no text layer", self.extract("--yes"))
+        self.assertEqual(self.sent, [])
+
+
+class Sorting(Runs):
+    """Sorting on the full text."""
+    test_extraction = test_one_bad_paper_does_not_stop_the_others = test_a_check_without_an_answer = None
+    test_a_call_that_fails = test_stops_at_max_cost = test_scan = None
+
+    def reply(self, job):
+        c = {"groups": "statin or not", "population": "people", "condition": "all", "comparison": "no statin",
+             "strength_training": "no", "differ": "no"}
+        c |= {f"{k}_{w}": "x" for k in ("population", "condition", "comparison", "differ") for w in ("quote", "location")}
+        return {"paper": "own data", "paper_quote": PAPER, "paper_location": "p. 1", "exposed": "yes", "exposed_quote": "x",
+                "exposed_location": "p. 1", "disease": "", "comparisons": [c],
+                "outcomes": [{"name": "VO2max", "outcome": self.outcome, "tissue": "whole body during exercise", "quote": "x", "location": "p. 2"}]}
+
+    def sort(self, outcome):
+        self.outcome = outcome
+        refs = {i: {"title": "A study", "steps": {"screening": {"outcome": "provisionally_direct"}}} for i in ("r", "s", "missing")}
+        with mock.patch.object(sort_full_text, "selected", return_value=refs):
+            said = self.go(sort_full_text), self.sent[:], self.go(sort_full_text, "--yes")
+        self.assertEqual(said[1], [])
+        return self.out("sorted.csv")
+
+    def test_direct(self):
+        rows = self.sort("cardiorespiratory fitness")
+        self.assertEqual([(r["reference"], r["tier"]) for r in rows], [("r", "direct"), ("s", "direct")])
+        self.assertEqual(len(self.sent), 12)
+        text = (self.d / "out" / "answers.csv").read_text()
+        self.assertNotIn("quote", text)
+        self.assertIn("p. 2", text)
+
+    def test_missing_on_the_full_text_means_missing(self):
+        claim = describe.load_claim()
+        off = next(n for n, c in claim["outcome"]["categories"].items() if c["mark"] == "off")
+        self.assertEqual({r["tier"] for r in self.sort(off)}, {"out_of_scope"})
+
+    def test_questions_are_about_the_paper(self):
+        text = sort_full_text.questions(describe.load_claim(), "A study")
+        self.assertNotIn("abstract", text)
+        self.assertIn("population_location", json.dumps(sort_full_text.schema(describe.load_claim())))
 
 
 if __name__ == "__main__":

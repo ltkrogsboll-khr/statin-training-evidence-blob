@@ -7,7 +7,8 @@ Read the whole paper first, including tables, footnotes, figures and their legen
 is before you take a number from it.
 
 ## Values to look up
-Each entry says what to find: the group or comparison, the outcome, the time and the kind of value. For each, give:
+Each entry says what to find: the group or comparison, the outcome, the time and the kind of value, and with `about` which drug,
+reason or stage is meant. For each, give:
 - `value` and `unit`: as printed. A fall gets a minus sign. Don't calculate, convert or round.
 - `spread` and `spread_type`: the spread printed with it, and the type only if the paper says which it is, otherwise
   `not stated`. `none` if there is no spread.

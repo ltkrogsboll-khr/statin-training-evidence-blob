@@ -361,6 +361,24 @@ class _OpenAIBatches:
                     yield r["custom_id"], resp["body"] if ok else None, err.get("message") or "error"
 
 
+MAX_BATCH_BYTES = 90_000_000  # of PDFs, before encoding; both providers have a limit on the size of a batch
+
+
+def _parts(jobs: list[dict], chunk: int) -> list[list[dict]]:
+    """The jobs in batches of at most `chunk` calls and MAX_BATCH_BYTES of PDFs."""
+    parts, size = [], 0
+    for j in jobs:
+        p = j["params"]
+        content = [b for m in p.get("messages") or p.get("input") or [] if isinstance(m, dict) and isinstance(m["content"], list) for b in m["content"]]
+        own = sum(PDFS[b["sha256"]][0].stat().st_size for b in content if b["type"] == "pdf")
+        if not parts or len(parts[-1]) >= chunk or size + own > MAX_BATCH_BYTES:
+            parts.append([])
+            size = 0
+        parts[-1].append(j)
+        size += own
+    return parts
+
+
 BATCHES = {"anthropic": _AnthropicBatches, "openai": _OpenAIBatches}
 
 
@@ -393,8 +411,7 @@ def run_batch(jobs: list[dict], cache: Cache, state_path: Path, chunk: int = 100
             by_model.setdefault(j["params"]["model"], []).append(j)
     for model, to_send in by_model.items():
         name = "openai" if is_openai({"model": model}) else "anthropic"
-        for i in range(0, len(to_send), chunk):
-            part = to_send[i:i + chunk]
+        for part in _parts(to_send, chunk):
             batch_id = api(name).submit(part)
             state["batches"].append({"id": batch_id, "provider": name, "keys": [j["key"] for j in part],
                                      "collected": False})

@@ -52,6 +52,11 @@ results.
 - `location`: the section, table or figure, and the page of the PDF, such as "Table 2, p. 5". Never the paper's own words.
 - `note`: your own words, short. Never copy a sentence from the paper.
 - Copy values as printed. Don't calculate, convert, round or combine.
+- One value per row. Two doses, intensities or durations are two rows.
+- Two spreads for one value, such as a ± and a confidence interval, are two rows with the same value. Don't move one of them to
+  `note`.
+- If rows differ only in which drug, reason for leaving or stage of the study they are about, `note` says which, in a few words
+  without numbers.
 
 ## How to work
 1. Read the whole paper before writing any row. List the groups, choose one short name for each, and use it everywhere.

@@ -1,12 +1,13 @@
 """What extraction from full texts needs apart from the model calls: the settings, the messages, comparing the checkers'
 answers with the rows, putting in errors, and pairing two extractions. Calls no model.
 
-How it works: pipeline/06_extract/methods.md. Prompts: prompts/06_extract/full_text/."""
+How it works: pipeline/06_extract/methods.md. The calls: full_text_calls.py. Prompts: prompts/06_extract/full_text/."""
 
 import random
 import re
 import subprocess
 from collections import Counter, defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
@@ -21,7 +22,9 @@ COLUMNS = [*x.COLUMNS, "source", "location"]
 # Rows in words: the checkers are shown these and asked whether the paper supports them. All others are looked up.
 IN_WORDS = {"population", "blinding", "primary_outcome", "registration", "data_collection_period", "statin", "co_intervention",
             "training", "measurement", "measured_only", "statin_adherence", "other"}
+SAY_ABOUT = {"n", "n_left", "dose"}  # the question always says which stage, reason or drug is meant, if the row does
 NO_VALUE = ("no_number", "not_in_text", "")
+MIN_PAGE_TEXT = 500  # characters per page; with less, a PDF is taken for a scan
 MAX_SHARED_WORDS = 12  # a published field with this many words in a row from the paper is a quote
 
 
@@ -31,10 +34,10 @@ def merge(a: dict, b: dict) -> dict:
     return {**a, **{k: merge(a[k], v) if isinstance(v, dict) and isinstance(a.get(k), dict) else v for k, v in b.items()}}
 
 
-def settings(path: Path) -> dict:
+def settings(path: Path | None = None) -> dict:
     """`full_text` in config/default.yaml, with what the given file changes."""
     base = yaml.safe_load((ROOT / "config" / "default.yaml").read_text(encoding="utf-8"))["full_text"]
-    return merge(base, yaml.safe_load(Path(path).read_text(encoding="utf-8"))["full_text"])
+    return merge(base, yaml.safe_load(Path(path).read_text(encoding="utf-8"))["full_text"]) if path else base
 
 
 def in_scope(claim: dict) -> str:
@@ -47,12 +50,6 @@ def prompt(path: str, ex: dict) -> str:
     text = re.sub(r"\A<!--.*?-->\s*", "", (ROOT / path).read_text(encoding="utf-8"), flags=re.S)
     return (text.replace("{in_scope}", in_scope(describe.load_claim()))
             .replace("{also_take}", "\n".join(f"- {line}" for line in ex["also_take"])).strip())
-
-
-def what_to_take(ex: dict) -> str:
-    """The part of the extractor's instructions that says what to take, for the search for gaps."""
-    text = prompt(ex["prompt"], ex)
-    return text[text.index("## What to take"):text.index("## Where to look")].strip()
 
 
 def fields(defs: dict) -> list[str]:
@@ -90,7 +87,7 @@ LOOK_UP_SCHEMA = _obj({
                           "spread": TEXT, "spread_type": _one_of(x.SPREAD_TYPES), "n": TEXT, "location": TEXT, "note": TEXT})),
     "statements": _list(_obj({"number": TEXT, "answer": _one_of(["supported", "contradicted", "not_in_paper"]), "location": TEXT,
                               "note": TEXT}))})
-RULINGS = ["keep", "change", "remove", "add", "leave_out", "cannot_tell"]
+RULINGS = ["keep", "change", "remove", "cannot_tell"]
 
 
 def second_look_schema(defs: dict) -> dict:
@@ -100,14 +97,18 @@ def second_look_schema(defs: dict) -> dict:
 
 # ---------------------------------------------------------------- messages
 
-def reader_message(defs: dict) -> str:
+def reader_message(defs: dict, abstract_read: bool = True) -> str:
     return (f"The definitions of the format:\n\n{defs['text']}\n\n"
             "For this task:\n"
             "- The source is the attached paper, and nothing else.\n"
             "- `id`, `reference` and `by` are filled in by code, and `outcome_shared` in a later step. Leave them out.\n"
             "- Use `not_in_text` only for a design tag the paper doesn't settle, and `no_number` for a result given only in words.\n"
             "- Leave a column that doesn't apply as an empty string; for `spread_type`, use `none`.\n"
-            "- Return only the rows.")
+            + ("" if abstract_read else NO_ABSTRACT) + "- Return only the rows.")
+
+
+NO_ABSTRACT = ("- This paper's abstract has not been read separately. Where the instructions say to make no rows from the abstract, "
+               "make rows for what only the abstract gives, with `Abstract` as the `location`.\n")
 
 
 def _what(r: dict) -> str:
@@ -127,22 +128,40 @@ def _statement(r: dict, tags: dict) -> str:
         return f"{about}; the tag is: {r['value']} (allowed: {', '.join(tags[r['field']])}, not_in_text)"
     if r["field"] == "measured_only":
         return f"this was measured in the study: {r['outcome']}"
-    says = r["value"] if r["value"] not in NO_VALUE else "reported without a number"
-    note = f" ({r['note']})" if r["note"] else ""
-    return f"{about}; the paper says: {says}{' ' + r['unit'] if r['unit'] else ''}{note}"
+    says = f"{r['value']} {r['unit']}".strip() if r["value"] not in NO_VALUE else "reported without a number"
+    says += f", spread {r['spread']} ({r['spread_type']})" if r["spread"] else ""
+    says += f", n = {r['n']}" if r["n"] else ""
+    return f"{about}; the paper says: {says}" + (f" ({r['note']})" if r["note"] else "")
+
+
+def _about(r: dict) -> str:
+    """Which drug, reason or stage a row is about, from its note. Left out if it could give the value away."""
+    return "" if re.search(r"\d", r["note"]) else r["note"].strip()
 
 
 def questions(rows: list[dict], tags: dict) -> dict:
-    """Number -> what to ask and the rows it is about. Rows that ask the same (the paper gives two values) share one."""
-    out, seen = {}, {}
+    """Number -> what to ask and the rows it is about. A value is asked for without being shown. Rows that ask the same are told apart
+    by their notes; if that is not enough, they are shown as statements, since no answer could be held against them. Rows with a
+    `conflict` share a question: the paper gives two values, and either answer fits."""
+    same, out, shown = defaultdict(list), {}, []
     for r in rows:
         if looked_up(r, tags):
-            what = _what(r)
-            if what not in seen:
-                seen[what] = f"v{len(seen) + 1}"
-                out[seen[what]] = {"kind": "value", "text": what, "rows": []}
-            out[seen[what]]["rows"].append(r)
-    for i, r in enumerate([r for r in rows if not looked_up(r, tags)], 1):
+            same[_what(r), bool(r["conflict"])].append(r)
+
+    def ask(text, about):
+        out[f"v{len(out) + 1}"] = {"kind": "value", "text": text, "rows": about}
+
+    for (what, conflict), group in same.items():
+        if conflict or (len(group) == 1 and group[0]["field"] not in SAY_ABOUT):
+            ask(what, group)
+            continue
+        notes = Counter(_about(r).lower() for r in group)
+        for r in group:
+            if len(group) == 1 or (_about(r) and notes[_about(r).lower()] == 1):
+                ask(what + (f"; about: {_about(r)}" if _about(r) else ""), [r])
+            else:
+                shown.append(r["id"])
+    for i, r in enumerate([r for r in rows if not looked_up(r, tags) or r["id"] in shown], 1):
         out[f"s{i}"] = {"kind": "statement", "text": _statement(r, tags), "rows": [r]}
     return out
 
@@ -159,25 +178,16 @@ def look_up_message(defs: dict, rows: list[dict], qs: dict) -> str:
             f"Statements to check, in the same way:\n{part('statement')}")
 
 
-def gaps_message(defs: dict, ex: dict, rows: list[dict]) -> str:
-    taken = "\n".join(f"- {_what(r)}" for r in rows)
-    return (f"The definitions of the format:\n\n{defs['text']}\n\nWhat was to be taken:\n\n{what_to_take(ex)}\n\n"
-            f"The groups:\n{_groups(rows)}\n\nWhat was taken, without the values:\n{taken}")
-
-
 def _show(r: dict) -> str:
     return "; ".join(f"{c}: {r[c]}" for c in COLUMNS if c != "quote" and r.get(c) and not (c == "spread_type" and r[c] == "none"))
 
 
-def second_look_message(defs: dict, ex: dict, disputes: list[dict]) -> str:
-    out = []
-    for d in disputes:
-        lines = [f"{d['number']}. " + (f"The extracted row: {_show(d['row'])}" if d["row"] else "There is no extracted row for this.")]
-        lines += [f"   Another answer: {a}" for a in d["others"]]
-        out.append("\n".join(lines))
+def second_look_message(defs: dict, ex: dict, disputes: list[dict], abstract_read: bool = True) -> str:
+    out = ["\n".join([f"{d['number']}. The extracted row: {_show(d['row'])}", *(f"   Another answer: {a}" for a in d["others"])])
+           for d in disputes]
     return (f"The definitions of the format:\n\n{defs['text']}\n\nThe instructions for the extraction:\n\n"
-            f"{prompt(ex['prompt'], ex)}\n\n---\n\nThe places to settle. Give one ruling for each, with its number. Put the whole row in `row` for "
-            "`change` and `add`, and leave `row` empty otherwise:\n\n" + "\n\n".join(out))
+            f"{prompt(ex['prompt'], ex)}\n{'' if abstract_read else NO_ABSTRACT}\n---\n\nThe places to settle. Give one ruling for each, "
+            "with its number. Put the whole row in `row` for `change`, and leave `row` empty otherwise:\n\n" + "\n\n".join(out))
 
 
 # ---------------------------------------------------------------- comparing answers
@@ -222,12 +232,13 @@ def tally(qs: dict, answers: list[dict], tolerance: float) -> dict:
     out = {}
     for number, q in qs.items():
         for r in q["rows"]:
-            t = {"same": 0, "other": 0, "unclear": 0, "differs_in": Counter(), "others": []}
-            for a in answers:
+            t = {"same": 0, "other": 0, "unclear": 0, "no_answer": 0, "differs_in": Counter(), "others": [], "each": []}
+            for i, a in enumerate(answers, 1):
                 part = (a or {}).get("values" if q["kind"] == "value" else "statements", [])
-                ans = next((i for i in part if i["number"].strip().rstrip(".") == number), None)
+                ans = next((p for p in part if p["number"].strip().rstrip(".") == number), None)
                 if ans is None:
-                    t["unclear"] += 1
+                    t["no_answer"] += 1
+                    t["each"].append({"reading": i, "asked_as": q["kind"], "result": "no_answer"})
                     continue
                 if q["kind"] == "statement":
                     result, why = ("same", "") if ans["answer"] == "supported" else ("other", ans["answer"].replace("_", " "))
@@ -241,6 +252,7 @@ def tally(qs: dict, answers: list[dict], tolerance: float) -> dict:
                             + (f", n = {ans['n']}" if ans["n"] else ""))
                     said += f". {ans['note']}" if ans["note"] else ""
                 t[result] += 1
+                t["each"].append({**ans, "reading": i, "asked_as": q["kind"], "result": result, "differs_in": why if result == "other" else ""})
                 if result == "other":
                     t["differs_in"][why] += 1
                     said += f" [{ans['location']}]" if ans["location"] else ""
@@ -256,37 +268,12 @@ def place(r: dict) -> str:
     return f"{'table' if m.group(1).lower() == 'table' else 'figure'} {m.group(2)}" if m else r.get("source", "")
 
 
-def _words(s: str) -> set:
-    return set(re.findall(r"[a-z0-9]+", x.clean(s).lower()))
-
-
-def find_gaps(rows: list[dict], answers: list[dict], at: int) -> list[dict]:
-    """Values the extraction lacks that at least `at` of the checks found. Two checks found the same if they give the same
-    numbers from the same place, or, for a row without a number, the same field with an outcome that shares a word."""
-    have = {(signed(r["value"])[1], place(r)) for r in rows if signed(r["value"])[1]}
-    found = []
-    for i, a in enumerate(answers):
-        for r in (a or {}).get("rows", []):
-            nums = signed(r["value"])[1]
-            if r["origin"] == "cited" or (nums and (nums, place(r)) in have):
-                continue
-            for g in found:
-                same = (nums, place(r)) == (g["nums"], place(g["row"])) if nums or g["nums"] else (
-                    r["field"] == g["row"]["field"] and bool(_words(r["outcome"]) & _words(g["row"]["outcome"])))
-                if same and (r["arm"] == g["row"]["arm"] or not nums or i not in g["by"]):
-                    g["by"].add(i)
-                    break
-            else:
-                found.append({"nums": nums, "row": r, "by": {i}})
-    return [g for g in found if len(g["by"]) >= at]
-
-
 # ---------------------------------------------------------------- planted errors
 
 def plant(rows: list[dict], tags: dict, number: int, seed: str) -> tuple[list[dict], list[dict]]:
     """A copy of the rows with errors put in, and what they are. The kinds take turns; a row gets one error at most."""
     rng, rows = random.Random(seed), [dict(r) for r in rows]
-    used, planted, removed = set(), [], set()
+    used, planted = set(), []
 
     def pair(differ: str):
         same = ["arm", "outcome", "time", "field", "unit"]
@@ -335,7 +322,6 @@ def plant(rows: list[dict], tags: dict, number: int, seed: str) -> tuple[list[di
                                    lambda r: r.update(value=x.clean(r["value"])[1:] if x.clean(r["value"]).startswith("-") else "-" + r["value"])),
         "wrong tag": lambda: pick(lambda r: r["field"] in tags and r["value"] in tags[r["field"]],
                                   lambda r: r.update(value=rng.choice([v for v in tags[r["field"]] if v != r["value"]]))),
-        "row removed": lambda: pick(lambda r: looked_up(r, tags), lambda r: removed.add(r["id"])),
     }
     misses = 0
     names = list(kinds)
@@ -350,17 +336,26 @@ def plant(rows: list[dict], tags: dict, number: int, seed: str) -> tuple[list[di
             continue
         misses = 0
         used |= {r["id"] for r in hit}
-        planted.append({"kind": kind, "rows": [r["id"] for r in hit], "was": before[hit[0]["id"]], "now": dict(hit[0])})
-    return [r for r in rows if r["id"] not in removed], planted
+        planted.append({"kind": kind, "rows": [r["id"] for r in hit], "was": [before[r["id"]] for r in hit], "now": [dict(r) for r in hit]})
+    return rows, planted
 
 
-def caught(planted: dict, tallies: dict, gaps: list[dict], object_at: int) -> bool:
-    if planted["kind"] == "row removed":
-        return any(g["nums"] == signed(planted["was"]["value"])[1] for g in gaps)
+def caught(planted: dict, tallies: dict, object_at: int) -> bool:
     return any(tallies[i]["other"] >= object_at for i in planted["rows"])
 
 
+def corrected(planted: dict, after: dict) -> bool:
+    """Whether every row the error is in says what it said before the error. `after` is row id -> row, after the second look."""
+    def says(r):
+        return signed(r["value"]), signed(r["spread"])[1], r["spread_type"], "" if x.numbers(r["value"]) else r["value"].strip().lower()
+    return all(r["id"] in after and says(after[r["id"]]) == says(r) for r in planted["was"])
+
+
 # ---------------------------------------------------------------- pairing two extractions
+
+def _words(s: str) -> set:
+    return set(re.findall(r"[a-z0-9]+", x.clean(s).lower()))
+
 
 def pair_up(a: list[dict], b: list[dict], tags: dict) -> list[dict]:
     """The places where two extractions of a paper differ. Rows with numbers are paired by the numbers, first from the same place
@@ -430,6 +425,11 @@ def pages(path: Path) -> int:
     return int(re.search(r"^Pages:\s+(\d+)", out, re.M).group(1))
 
 
+def no_text(text: str, n_pages: int) -> bool:
+    """Whether the PDF has too little text to be anything but a scan. Code could then neither find quotes nor keep them out."""
+    return len(text.strip()) < MIN_PAGE_TEXT * n_pages
+
+
 def _flat(s: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9<>=.%]+", " ", x.clean(s).lower())).strip()
 
@@ -444,12 +444,25 @@ def quote_status(row: dict, text: str) -> str:
     return "table, not found" if row["source"] == "table" else "quote not found"
 
 
-def without_quotes(row: dict, text: str) -> dict:
-    """The row as it can be published: no `quote`, and no field with a long stretch of the paper's words."""
-    paper = f" {_flat(text)} "
+@lru_cache(maxsize=64)
+def _flat_paper(text: str) -> str:
+    return f" {_flat(text)} "
 
-    def copied(s):
-        w = _flat(s).split()
-        return any(f" {' '.join(w[i:i + MAX_SHARED_WORDS])} " in paper for i in range(len(w) - MAX_SHARED_WORDS + 1))
 
-    return {k: "[removed: words from the paper]" if copied(str(v)) else v for k, v in row.items() if k != "quote"}
+def _copied(s: str, paper: str) -> bool:
+    w = _flat(s).split()
+    return any(f" {' '.join(w[i:i + MAX_SHARED_WORDS])} " in paper for i in range(len(w) - MAX_SHARED_WORDS + 1))
+
+
+def without_quotes(row, text: str):
+    """What can be published of a row or an answer: no field for quotes, and none with a long stretch of the paper's words."""
+    paper = _flat_paper(text)
+
+    def strip(v):
+        if isinstance(v, dict):
+            return {k: strip(w) for k, w in v.items() if not k.endswith("quote")}
+        if isinstance(v, list):
+            return [strip(w) for w in v]
+        return "[removed: words from the paper]" if _copied(str(v), paper) else v
+
+    return strip(row)
