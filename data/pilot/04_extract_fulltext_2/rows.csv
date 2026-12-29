@@ -1,0 +1,540 @@
+id,reference,arm,outcome,time,field,value,unit,spread,spread_type,n,origin,conflict,note,source,location,by
+pmid-23583255-f001,pmid-23583255,all,,,population,25 to 59,years,,none,,own,,age limits for eligibility,text,"Methods, Participants, p. 3",claude-opus-5-6
+pmid-23583255-f002,pmid-23583255,all,,,population,"overweight or obese, BMI 26 to 39",kg/m2,,none,,own,,BMI limits for eligibility,text,"Methods, Participants, p. 3",claude-opus-5-6
+pmid-23583255-f003,pmid-23583255,all,,,population,[removed: words from the paper],,,none,,own,,activity criterion for eligibility,text,"Methods, Participants, p. 3",claude-opus-5-6
+pmid-23583255-f004,pmid-23583255,all,,,population,"weight stable, change of no more than 5% in the previous 3 months",,,none,,own,,weight criterion for eligibility,text,"Methods, Participants, p. 3",claude-opus-5-6
+pmid-23583255-f005,pmid-23583255,all,,,population,at least 2 of the 5 metabolic syndrome risk factors (NCEP ATP III),,,none,,own,,risk criterion for eligibility,text,"Methods, Participants, p. 3",claude-opus-5-6
+pmid-23583255-f006,pmid-23583255,all,,,population,excluded: smoking; statins or other drugs or supplements affecting lipids or body weight; changes in other medications or supplements in the previous 3 months,,,none,,own,,exclusions on smoking and medication; medicines actually used are not reported,text,"Methods, Participants, p. 3",claude-opus-5-6
+pmid-23583255-f007,pmid-23583255,all,,,population,"excluded: cardiovascular disease, diabetes mellitus, other metabolic diseases, cancer, HIV or AIDS, positive exercise stress test, problems preventing treadmill walking",,,none,,own,,exclusions on disease,text,"Methods, Participants, p. 3",claude-opus-5-6
+pmid-23583255-f008,pmid-23583255,all,,,population,statin-naïve,,,none,,own,,no earlier statin use,text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f009,pmid-23583255,all,,,population,volunteers recruited through advertisements and word-of-mouth,,,none,,own,,recruitment; University of Missouri study,text,"Methods, Participants, p. 3",claude-opus-5-6
+pmid-23583255-f010,pmid-23583255,all,,,other,block-randomised,,,none,,own,,method of allocation; block size not given,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f011,pmid-23583255,all,,,other,"stratified by age, gender and BMI",,,none,,own,,stratification of allocation,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f012,pmid-23583255,all,,,blinding,"participants not blinded, no placebo",,,none,,own,,blinding of assessors is not mentioned,text,"Discussion, p. 6",claude-opus-5-6
+pmid-23583255-f013,pmid-23583255,all,,,primary_outcome,cardiorespiratory fitness,,,none,,own,,stated as the trial's aim; the word primary is used only in the abstract,text,"Introduction, p. 2",claude-opus-5-6
+pmid-23583255-f014,pmid-23583255,all,,,primary_outcome,skeletal muscle citrate synthase activity,,,none,,own,,stated as the trial's aim; the word primary is used only in the abstract,text,"Introduction, p. 2",claude-opus-5-6
+pmid-23583255-f015,pmid-23583255,all,,,follow_up,12,weeks,,none,,own,,measured at the start and the end only,text,"Methods, Assessments, p. 3",claude-opus-5-6
+pmid-23583255-f016,pmid-23583255,all,,,other,"2-way repeated measures analysis of variance, least significant difference post hoc tests",,,none,,own,,statistical test,text,"Methods, Statistical analysis, p. 4",claude-opus-5-6
+pmid-23583255-f017,pmid-23583255,all,,,other,three-day dietary control before blood collection and muscle biopsy,,,none,,own,,"habitual diet recorded in a diary, then repeated before the second visit",text,"Methods, Assessments, p. 4",claude-opus-5-6
+pmid-23583255-f018,pmid-23583255,St+Ex,,,statin,simvastatin,,,none,,own,,,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f019,pmid-23583255,Ex,,,statin,none,,,none,,own,,"exercise alone, without placebo",text,"Discussion, p. 6",claude-opus-5-6
+pmid-23583255-f020,pmid-23583255,St+Ex,,,dose,40,mg/day,,none,,own,,,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f021,pmid-23583255,St+Ex,,,statin_duration,12,weeks,,none,,own,,taken alongside the training programme; exact start of the statin is not stated,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f022,pmid-23583255,St+Ex,,,statin_adherence,not quantified; participants asked about problems taking the medication,,,none,,own,,no tablet count; the answers are not reported,text,"Results, Adherence, p. 5",claude-opus-5-6
+pmid-23583255-f023,pmid-23583255,St+Ex,,,statin_adherence,cholesterol uniformly lowered,,,none,,own,,used by the authors as indirect evidence of good adherence,text,"Results, Adherence, p. 5",claude-opus-5-6
+pmid-23583255-f024,pmid-23583255,all,,,training,"supervised aerobic training, treadmill walking or jogging",,,none,,own,,"same programme in both groups, in a campus fitness facility",text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f025,pmid-23583255,all,,,duration,12,weeks,,none,,own,programme length,total length as stated in most places,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f026,pmid-23583255,all,,,duration,12,weeks,,none,,own,programme length,"described as what remained after a two-week build-up, which does not fit the stated total",text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f027,pmid-23583255,all,,,training_frequency,3,days/week,,none,,own,,first week,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f028,pmid-23583255,all,,,training_frequency,5,days/week,,none,,own,,second week,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f029,pmid-23583255,all,,,training_frequency,5,days/week,,none,,own,,remaining weeks,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f030,pmid-23583255,all,,,session_length,30,minutes,,none,,own,,first two weeks,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f031,pmid-23583255,all,,,session_length,45,minutes,,none,,own,,remaining weeks,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f032,pmid-23583255,all,,,training_intensity,60–75,% of heart rate reserve,,none,,own,,"prescribed, same throughout the programme",text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f033,pmid-23583255,all,,,training_intensity,60–75,% of VO2peak,,none,,own,,approximate equivalent of the heart rate target,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f034,pmid-23583255,all,training intensity,,measurement,Polar heart rate monitors,,,none,,own,,intensity actually reached is not reported,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f035,pmid-23583255,all,training adherence,,measurement,sessions completed divided by sessions prescribed,,,none,,own,,,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f036,pmid-23583255,Ex,training adherence,after,training_adherence,95,% of prescribed sessions,2,not stated,,own,,over the whole programme,text,"Results, Adherence, p. 5",claude-opus-5-6
+pmid-23583255-f037,pmid-23583255,St+Ex,training adherence,after,training_adherence,95,% of prescribed sessions,1,not stated,,own,,over the whole programme,text,"Results, Adherence, p. 5",claude-opus-5-6
+pmid-23583255-f038,pmid-23583255,St+Ex vs Ex,training adherence,after,p_between,no_number,,,none,,own,,no difference; p-value not given,text,"Results, Adherence, p. 5",claude-opus-5-6
+pmid-23583255-f039,pmid-23583255,all,,,n_randomised,41,,,none,,own,,printed as a word,text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f040,pmid-23583255,Ex,,,n_randomised,21,,,none,,own,,,text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f041,pmid-23583255,St+Ex,,,n_randomised,20,,,none,,own,,,text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f042,pmid-23583255,Ex,,,n_left,3,,,none,,own,,total for the group; separate reasons in the next rows,text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f043,pmid-23583255,Ex,,,n_left,1,,,none,,own,,lack of time,text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f044,pmid-23583255,Ex,,,n_left,1,,,none,,own,,wanted to lose weight,text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f045,pmid-23583255,Ex,,,n_left,1,,,none,,own,,foot injury not caused by the study,text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f046,pmid-23583255,St+Ex,,,n_left,1,,,none,,own,,"unrelated complications, not specified",text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f047,pmid-23583255,all,,,n_completed,37,,,none,,own,,printed as a word,text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f048,pmid-23583255,Ex,cardiorespiratory fitness and blood variables,,n_analysed,18,,,none,,own,,"Table 1 agrees; the abstract gives 19 completers for this group, apparently swapped",text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f049,pmid-23583255,St+Ex,cardiorespiratory fitness and blood variables,,n_analysed,19,,,none,,own,,"Table 1 agrees; the abstract gives 18 completers for this group, apparently swapped",text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f050,pmid-23583255,Ex,citrate synthase activity,,n_analysed,17,,,none,,own,,same number in the Methods,text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f051,pmid-23583255,St+Ex,citrate synthase activity,,n_analysed,12,,,none,,own,n citrate synthase St+Ex,number given in the Results,text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f052,pmid-23583255,St+Ex,citrate synthase activity,,n_analysed,13,,,none,,own,n citrate synthase St+Ex,number given in the Methods; too little tissue for the others,text,"Methods, Assessments, p. 4",claude-opus-5-6
+pmid-23583255-f053,pmid-23583255,St+Ex,mitochondrial oxidative phosphorylation protein content,,n_analysed,13,,,none,,own,,too little tissue for the others,text,"Methods, Assessments, p. 4",claude-opus-5-6
+pmid-23583255-f054,pmid-23583255,Ex,mitochondrial oxidative phosphorylation protein content,,n_analysed,17,,,none,,own,,too little tissue for the others,text,"Methods, Assessments, p. 4",claude-opus-5-6
+pmid-23583255-f055,pmid-23583255,Ex,age,before,mean,43.8,years,12.9,SD,18,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f056,pmid-23583255,St+Ex,age,before,mean,42.5,years,9.6,SD,19,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f057,pmid-23583255,all,sex: male,before,count,13,,,none,37,own,,completers,text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f058,pmid-23583255,all,sex: female,before,count,24,,,none,37,own,,completers,text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f059,pmid-23583255,Ex,sex: male,before,count,7,,,none,18,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f060,pmid-23583255,Ex,sex: female,before,count,11,,,none,18,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f061,pmid-23583255,St+Ex,sex: male,before,count,6,,,none,19,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f062,pmid-23583255,St+Ex,sex: female,before,count,13,,,none,19,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f063,pmid-23583255,Ex,body weight,before,mean,97.9,kg,18.4,SD,18,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f064,pmid-23583255,St+Ex,body weight,before,mean,98.2,kg,19.8,SD,19,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f065,pmid-23583255,Ex,BMI,before,mean,33.9,kg·m−1,4.6,SD,18,own,,"unit as printed, presumably meant per square metre",table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f066,pmid-23583255,St+Ex,BMI,before,mean,33.9,kg·m−1,4.6,SD,19,own,,"unit as printed, presumably meant per square metre; identical to the other group",table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f067,pmid-23583255,St+Ex vs Ex,all outcome variables measured,before,p_between,no_number,,,none,,own,,groups alike at the start; no p-value given,text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f068,pmid-23583255,all,LDL cholesterol,,measurement,"calculated with the Friedewald equation, fasting blood",,,none,,own,,the preceding sentence also lists LDL among values assayed by a commercial laboratory,text,"Methods, Assessments, p. 3",claude-opus-5-6
+pmid-23583255-f069,pmid-23583255,Ex,LDL cholesterol,before,mean,122.7,mg/dl,37.1,SD,18,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f070,pmid-23583255,Ex,LDL cholesterol,after,mean,125.6,mg/dl,43.8,SD,18,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f071,pmid-23583255,St+Ex,LDL cholesterol,before,mean,147.9,mg/dl,55.2,SD,19,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f072,pmid-23583255,St+Ex,LDL cholesterol,after,mean,90.9,mg/dl,31.2,SD,19,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f073,pmid-23583255,St+Ex,LDL cholesterol,change,change_pct,-38,%,,none,,own,,,text,"Results, Lipid profiles, p. 5",claude-opus-5-6
+pmid-23583255-f074,pmid-23583255,St+Ex,LDL cholesterol,change,p_within,<0.001,,,none,,own,,,text,"Results, Lipid profiles, p. 5",claude-opus-5-6
+pmid-23583255-f075,pmid-23583255,Ex,LDL cholesterol,change,p_within,no_number,,,none,,own,,not significant,text,"Results, Lipid profiles, p. 5",claude-opus-5-6
+pmid-23583255-f076,pmid-23583255,St+Ex vs Ex,LDL cholesterol,change,p_between,<0.001,,,none,,own,,the table marks the same comparison with a looser threshold,text,"Results, Lipid profiles, p. 5",claude-opus-5-6
+pmid-23583255-f077,pmid-23583255,all,VO2peak,,measurement,expired gas analysis with a metabolic cart during a ramped treadmill test (Bruce protocol),,,none,,own,,,text,"Methods, Assessments, p. 4",claude-opus-5-6
+pmid-23583255-f078,pmid-23583255,all,VO2peak,,measurement,"volitional exhaustion plus at least 3 of 4 criteria: respiratory exchange ratio ≥ 1.10, peak heart rate within 10 beats of age predicted maximum, perceived exertion ≥ 18, plateau in oxygen consumption",,,none,,own,,criteria for a valid peak,text,"Methods, Assessments, p. 4",claude-opus-5-6
+pmid-23583255-f079,pmid-23583255,Ex,VO2peak,before,mean,26.9,ml/kg/min,1.9,SE,,own,,"read off the axis, accurate to about half a unit",figure,"Figure 1A, p. 10",claude-opus-5-6
+pmid-23583255-f080,pmid-23583255,Ex,VO2peak,after,mean,29.5,ml/kg/min,2.3,SE,,own,,"read off the axis, accurate to about half a unit",figure,"Figure 1A, p. 10",claude-opus-5-6
+pmid-23583255-f081,pmid-23583255,St+Ex,VO2peak,before,mean,26.1,ml/kg/min,1.4,SE,,own,,"read off the axis, accurate to about half a unit",figure,"Figure 1A, p. 10",claude-opus-5-6
+pmid-23583255-f082,pmid-23583255,St+Ex,VO2peak,after,mean,26.5,ml/kg/min,1.3,SE,,own,,"read off the axis, accurate to about half a unit",figure,"Figure 1A, p. 10",claude-opus-5-6
+pmid-23583255-f083,pmid-23583255,Ex,VO2peak,change,mean,2.6,ml/kg/min,0.8,SE,,own,,"read off the axis, accurate to about a tenth of a unit",figure,"Figure 1B, p. 10",claude-opus-5-6
+pmid-23583255-f084,pmid-23583255,St+Ex,VO2peak,change,mean,0.4,ml/kg/min,0.3,SE,,own,,"read off the axis, accurate to about a tenth of a unit",figure,"Figure 1B, p. 10",claude-opus-5-6
+pmid-23583255-f085,pmid-23583255,Ex,VO2peak,change,change_pct,10,%,,none,,own,,per kg body weight,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f086,pmid-23583255,Ex,VO2peak,change,p_within,<0.005,,,none,,own,,per kg body weight; the abstract gives P<0.05,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f087,pmid-23583255,St+Ex,VO2peak,change,p_within,no_number,,,none,,own,,not significant; a percentage for this group is given only in the abstract,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f088,pmid-23583255,St+Ex vs Ex,VO2peak,change,p_between,<0.005,,,none,,own,,per kg body weight; smaller gain with the statin,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f089,pmid-23583255,Ex,absolute VO2peak,change,p_within,no_number,,,none,,own,,"significant increase; in litres per minute, levels not reported",text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f090,pmid-23583255,St+Ex,absolute VO2peak,change,p_within,no_number,,,none,,own,,no significant increase; levels not reported,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f091,pmid-23583255,St+Ex vs Ex,absolute VO2peak,change,p_between,<0.005,,,none,,own,,one p-value given jointly for all ways of expressing fitness,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f092,pmid-23583255,Ex,VO2peak relative to lean body mass,change,p_within,no_number,,,none,,own,,significant increase; levels not reported,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f093,pmid-23583255,St+Ex,VO2peak relative to lean body mass,change,p_within,no_number,,,none,,own,,no significant increase; levels not reported,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f094,pmid-23583255,St+Ex vs Ex,VO2peak relative to lean body mass,change,p_between,<0.005,,,none,,own,,one p-value given jointly for all ways of expressing fitness,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f095,pmid-23583255,Ex,treadmill time to exhaustion,change,p_within,no_number,,,none,,own,,"significant increase; in seconds, levels not reported",text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f096,pmid-23583255,St+Ex,treadmill time to exhaustion,change,p_within,no_number,,,none,,own,,no significant increase; levels not reported,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f097,pmid-23583255,St+Ex vs Ex,treadmill time to exhaustion,change,p_between,<0.005,,,none,,own,,one p-value given jointly for all ways of expressing fitness,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f098,pmid-23583255,Ex,peak workload (METs),change,p_within,no_number,,,none,,own,,significant increase; levels not reported,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f099,pmid-23583255,St+Ex,peak workload (METs),change,p_within,no_number,,,none,,own,,no significant increase; levels not reported,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f100,pmid-23583255,St+Ex vs Ex,peak workload (METs),change,p_between,<0.005,,,none,,own,,one p-value given jointly for all ways of expressing fitness,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-23583255-f101,pmid-23583255,all,citrate synthase activity,,measurement,"needle biopsy of the vastus lateralis (modified Bergstrom), snap frozen, spectrophotometry",,,none,,own,,used as a marker of mitochondrial content in skeletal muscle,text,"Methods, Assessments, p. 4",claude-opus-5-6
+pmid-23583255-f102,pmid-23583255,Ex,citrate synthase activity,before,mean,100,nmol/min/ug protein,7,SE,,own,,"read off the axis, accurate to about two units",figure,"Figure 2A, p. 11",claude-opus-5-6
+pmid-23583255-f103,pmid-23583255,Ex,citrate synthase activity,after,mean,114,nmol/min/ug protein,4,SE,,own,,"read off the axis, accurate to about two units",figure,"Figure 2A, p. 11",claude-opus-5-6
+pmid-23583255-f104,pmid-23583255,St+Ex,citrate synthase activity,before,mean,111,nmol/min/ug protein,5,SE,,own,,"read off the axis, accurate to about two units",figure,"Figure 2A, p. 11",claude-opus-5-6
+pmid-23583255-f105,pmid-23583255,St+Ex,citrate synthase activity,after,mean,106,nmol/min/ug protein,5,SE,,own,,"read off the axis, accurate to about two units",figure,"Figure 2A, p. 11",claude-opus-5-6
+pmid-23583255-f106,pmid-23583255,Ex,citrate synthase activity,change,mean,13.3,nmol/min/ug protein,5.5,SE,,own,,"read off the axis, accurate to about half a unit",figure,"Figure 2B, p. 11",claude-opus-5-6
+pmid-23583255-f107,pmid-23583255,St+Ex,citrate synthase activity,change,mean,-5.5,nmol/min/ug protein,7.5,SE,,own,,"read off the axis, accurate to about half a unit",figure,"Figure 2B, p. 11",claude-opus-5-6
+pmid-23583255-f108,pmid-23583255,Ex,citrate synthase activity,change,change_pct,13,%,,none,,own,,,text,"Results, Citrate synthase activity, p. 5",claude-opus-5-6
+pmid-23583255-f109,pmid-23583255,Ex,citrate synthase activity,change,p_within,<0.05,,,none,,own,,,text,"Results, Citrate synthase activity, p. 5",claude-opus-5-6
+pmid-23583255-f110,pmid-23583255,St+Ex,citrate synthase activity,change,change_pct,-4.5,%,,none,,own,,,text,"Results, Citrate synthase activity, p. 5",claude-opus-5-6
+pmid-23583255-f111,pmid-23583255,St+Ex,citrate synthase activity,change,p_within,no_number,,,none,,own,,not significant,text,"Results, Citrate synthase activity, p. 5",claude-opus-5-6
+pmid-23583255-f112,pmid-23583255,St+Ex vs Ex,citrate synthase activity,change,p_between,<0.05,,,none,,own,,rise seen only without the statin,text,"Results, Citrate synthase activity, p. 5",claude-opus-5-6
+pmid-23583255-f113,pmid-23583255,all,mitochondrial oxidative phosphorylation protein content,,measurement,immunoblotting with the MitoProfile Total OXPHOS antibody (Abcam),,,none,,own,,vastus lateralis biopsy,text,"Methods, Assessments, p. 4",claude-opus-5-6
+pmid-23583255-f114,pmid-23583255,St+Ex vs Ex,mitochondrial complex I protein content,change,difference,no_number,,,none,,own,,said to resemble citrate synthase; data not shown and no test reported,text,"Results, Citrate synthase activity, p. 5",claude-opus-5-6
+pmid-23583255-f115,pmid-23583255,St+Ex vs Ex,mitochondrial complex II protein content,change,difference,no_number,,,none,,own,,said to resemble citrate synthase; no test reported,text,"Results, Citrate synthase activity, p. 6",claude-opus-5-6
+pmid-23583255-f116,pmid-23583255,St+Ex vs Ex,mitochondrial complex III protein content,change,difference,no_number,,,none,,own,,said to resemble citrate synthase; no test reported,text,"Results, Citrate synthase activity, p. 6",claude-opus-5-6
+pmid-23583255-f117,pmid-23583255,St+Ex vs Ex,mitochondrial complex IV protein content,change,difference,no_number,,,none,,own,,said to resemble citrate synthase; no test reported,text,"Results, Citrate synthase activity, p. 6",claude-opus-5-6
+pmid-23583255-f118,pmid-23583255,all,change in body weight,,measured_only,,,,none,,own,,starting values are in their own rows,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f119,pmid-23583255,all,change in BMI,,measured_only,,,,none,,own,,starting values are in their own rows,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f120,pmid-23583255,all,body fat percentage,,measured_only,,,,none,,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f121,pmid-23583255,all,fat mass,,measured_only,,,,none,,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f122,pmid-23583255,all,lean body mass,,measured_only,,,,none,,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f123,pmid-23583255,all,waist circumference,,measured_only,,,,none,,own,,results not reported,text,"Methods, Assessments, p. 3",claude-opus-5-6
+pmid-23583255-f124,pmid-23583255,all,blood pressure,,measured_only,,,,none,,own,,results not reported,text,"Methods, Assessments, p. 3",claude-opus-5-6
+pmid-23583255-f125,pmid-23583255,all,fasting glucose,,measured_only,,,,none,,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f126,pmid-23583255,all,fasting insulin,,measured_only,,,,none,,own,,results not reported,text,"Methods, Assessments, p. 3",claude-opus-5-6
+pmid-23583255-f127,pmid-23583255,all,triglycerides,,measured_only,,,,none,,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f128,pmid-23583255,all,total cholesterol,,measured_only,,,,none,,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f129,pmid-23583255,all,HDL cholesterol,,measured_only,,,,none,,own,,,table,"Table 1, p. 12",claude-opus-5-6
+pmid-23583255-f130,pmid-23583255,all,resting heart rate,,measured_only,,,,none,,own,,results not reported,text,"Methods, Assessments, p. 4",claude-opus-5-6
+pmid-23583255-f131,pmid-23583255,all,peak heart rate,,measured_only,,,,none,,own,,results not reported,text,"Methods, Assessments, p. 4",claude-opus-5-6
+pmid-23583255-f132,pmid-23583255,St+Ex vs Ex,,,tag_subjects,humans,,,none,,own,,,text,"Results, Study participants, p. 4",claude-opus-5-6
+pmid-23583255-f133,pmid-23583255,St+Ex vs Ex,,,tag_design,randomised parallel,,,none,,own,,,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f134,pmid-23583255,St+Ex vs Ex,,,tag_statin_assignment,randomised,,,none,,own,,,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f135,pmid-23583255,St+Ex vs Ex,,,tag_training,all groups trained,,,none,,own,,,text,"Methods, Study design, p. 3",claude-opus-5-6
+pmid-23583255-f136,pmid-23583255,all,,,tag_document_type,study,,,none,,own,,,text,"Introduction, p. 2",claude-opus-5-6
+pmid-31875915-f001,pmid-31875915,all,,,population,overweight and obese adults with metabolic syndrome,,,none,106,own,,,text,"Materials and Methods, Subjects, p. 2",claude-opus-5-6
+pmid-31875915-f002,pmid-31875915,all,,,population,"previously sedentary, less than 120 min·wk-1 of moderate intensity activity",,,none,,own,,activity level judged by 7-day IPAQ,text,"Materials and Methods, Subjects, p. 2",claude-opus-5-6
+pmid-31875915-f003,pmid-31875915,all,,,population,"excluded: untreated cardiovascular disease, renal disease, or any disease associated with exercise intolerance",,,none,,own,,exclusion criteria,text,"Materials and Methods, Subjects, p. 2",claude-opus-5-6
+pmid-31875915-f004,pmid-31875915,all,,,population,stable body weight (±1%) for the 4 months prior to study onset,,,none,,own,,self-reported,text,"Materials and Methods, Subjects, p. 2",claude-opus-5-6
+pmid-31875915-f005,pmid-31875915,all,,,population,Caucasians living in south Europe,,,none,,own,,,text,"Results, Baseline subjects' characteristics, p. 4",claude-opus-5-6
+pmid-31875915-f006,pmid-31875915,all,,,population,women postmenopausal and not taking hormonal replacement therapy,,,none,,own,,,text,"Results, Baseline subjects' characteristics, p. 4",claude-opus-5-6
+pmid-31875915-f007,pmid-31875915,statin vs control,,,other,nonrandomized block design,,,none,,own,,how groups were formed; membership followed existing statin use,text,"Materials and Methods, Experimental design, p. 2",claude-opus-5-6
+pmid-31875915-f008,pmid-31875915,statin vs control,,,other,[removed: words from the paper],,,none,,own,,"matching variables; the abstract lists age, weight and MetS components instead",text,"Materials and Methods, Experimental design, p. 2",claude-opus-5-6
+pmid-31875915-f009,pmid-31875915,all,,,registration,NCT03019796,,,none,,own,,"ClinicalTrials.gov, dated January 13, 2017; printed only in the trial information line under the abstract",text,"Clinical Trial Information line, p. 1",claude-opus-5-6
+pmid-31875915-f010,pmid-31875915,all,,,other,"mixed-design ANOVA (time, group, time x group)",,,none,,own,,"main statistical test; Bonferroni post hoc if interaction, t-test for initial values and attendance",text,"Materials and Methods, Statistical analysis, p. 4",claude-opus-5-6
+pmid-31875915-f011,pmid-31875915,all,,,other,no separate analysis by sex,,,none,,own,,analysis approach,text,"Results, Baseline subjects' characteristics, p. 4",claude-opus-5-6
+pmid-31875915-f012,pmid-31875915,statin,,,statin,simvastatin,,,none,25,own,,n is the number of users,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f013,pmid-31875915,statin,,,statin,atorvastatin,,,none,17,own,,n is the number of users,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f014,pmid-31875915,statin,,,statin,rosuvastatin,,,none,2,own,,n is the number of users,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f015,pmid-31875915,statin,,,statin,fluvastatin,,,none,2,own,,n is the number of users,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f016,pmid-31875915,control,,,statin,none,,,none,60,own,,statin-naïve,text,"Materials and Methods, Experimental design, p. 2",claude-opus-5-6
+pmid-31875915-f017,pmid-31875915,statin,,,dose,10,mg/d,,none,7,own,,simvastatin,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f018,pmid-31875915,statin,,,dose,20,mg/d,,none,16,own,,simvastatin,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f019,pmid-31875915,statin,,,dose,40,mg/d,,none,2,own,,simvastatin,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f020,pmid-31875915,statin,,,dose,10,mg/d,,none,8,own,,atorvastatin,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f021,pmid-31875915,statin,,,dose,20,mg/d,,none,9,own,,atorvastatin,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f022,pmid-31875915,statin,,,dose,20,mg/d,,none,2,own,,rosuvastatin,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f023,pmid-31875915,statin,,,dose,80,mg/d,,none,2,own,,fluvastatin,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f024,pmid-31875915,statin,,,statin_duration,>6,months,,none,46,own,,before the study; prescribed treatment went on during it,text,"Materials and Methods, Experimental design, p. 2",claude-opus-5-6
+pmid-31875915-f025,pmid-31875915,all,,,co_intervention,advice to keep diet and physical activity habits unchanged,,,none,,own,,backed by monthly feedback from a 3-day food diary and 48 hours of activity wristband,text,"Materials and Methods, Experimental design, p. 3",claude-opus-5-6
+pmid-31875915-f026,pmid-31875915,all,,,training,supervised high-intensity interval training (HIIT),,,none,,own,,exercise mode of the sessions not stated,text,"Materials and Methods, Experimental design, p. 2",claude-opus-5-6
+pmid-31875915-f027,pmid-31875915,all,,,duration,16,weeks,,none,,own,,figure legends call it 4 months,text,"Materials and Methods, Experimental design, p. 2",claude-opus-5-6
+pmid-31875915-f028,pmid-31875915,all,,,training_frequency,3,times per week,,none,,own,,,text,"Materials and Methods, Experimental design, p. 2",claude-opus-5-6
+pmid-31875915-f029,pmid-31875915,all,,,session_length,4 × 4,minutes,,none,,own,,hard intervals; total session time not stated,text,"Materials and Methods, Experimental design, p. 2",claude-opus-5-6
+pmid-31875915-f030,pmid-31875915,all,,,session_length,3,minutes,,none,,own,,each active recovery between intervals,text,"Materials and Methods, Experimental design, p. 2",claude-opus-5-6
+pmid-31875915-f031,pmid-31875915,all,,,training_intensity,90,% HRPEAK,,none,,own,,hard intervals,text,"Materials and Methods, Experimental design, p. 2",claude-opus-5-6
+pmid-31875915-f032,pmid-31875915,all,,,training_intensity,70,% HRPEAK,,none,,own,,active recovery,text,"Materials and Methods, Experimental design, p. 2",claude-opus-5-6
+pmid-31875915-f033,pmid-31875915,all,,,training_intensity,workload adjusted after monthly re-evaluation of HRPEAK,,,none,,own,,progression,text,"Materials and Methods, Experimental design, p. 3",claude-opus-5-6
+pmid-31875915-f034,pmid-31875915,all,intensity reached in training,,measurement,heart rate shown on a screen and supervised in every session; individual session heart rates not recorded,,,none,,own,,so no intensity achieved is reported,text,"Materials and Methods, Experimental design, p. 3",claude-opus-5-6
+pmid-31875915-f035,pmid-31875915,all,,,n_screened,206,,,none,,own,,,figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f036,pmid-31875915,all,,,n,148,,,none,,own,,met metabolic syndrome criteria,figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f037,pmid-31875915,statin,,,n,61,,,none,,own,,"eligible, before withdrawals and allocation",figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f038,pmid-31875915,control,,,n,87,,,none,,own,,"eligible, before withdrawals and allocation",figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f039,pmid-31875915,all,,before,n_left,31,,,none,,own,,"total before allocation, not split by group",figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f040,pmid-31875915,all,,before,n_left,18,,,none,,own,,before allocation: refused,figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f041,pmid-31875915,all,,before,n_left,9,,,none,,own,,before allocation: did not show up or changed mind,figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f042,pmid-31875915,all,,before,n_left,4,,,none,,own,,before allocation: too physically active,figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f043,pmid-31875915,all,,,n,117,,,none,,own,,"allocated, without randomisation",figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f044,pmid-31875915,statin,,,n,50,,,none,,own,,"allocated, without randomisation",figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f045,pmid-31875915,control,,,n,67,,,none,,own,,"allocated, without randomisation",figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f046,pmid-31875915,statin,,,n_left,2,,,none,,own,,during training: sickness,figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f047,pmid-31875915,statin,,,n_left,2,,,none,,own,,during training: relocation,figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f048,pmid-31875915,control,,,n_left,2,,,none,,own,,during training: sickness,figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f049,pmid-31875915,control,,,n_left,3,,,none,,own,,during training: work demands,figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f050,pmid-31875915,control,,,n_left,2,,,none,,own,,during training: changed mind,figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f051,pmid-31875915,all,,,n_completed,106,,,none,,own,,,text,"Materials and Methods, Subjects, p. 2",claude-opus-5-6
+pmid-31875915-f052,pmid-31875915,statin,,,n_completed,46,,,none,,own,,,figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f053,pmid-31875915,control,,,n_completed,60,,,none,,own,,,figure,"Figure 1, p. 2",claude-opus-5-6
+pmid-31875915-f054,pmid-31875915,statin,muscle biopsy (HAD and CS activity),,n_analysed,15,,,none,,own,,biopsy subset,text,"Materials and Methods, Muscle biopsy analysis, p. 4",claude-opus-5-6
+pmid-31875915-f055,pmid-31875915,control,muscle biopsy (HAD and CS activity),,n_analysed,17,,,none,,own,,biopsy subset,text,"Materials and Methods, Muscle biopsy analysis, p. 4",claude-opus-5-6
+pmid-31875915-f056,pmid-31875915,statin,age,before,mean,55,yr,8,SD,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f057,pmid-31875915,control,age,before,mean,53,yr,8,SD,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f058,pmid-31875915,statin vs control,age,before,p_between,0.058,,,none,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f059,pmid-31875915,all,sex: female,before,count,49,,,none,106,own,,,text,"Materials and Methods, Subjects, p. 2",claude-opus-5-6
+pmid-31875915-f060,pmid-31875915,all,sex: male,before,count,57,,,none,106,own,,,text,"Materials and Methods, Subjects, p. 2",claude-opus-5-6
+pmid-31875915-f061,pmid-31875915,statin,sex: female,before,percent,46,%,,none,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f062,pmid-31875915,control,sex: female,before,percent,46,%,,none,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f063,pmid-31875915,statin vs control,sex: female,before,p_between,0.988,,,none,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f064,pmid-31875915,statin,body weight,before,mean,84.6,kg,13.9,SD,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f065,pmid-31875915,control,body weight,before,mean,88.2,kg,14.7,SD,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f066,pmid-31875915,statin vs control,body weight,before,difference,no_number,,,none,,own,,described as similar,text,"Results, Body weight and composition, p. 4",claude-opus-5-6
+pmid-31875915-f067,pmid-31875915,all,BMI,before,mean,32.3,kg·m-2,4.4,SD,106,own,,,text,"Materials and Methods, Subjects, p. 2",claude-opus-5-6
+pmid-31875915-f068,pmid-31875915,statin,BMI,before,mean,31.3,kg·m-2,3.8,SD,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f069,pmid-31875915,control,BMI,before,mean,32.6,kg·m-2,4.2,SD,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f070,pmid-31875915,statin vs control,BMI,before,difference,no_number,,,none,,own,,described as similar,text,"Results, Body weight and composition, p. 4",claude-opus-5-6
+pmid-31875915-f071,pmid-31875915,statin,medication: cholesterol lowering,before,percent,100,%,,none,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f072,pmid-31875915,control,medication: cholesterol lowering,before,percent,0,%,,none,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f073,pmid-31875915,statin,medication: antihypertensive,before,percent,57,%,,none,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f074,pmid-31875915,control,medication: antihypertensive,before,percent,52,%,,none,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f075,pmid-31875915,statin vs control,medication: antihypertensive,before,p_between,0.62,,,none,,own,,column is headed chi-squared; taken to be its p-value,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f076,pmid-31875915,statin,medication: triglyceride lowering,before,percent,4,%,,none,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f077,pmid-31875915,control,medication: triglyceride lowering,before,percent,5,%,,none,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f078,pmid-31875915,statin vs control,medication: triglyceride lowering,before,p_between,0.51,,,none,,own,,column is headed chi-squared; taken to be its p-value,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f079,pmid-31875915,statin,medication: glucose lowering,before,percent,28,%,,none,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f080,pmid-31875915,control,medication: glucose lowering,before,percent,17,%,,none,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f081,pmid-31875915,statin vs control,medication: glucose lowering,before,p_between,0.20,,,none,,own,,column is headed chi-squared; taken to be its p-value,table,"Table 1, p. 3",claude-opus-5-6
+pmid-31875915-f082,pmid-31875915,all,LDL cholesterol,,measurement,calculated with the Friedewald formula from fasting blood,,,none,,own,,,text,"Materials and Methods, Blood analysis, p. 3",claude-opus-5-6
+pmid-31875915-f083,pmid-31875915,statin,LDL cholesterol,before,mean,115.9,mg·dL-1,24.5,SD,,own,,already on statin at this point,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f084,pmid-31875915,statin,LDL cholesterol,after,mean,119.3,mg·dL-1,27.5,SD,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f085,pmid-31875915,control,LDL cholesterol,before,mean,128.4,mg·dL-1,30.1,SD,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f086,pmid-31875915,control,LDL cholesterol,after,mean,129.2,mg·dL-1,28.6,SD,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f087,pmid-31875915,statin vs control,LDL cholesterol,before and after pooled,p_between,0.031,,,none,,own,,ANOVA main effect of group; lower with statin,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f088,pmid-31875915,all,LDL cholesterol,change,p_time,0.273,,,none,,own,,ANOVA main effect of time,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f089,pmid-31875915,statin vs control,LDL cholesterol,change,p_between,0.492,,,none,,own,,time x group interaction,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f090,pmid-31875915,statin,attendance at training sessions,after,training_adherence,88,%,,none,,own,,,text,"Results, Baseline subjects' characteristics, p. 4",claude-opus-5-6
+pmid-31875915-f091,pmid-31875915,control,attendance at training sessions,after,training_adherence,86,%,,none,,own,,,text,"Results, Baseline subjects' characteristics, p. 4",claude-opus-5-6
+pmid-31875915-f092,pmid-31875915,statin vs control,attendance at training sessions,after,p_between,>0.05,,,none,,own,,,text,"Results, Baseline subjects' characteristics, p. 4",claude-opus-5-6
+pmid-31875915-f093,pmid-31875915,all,VO2peak,,measurement,graded cycle-ergometer test to volitional exhaustion with breath-by-breath gas analysis; highest VO2 obtained,,,none,,own,,done after the fat oxidation test and a short rest; secondary criteria if no plateau,text,"Materials and Methods, Metabolic and cardiorespiratory fitness, p. 3",claude-opus-5-6
+pmid-31875915-f094,pmid-31875915,statin,VO2peak,before,mean,1.91,L·min-1,0.63,SD,,own,,,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-31875915-f095,pmid-31875915,control,VO2peak,before,mean,1.91,L·min-1,0.56,SD,,own,,,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-31875915-f096,pmid-31875915,statin vs control,VO2peak,before,difference,0.00,L·min-1,0.12,not stated,,own,,"methods say SD throughout, but the interval fits a standard error",text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-31875915-f097,pmid-31875915,statin vs control,VO2peak,before,difference,0.00,L·min-1,-0.23 to 0.23,CI95,,own,,,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-31875915-f098,pmid-31875915,statin vs control,VO2peak,before,p_between,0.99,,,none,,own,,L·min-1,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-31875915-f099,pmid-31875915,statin,VO2peak,after,mean,2.15,L·min-1,0.65,SD,,own,,"read off the bar and error bar; approximate, fairly sure",figure,"Figure 3A, p. 6",claude-opus-5-6
+pmid-31875915-f100,pmid-31875915,control,VO2peak,after,mean,2.28,L·min-1,0.69,SD,,own,,"read off the bar and error bar; approximate, fairly sure",figure,"Figure 3A, p. 6",claude-opus-5-6
+pmid-31875915-f101,pmid-31875915,statin,VO2peak,change,change_pct,12,%,,none,,own,,from values in L·min-1,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-31875915-f102,pmid-31875915,control,VO2peak,change,change_pct,19,%,,none,,own,,from values in L·min-1,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-31875915-f103,pmid-31875915,statin,VO2peak,change,mean,0.23,L·min-1,0.04,not stated,,own,,"methods say SD throughout, but the interval fits a standard error",text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-31875915-f104,pmid-31875915,statin,VO2peak,change,mean,0.23,L·min-1,0.16 to 0.31,CI95,,own,,,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-31875915-f105,pmid-31875915,control,VO2peak,change,mean,0.37,L·min-1,0.03,not stated,,own,,"methods say SD throughout, but the interval fits a standard error",text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-31875915-f106,pmid-31875915,control,VO2peak,change,mean,0.37,L·min-1,0.30 to 0.43,CI95,,own,,,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-31875915-f107,pmid-31875915,statin,VO2peak,change,p_within,<0.001,,,none,,own,,L·min-1,text,"Results, Cardiorespiratory fitness, p. 5",claude-opus-5-6
+pmid-31875915-f108,pmid-31875915,control,VO2peak,change,p_within,<0.001,,,none,,own,,L·min-1,text,"Results, Cardiorespiratory fitness, pp. 5-6",claude-opus-5-6
+pmid-31875915-f109,pmid-31875915,statin vs control,VO2peak,change,p_between,0.013,,,none,,own,,L·min-1; smaller gain with statin,text,"Results, Cardiorespiratory fitness, p. 6",claude-opus-5-6
+pmid-31875915-f110,pmid-31875915,statin vs control,VO2peak,before and after pooled,p_between,0.599,,,none,,own,,"ANOVA main effect of group, printed in the figure",figure,"Figure 3A, p. 6",claude-opus-5-6
+pmid-31875915-f111,pmid-31875915,all,VO2peak,change,p_time,<0.001,,,none,,own,,"ANOVA main effect of time, printed in the figure",figure,"Figure 3A, p. 6",claude-opus-5-6
+pmid-31875915-f112,pmid-31875915,statin,VO2peak per kg body weight,change,change_pct,14.1,%,,none,,own,,from values in mL·kg-1·min-1,text,"Results, Cardiorespiratory fitness, p. 6",claude-opus-5-6
+pmid-31875915-f113,pmid-31875915,control,VO2peak per kg body weight,change,change_pct,20.1,%,,none,,own,,from values in mL·kg-1·min-1,text,"Results, Cardiorespiratory fitness, p. 6",claude-opus-5-6
+pmid-31875915-f114,pmid-31875915,statin vs control,VO2peak per kg body weight,change,p_between,<0.05,,,none,,own,,time x group interaction; smaller gain with statin,text,"Results, Cardiorespiratory fitness, p. 6",claude-opus-5-6
+pmid-31875915-f115,pmid-31875915,statin,VO2peak per kg fat-free mass,change,change_pct,13.7,%,,none,,own,,from values in mL·kg FFM-1·min-1,text,"Results, Cardiorespiratory fitness, p. 6",claude-opus-5-6
+pmid-31875915-f116,pmid-31875915,control,VO2peak per kg fat-free mass,change,change_pct,19.5,%,,none,,own,,from values in mL·kg FFM-1·min-1,text,"Results, Cardiorespiratory fitness, p. 6",claude-opus-5-6
+pmid-31875915-f117,pmid-31875915,statin vs control,VO2peak per kg fat-free mass,change,p_between,<0.05,,,none,,own,,time x group interaction; smaller gain with statin,text,"Results, Cardiorespiratory fitness, p. 6",claude-opus-5-6
+pmid-31875915-f118,pmid-31875915,all,peak power output,,measurement,highest power output in the graded cycle-ergometer test to exhaustion; steps every minute of 15 W for women and 20 W for men,,,none,,own,,same test as VO2peak,text,"Materials and Methods, Metabolic and cardiorespiratory fitness, p. 3",claude-opus-5-6
+pmid-31875915-f119,pmid-31875915,statin,peak power output,change,change_pct,26,%,,none,,own,,interval is printed in watts and has its own row,text,"Results, Cardiorespiratory fitness, p. 6",claude-opus-5-6
+pmid-31875915-f120,pmid-31875915,statin,peak power output,change,mean,no_number,W,30.5 to 46.0,CI95,,own,,"mean change in watts not printed, only its interval",text,"Results, Cardiorespiratory fitness, p. 6",claude-opus-5-6
+pmid-31875915-f121,pmid-31875915,control,peak power output,change,change_pct,26,%,,none,,own,,interval is printed in watts and has its own row,text,"Results, Cardiorespiratory fitness, p. 6",claude-opus-5-6
+pmid-31875915-f122,pmid-31875915,control,peak power output,change,mean,no_number,W,33.4 to 47.0,CI95,,own,,"mean change in watts not printed, only its interval",text,"Results, Cardiorespiratory fitness, p. 6",claude-opus-5-6
+pmid-31875915-f123,pmid-31875915,statin,peak power output,change,p_within,<0.001,,,none,,own,,,text,"Results, Cardiorespiratory fitness, p. 6",claude-opus-5-6
+pmid-31875915-f124,pmid-31875915,control,peak power output,change,p_within,<0.001,,,none,,own,,,text,"Results, Cardiorespiratory fitness, p. 6",claude-opus-5-6
+pmid-31875915-f125,pmid-31875915,statin vs control,peak power output,change,p_between,0.703,,,none,,own,,,text,"Results, Cardiorespiratory fitness, p. 6",claude-opus-5-6
+pmid-31875915-f126,pmid-31875915,all,maximal fat oxidation (FOmax),,measurement,"fasted graded cycle-ergometer test with 4-minute stages and indirect calorimetry, stopped when RER exceeded 1.0",,,none,,own,,whole body during exercise; last minute of each stage averaged,text,"Materials and Methods, Metabolic and cardiorespiratory fitness, p. 3",claude-opus-5-6
+pmid-31875915-f127,pmid-31875915,statin,maximal fat oxidation (FOmax),before,mean,0.24,g·min-1,0.10,SD,,own,,,text,"Results, Maximal fat oxidation, p. 4",claude-opus-5-6
+pmid-31875915-f128,pmid-31875915,control,maximal fat oxidation (FOmax),before,mean,0.31,g·min-1,0.10,SD,,own,,,text,"Results, Maximal fat oxidation, p. 4",claude-opus-5-6
+pmid-31875915-f129,pmid-31875915,statin vs control,maximal fat oxidation (FOmax),before,difference_pct,-20,%,,none,,own,,,text,"Results, Maximal fat oxidation, p. 4",claude-opus-5-6
+pmid-31875915-f130,pmid-31875915,statin vs control,maximal fat oxidation (FOmax),before,difference,-0.063,g·min-1,0.020,not stated,,own,,"printed without sign, statin lower; methods say SD throughout but the size suggests a standard error",text,"Results, Maximal fat oxidation, p. 4",claude-opus-5-6
+pmid-31875915-f131,pmid-31875915,statin vs control,maximal fat oxidation (FOmax),before,difference,-0.063,g·min-1,0.23 to 0.10,CI95,,own,,"interval copied as printed, for control minus statin; it excludes the estimate, so the first limit is probably a misprint",text,"Results, Maximal fat oxidation, p. 4",claude-opus-5-6
+pmid-31875915-f132,pmid-31875915,statin vs control,maximal fat oxidation (FOmax),before,p_between,0.002,,,none,,own,,the figure prints the same value for the main effect of group,text,"Results, Maximal fat oxidation, p. 4",claude-opus-5-6
+pmid-31875915-f133,pmid-31875915,statin,maximal fat oxidation (FOmax),after,mean,0.29,g·min-1,0.11,SD,,own,,"read off the bar and error bar; approximate, fairly sure",figure,"Figure 2A, p. 5",claude-opus-5-6
+pmid-31875915-f134,pmid-31875915,control,maximal fat oxidation (FOmax),after,mean,0.34,g·min-1,0.09,SD,,own,,"read off the bar and error bar; approximate, fairly sure",figure,"Figure 2A, p. 5",claude-opus-5-6
+pmid-31875915-f135,pmid-31875915,statin vs control,maximal fat oxidation (FOmax),after,difference,no_number,,,none,,own,,still lower with statin after training; no test given for this time,text,"Discussion, p. 7",claude-opus-5-6
+pmid-31875915-f136,pmid-31875915,statin,maximal fat oxidation (FOmax),change,change_pct,20,%,,none,,own,,,text,"Results, Maximal fat oxidation, p. 4",claude-opus-5-6
+pmid-31875915-f137,pmid-31875915,control,maximal fat oxidation (FOmax),change,change_pct,10,%,,none,,own,,,text,"Results, Maximal fat oxidation, p. 4",claude-opus-5-6
+pmid-31875915-f138,pmid-31875915,statin,maximal fat oxidation (FOmax),change,mean,0.05,g·min-1,0.11,SD,,own,,,text,"Results, Maximal fat oxidation, p. 4",claude-opus-5-6
+pmid-31875915-f139,pmid-31875915,statin,maximal fat oxidation (FOmax),change,mean,0.05,g·min-1,0.013 to 0.084,CI95,,own,,,text,"Results, Maximal fat oxidation, p. 4",claude-opus-5-6
+pmid-31875915-f140,pmid-31875915,control,maximal fat oxidation (FOmax),change,mean,0.03,g·min-1,0.12,SD,,own,,,text,"Results, Maximal fat oxidation, p. 4",claude-opus-5-6
+pmid-31875915-f141,pmid-31875915,control,maximal fat oxidation (FOmax),change,mean,0.03,g·min-1,0.002 to 0.06,CI95,,own,,,text,"Results, Maximal fat oxidation, p. 4",claude-opus-5-6
+pmid-31875915-f142,pmid-31875915,all,maximal fat oxidation (FOmax),change,p_time,0.001,,,none,,own,,,text,"Results, Maximal fat oxidation, p. 4",claude-opus-5-6
+pmid-31875915-f143,pmid-31875915,statin vs control,maximal fat oxidation (FOmax),change,p_between,0.493,,,none,,own,,time x group interaction,text,"Results, Maximal fat oxidation, p. 4",claude-opus-5-6
+pmid-31875915-f144,pmid-31875915,statin vs control,maximal fat oxidation (FOmax),before and after pooled,p_between,0.002,,,none,,own,,"ANOVA main effect of group, printed in the figure",figure,"Figure 2A, p. 5",claude-opus-5-6
+pmid-31875915-f145,pmid-31875915,all,muscle HAD maximal activity,,measurement,fluorometric assay in freeze-dried vastus lateralis biopsies,,,none,,own,,3-hydroxyacyl-CoA-dehydrogenase; biopsies before training and 4 days after the last session,text,"Materials and Methods, Muscle biopsy analysis, p. 4",claude-opus-5-6
+pmid-31875915-f146,pmid-31875915,statin,muscle HAD maximal activity,before,mean,111.8,µmol·g-1·min-1,20.5,SD,,own,,,text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f147,pmid-31875915,control,muscle HAD maximal activity,before,mean,144.0,µmol·g-1·min-1,24.1,SD,,own,,,text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f148,pmid-31875915,statin vs control,muscle HAD maximal activity,before,difference_pct,-29,%,,none,,own,,seems to be expressed relative to the statin group mean,text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f149,pmid-31875915,statin vs control,muscle HAD maximal activity,before,difference,-32,µmol·g-1·min-1,16,not stated,,own,,"printed without sign, statin lower; methods say SD throughout but this may be a standard error",text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f150,pmid-31875915,statin vs control,muscle HAD maximal activity,before,difference,-32,µmol·g-1·min-1,6 to 71,CI95,,own,,"interval copied as printed, for control minus statin; not centred on the estimate",text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f151,pmid-31875915,statin vs control,muscle HAD maximal activity,before,p_between,0.04,,,none,,own,,,text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f152,pmid-31875915,statin,muscle HAD maximal activity,after,mean,147,µmol·g-1·min-1,14,SD,,own,,"read off the bar and error bar; approximate, fairly sure",figure,"Figure 2B, p. 5",claude-opus-5-6
+pmid-31875915-f153,pmid-31875915,control,muscle HAD maximal activity,after,mean,149,µmol·g-1·min-1,13,SD,,own,,"read off the bar and error bar; approximate, fairly sure",figure,"Figure 2B, p. 5",claude-opus-5-6
+pmid-31875915-f154,pmid-31875915,statin vs control,muscle HAD maximal activity,after,difference,no_number,,,none,,own,,groups described as level after training,text,"Discussion, p. 7",claude-opus-5-6
+pmid-31875915-f155,pmid-31875915,statin,muscle HAD maximal activity,change,change_pct,32,%,,none,,own,,,text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f156,pmid-31875915,control,muscle HAD maximal activity,change,change_pct,3,%,,none,,own,,,text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f157,pmid-31875915,all,muscle HAD maximal activity,change,p_time,0.033,,,none,,own,,"main effect of time, printed in the figure; the abstract gives P < 0.03 for HAD and FOmax together",figure,"Figure 2B, p. 5",claude-opus-5-6
+pmid-31875915-f158,pmid-31875915,statin vs control,muscle HAD maximal activity,change,p_between,0.076,,,none,,own,,"time x group interaction, printed in the figure; text says no interaction",figure,"Figure 2B, p. 5",claude-opus-5-6
+pmid-31875915-f159,pmid-31875915,statin vs control,muscle HAD maximal activity,before and after pooled,p_between,0.038,,,none,,own,,"ANOVA main effect of group, printed in the figure",figure,"Figure 2B, p. 5",claude-opus-5-6
+pmid-31875915-f160,pmid-31875915,all,muscle citrate synthase maximal activity,,measurement,"assay of 5,5-dithiobis (2-nitrobenzoic acid) reduction in freeze-dried vastus lateralis biopsies",,,none,,own,,used as a surrogate of mitochondrial content; biopsies before training and 4 days after the last session,text,"Materials and Methods, Muscle biopsy analysis, p. 4",claude-opus-5-6
+pmid-31875915-f161,pmid-31875915,statin,muscle citrate synthase maximal activity,before,mean,63.5,µmol·g-1·min-1,22.4,SD,,own,CS groups swapped,group taken from the order used elsewhere in the text; the figure shows this value for control,text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f162,pmid-31875915,control,muscle citrate synthase maximal activity,before,mean,52.0,µmol·g-1·min-1,15.2,SD,,own,CS groups swapped,group taken from the order used elsewhere in the text; the figure shows this value for statin,text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f163,pmid-31875915,statin,muscle citrate synthase maximal activity,before,mean,52,µmol·g-1·min-1,15,SD,,own,CS groups swapped,"read off the bar; approximate, but clearly the lower baseline bar, opposite to the text",figure,"Figure 3B, p. 6",claude-opus-5-6
+pmid-31875915-f164,pmid-31875915,control,muscle citrate synthase maximal activity,before,mean,63.5,µmol·g-1·min-1,22.5,SD,,own,CS groups swapped,"read off the bar; approximate, but clearly the higher baseline bar, opposite to the text",figure,"Figure 3B, p. 6",claude-opus-5-6
+pmid-31875915-f165,pmid-31875915,statin vs control,muscle citrate synthase maximal activity,before,difference,11.5,µmol·g-1·min-1,9.8,not stated,,own,CS groups swapped,"sign as printed, direction unclear; methods say SD throughout but the size suggests a standard error",text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f166,pmid-31875915,statin vs control,muscle citrate synthase maximal activity,before,difference,11.5,µmol·g-1·min-1,-32.7 to 9.6,CI95,,own,CS groups swapped,"interval excludes the printed estimate and fits a negative one, as in the figure",text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f167,pmid-31875915,statin vs control,muscle citrate synthase maximal activity,before,p_between,0.24,,,none,,own,,,text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f168,pmid-31875915,statin,muscle citrate synthase maximal activity,after,mean,85.5,µmol·g-1·min-1,23,SD,,own,CS groups swapped,read off the bar and error bar; approximate; groups may be switched between figure and text,figure,"Figure 3B, p. 6",claude-opus-5-6
+pmid-31875915-f169,pmid-31875915,control,muscle citrate synthase maximal activity,after,mean,88,µmol·g-1·min-1,24,SD,,own,CS groups swapped,read off the bar and error bar; approximate; groups may be switched between figure and text,figure,"Figure 3B, p. 6",claude-opus-5-6
+pmid-31875915-f170,pmid-31875915,statin,muscle citrate synthase maximal activity,change,change_pct,38,%,,none,,own,CS groups swapped,the bars in the figure imply the larger rise was in this group,text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f171,pmid-31875915,control,muscle citrate synthase maximal activity,change,change_pct,64,%,,none,,own,CS groups swapped,the bars in the figure imply the smaller rise was in this group,text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f172,pmid-31875915,all,muscle citrate synthase maximal activity,change,p_time,<0.001,,,none,,own,,,text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f173,pmid-31875915,statin vs control,muscle citrate synthase maximal activity,change,p_between,0.199,,,none,,own,,time x group interaction,text,"Results, Skeletal muscle mitochondrial enzyme activity, p. 5",claude-opus-5-6
+pmid-31875915-f174,pmid-31875915,statin vs control,muscle citrate synthase maximal activity,before and after pooled,p_between,0.516,,,none,,own,,"ANOVA main effect of group, printed in the figure",figure,"Figure 3B, p. 6",claude-opus-5-6
+pmid-31875915-f175,pmid-31875915,all,body weight after training,,measured_only,,,,none,,own,,baseline values have their own rows,text,"Results, Body weight and composition, p. 4",claude-opus-5-6
+pmid-31875915-f176,pmid-31875915,all,BMI after training,,measured_only,,,,none,,own,,baseline values have their own rows,text,"Results, Body weight and composition, p. 4",claude-opus-5-6
+pmid-31875915-f177,pmid-31875915,all,fat mass,,measured_only,,,,none,,own,,in kg and %,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f178,pmid-31875915,all,fat-free mass,,measured_only,,,,none,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f179,pmid-31875915,all,waist circumference,,measured_only,,,,none,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f180,pmid-31875915,all,fasting plasma glucose,,measured_only,,,,none,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f181,pmid-31875915,all,triglycerides,,measured_only,,,,none,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f182,pmid-31875915,all,HDL cholesterol,,measured_only,,,,none,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f183,pmid-31875915,all,mean arterial pressure,,measured_only,,,,none,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f184,pmid-31875915,all,metabolic syndrome z-score,,measured_only,,,,none,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f185,pmid-31875915,all,total cholesterol,,measured_only,,,,none,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f186,pmid-31875915,all,insulin,,measured_only,,,,none,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f187,pmid-31875915,all,HOMA-IR,,measured_only,,,,none,,own,,,table,"Table 2, p. 5",claude-opus-5-6
+pmid-31875915-f188,pmid-31875915,all,calorie intake,,measured_only,,,,none,,own,,,text,"Results, Baseline subjects' characteristics, p. 4",claude-opus-5-6
+pmid-31875915-f189,pmid-31875915,all,macronutrient distribution,,measured_only,,,,none,,own,,,text,"Results, Baseline subjects' characteristics, p. 4",claude-opus-5-6
+pmid-31875915-f190,pmid-31875915,all,"habitual physical activity (steps, standing, supine rest)",,measured_only,,,,none,,own,,,text,"Results, Baseline subjects' characteristics, p. 4",claude-opus-5-6
+pmid-31875915-f191,pmid-31875915,all,peak heart rate,,measured_only,,,,none,,own,,no results given; used to set training intensity,text,"Materials and Methods, Metabolic and cardiorespiratory fitness, p. 3",claude-opus-5-6
+pmid-31875915-f192,pmid-31875915,statin vs control,,,tag_subjects,humans,,,none,,own,,,text,"Materials and Methods, Subjects, p. 2",claude-opus-5-6
+pmid-31875915-f193,pmid-31875915,statin vs control,,,tag_design,cohort,,,none,,own,,groups set by existing statin use and followed through training,text,"Materials and Methods, Experimental design, p. 2",claude-opus-5-6
+pmid-31875915-f194,pmid-31875915,statin vs control,,,tag_statin_assignment,already on it or not,,,none,,own,,,text,"Discussion, p. 8",claude-opus-5-6
+pmid-31875915-f195,pmid-31875915,statin vs control,,,tag_training,all groups trained,,,none,,own,,,text,"Materials and Methods, Experimental design, p. 2",claude-opus-5-6
+pmid-31875915-f196,pmid-31875915,all,,,tag_document_type,study,,,none,,own,,,text,"Materials and Methods, Subjects, p. 2",claude-opus-5-6
+pmid-34590057-f001,pmid-34590057,S1 atorvastatin,,,population,"healthy adults, 20–60 years old",,,none,21,own,,Study 1,text,"Section 2.1.1, p. 2",claude-opus-5-6
+pmid-34590057-f002,pmid-34590057,S1 atorvastatin,,,population,"excluded: MRI contraindications, liver disease, raised transaminases, pregnancy or nursing, alcoholism, heart failure or heart attack, neurologic disorders, fibromyalgia, current statin or red yeast rice, drugs raising myopathy risk, strength training",,,none,,own,,Study 1 exclusion criteria,text,"Section 2.1.1, p. 2",claude-opus-5-6
+pmid-34590057-f003,pmid-34590057,all,,,population,"healthy older sedentary adults, 60–80 years old",,,none,30,own,,Study 2,text,"Section 2.1.2, p. 2",claude-opus-5-6
+pmid-34590057-f004,pmid-34590057,all,,,population,"excluded: peripheral vascular disease, cardiovascular disease, current smoking, stroke, advanced diabetes, MRI contraindications, ambulatory devices, fibrates, niacin, propranolol, CoQ10 supplements",,,none,,own,,Study 2 exclusion criteria,text,"Section 2.1.2, p. 2",claude-opus-5-6
+pmid-34590057-f005,pmid-34590057,all,,,population,"sedentary: aerobic exercise two or fewer days per week, 30 min a day or less, over the last six months",,,none,,own,,Study 2 definition of sedentary,text,"Section 2.1.2, p. 2",claude-opus-5-6
+pmid-34590057-f006,pmid-34590057,all,,,other,participants came from an earlier study on microvascular function,,,none,,own,,Study 2; overlap with an earlier publication (Hurley 2019),text,"Section 2.1.2, p. 2",claude-opus-5-6
+pmid-34590057-f007,pmid-34590057,EX vs CON,,,other,randomly assigned,,,none,,own,,Study 2; how the exercise groups were formed,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f008,pmid-34590057,+STATIN vs -STATIN,,,other,stratified retrospectively by chronic statin therapy,,,none,,own,,Study 2; how the statin groups were formed,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f009,pmid-34590057,all,,,primary_outcome,improvement in aerobic capacity following exercise training,,,none,,own,,"Study 2; named only in the discussion, not as a prespecified endpoint in the methods",text,"Section 4, p. 5",claude-opus-5-6
+pmid-34590057-f010,pmid-34590057,S1 atorvastatin,,,follow_up,4,weeks,,none,,own,,Study 1,text,"Section 3.1, p. 3",claude-opus-5-6
+pmid-34590057-f011,pmid-34590057,all,,,follow_up,12,weeks,,none,,own,,Study 2,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f012,pmid-34590057,S1 atorvastatin,,,statin,atorvastatin,,,none,,own,,,text,"Section 2.2.1, p. 2",claude-opus-5-6
+pmid-34590057-f013,pmid-34590057,S1 atorvastatin,,,dose,80,mg daily,,none,,own,,evening dose; called high dose,text,"Section 2.2.1, p. 2",claude-opus-5-6
+pmid-34590057-f014,pmid-34590057,S1 atorvastatin,,,statin_duration,4,weeks,,none,,own,,,table,"Table 1 footnote, p. 3",claude-opus-5-6
+pmid-34590057-f015,pmid-34590057,S1 atorvastatin,,,statin_adherence,checked by weekly telephone survey and blood lipids every two weeks,,,none,,own,,no adherence rate reported,text,"Section 2.2.1, p. 2",claude-opus-5-6
+pmid-34590057-f016,pmid-34590057,+STATIN,,,statin,simvastatin,,,none,,own,,one of three statins in the group,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f017,pmid-34590057,+STATIN,,,statin,atorvastatin,,,none,3,own,,one of three statins in the group,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f018,pmid-34590057,+STATIN,,,statin,pravastatin,,,none,2,own,,one of three statins in the group,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f019,pmid-34590057,+STATIN,,,dose,5,mg daily,,none,1,own,,simvastatin,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f020,pmid-34590057,+STATIN,,,dose,10,mg daily,,none,6,own,,simvastatin,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f021,pmid-34590057,+STATIN,,,dose,20,mg daily,,none,2,own,,simvastatin,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f022,pmid-34590057,+STATIN,,,dose,10,mg daily,,none,3,own,,atorvastatin,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f023,pmid-34590057,+STATIN,,,dose,20,mg daily,,none,2,own,,pravastatin,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f024,pmid-34590057,+STATIN,,,statin_duration,≥6,months,,none,,own,,"use before the study, for primary prevention; taken from medical history",text,"Section 2.1.2, p. 2",claude-opus-5-6
+pmid-34590057-f025,pmid-34590057,all,,,statin_adherence,"no changes in medication types or dosages, confirmed by subjects",,,none,,own,,Study 2; LDL levels were also used as support for compliance,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f026,pmid-34590057,EX+S,,,statin,simvastatin,,,none,,own,,one of two statins in the group,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f027,pmid-34590057,EX+S,,,statin,pravastatin,,,none,1,own,,one of two statins in the group,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f028,pmid-34590057,EX+S,,,dose,10,mg daily,,none,3,own,,simvastatin,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f029,pmid-34590057,EX+S,,,dose,20,mg daily,,none,2,own,,simvastatin,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f030,pmid-34590057,EX+S,,,dose,20,mg daily,,none,1,own,,pravastatin,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f031,pmid-34590057,CON+S,,,statin,chronic low-moderate dose statin therapy,,,none,,own,,drugs and doses not listed separately for this subgroup,figure,"Fig. 3 legend, p. 5",claude-opus-5-6
+pmid-34590057-f032,pmid-34590057,-STATIN,,,statin,none,,,none,,own,,,table,"Table 2 footnote, p. 4",claude-opus-5-6
+pmid-34590057-f033,pmid-34590057,CON-S,,,statin,none,,,none,,own,,,figure,"Fig. 3 legend, p. 5",claude-opus-5-6
+pmid-34590057-f034,pmid-34590057,EX-S,,,statin,none,,,none,,own,,,figure,"Fig. 3 legend, p. 5",claude-opus-5-6
+pmid-34590057-f035,pmid-34590057,EX,,,statin,chronic statin therapy in a subset,,,none,6,own,,mixed group; n is those on a statin,figure,"Fig. 1B, p. 3",claude-opus-5-6
+pmid-34590057-f036,pmid-34590057,CON,,,statin,chronic statin therapy in a subset,,,none,8,own,,mixed group; n is those on a statin,figure,"Fig. 1B, p. 3",claude-opus-5-6
+pmid-34590057-f037,pmid-34590057,EX,,,training,"supervised aerobic exercise, walking on a graded treadmill",,,none,,own,,,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f038,pmid-34590057,EX,,,duration,12,weeks,,none,,own,,,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f039,pmid-34590057,EX,,,training_frequency,four,days a week,,none,,own,,,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f040,pmid-34590057,EX,,,session_length,40,min,,none,,own,,,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f041,pmid-34590057,EX,,,training_intensity,70,% heart rate reserve,,none,,own,,grade and speed raised during the programme to hold this level,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f042,pmid-34590057,CON,,,training,none; sedentary lifestyle maintained,,,none,,own,,,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f043,pmid-34590057,EX,training attendance,,training_adherence,95,%,,none,,own,,not split by statin use,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f044,pmid-34590057,S1 atorvastatin,,,n_screened,130,,,none,,own,,Study 1,figure,"Fig. 1A, p. 3",claude-opus-5-6
+pmid-34590057-f045,pmid-34590057,S1 atorvastatin,,,other,109,people,,none,,own,,"excluded at screening, total",figure,"Fig. 1A, p. 3",claude-opus-5-6
+pmid-34590057-f046,pmid-34590057,S1 atorvastatin,,,other,19,people,,none,,own,,excluded at screening: high physical activity,figure,"Fig. 1A, p. 3",claude-opus-5-6
+pmid-34590057-f047,pmid-34590057,S1 atorvastatin,,,other,33,people,,none,,own,,excluded at screening: chronic health condition,figure,"Fig. 1A, p. 3",claude-opus-5-6
+pmid-34590057-f048,pmid-34590057,S1 atorvastatin,,,other,16,people,,none,,own,,excluded at screening: time commitment,figure,"Fig. 1A, p. 3",claude-opus-5-6
+pmid-34590057-f049,pmid-34590057,S1 atorvastatin,,,other,16,people,,none,,own,,excluded at screening: MRI contraindication,figure,"Fig. 1A, p. 3",claude-opus-5-6
+pmid-34590057-f050,pmid-34590057,S1 atorvastatin,,,other,25,people,,none,,own,,excluded at screening: other reasons,figure,"Fig. 1A, p. 3",claude-opus-5-6
+pmid-34590057-f051,pmid-34590057,S1 atorvastatin,,,n,21,,,none,,own,,had baseline testing and started the statin; no randomisation,figure,"Fig. 1A, p. 3",claude-opus-5-6
+pmid-34590057-f052,pmid-34590057,S1 atorvastatin,,,n_completed,Sixteen,,,none,,own,,,text,"Section 3.1, p. 3",claude-opus-5-6
+pmid-34590057-f053,pmid-34590057,S1 atorvastatin,,,n_analysed,16,,,none,,own,,"completers only, also for baseline values",table,"Table 1 title, p. 3",claude-opus-5-6
+pmid-34590057-f054,pmid-34590057,S1 atorvastatin,,,n_left,5,,,none,,own,,all dropouts,figure,"Fig. 1A, p. 3",claude-opus-5-6
+pmid-34590057-f055,pmid-34590057,S1 atorvastatin,,,n_left,2,,,none,,own,,non-compliant; alcohol abuse listed beneath,figure,"Fig. 1A, p. 3",claude-opus-5-6
+pmid-34590057-f056,pmid-34590057,S1 atorvastatin,,,n_left,3,,,none,,own,,"statin intolerance, total; the listed symptoms add up to more, so they probably overlap",figure,"Fig. 1A, p. 3",claude-opus-5-6
+pmid-34590057-f057,pmid-34590057,S1 atorvastatin,,,n_left,one,,,none,,own,,"statin intolerance: paresthesia of the throat, muscle pain as second reason",text,"Section 3.1, p. 3",claude-opus-5-6
+pmid-34590057-f058,pmid-34590057,S1 atorvastatin,,,n_left,1,,,none,,own,,statin intolerance: myalgia; may be the same person as the paresthesia case,figure,"Fig. 1A, p. 3",claude-opus-5-6
+pmid-34590057-f059,pmid-34590057,S1 atorvastatin,,,n_left,2,,,none,,own,,statin intolerance: malaise,figure,"Fig. 1A, p. 3",claude-opus-5-6
+pmid-34590057-f060,pmid-34590057,all,,,n_screened,125,,,none,,own,,Study 2,figure,"Fig. 1B, p. 3",claude-opus-5-6
+pmid-34590057-f061,pmid-34590057,all,,,other,95,people,,none,,own,,"Study 2, excluded at screening, total",figure,"Fig. 1B, p. 3",claude-opus-5-6
+pmid-34590057-f062,pmid-34590057,all,,,other,45,people,,none,,own,,"Study 2, excluded at screening: high physical activity",figure,"Fig. 1B, p. 3",claude-opus-5-6
+pmid-34590057-f063,pmid-34590057,all,,,other,24,people,,none,,own,,"Study 2, excluded at screening: chronic health condition",figure,"Fig. 1B, p. 3",claude-opus-5-6
+pmid-34590057-f064,pmid-34590057,all,,,other,16,people,,none,,own,,"Study 2, excluded at screening: time commitment",figure,"Fig. 1B, p. 3",claude-opus-5-6
+pmid-34590057-f065,pmid-34590057,all,,,other,6,people,,none,,own,,"Study 2, excluded at screening: MRI contraindication",figure,"Fig. 1B, p. 3",claude-opus-5-6
+pmid-34590057-f066,pmid-34590057,all,,,other,4,people,,none,,own,,"Study 2, excluded at screening: other reasons",figure,"Fig. 1B, p. 3",claude-opus-5-6
+pmid-34590057-f067,pmid-34590057,all,,,n_randomised,30,,,none,,own,,Study 2,figure,"Fig. 1B, p. 3",claude-opus-5-6
+pmid-34590057-f068,pmid-34590057,EX,,,n_randomised,15,,,none,,own,,,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f069,pmid-34590057,CON,,,n_randomised,15,,,none,,own,,,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f070,pmid-34590057,+STATIN,,,n,14,,,none,,own,,at baseline,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f071,pmid-34590057,-STATIN,,,n,16,,,none,,own,,at baseline,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f072,pmid-34590057,CON-S,,,n_randomised,7,,,none,,own,,randomised to control; statin status not randomised,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f073,pmid-34590057,EX-S,,,n_randomised,9,,,none,,own,,randomised to exercise; statin status not randomised,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f074,pmid-34590057,CON+S,,,n_randomised,8,,,none,,own,,randomised to control; statin status not randomised,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f075,pmid-34590057,EX+S,,,n_randomised,6,,,none,,own,,randomised to exercise; statin status not randomised,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f076,pmid-34590057,EX-S,,,n_left,1,,,none,,own,,hip pain; the only dropout from the exercise programme,figure,"Fig. 1B, p. 3",claude-opus-5-6
+pmid-34590057-f077,pmid-34590057,CON,,,n_left,2,,,none,,own,,relocation (CON-S) and unrelated surgery complications (CON+S),figure,"Fig. 1B, p. 3",claude-opus-5-6
+pmid-34590057-f078,pmid-34590057,all,,,n_completed,Twenty-seven,,,none,,own,,Study 2,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f079,pmid-34590057,EX,,,n_analysed,14,,,none,,own,,,figure,"Fig. 1B, p. 3",claude-opus-5-6
+pmid-34590057-f080,pmid-34590057,CON,,,n_analysed,13,,,none,,own,,,figure,"Fig. 1B, p. 3",claude-opus-5-6
+pmid-34590057-f081,pmid-34590057,all,VO2 peak,after,n_analysed,21,,,none,,own,,Study 2; others missed the test for scheduling reasons,text,"Section 2.3.2, p. 2",claude-opus-5-6
+pmid-34590057-f082,pmid-34590057,EX,VO2 peak,after,n_analysed,12,,,none,,own,,,text,"Section 2.3.2, p. 2",claude-opus-5-6
+pmid-34590057-f083,pmid-34590057,CON,VO2 peak,after,n_analysed,9,,,none,,own,,,text,"Section 2.3.2, p. 2",claude-opus-5-6
+pmid-34590057-f084,pmid-34590057,S1 atorvastatin,age,before,mean,45,years,9,SD,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f085,pmid-34590057,S1 atorvastatin,sex: male,before,count,9,,,none,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f086,pmid-34590057,S1 atorvastatin,BMI,before,mean,27,kg/m2,5,SD,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f087,pmid-34590057,-STATIN,age,before,mean,66,years,6,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f088,pmid-34590057,+STATIN,age,before,mean,69,years,5,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f089,pmid-34590057,CON-S,age,before,mean,64,years,4,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f090,pmid-34590057,EX-S,age,before,mean,67,years,6,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f091,pmid-34590057,CON+S,age,before,mean,69,years,5,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f092,pmid-34590057,EX+S,age,before,mean,69,years,5,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f093,pmid-34590057,-STATIN,sex: male,before,count,3,,,none,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f094,pmid-34590057,+STATIN,sex: male,before,count,2,,,none,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f095,pmid-34590057,CON-S,sex: male,before,count,1,,,none,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f096,pmid-34590057,EX-S,sex: male,before,count,2,,,none,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f097,pmid-34590057,CON+S,sex: male,before,count,2,,,none,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f098,pmid-34590057,EX+S,sex: male,before,count,0,,,none,,own,,all women,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f099,pmid-34590057,-STATIN,BMI,before,mean,31,kg/m2,6,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f100,pmid-34590057,+STATIN,BMI,before,mean,29,kg/m2,5,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f101,pmid-34590057,CON-S,BMI,before,mean,32,kg/m2,7,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f102,pmid-34590057,EX-S,BMI,before,mean,30,kg/m2,6,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f103,pmid-34590057,CON+S,BMI,before,mean,31,kg/m2,5,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f104,pmid-34590057,EX+S,BMI,before,mean,27,kg/m2,5,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f105,pmid-34590057,CON-S vs EX-S vs CON+S vs EX+S,other baseline characteristics,before,p_between,no_number,,,none,,own,,no difference apart from the lipid differences; also covers the statin group comparison,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f106,pmid-34590057,all,LDL cholesterol,,measurement,"fasting blood serum, standard clinical enzyme procedures",,,none,,own,,both studies,text,"Section 2.5, p. 2",claude-opus-5-6
+pmid-34590057-f107,pmid-34590057,S1 atorvastatin,LDL cholesterol,before,mean,138,mg/dl,40,SD,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f108,pmid-34590057,S1 atorvastatin,LDL cholesterol,2 weeks,mean,59,mg/dl,18,SD,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f109,pmid-34590057,S1 atorvastatin,LDL cholesterol,after,mean,58,mg/dl,20,SD,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f110,pmid-34590057,S1 atorvastatin,LDL cholesterol,change,p_within,<0.001,,,none,,own,,repeated measures ANOVA; text gives the same for both later time points against baseline,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f111,pmid-34590057,-STATIN,LDL cholesterol,before,mean,123,mg/dl,25,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f112,pmid-34590057,+STATIN,LDL cholesterol,before,mean,96,mg/dl,17,SD,,own,,already on statin at this point,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f113,pmid-34590057,CON-S,LDL cholesterol,before,mean,118,mg/dl,22,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f114,pmid-34590057,EX-S,LDL cholesterol,before,mean,128,mg/dl,27,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f115,pmid-34590057,CON+S,LDL cholesterol,before,mean,92,mg/dl,11,SD,,own,,already on statin at this point,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f116,pmid-34590057,EX+S,LDL cholesterol,before,mean,102,mg/dl,21,SD,,own,,already on statin at this point,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f117,pmid-34590057,+STATIN vs -STATIN,LDL cholesterol,before,p_between,0.002,,,none,,own,,lower on statin,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f118,pmid-34590057,CON+S vs EX-S,LDL cholesterol,before,p_between,0.018,,,none,,own,,lower in CON+S,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f119,pmid-34590057,+STATIN,LDL cholesterol (sub-group with repeat bloodwork),before,mean,92,mg/dL,17,SD,10,own,,only those with blood tests at both times,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f120,pmid-34590057,+STATIN,LDL cholesterol (sub-group with repeat bloodwork),after,mean,91,mg/dL,23,SD,10,own,,only those with blood tests at both times,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f121,pmid-34590057,+STATIN,LDL cholesterol (sub-group with repeat bloodwork),change,p_within,0.912,,,none,10,own,,stable; used as support for compliance,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f122,pmid-34590057,S1 atorvastatin,muscle oxidative capacity (kPCr),,measurement,"phosphocreatine recovery rate constant of the knee extensors by 31P MRS at 3T, after 60 submaximal dynamic contractions over 90 s, 300 s recovery, monoexponential fit",,,none,,own,,"the results section calls the Study 1 exercise plantar flexion, against the methods",text,"Sections 2.3.1 and 2.5, p. 2",claude-opus-5-6
+pmid-34590057-f123,pmid-34590057,all,muscle oxidative capacity (kPCr),,measurement,"phosphocreatine recovery rate constant of the plantar flexors by 31P MRS at 3T, after 20 maximal isometric contractions over 30 s, 300 s recovery, monoexponential fit",,,none,,own,,Study 2,text,"Sections 2.3.2 and 2.5, p. 2",claude-opus-5-6
+pmid-34590057-f124,pmid-34590057,S1 atorvastatin,muscle oxidative capacity (kPCr),before,mean,1.34,min−1,0.34,SD,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f125,pmid-34590057,S1 atorvastatin,muscle oxidative capacity (kPCr),after,mean,1.17,min−1,0.25,SD,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f126,pmid-34590057,S1 atorvastatin,muscle oxidative capacity (kPCr),change,change_pct,-12,%,,none,,own,,,text,"Section 3.1, p. 3",claude-opus-5-6
+pmid-34590057-f127,pmid-34590057,S1 atorvastatin,muscle oxidative capacity (kPCr),change,p_within,0.004,,,none,,own,,paired t-test,text,"Section 3.1, p. 3",claude-opus-5-6
+pmid-34590057-f128,pmid-34590057,-STATIN,muscle oxidative capacity (kPCr),before,mean,1.88,min−1,0.47,SD,,own,,"abstract prints the spread as 0.047, probably a misprint",table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f129,pmid-34590057,+STATIN,muscle oxidative capacity (kPCr),before,mean,1.50,min−1,0.35,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f130,pmid-34590057,CON-S,muscle oxidative capacity (kPCr),before,mean,1.81,min−1,0.28,SD,,own,,all randomised,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f131,pmid-34590057,EX-S,muscle oxidative capacity (kPCr),before,mean,1.93,min−1,0.59,SD,,own,,all randomised,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f132,pmid-34590057,CON+S,muscle oxidative capacity (kPCr),before,mean,1.58,min−1,0.27,SD,,own,,all randomised,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f133,pmid-34590057,EX+S,muscle oxidative capacity (kPCr),before,mean,1.39,min−1,0.44,SD,,own,,"nobody left this group, so also the baseline of completers",table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f134,pmid-34590057,+STATIN vs -STATIN,muscle oxidative capacity (kPCr),before,difference_pct,-20,%,,none,30,own,,,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f135,pmid-34590057,+STATIN vs -STATIN,muscle oxidative capacity (kPCr),before,p_between,0.019,,,none,30,own,,,text,"Section 3.2, p. 3",claude-opus-5-6
+pmid-34590057-f136,pmid-34590057,CON-S,"muscle oxidative capacity (kPCr), completers",before,mean,1.81,min−1,0.28,SD,,own,,"read off bar and error bar, approximate; only those with both measurements",figure,"Fig. 3B, p. 5",claude-opus-5-6
+pmid-34590057-f137,pmid-34590057,CON-S,"muscle oxidative capacity (kPCr), completers",after,mean,1.84,min−1,0.58,SD,,own,,"read off bar and error bar, approximate",figure,"Fig. 3B, p. 5",claude-opus-5-6
+pmid-34590057-f138,pmid-34590057,CON+S,"muscle oxidative capacity (kPCr), completers",before,mean,1.65,min−1,0.26,SD,,own,,"read off bar and error bar, approximate; only those with both measurements",figure,"Fig. 3B, p. 5",claude-opus-5-6
+pmid-34590057-f139,pmid-34590057,CON+S,"muscle oxidative capacity (kPCr), completers",after,mean,1.67,min−1,0.36,SD,,own,,"read off bar and error bar, approximate",figure,"Fig. 3B, p. 5",claude-opus-5-6
+pmid-34590057-f140,pmid-34590057,EX-S,"muscle oxidative capacity (kPCr), completers",before,mean,1.86,min−1,0.58,SD,,own,,read off bar and error bar; agrees with the number printed in the abstract,figure,"Fig. 3B, p. 5",claude-opus-5-6
+pmid-34590057-f141,pmid-34590057,EX-S,"muscle oxidative capacity (kPCr), completers",after,mean,2.58,min−1,0.87,SD,,own,,"read off bar and error bar, approximate; abstract prints 2.58 ± 0.85",figure,"Fig. 3B, p. 5",claude-opus-5-6
+pmid-34590057-f142,pmid-34590057,EX+S,"muscle oxidative capacity (kPCr), completers",after,mean,1.88,min−1,0.47,SD,,own,,read off bar and error bar; agrees with the number printed in the abstract,figure,"Fig. 3B, p. 5",claude-opus-5-6
+pmid-34590057-f143,pmid-34590057,EX vs CON,muscle oxidative capacity (kPCr),change,p_between,0.003,,,none,27,own,,time by exercise group interaction; abstract gives p = 0.001,text,"Section 3.2, p. 4",claude-opus-5-6
+pmid-34590057-f144,pmid-34590057,EX,muscle oxidative capacity (kPCr),change,change_pct,37,%,,none,,own,,abstract gives a range of 35–40%,text,"Section 3.2, p. 4",claude-opus-5-6
+pmid-34590057-f145,pmid-34590057,CON,muscle oxidative capacity (kPCr),change,change_pct,no_number,,,none,,own,,described as stable,text,"Section 3.2, p. 4",claude-opus-5-6
+pmid-34590057-f146,pmid-34590057,EX+S,muscle oxidative capacity (kPCr),change,change_pct,36,%,,none,,own,,,text,"Section 3.2, p. 4",claude-opus-5-6
+pmid-34590057-f147,pmid-34590057,EX-S,muscle oxidative capacity (kPCr),change,change_pct,39,%,,none,,own,,,text,"Section 3.2, p. 4",claude-opus-5-6
+pmid-34590057-f148,pmid-34590057,+STATIN vs -STATIN,muscle oxidative capacity (kPCr),change,p_between,no_number,,,none,,own,,no effect of the statin factor on the relative change,text,"Section 3.2, p. 4",claude-opus-5-6
+pmid-34590057-f149,pmid-34590057,EX+S vs EX-S,muscle oxidative capacity (kPCr),after,difference,no_number,,,none,,own,,tendency to be lower on statin; no test reported,text,"Section 4, p. 6",claude-opus-5-6
+pmid-34590057-f150,pmid-34590057,all,VO2 peak,,measurement,"indirect calorimetry, modified Balke protocol on the treadmill",,,none,,own,,Study 2 only,text,"Section 2.3.2, p. 2",claude-opus-5-6
+pmid-34590057-f151,pmid-34590057,-STATIN,VO2 peak,before,mean,20.7,ml⋅kg−1⋅min−1,4.4,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f152,pmid-34590057,+STATIN,VO2 peak,before,mean,19.9,ml⋅kg−1⋅min−1,2.8,SD,,own,,,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f153,pmid-34590057,CON-S,VO2 peak,before,mean,21.6,ml⋅kg−1⋅min−1,4.5,SD,,own,,all randomised,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f154,pmid-34590057,EX-S,VO2 peak,before,mean,20.0,ml⋅kg−1⋅min−1,4.5,SD,,own,,all randomised,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f155,pmid-34590057,CON+S,VO2 peak,before,mean,20.4,ml⋅kg−1⋅min−1,3.1,SD,,own,,all randomised,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f156,pmid-34590057,EX+S,VO2 peak,before,mean,19.2,ml⋅kg−1⋅min−1,2.4,SD,,own,,all randomised,table,"Table 2, p. 4",claude-opus-5-6
+pmid-34590057-f157,pmid-34590057,CON-S vs EX-S vs CON+S vs EX+S,VO2 peak,before,p_between,≥ 0.515,,,none,,own,,lower bound for several tests; seems to cover the statin group comparison too,text,"Section 3.2, p. 4",claude-opus-5-6
+pmid-34590057-f158,pmid-34590057,CON-S,"VO2 peak, those with pre and post data",before,mean,24.6,ml⋅kg−1⋅min−1,3.4,not stated,,own,,"read off bar and error bar, approximate; legend does not define the bars, methods say SD by default",figure,"Fig. 4, p. 5",claude-opus-5-6
+pmid-34590057-f159,pmid-34590057,CON-S,"VO2 peak, those with pre and post data",after,mean,22.9,ml⋅kg−1⋅min−1,4.9,not stated,,own,,"read off bar and error bar, approximate; legend does not define the bars, methods say SD by default",figure,"Fig. 4, p. 5",claude-opus-5-6
+pmid-34590057-f160,pmid-34590057,CON+S,"VO2 peak, those with pre and post data",before,mean,20.3,ml⋅kg−1⋅min−1,3.3,not stated,,own,,"read off bar and error bar, approximate; legend does not define the bars, methods say SD by default",figure,"Fig. 4, p. 5",claude-opus-5-6
+pmid-34590057-f161,pmid-34590057,CON+S,"VO2 peak, those with pre and post data",after,mean,19.5,ml⋅kg−1⋅min−1,2.7,not stated,,own,,"read off bar and error bar, approximate; legend does not define the bars, methods say SD by default",figure,"Fig. 4, p. 5",claude-opus-5-6
+pmid-34590057-f162,pmid-34590057,EX-S,"VO2 peak, those with pre and post data",before,mean,18.6,ml⋅kg−1⋅min−1,3.2,not stated,,own,,"read off bar and error bar, approximate; legend does not define the bars, methods say SD by default",figure,"Fig. 4, p. 5",claude-opus-5-6
+pmid-34590057-f163,pmid-34590057,EX-S,"VO2 peak, those with pre and post data",after,mean,20.1,ml⋅kg−1⋅min−1,3.4,not stated,,own,,"read off bar and error bar, approximate; legend does not define the bars, methods say SD by default",figure,"Fig. 4, p. 5",claude-opus-5-6
+pmid-34590057-f164,pmid-34590057,EX+S,"VO2 peak, those with pre and post data",before,mean,19.1,ml⋅kg−1⋅min−1,2.7,not stated,,own,,"read off bar and error bar, approximate; legend does not define the bars, methods say SD by default",figure,"Fig. 4, p. 5",claude-opus-5-6
+pmid-34590057-f165,pmid-34590057,EX+S,"VO2 peak, those with pre and post data",after,mean,21.6,ml⋅kg−1⋅min−1,1.1,not stated,,own,,"read off bar and error bar, approximate; legend does not define the bars, methods say SD by default",figure,"Fig. 4, p. 5",claude-opus-5-6
+pmid-34590057-f166,pmid-34590057,EX vs CON,VO2 peak,change,p_between,0.001,,,none,,own,,time by training group interaction,text,"Section 3.2, pp. 4-5",claude-opus-5-6
+pmid-34590057-f167,pmid-34590057,EX,VO2 peak,change,change_pct,11,%,,none,,own,,,text,"Section 3.2, p. 5",claude-opus-5-6
+pmid-34590057-f168,pmid-34590057,EX,VO2 peak,change,mean,2.0,ml⋅kg−1⋅min−1,,none,,own,,pre and post levels for the pooled group are printed only in the abstract,text,"Section 3.2, p. 5",claude-opus-5-6
+pmid-34590057-f169,pmid-34590057,CON,VO2 peak,change,change_pct,-5,%,,none,,own,,,text,"Section 3.2, p. 5",claude-opus-5-6
+pmid-34590057-f170,pmid-34590057,CON,VO2 peak,change,mean,-1.2,ml⋅kg−1⋅min−1,,none,,own,,abstract levels of 21.8 and 20.8 imply a slightly smaller fall,text,"Section 3.2, p. 5",claude-opus-5-6
+pmid-34590057-f171,pmid-34590057,+STATIN vs -STATIN,VO2 peak,change,p_between,no_number,,,none,,own,,not significant,text,"Section 3.2, p. 5",claude-opus-5-6
+pmid-34590057-f172,pmid-34590057,S1 atorvastatin,muscle pain,,measurement,"10 cm Visual Analogue Scale at rest and under tension; sum of thighs, arms, chest and back",,,none,,own,,Study 1 only,text,"Section 2.3.1, p. 2",claude-opus-5-6
+pmid-34590057-f173,pmid-34590057,S1 atorvastatin,muscle pain at rest,before,mean,4.9,mm,8.4,SD,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f174,pmid-34590057,S1 atorvastatin,muscle pain at rest,after,mean,2.6,mm,7.1,SD,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f175,pmid-34590057,S1 atorvastatin,muscle pain at rest,change,p_within,0.421,,,none,,own,,paired t-test; the text's p ≤ 0.295 for pain seems to have the sign reversed,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f176,pmid-34590057,S1 atorvastatin,muscle pain under tension,before,mean,1.9,mm,3.7,SD,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f177,pmid-34590057,S1 atorvastatin,muscle pain under tension,after,mean,4.2,mm,7.1,SD,,own,,,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f178,pmid-34590057,S1 atorvastatin,muscle pain under tension,change,p_within,0.295,,,none,,own,,paired t-test,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f179,pmid-34590057,all,"muscle pain, weakness or calf cramping",during testing or exercise intervention,count,no participant,,,none,,own,,Study 2; pain was not formally measured,text,"Section 4, p. 5",claude-opus-5-6
+pmid-34590057-f180,pmid-34590057,all,HDL cholesterol,,measured_only,,,,none,,own,,both studies,table,"Tables 1 and 2, pp. 3-4",claude-opus-5-6
+pmid-34590057-f181,pmid-34590057,all,total cholesterol,,measured_only,,,,none,,own,,both studies,table,"Tables 1 and 2, pp. 3-4",claude-opus-5-6
+pmid-34590057-f182,pmid-34590057,all,triglycerides,,measured_only,,,,none,,own,,both studies,table,"Tables 1 and 2, pp. 3-4",claude-opus-5-6
+pmid-34590057-f183,pmid-34590057,S1 atorvastatin,CPK,,measured_only,,,,none,,own,,Study 1,text,"Section 2.3.1, p. 2",claude-opus-5-6
+pmid-34590057-f184,pmid-34590057,S1 atorvastatin,"creatinine, ALT, AST and TSH",,measured_only,,,,none,,own,,"screening tests, results not reported",text,"Section 2.1.1, p. 2",claude-opus-5-6
+pmid-34590057-f185,pmid-34590057,all,PCr hydrolysis during burst exercise,,measured_only,,,,none,,own,,both studies; describes the test exercise. Table 1 seems to show PCr remaining rather than hydrolysed,table,"Table 1, p. 3",claude-opus-5-6
+pmid-34590057-f186,pmid-34590057,all,muscle pH at rest,,measured_only,,,,none,,own,,both studies,table,"Tables 1 and 2, pp. 3-4",claude-opus-5-6
+pmid-34590057-f187,pmid-34590057,all,minimum muscle pH,,measured_only,,,,none,,own,,both studies,table,"Tables 1 and 2, pp. 3-4",claude-opus-5-6
+pmid-34590057-f188,pmid-34590057,all,maximal heart rate,,measured_only,,,,none,,own,,Study 2,text,"Section 2.3.2, p. 2",claude-opus-5-6
+pmid-34590057-f189,pmid-34590057,all,RER at peak exercise,,measured_only,,,,none,,own,,Study 2; a check of effort in the peak test,text,"Section 2.3.2, p. 2",claude-opus-5-6
+pmid-34590057-f190,pmid-34590057,all,RPE at peak exercise,,measured_only,,,,none,,own,,Study 2,text,"Section 2.3.2, p. 2",claude-opus-5-6
+pmid-34590057-f191,pmid-34590057,all,,,tag_document_type,study,,,none,,own,,two studies in one paper,text,"Section 2.1.1, p. 2",claude-opus-5-6
+pmid-34590057-f192,pmid-34590057,S1 atorvastatin,,,tag_subjects,humans,,,none,,own,,,text,"Section 2.1.1, p. 2",claude-opus-5-6
+pmid-34590057-f193,pmid-34590057,S1 atorvastatin,,,tag_design,single group before–after,,,none,,own,,,text,"Section 2.3.1, p. 2",claude-opus-5-6
+pmid-34590057-f194,pmid-34590057,S1 atorvastatin,,,tag_statin_assignment,assigned without randomisation,,,none,,own,,,text,"Section 2.2.1, p. 2",claude-opus-5-6
+pmid-34590057-f195,pmid-34590057,S1 atorvastatin,,,tag_training,none trained,,,none,,own,,no training programme described,text,"Section 2.2.1, p. 2",claude-opus-5-6
+pmid-34590057-f196,pmid-34590057,+STATIN vs -STATIN,,,tag_subjects,humans,,,none,,own,,,text,"Section 2.1.2, p. 2",claude-opus-5-6
+pmid-34590057-f197,pmid-34590057,+STATIN vs -STATIN,,,tag_design,cohort,,,none,,own,,followed through the trial; the baseline comparison alone is cross-sectional,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f198,pmid-34590057,+STATIN vs -STATIN,,,tag_statin_assignment,already on it or not,,,none,,own,,,text,"Section 2.1.2, p. 2",claude-opus-5-6
+pmid-34590057-f199,pmid-34590057,+STATIN vs -STATIN,,,tag_training,some groups trained,,,none,,own,,baseline results precede any training,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f200,pmid-34590057,EX+S vs EX-S,,,tag_subjects,humans,,,none,,own,,,text,"Section 2.1.2, p. 2",claude-opus-5-6
+pmid-34590057-f201,pmid-34590057,EX+S vs EX-S,,,tag_design,cohort,,,none,,own,,only exercise was randomised,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f202,pmid-34590057,EX+S vs EX-S,,,tag_statin_assignment,already on it or not,,,none,,own,,,text,"Section 2.1.2, p. 2",claude-opus-5-6
+pmid-34590057-f203,pmid-34590057,EX+S vs EX-S,,,tag_training,all groups trained,,,none,,own,,,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f204,pmid-34590057,CON+S vs CON-S,,,tag_subjects,humans,,,none,,own,,,text,"Section 2.1.2, p. 2",claude-opus-5-6
+pmid-34590057-f205,pmid-34590057,CON+S vs CON-S,,,tag_design,cohort,,,none,,own,,results given per group,text,"Section 2.2.2, p. 2",claude-opus-5-6
+pmid-34590057-f206,pmid-34590057,CON+S vs CON-S,,,tag_statin_assignment,already on it or not,,,none,,own,,,text,"Section 2.1.2, p. 2",claude-opus-5-6
+pmid-34590057-f207,pmid-34590057,CON+S vs CON-S,,,tag_training,none trained,,,none,,own,,,text,"Section 2.2.2, p. 2",claude-opus-5-6

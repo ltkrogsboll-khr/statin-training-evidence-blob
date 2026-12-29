@@ -15,18 +15,39 @@ from those used now.
 | Are the disagreements errors in the extraction? | none of 16 | The rows that all three Luna readings answered differently, compared with the papers |
 | Would the checks notice an error? | 50 of 54 | Errors put into a copy of the rows: wrong numbers, signs, groups, times, kinds of spread and design tags. The rule of three out of three was chosen after seeing this |
 
+## Second pilot, 2026-12-29
+The present method on the same three papers: 539 rows for $1.82 ([settings](../config/pilot-04_extract-fulltext-2.yaml),
+[results](../data/pilot/04_extract_fulltext_2/summary.md)).
+
+| Question | Result | How it was measured |
+|---|---|---|
+| Does it get difficult places right? | 62 of 63 | The same list. The miss is a matter of format: the 16 people on simvastatin 20 mg are in the row for that dose, and not in a row of their own |
+| Do two extractions by the same model agree? | no printed number differed | Every difference between them was gone through. Values read off figures differed slightly. The rest was layout, or details that only one of them had, such as reasons for leaving and the number on each statin |
+| Does another model find the same values? | 297 of 328 rows | All three blind Luna readings agreed with the row |
+| Are the disagreements errors in the extraction? | none of 7 | The rows sent back, compared with the paper. Three have a ± and a confidence interval, and Luna gave the interval; one was a mistake in the code (below) |
+| Would the checks notice an error? | 50 of 54 | Errors put in, as before |
+| Does the second look correct it? | 47 of 54 | In two of the three that were noticed but not corrected, the numbers of two rows had been swapped and only one row was sent back. In the third, Opus chose another design tag than the one it had first |
+| Does the second look spoil correct rows? | not once in 15 | The correct rows that were sent back, with and without errors put in: all kept |
+
+The Claude agent that ran the pilot made these comparisons, and it had also written the code.
+
+**A mistake in the code, found here:** a minus sign after a word such as "approximately" was not read. One correct row was therefore sent
+back, and one error was missed. It is corrected, and the numbers above are as run. Counted again from the saved readings, the checks
+notice 51 of 54, and 6 rows are sent back. In the first pilot it is still 50 of 54, with 15 rows sent back instead of 16.
+
+**A restart:** the computer went to sleep during the run, which was started again and used the extractions already made. The line in
+`runs.csv` covers only the part after that ($0.71); `calls.csv` has every call.
+
 ## What this can't tell
 - **Other papers.** These three are recent, short and readable. Older papers, scans and long cohort studies may go worse.
 - **Real errors.** The planted ones were made by code, and real mistakes may be harder to notice.
 - **What is left out.** Nothing looks for it, apart from the list of difficult places.
 - **Independence.** The extractor and the agent that compared the rows are both Claude models. The list of difficult places and the
   look-ups are from another company's models, but all models may misread the same thing.
-- **How often it is wrong.** The rows come from three papers and are not independent, so finding no error in 238 doesn't give an
-  error rate.
+- **How often it is wrong.** The rows come from three papers and are not independent, and the second pilot used the
+  same papers, so finding no error doesn't give an error rate.
 
 ## Next
-- **A second pilot** of the present method on the same papers ([settings](../config/pilot-04_extract-fulltext-2.yaml)). It shows how much
-  two extractions by the same model differ, and whether Opus corrects the errors that the checks find.
 - **The run for the blob.** For every paper, `data/04_extract/papers_fulltext.csv` will say how many rows Luna agreed with and how many
   were changed or are disputed. Agreement is not proof that a row is right.
 
@@ -41,6 +62,6 @@ Everything but the papers' own words is in the repository, for each run:
 | `papers.csv` | the hash of the PDF that was read, to be sure of having the same version |
 | `runs.csv`, `calls.csv` | the version of the code and prompts, and every call with its time, model and tokens |
 
-The first pilot's are in [`data/pilot/04_extract_fulltext/`](../data/pilot/04_extract_fulltext/), without `papers.csv` and `runs.csv`; it
-used the code of commit 6c7c24e. For the blob the names end in `_fulltext`. The full answers, with quotes, are kept by the author
+The first pilot's are in [`data/pilot/04_extract_fulltext/`](../data/pilot/04_extract_fulltext/), with Opus's rows in
+`opus-5-6/` and without `papers.csv` and `runs.csv`; it used the code of commit 6c7c24e. For the blob the names end in `_fulltext`. The full answers, with quotes, are kept by the author
 ([why](../METHODS.md)).

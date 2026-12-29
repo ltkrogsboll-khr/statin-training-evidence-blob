@@ -390,5 +390,14 @@ class Sorting(Runs):
         self.assertIn("population_location", json.dumps(sort_full_text.schema(describe.load_claim())))
 
 
+class Signs(unittest.TestCase):
+    def test_a_sign_after_a_word_for_about_counts(self):
+        for v in ("-5.5", "−5.5", "approximately -5.5", "About −5.5", "~-5.5", "≈ −5.5", "approx. -5.5", "ca. -5.5"):
+            self.assertEqual(ft.signed(v), ("-", (5.5,)), v)
+        self.assertEqual(ft.signed("approximately 5.5"), ("", (5.5,)))
+        self.assertEqual(ft.signed("P < 0.05"), ("<", (0.05,)))
+        self.assertEqual(ft.signed("60-75"), ("", (60.0, 75.0)))
+
+
 if __name__ == "__main__":
     unittest.main()
