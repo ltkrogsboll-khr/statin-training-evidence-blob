@@ -14,13 +14,13 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "pipeline" / "06_extract"), str(ROOT / "pipeline" / "05_eligibility")]
+sys.path[:0] = [str(ROOT), str(ROOT / "pipeline" / "04_extract"), str(ROOT / "pipeline" / "02_sort")]
 import extract_full_text as run_ft  # noqa: E402
 import sort_full_text  # noqa: E402
 from pipeline.lib import describe, extraction, llm  # noqa: E402
 from pipeline.lib import full_text as ft  # noqa: E402
 
-PILOT = ROOT / "config" / "pilot-06_extract-fulltext-2.yaml"
+PILOT = ROOT / "config" / "pilot-04_extract-fulltext-2.yaml"
 DEFS = extraction.definitions()
 TAGS = DEFS["tags"]
 PAPER = ("Fitness rose from 26.1 (SD 4.0) to 28.7 (SD 4.2) with exercise. With statin it was 25.4 (SD 3.9) before and 25.8 "
@@ -242,7 +242,7 @@ class Runs(unittest.TestCase):
         self.cfg.update(only=["r", "s", "missing"], files=str(self.d))
         paths = {"cache": str(self.d / "c.jsonl"), "batch_state": str(self.d / "b.json"), "out_dir": str(self.d / "out")}
         self.cfg["extraction"].update(**paths, right_answers={}, planted_errors=4)
-        self.cfg["eligibility"].update(**paths)
+        self.cfg["sorting"].update(**paths)
 
     def reply(self, job):
         m, rows = job["meta"], numbered()
@@ -369,13 +369,13 @@ class Sorting(Runs):
         with mock.patch.object(sort_full_text, "selected", return_value=refs):
             said = self.go(sort_full_text), self.sent[:], self.go(sort_full_text, "--yes")
         self.assertEqual(said[1], [])
-        return self.out("sorted.csv")
+        return self.out("sorted_fulltext.csv")
 
     def test_direct(self):
         rows = self.sort("cardiorespiratory fitness")
         self.assertEqual([(r["reference"], r["tier"]) for r in rows], [("r", "direct"), ("s", "direct")])
         self.assertEqual(len(self.sent), 12)
-        text = (self.d / "out" / "answers.csv").read_text()
+        text = (self.d / "out" / "answers_fulltext.csv").read_text()
         self.assertNotIn("quote", text)
         self.assertIn("p. 2", text)
 

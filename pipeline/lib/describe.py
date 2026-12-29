@@ -109,7 +109,7 @@ def user_message(claim: dict, rec: dict) -> str:
 
 def load_prompts(prompt_dir: Path) -> list[dict]:
     if not (prompt_dir / "manifest.json").exists():
-        raise SystemExit(f"No screening prompts in {prompt_dir}. Write them with pipeline/03_screen_tiab/generate_prompts.py.")
+        raise SystemExit(f"No screening prompts in {prompt_dir}. Write them with pipeline/02_sort/generate_prompts.py.")
     out = []
     for p in json.loads((prompt_dir / "manifest.json").read_text())["prompts"]:
         _, front, body = (prompt_dir / p["file"]).read_text(encoding="utf-8").split("---\n", 2)

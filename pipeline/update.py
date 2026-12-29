@@ -3,7 +3,7 @@ repository. Calls no model and costs nothing.
 
     python pipeline/update.py
 
-Sorts by RULES.md and config/claim.yaml, writes data/03_screen_tiab/, redraws docs/overview/ and
+Sorts by RULES.md and config/claim.yaml, writes data/02_sort/, redraws docs/overview/ and
 docs/prisma-flow.md, writes the status in README.md, then lists what needs attention: references waiting for a step that
 calls a model, and outcome names nobody has looked at. The figure of what a run added (run_figure.py) belongs to that
 run and is not redrawn.
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "pipeline" / "03_screen_tiab")]
+sys.path[:0] = [str(ROOT), str(ROOT / "pipeline" / "02_sort")]
 import sort  # noqa: E402
 import summarise  # noqa: E402
 from pipeline import overview, references, status  # noqa: E402
@@ -36,7 +36,7 @@ def waiting() -> list[str]:
         elif extraction.selected(r, select) and i not in extracted and isinstance(r.get("abstract"), dict):
             extract.append(i)
     return [f"{len(ids)} waiting for {step}: {', '.join(ids)}"
-            for step, ids in (("screening", screen), ("extraction", extract)) if ids] + other
+            for step, ids in (("sorting", screen), ("extraction", extract)) if ids] + other
 
 
 def main():

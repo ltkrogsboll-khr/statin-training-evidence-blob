@@ -14,18 +14,14 @@ Formats will be fixed as each stage is built; the intended shape:
 
 | Stage | Main output file | One row per |
 |---|---|---|
-| 01_search | `searches.csv` | search (source, query, date, number of hits) |
-| 02_dedup | — (a `found_by` line in the reference) | — |
-| 03_screen_tiab | `answers.csv` | record × model × prompt × run (the description, with quotes) |
-| 04_retrieve | `fulltext.csv` | record (source, version, file hash, supplement, or not retrievable) |
-| 05_eligibility | `answers.csv`; `sorted.csv` | study × model × run (the description, with locations); study (where it belongs, and why) |
-| 06_extract | `values.csv`; with corrections put in, `values_corrected.csv`; from full texts, `values_fulltext.csv` | study × arm × outcome × time × field × pipeline (value, source, location); also `derived.csv` (calculated values) |
-| 07_risk_of_bias | `descriptions.csv` | study × comparison × domain × pipeline (what was done, why it matters, location; no rating) |
-| 08_synthesis | `estimates.csv`, `spec_curve.csv` | analysis specification |
-| 09_certainty | `certainty.md` | body of evidence |
-| 10_report | `report.md` | — |
+| 01_search | `searches.csv`; duplicates get a `found_by` line in the reference | search (source, query, date, number of hits) |
+| 02_sort | `answers.csv`; from full texts, `answers_fulltext.csv` and `sorted_fulltext.csv` | reference × model × prompt or reading (the description, with quotes or locations); paper (where it belongs, and why) |
+| 03_retrieve | `fulltext.csv` | record (source, version, file hash, supplement, or not retrievable) |
+| 04_extract | `values.csv`; with corrections put in, `values_corrected.csv`; from full texts, `values_fulltext.csv` | study × arm × outcome × time × field × pipeline (value, source, location); also `derived.csv` (calculated values) |
+| 05_risk_of_bias | `descriptions.csv` | study × comparison × domain × pipeline (what was done, why it matters, location; no rating) |
 
-Stages 01 to 07 produce the data. Stages 08 to 10 are the author's analysis of it, one of many that can be made.
+Papers that the abstract can't settle go back from 03 to 02 and are sorted on the full text. The stages produce the data;
+analyses of it, the author's included, are in [`analyses/`](../analyses/README.md).
 
 Every model call is cached in `data/raw/<stage>.jsonl` (full request and response; kept by the author, not committed)
 and replayed from there on re-runs. Each stage commits `calls.csv`, a trace of the cache with one row per call.

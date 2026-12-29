@@ -19,7 +19,7 @@ from the marks.
    belong to risk of bias. A comparison that fails is *listed separately*.
 5. **When in doubt, the higher tier.** "Unclear" never puts a study out of scope, and neither does disagreement
    between the models. If everything else is the target, an element that is unclear makes the study provisionally direct.
-6. **At screening, the comparison closest to the target decides,** and with it how much is extracted. The outcome is out of
+6. **In sorting, the comparison closest to the target decides,** and with it how much is extracted. The outcome is out of
    scope only if all the study's outcomes are. At extraction, each comparison and outcome is sorted separately.
 7. **Papers without their own data** (reviews, letters, comments, protocols, guidelines) are kept apart and used to find
    missed studies.

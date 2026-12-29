@@ -20,7 +20,7 @@ the PRISMA order of a systematic review, but not the frozen protocol, the single
 
 **The main work is finding and collecting the evidence and presenting it as data that is easy to work with.** That
 work ends with the description of each study's quality, which is not rated
-([why](pipeline/07_risk_of_bias/README.md#why-descriptions-and-not-ratings)). Tables, analyses and conclusions are made
+([why](pipeline/05_risk_of_bias/README.md#why-descriptions-and-not-ratings)). Tables, analyses and conclusions are made
 from the data: by the author, and by anyone else with their own agents, who may choose other outcomes, measures and
 weights.
 
@@ -30,9 +30,9 @@ computing sense, it is stored data that tools can read, version and build on. Bo
 It follows five principles:
 
 1. **One claim is fixed** (section 1). Everything else is a pipeline that takes the claim forward one step at a time,
-   in PRISMA order: search, deduplication, screening, full-text eligibility, extraction, risk of bias.
+   in the order search, sort, retrieve, extract, risk of bias.
 2. **Every method is code and configuration**, and every intermediate result is a file in a public repository: search
-   results, screening decisions, the list of included studies, full extraction sheets, risk-of-bias descriptions,
+   results, where each study was sorted and why, full extraction sheets, risk-of-bias descriptions,
    analysis tables, and a trace of every model call.
 3. **The work is done by LLM agents.** Quality is not assured by people re-checking agent output. It is assured by
    **redundancy and measured dispersion**: work is repeated with different models, prompts, runs or whole approaches,
@@ -110,10 +110,11 @@ These guide the author's own analyses.
   methods.
 
 ## 2. How the work is done
-The pipeline follows the PRISMA stages, but not as a single pass: a reference can be added at any time, and each stage
-works on the references waiting for it. A reference may skip a stage if a reason is given, and the flow diagram shows
-it. Every stage works on the best text available, so a study is not left out because its full text is missing: one that
-screening finds direct or indirect counts as included on its abstract, marked as such, until the full text is assessed. What rests on
+The pipeline is based on the PRISMA stages, with sorting in place of screening and eligibility. It is not a single pass: a
+reference can be added at any time, and each stage works on the references waiting for it. A reference may skip a stage if a
+reason is given, and the flow diagram shows it. Every stage works on the best text available, so a study is not left out
+because its full text is missing: one that is direct or indirect on its abstract counts as that, marked as resting on the
+abstract, until the full text is assessed. What rests on
 an abstract alone is always shown as such, because abstracts leave out much and tend to report the striking results.
 Each stage's methods, starting settings and what is varied are documented in its folder under `pipeline/` when it
 is built. Where agents disagree beyond what a stage tolerates, an adjudicator agent proposes a resolution that
@@ -177,7 +178,7 @@ Reported following PRISMA 2020 with the PRISMA-trAIce items for AI use. Planned 
   new study can be added at any time. Whoever runs a step pays for its model calls.
 - **Corrections:** anyone can correct, remove or add a value by pull request, giving the reason and where in the paper it is found.
   The correction takes precedence and the original value stays visible. Errors that recur across studies are fixed in
-  the pipeline, and the stage is re-run. At screening, what the models read is corrected and the rules then sort the study
+  the pipeline, and the stage is re-run. In sorting, what the models read is corrected and the rules then sort the study
   again. Risk-of-bias descriptions can be challenged the same way. The author decides which corrections are merged.
   [How to correct an error](CONTRIBUTING.md#correcting-an-error).
 - **Licence:** code under MIT ([LICENSE](LICENSE)); this document, prompts, data and results under CC BY 4.0

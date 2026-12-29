@@ -1,5 +1,5 @@
 """The short extraction: the form the models fill in, the rows it becomes, and where each result belongs by RULES.md. The
-form is prompts/06_extract/short/form.md, with the categories from config/claim.yaml put in. Calls no model."""
+form is prompts/04_extract/short/form.md, with the categories from config/claim.yaml put in. Calls no model."""
 
 import re
 from pathlib import Path
@@ -8,7 +8,7 @@ from pipeline.lib import extraction as x
 from pipeline.lib.directness import ELEMENTS, UNCLEAR, mark_of, tier
 
 ROOT = Path(__file__).resolve().parents[2]
-FORM = ROOT / "prompts" / "06_extract" / "short" / "form.md"
+FORM = ROOT / "prompts" / "04_extract" / "short" / "form.md"
 DESIGNS = ["randomised parallel", "randomised cross-over", "non-randomised trial", "cohort", "case-control", "cross-sectional",
            "single group before–after", "case report", "experiment, randomisation not stated", "laboratory experiment", UNCLEAR]
 ASSIGNMENTS = ["randomised", "assigned without randomisation", "assigned, method not stated", "already on it or not", UNCLEAR]
@@ -166,7 +166,7 @@ def places(answer: dict, claim: dict) -> set[tuple]:
 
 
 def tier_of(place: tuple, claim: dict) -> str:
-    """The tier of one place, by the same rules as at screening. The form only asks for groups that differ in the exposure
+    """The tier of one place, by the same rules as in sorting. The form only asks for groups that differ in the exposure
     alone, so nothing here is listed separately."""
     return tier({e: mark_of(claim, e, c, place[4] if e == "outcome" else "") for e, c in zip(ELEMENTS, place)})
 

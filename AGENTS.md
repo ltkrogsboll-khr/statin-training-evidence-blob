@@ -17,7 +17,7 @@ again, and after a correction the study it is about, which changes their files; 
 2. Tell the user everything the command lists under "Needs attention".
    - **Outcome names not in `config/outcome_names.csv`:** propose `yes`, `no` or `unsure` for each (does it mean maximal or
      peak oxygen uptake?), add them when the user agrees, and run the command again.
-   - **References waiting for screening or extraction:** these steps call models and cost money. Don't run them unless the
+   - **References waiting for sorting or extraction:** these steps call models and cost money. Don't run them unless the
      user asks; the commands are in [`pipeline/`](pipeline/README.md).
 3. Don't commit or push unless the user asks.
 
@@ -36,7 +36,7 @@ Follow [`docs/tuning-a-stage.md`](docs/tuning-a-stage.md), and add what was new 
 - The repository doesn't line up the studies' findings in a table or figure of its own. Side by side, a weak comparison
   looks as strong as a good one, and abstracts tend to give numbers for the striking results. Don't add one to
   `docs/overview/`.
-- When a user asks what the studies found, answer from [`values_corrected.csv`](data/06_extract/values_corrected.csv)
-  ([format](prompts/06_extract/definitions.md)). For each study, say what was compared, whether everyone trained, how people
+- When a user asks what the studies found, answer from [`values_corrected.csv`](data/04_extract/values_corrected.csv)
+  ([format](prompts/04_extract/definitions.md)). For each study, say what was compared, whether everyone trained, how people
   came to be on the statin, how many they were, and whether the result rests on the abstract alone.
 - Don't summarise results by counting studies by direction or significance.

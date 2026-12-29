@@ -1,0 +1,34 @@
+# Pilot of extraction from full texts: Opus and Fable compared on three papers. A test of the method, not extraction for the
+# blob. Run on 2026-12-29 with the code and prompts of commit 6c7c24e (extract_full_text.py and write_right_answers.py),
+# which have changed since. Prompts, small models and what to take: `full_text` in config/default.yaml. Only what differs is here.
+full_text:
+  only:                  # if three are too few to tell the two apart, add pmid-27395348 (Kelly) and pmid-34495217 (Costa)
+    - pmid-23583255   # Mikus 2013: a trial that randomised the statin; author manuscript; results in figures
+    - pmid-34590057   # Slade 2021: published version; two studies in one paper, one before and after, one with users and non-users
+    - pmid-31875915   # Morales-Palomo 2020: published version; people already on a statin or not
+  mode: batch            # half price, for all models
+  max_cost: 8            # dollars; stops before a step that could take the total above this
+  extraction:
+    compare:             # each extracts once with the same prompt, and gets the same checks
+      - {id: opus-5-6, model: claude-opus-5-6, effort: medium}
+      - {id: fable-5-2, model: claude-fable-5-2, effort: medium}
+    second_look: [opus-5-6]   # only its rows, to save money; the two are compared as they were before it
+    planted_errors: {in: opus-5-6, per_paper: 20}   # put into a copy of the rows, which is then checked like the real ones
+    right_answers:       # difficult places, written before the first run. Scored separately; the first is the one that counts
+      gpt-6-3-astra: data/pilot/04_extract_fulltext_right_answers_astra.csv
+      opus-5-6: data/pilot/04_extract_fulltext_right_answers_opus.csv   # the same model as one of those compared
+    right_answers_by: {id: gpt-6-3-astra, model: gpt-6.3-astra, effort: medium}
+    right_answers_prompt: prompts/04_extract/full_text/right_answers.md
+    cache: data/pilot/raw/04_extract_fulltext.jsonl
+    batch_state: data/pilot/raw/04_extract_fulltext_batches.json
+    out_dir: data/pilot/04_extract_fulltext
+
+# What it should tell us:
+#   - Is Fable worth twice the price per token? Every place where the two differ is read against the paper with the names
+#     hidden, and both are held against the right answers. Three papers can show only clear differences.
+#   - What do the checks catch? The share of planted errors that would go back for a second look, by kind: wrong number, groups
+#     swapped, wrong time, wrong kind of spread, wrong sign, wrong tag, and rows taken out (for the gaps).
+#   - How many false alarms? Rows sent back that were right.
+#   - Does the second look settle them rightly?
+#   - Are object_at and gap_at set well, and are 3 readings per model needed?
+#   - What does a paper cost?

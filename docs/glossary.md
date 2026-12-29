@@ -14,8 +14,8 @@ The same idea often has two names. This table maps them, so clinicians and engin
 | Change to the methods | config change commit | visible in git history, with a reason |
 | Search strategy | retrieval queries | `pipeline/01_search/` |
 | Deduplication | entity resolution | merging the same paper found in several databases |
-| Title/abstract screening | structured labelling, then high-recall rules | first pass on every record |
-| Full-text eligibility | classification with evidence span | decision + where in the paper it rests |
+| Title/abstract screening | structured labelling, then high-recall rules | the first pass of sorting (`pipeline/02_sort/`), on every record |
+| Full-text eligibility | classification with evidence span | the second pass of sorting, for papers the abstract couldn't settle: where the paper belongs + where in it that rests |
 | Data extraction | structured information extraction | values + where in the paper they are |
 | Double screening / double extraction | ensemble of independent annotators | here: model families × prompts × runs |
 | Inter-rater agreement (κ) | ensemble agreement / dispersion | reported for every stage |

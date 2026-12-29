@@ -17,17 +17,17 @@ This evidence blob is meant to be forked, rerun and argued with.
 What the models produced is the starting point, and corrections are meant to improve it. Open a pull request, or an issue with
 the same information.
 
-- **What the models read at screening:** add a row to
-  [`corrections.csv`](pipeline/03_screen_tiab/README.md#corrections) and run `python pipeline/update.py`.
+- **What the models read when sorting:** add a row to
+  [`corrections.csv`](pipeline/02_sort/README.md#corrections) and run `python pipeline/update.py`.
 - **An extracted value, or one that is missing:** the same, with
-  [the file for extraction](pipeline/06_extract/corrections.md).
+  [the file for extraction](pipeline/04_extract/corrections.md).
 - **Correct on top, never over:** don't edit the models' answers. They show how often the models are wrong.
 - **An error or a disagreement?** If the paper was read wrongly, correct it. If you think something else should count, that
   is a change to [`config/claim.yaml`](config/claim.yaml), and it applies to every paper.
 - **Argue from what the study did, never from what it found.** People look hardest at papers whose results they dislike, so
   corrections that are each right can still tilt the whole.
 - **Look for the same error in the other papers,** and correct it there too.
-- **Where to look first:** the papers [the models differ on](data/03_screen_tiab/summary.md).
+- **Where to look first:** the papers [the models differ on](data/02_sort/summary.md).
 
 ## Rules
 - Every model call goes through the logging/cache layer, so its prompt, model, parameters and raw output are recorded.

@@ -1,7 +1,7 @@
 # Pilot: title/abstract screening on the scoping collection
 
 **Run 2026-12-20.** A test of the screening machinery, not screening for the blob. Settings:
-[`config/pilot-03_screen_tiab.yaml`](../../config/pilot-03_screen_tiab.yaml).
+[`config/pilot-02_sort.yaml`](../../config/pilot-02_sort.yaml).
 
 ## What ran
 - **Input:** 56 records from the pre-protocol scoping collection (`records.csv`): the 40 in the evidence library and
@@ -9,7 +9,7 @@
 - **Prompts:** three generators (Haiku 5.5, Sonnet 5.5, Opus 5.5) × six framings, each checked pass/fail by Opus 5.5.
   17 of 18 passed at the first attempt; Haiku 5.5's structured prompt passed at the third, after two attempts were
   rejected for widening the rule to training studies without statins. Prompts, rejected attempts and the checker's
-  reasons: [`prompts/03_screen_tiab/pilot/`](../../prompts/03_screen_tiab/pilot/). Cost $0.60.
+  reasons: [`prompts/02_sort/pilot/`](../../prompts/02_sort/pilot/). Cost $0.60.
 - **Screening:** Haiku 5.5 only, effort medium, 18 prompts × 3 repeats = 3,024 calls by batch. All answered; no
   refusals or cut-off answers. Cost $0.53.
 
@@ -18,12 +18,12 @@
 *Drawn by [`figures/fan.py`](figures/fan.py) from the run's files.*
 
 ## What it showed
-Results: [`03_screen_tiab/summary.md`](03_screen_tiab/summary.md), [`excluded.md`](03_screen_tiab/excluded.md),
-[`decisions.csv`](03_screen_tiab/decisions.csv) and [`combined.csv`](03_screen_tiab/combined.csv).
+Results: [`02_sort/summary.md`](02_sort/summary.md), [`excluded.md`](02_sort/excluded.md),
+[`decisions.csv`](02_sort/decisions.csv) and [`combined.csv`](02_sort/combined.csv).
 - Changing the framing or the generator changes an answer about two and a half times as often as asking the same
   prompt again (15.7% and 14.9% of pairs, against 6.4% for repeats), and it is the same ~30 borderline records each
-  time. Table: [where the variation comes from](03_screen_tiab/summary.md#where-the-variation-comes-from), also in
-  [`variation.csv`](03_screen_tiab/variation.csv).
+  time. Table: [where the variation comes from](02_sort/summary.md#where-the-variation-comes-from), also in
+  [`variation.csv`](02_sort/variation.csv).
 - Answers split on the borderline records (fat oxidation on a statin, coenzyme Q10 in statin users, a single walk on
   beta-blockers and statins, position papers whose abstracts report no findings), and the reasons given are specific.
   Figure: [answers per record](figures/strip.svg), drawn by [`figures/strip.py`](figures/strip.py).
@@ -44,19 +44,19 @@ kept; in this pilot it excluded 2% of answers, in line with the others.
 ## Second pilot: two models
 **Submitted 2026-12-22, collected 2026-12-23.** GPT-6 Luna on the same 56 records and 18 prompts, once each (1,008 answers, $0.13), next to
 Haiku's first repeat. Settings: [`config/pilot-two-models.yaml`](../../config/pilot-two-models.yaml). Results:
-[`summary.md`](03_screen_tiab_two_models/summary.md), [`decisions.csv`](03_screen_tiab_two_models/decisions.csv) and
-[`combined.csv`](03_screen_tiab_two_models/combined.csv).
+[`summary.md`](02_sort_two_models/summary.md), [`decisions.csv`](02_sort_two_models/decisions.csv) and
+[`combined.csv`](02_sort_two_models/combined.csv).
 
-![The shape of the screening: every record, one panel per model](03_screen_tiab_two_models/screening.svg)
+![The shape of the screening: every record, one panel per model](02_sort_two_models/screening.svg)
 
-![Close-up of the unresolved records and their nearest neighbours](03_screen_tiab_two_models/screening_closeup.svg)
+![Close-up of the unresolved records and their nearest neighbours](02_sort_two_models/screening_closeup.svg)
 
-*Drawn by [`figure.py`](../../pipeline/03_screen_tiab/figure.py) from `combined.csv`.*
+*Drawn by [`figure.py`](../../pipeline/02_sort/figure.py) from `combined.csv`.*
 
 - **Correction, 2026-12-23:** two papers without an abstract (PMID 24657681 and 26126054) had the words "No abstract in
   PubMed" in the abstract column and were treated as if they had one. By the rule, a title alone is unresolved, so the
   right counts are 45 clear includes and 11 unresolved. The result files, the figures and the counts below are as run.
-- 47 records are clear includes, 9 are [unresolved](03_screen_tiab_two_models/summary.md#unresolved) and none is
+- 47 records are clear includes, 9 are [unresolved](02_sort_two_models/summary.md#unresolved) and none is
   excluded. One of the 9 is unresolved only because it has no abstract.
 - The models show doubt differently: Haiku answers unsure (11%, Luna 3%), Luna excludes (7%, Haiku 3%).
 - Changing the model changes an answer about as often as changing the prompt (16% of pairs, against 14% for framing and
@@ -68,8 +68,8 @@ Haiku's first repeat. Settings: [`config/pilot-two-models.yaml`](../../config/pi
 # Pilot: extraction from abstracts, iteration 1
 **Run 2026-12-23.** How much do agents differ when they take the data out of the same abstract, and does the choice of
 model and prompt matter? A test of the method, not extraction for the blob. Settings:
-[`config/pilot-06_extract.yaml`](../../config/pilot-06_extract.yaml). Method and definitions:
-[`pipeline/06_extract/`](../../pipeline/06_extract/README.md); the definitions used here are in the commit that added this
+[`config/pilot-04_extract.yaml`](../../config/pilot-04_extract.yaml). Method and definitions:
+[`pipeline/04_extract/`](../../pipeline/04_extract/README.md); the definitions used here are in the commit that added this
 section.
 
 ## What ran
@@ -77,13 +77,13 @@ section.
 - **Design:** 3 models (Haiku 5.5, GPT-6 Luna, Opus 5.6) × 3 prompts (one written by each model) × 2 repeats: 18 answers
   per abstract, 216 in all. One call takes out everything in an abstract. All models at effort medium.
 - **Prompts:** checked pass/fail by Opus 5.6. Two passed at the first attempt; Haiku's passed at the third, after two were
-  rejected for changing the rules. [`prompts/06_extract/pilot/`](../../prompts/06_extract/pilot/).
+  rejected for changing the rules. [`prompts/04_extract/pilot/`](../../prompts/04_extract/pilot/).
 - All 216 calls gave a usable answer, 8,163 rows. Cost $6.24, of which Opus $5.95.
 
 ## What it showed
-Results: [`summary.md`](06_extract_abstracts/summary.md), every number in every abstract with what the agents called it in
-[`places.csv`](06_extract_abstracts/places.csv), and all rows in [`values.csv`](06_extract_abstracts/values.csv). Figures
-below that are not in the summary come from [`findings.py`](06_extract_abstracts/findings.py).
+Results: [`summary.md`](04_extract_abstracts/summary.md), every number in every abstract with what the agents called it in
+[`places.csv`](04_extract_abstracts/places.csv), and all rows in [`values.csv`](04_extract_abstracts/values.csv). Figures
+below that are not in the summary come from [`findings.py`](04_extract_abstracts/findings.py).
 
 - **The numbers are found; naming and classifying vary.** Two answers from different models find 90% of the same numbers
   and agree on the group for 93% of them (corrected from 95% on 2026-12-25), but use the same shared outcome name for 53%.
@@ -120,20 +120,20 @@ below that are not in the summary come from [`findings.py`](06_extract_abstracts
 
 # Pilot: extraction from abstracts, iteration 2
 **Run 2026-12-25.** Do the new definitions help, and do they also work on abstracts they were not written for? Settings:
-[`config/pilot-06_extract-2.yaml`](../../config/pilot-06_extract-2.yaml).
+[`config/pilot-04_extract-2.yaml`](../../config/pilot-04_extract-2.yaml).
 
 ## What ran
 - **Input:** the 12 abstracts of iteration 1 and four new ones.
 - **Design:** the same 3 models × 1 prompt × 2 repeats, 96 answers, all usable. The prompt was written by Opus for the new
   definitions and passed its check at the first attempt:
-  [`prompts/06_extract/pilot-2/`](../../prompts/06_extract/pilot-2/). Cost $2.72, of which Opus $2.54.
-- **Right answers:** a [list](06_extract_right_answers.csv) for places where the agents had gone wrong or disagreed, and for
+  [`prompts/04_extract/pilot-2/`](../../prompts/04_extract/pilot-2/). Cost $2.72, of which Opus $2.54.
+- **Right answers:** a [list](04_extract_right_answers.csv) for places where the agents had gone wrong or disagreed, and for
   the likely traps in the new abstracts. Written by Claude Opus 5.6 before the run. The author read the part about the old
   abstracts, not the part about the new ones.
 
 ## What it showed
-Share right, by [`check.py`](../../pipeline/06_extract/check.py). Iteration 1 is counted for the same prompt writer. Details:
-[`right_answers.md`](06_extract_abstracts-2/right_answers.md).
+Share right, by [`check.py`](../../pipeline/04_extract/check.py). Iteration 1 is counted for the same prompt writer. Details:
+[`right_answers.md`](04_extract_abstracts-2/right_answers.md).
 
 | Model | Kind | Old abstracts, before | Old abstracts, after | New abstracts |
 |---|---|---|---|---|
@@ -149,7 +149,7 @@ Share right, by [`check.py`](../../pipeline/06_extract/check.py). Iteration 1 is
 
 - **All models scored higher, and Opus is still ahead.** It did about as well on the new abstracts as on the old.
 - **Nothing important got worse for Opus.** It found 99.6% of the result numbers it was compared on (100% before) and agreed
-  with itself on 99% of the numbers (96% before), and 93% on the new abstracts. From [`findings.py`](06_extract_abstracts-2/findings.py).
+  with itself on 99% of the numbers (96% before), and 93% on the new abstracts. From [`findings.py`](04_extract_abstracts-2/findings.py).
 - **Another study's number** ("39% of adults worldwide", in the introduction of a protocol) was marked `cited` by Opus both
   times. Haiku and Luna left it out. Nobody took it for the study's own.
 - **Spreads called SD without support** fell from 47 rows to 8 for Haiku and from 55 to 0 for Luna. Opus had none.
@@ -170,7 +170,7 @@ Share right, by [`check.py`](../../pipeline/06_extract/check.py). Iteration 1 is
 
 # Pilot: three approaches to extraction
 **Run 2026-12-25.** Can cheap models do the work if there are many readings, or if the task is split? Settings:
-[`config/pilot-06_extract-3.yaml`](../../config/pilot-06_extract-3.yaml).
+[`config/pilot-04_extract-3.yaml`](../../config/pilot-04_extract-3.yaml).
 
 ## What ran
 - **Input:** 15 abstracts drawn at random from the 37 in the scoping collection that had not been used.
@@ -180,19 +180,19 @@ Share right, by [`check.py`](../../pipeline/06_extract/check.py). Iteration 1 is
   tags, then the results, given the list of groups. Both steps see the whole abstract.
 - **Prompts:** 8 of 9 passed the check. Haiku failed 12 of 14 attempts, most often by telling the reader to skip spreads
   without a named type, and never passed for the first step, which therefore had two prompts.
-  [`prompts/06_extract/pilot-3/`](../../prompts/06_extract/pilot-3/).
+  [`prompts/04_extract/pilot-3/`](../../prompts/04_extract/pilot-3/).
 - All 570 calls gave a usable answer. Cost $3.09, and $1.02 for the prompts.
 
 ## What it showed
-Results: [`approaches.md`](06_extract_approaches/approaches.md),
-[`disagreements.csv`](06_extract_approaches/disagreements.csv) and
-[`consensus.csv`](06_extract_approaches/consensus.csv). Iterations 1 and 2 were looked at in the same way
-([1](06_extract_abstracts/approaches.md), [2](06_extract_abstracts-2/approaches.md)).
+Results: [`approaches.md`](04_extract_approaches/approaches.md),
+[`disagreements.csv`](04_extract_approaches/disagreements.csv) and
+[`consensus.csv`](04_extract_approaches/consensus.csv). Iterations 1 and 2 were looked at in the same way
+([1](04_extract_abstracts/approaches.md), [2](04_extract_abstracts-2/approaches.md)).
 
 Claude Opus 5.6 read every place where the approaches differed against the abstract, with the names of the approaches
 hidden. Of 89 differences, 42 had one right answer under the definitions; for the rest, more than one answer was
-acceptable, most often about the time. [`verdicts.csv`](06_extract_approaches/verdicts.csv), other figures from
-[`findings.py`](06_extract_approaches/findings.py).
+acceptable, most often about the time. [`verdicts.csv`](04_extract_approaches/verdicts.csv), other figures from
+[`findings.py`](04_extract_approaches/findings.py).
 
 | | One strong reader | Many cheap | Many cheap, split |
 |---|---|---|---|
@@ -226,17 +226,17 @@ acceptable, most often about the time. [`verdicts.csv`](06_extract_approaches/ve
 # Pilot: short extraction for indirect studies
 
 **Run 2026-12-26,** in two rounds. A test of the form, not extraction for the blob. Settings:
-[`config/pilot-06_extract-short.yaml`](../../config/pilot-06_extract-short.yaml).
+[`config/pilot-04_extract-short.yaml`](../../config/pilot-04_extract-short.yaml).
 
 ## What ran
 - 16 abstracts chosen to be difficult, read twice each by Haiku 5.5 and GPT-6 Luna: 64 calls per round, all answered.
   Estimated cost $0.13 per round.
-- Claude Opus 5.6 wrote [the right answers](06_extract_short_right_answers.csv) before the first round: 26 places
+- Claude Opus 5.6 wrote [the right answers](04_extract_short_right_answers.csv) before the first round: 26 places
   where a result belongs, so 52 over a model's two readings. Nobody else has checked them.
-- After round 1 the wording of [the form](../../prompts/06_extract/short/form.md) was changed where the models went wrong.
+- After round 1 the wording of [the form](../../prompts/04_extract/short/form.md) was changed where the models went wrong.
 
 ## What it showed
-Results: [round 1](06_extract_short_round1/right_answers.md) and [round 2](06_extract_short/right_answers.md).
+Results: [round 1](04_extract_short_round1/right_answers.md) and [round 2](04_extract_short/right_answers.md).
 
 | | Round 1 | Round 2 |
 |---|---|---|

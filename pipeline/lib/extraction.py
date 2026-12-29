@@ -1,5 +1,5 @@
 """What the extraction scripts share: the definitions, read from
-prompts/06_extract/definitions.md, the answer format, and finding a value's place in the text. Calls no model."""
+prompts/04_extract/definitions.md, the answer format, and finding a value's place in the text. Calls no model."""
 
 import re
 from functools import lru_cache
@@ -8,7 +8,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFINITIONS = ROOT / "prompts" / "06_extract" / "definitions.md"
+DEFINITIONS = ROOT / "prompts" / "04_extract" / "definitions.md"
 CLAIM_CONFIG = ROOT / "config" / "default.yaml"  # holds the tags only this claim needs
 SPREAD_TYPES = ["none", "SD", "SE", "CI95", "IQR", "range", "not stated"]
 # The work can be split in two steps that both see the whole text. These are the parts of the field table each step

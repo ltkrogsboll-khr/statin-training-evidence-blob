@@ -4,9 +4,9 @@ How to get a stage where models read abstracts to work, before its results are u
 blob, person or agent.
 
 **Status, 2026-12-26:** draft, written by Claude Opus 5.6 from one case, the
-[short extraction](../pipeline/06_extract/methods.md#short-extraction-for-the-other-indirect-studies), with a few points from
+[short extraction](../pipeline/04_extract/methods.md#short-extraction-for-the-other-indirect-studies), with a few points from
 reading the 27 abstracts of the comprehensive one. It has not been tried on another claim, so we don't know which parts are
-general. Lessons from screening are not in it yet.
+general. Lessons from sorting are not in it yet.
 
 ## Steps
 1. **Write the form.** Put what is specific to the claim in `config/claim.yaml` and keep the form general. The models are
@@ -59,8 +59,8 @@ Each point has the case it comes from.
 ## What to change for another claim
 | Specific to the claim | Meant to carry over |
 |---|---|
-| `config/claim.yaml`: the exposure, the categories and what they mean | `prompts/06_extract/short/form.md` |
-| The pilot's abstracts, in `config/pilot-06_extract-short.yaml` | `pipeline/lib/short.py`, `extract_short.py` and `check_short.py` |
+| `config/claim.yaml`: the exposure, the categories and what they mean | `prompts/04_extract/short/form.md` |
+| The pilot's abstracts, in `config/pilot-04_extract-short.yaml` | `pipeline/lib/short.py`, `extract_short.py` and `check_short.py` |
 | The right answers, in `data/pilot/` | The steps above |
 
 Look out for what this claim never tested. The form assumes that one group had the exposure and another did not, or that one

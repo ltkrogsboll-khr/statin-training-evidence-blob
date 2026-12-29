@@ -12,7 +12,7 @@ never do.
 | `publication_types` | PubMed's labels, such as Letter or Comment |
 | `abstract` | the best version only, with its source and date. `"none"` = it has no abstract; field missing = not found yet |
 | `found_by` | one line per route: date, `database` or `other`, and how. The first line is how it came in; later lines are where it turned up again |
-| `steps` | the latest result of each step: outcome, date, by whom or what, reason. Screening also has the four marks with what is behind them, tags, what the models differ on, how often each model gave each answer, and any [corrections](../pipeline/03_screen_tiab/README.md#corrections) |
+| `steps` | the latest result of each step: outcome, date, by whom or what, reason. Screening also has the four marks with what is behind them, tags, what the models differ on, how often each model gave each answer, and any [corrections](../pipeline/02_sort/README.md#corrections) |
 | `study` | shared by all reports of one study |
 
 | Step | Outcomes |

@@ -2,7 +2,7 @@
 
     python pipeline/overview.py        (or pipeline/update.py, which also redraws the flow diagram)
 
-Reads references/, the extracted values and their corrections in data/06_extract/, and config/outcome_names.csv. Writes to
+Reads references/, the extracted values and their corrections in data/04_extract/, and config/outcome_names.csv. Writes to
 docs/overview/:
   studies.md       one row per study: people, statin, training
   designs.md       one row per study paper: what its design has and lacks; with designs.svg
@@ -10,7 +10,7 @@ docs/overview/:
                    screening; with combinations.svg
   comparisons.md   one row per statin comparison: how the statin was assigned, who trained; with comparisons.svg
   corrections.md   every correction of an extracted value, with what the model said
-and to data/06_extract/ the values with the corrections put in: values_corrected.csv and values_short_corrected.csv.
+and to data/04_extract/ the values with the corrections put in: values_corrected.csv and values_short_corrected.csv.
 
 The overviews show what the studies are, not what they add up to (AGENTS.md). Nothing is pooled, converted or resolved.
 References found to be out of scope at a later step are left out.
@@ -31,7 +31,7 @@ from pipeline.lib import corrected_values, describe, extraction  # noqa: E402
 from pipeline.lib.directness import ELEMENTS, TIERS  # noqa: E402
 from pipeline.run_figure import INK, MUTED, NEW, OLD, link, name  # noqa: E402
 
-VALUES = ROOT / "data" / "06_extract" / "values.csv"
+VALUES = ROOT / "data" / "04_extract" / "values.csv"
 SHORT = VALUES.with_name("values_short.csv")
 CORRECTIONS = VALUES.with_name("corrections.csv")
 NAMES = ROOT / "config" / "outcome_names.csv"
@@ -135,7 +135,7 @@ class Data:
         out += "".join(f", {n} {what}" for what, n in sorted(others.items())) + "."
         if rest & self.short:
             out += (f" Another {len(rest & self.short)} included papers have only the [short extraction]"
-                    "(../../pipeline/06_extract/methods.md#short-extraction-for-the-other-indirect-studies) and are not shown here.")
+                    "(../../pipeline/04_extract/methods.md#short-extraction-for-the-other-indirect-studies) and are not shown here.")
         if rest - self.short:
             out += f" {len(rest - self.short)} included papers have nothing extracted for this table."
         return out
@@ -170,7 +170,7 @@ def show(r: dict) -> str:
 
 def corrected(ref: dict) -> str:
     """A mark after a paper whose screening answers someone corrected."""
-    return " ([screening corrected](../../data/03_screen_tiab/summary.md#corrections))" * bool(ref["steps"]["screening"].get("corrected"))
+    return " ([sorting corrected](../../data/02_sort/summary.md#corrections))" * bool(ref["steps"]["screening"].get("corrected"))
 
 
 def table(head: list[str], rows: list[list[str]]) -> list[str]:
@@ -338,7 +338,7 @@ def comparisons(d: Data) -> str:
         "A paper is in every cell where it has a comparison, so it can appear more than once. "
         + d.basis(), "",
         f"{len(rows)} comparisons, sorted by who trained and then by how people came to be on the statin. The tags are "
-        "defined in [the extraction stage](../../prompts/06_extract/definitions.md#design-tags).", "",
+        "defined in [the extraction stage](../../prompts/04_extract/definitions.md#design-tags).", "",
         *table(["Paper", "Comparison", "Statin", "Who trained", "Statin assignment", "Design"], rows)]) + "\n"
 
 
@@ -360,9 +360,9 @@ def corrections(d: Data) -> str:
                         "removed" if what == "removed" else md(show(c)), md(c["reason"]), f"{md(c['by'])}, {c['date']}"])
     return "\n".join([
         "# Corrected values", "", HEAD, "",
-        f"{len(out)} extracted rows in {len(d.corrections)} papers, from [`corrections.csv`](../../data/06_extract/corrections.csv). "
-        "[How to make one](../../CONTRIBUTING.md#correcting-an-error). Corrections at screening are "
-        "[listed there](../../data/03_screen_tiab/summary.md#corrections).", "",
+        f"{len(out)} extracted rows in {len(d.corrections)} papers, from [`corrections.csv`](../../data/04_extract/corrections.csv). "
+        "[How to make one](../../CONTRIBUTING.md#correcting-an-error). Corrections in sorting are "
+        "[listed there](../../data/02_sort/summary.md#corrections).", "",
         *table(["Paper", "Group or comparison", "What", "The model said", "Corrected to", "Why", "By"], out)]) + "\n"
 
 
@@ -415,7 +415,7 @@ def combinations(d: Data, claim: dict) -> str:
         "not mean good evidence. What counts as the target "
         "or an accepted substitute: [`config/claim.yaml`](../../config/claim.yaml).", "",
         "A row with several outcomes covers papers that measured one or more of them. One row per paper, with the tissue and "
-        "what the models differ on: [`papers.csv`](../../data/03_screen_tiab/papers.csv).", "",
+        "what the models differ on: [`papers.csv`](../../data/02_sort/papers.csv).", "",
         "Bold is the target:", "",
         *(f"- **{HEADINGS[e]}:** {claim[e]['question']}" for e in ELEMENTS), "",
         *table(head, [[references.TIER_NAMES[t], *(f"**{md(c)}**" if hit else md(c) for c, hit in zip(cells, target)),

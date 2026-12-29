@@ -28,9 +28,14 @@ def started(stage: str) -> bool:
     return any(not p.name.startswith(".") for p in (ROOT / "data" / stage).iterdir())
 
 
+def analyses() -> int:
+    """How many analyses of the data there are, by the author or anyone else (analyses/README.md)."""
+    return len(list((ROOT / "analyses").glob("*/analysis.yaml")))
+
+
 def answer() -> str:
     """Whether there is an answer yet, also for the website's description in search results."""
-    return "" if started("08_synthesis") else "There is no answer to the claim yet. "
+    return "" if analyses() else "There is no answer to the claim yet. "
 
 
 def last_change(refs: dict, calls: list[dict], corrections: list[dict]) -> str:
@@ -53,13 +58,13 @@ def block() -> str:
     steps = [
         ["[Search](pipeline/01_search/README.md)", f"{n('total')} references: {n('first_database')} from {searches} database "
          f"search{'es' * (searches != 1)}, {n('first_other')} from other sources"],
-        ["[Screening](data/03_screen_tiab/summary.md)", f"{n('total') - waiting} done on title and abstract, {waiting} "
+        ["[Sorting](data/02_sort/summary.md)", f"{n('total') - waiting} done on title and abstract, {waiting} "
          f"waiting; {len(included)} papers included ([flow diagram](docs/prisma-flow.md))"],
-        ["[Extraction](pipeline/06_extract/README.md)", f"{len(detailed) + len(short)} of the {len(included)} included papers: "
+        ["[Extraction](pipeline/04_extract/README.md)", f"{len(detailed) + len(short)} of the {len(included)} included papers: "
          f"{len(detailed)} in detail, {len(short)} in short form"],
         ["Full texts", f"{read} of {len(included)} read" if read else "not started"],
-        *([name, f"[started](data/{stage}/)" if started(stage) else "not started"]
-          for name, stage in (("Risk of bias", "07_risk_of_bias"), ("Synthesis", "08_synthesis")))]
+        ["Risk of bias", "[started](data/05_risk_of_bias/)" if started("05_risk_of_bias") else "not started"],
+        ["[Analyses](analyses/README.md)", str(analyses() or "none yet")]]
     tiers = {t: sum(len(ids) for tier, *_, ids in overview.grouped(d) if tier == t) for t in MEANING}
     return "\n".join([
         f"**Status, {last_change(d.refs, calls, [c for cs in d.corrections.values() for c in cs])}.** {answer()}{d.basis()}", "",

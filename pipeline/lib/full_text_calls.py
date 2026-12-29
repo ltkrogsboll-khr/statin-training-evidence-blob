@@ -41,7 +41,7 @@ def tier(ref: dict) -> str:
 
 
 def selected(cfg: dict) -> dict:
-    """The references whose full text is wanted, by where screening put them."""
+    """The references whose full text is wanted, by where sorting put them."""
     wanted = {t for line in cfg["select"] for t in line["tiers"]}
     return {i: r for i, r in references.load_all(references.REFS).items() if tier(r) in wanted}
 

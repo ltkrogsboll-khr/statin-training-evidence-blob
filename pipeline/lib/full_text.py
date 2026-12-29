@@ -1,7 +1,7 @@
 """What extraction from full texts needs apart from the model calls: the settings, the messages, comparing the checkers'
 answers with the rows, putting in errors, and pairing two extractions. Calls no model.
 
-How it works: pipeline/06_extract/methods.md. The calls: full_text_calls.py. Prompts: prompts/06_extract/full_text/."""
+How it works: pipeline/04_extract/methods.md. The calls: full_text_calls.py. Prompts: prompts/04_extract/full_text/."""
 
 import random
 import re
@@ -16,7 +16,7 @@ from pipeline.lib import describe
 from pipeline.lib import extraction as x
 
 ROOT = Path(__file__).resolve().parents[2]
-EXTRA_FIELDS = ["measured_only", "n_left", "statin_adherence"]  # as in prompts/06_extract/full_text/reader.md
+EXTRA_FIELDS = ["measured_only", "n_left", "statin_adherence"]  # as in prompts/04_extract/full_text/reader.md
 SOURCES = ["text", "table", "figure", "supplement"]
 COLUMNS = [*x.COLUMNS, "source", "location"]
 # Rows in words: the checkers are shown these and asked whether the paper supports them. All others are looked up.

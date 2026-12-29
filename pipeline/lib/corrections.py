@@ -1,6 +1,6 @@
 """Corrections of what the models read at screening. A correction changes an answer, never where a study belongs: the rules
 sort the study again from the corrected answer. The models' own answers stay. The format and how to make one are in
-pipeline/03_screen_tiab/README.md. Calls no model."""
+pipeline/02_sort/README.md. Calls no model."""
 
 import csv
 import datetime as dt

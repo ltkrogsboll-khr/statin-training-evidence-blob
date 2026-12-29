@@ -16,7 +16,7 @@ from unittest import mock
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "pipeline" / "06_extract")]
+sys.path[:0] = [str(ROOT), str(ROOT / "pipeline" / "04_extract")]
 import check_short  # noqa: E402
 import extract_abstracts  # noqa: E402
 import extract_short  # noqa: E402
@@ -25,7 +25,7 @@ from pipeline.lib import describe, directness, extraction, llm, short  # noqa: E
 
 CLAIM = describe.load_claim()
 TEXT = "Rats got drug (10 mg/kg, n = 8) or nothing. Respiration was 39% lower with drug (P < 0.05)."
-PILOT = ROOT / "config" / "pilot-06_extract-short.yaml"
+PILOT = ROOT / "config" / "pilot-04_extract-short.yaml"
 
 
 def comparison(population="animals", condition="none", comparison="no statin", a="D", b="C"):

@@ -2,7 +2,7 @@
 
 Drawn by `python pipeline/update.py`. Don't edit by hand.
 
-17 extracted rows in 4 papers, from [`corrections.csv`](../../data/06_extract/corrections.csv). [How to make one](../../CONTRIBUTING.md#correcting-an-error). Corrections at screening are [listed there](../../data/03_screen_tiab/summary.md#corrections).
+17 extracted rows in 4 papers, from [`corrections.csv`](../../data/04_extract/corrections.csv). [How to make one](../../CONTRIBUTING.md#correcting-an-error). Corrections in sorting are [listed there](../../data/02_sort/summary.md#corrections).
 
 | Paper | Group or comparison | What | The model said | Corrected to | Why | By |
 |---|---|---|---|---|---|---|

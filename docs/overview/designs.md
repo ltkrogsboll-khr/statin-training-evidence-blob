@@ -4,7 +4,7 @@ Drawn by `python pipeline/update.py`. Don't edit by hand.
 
 ![What each study's design has](designs.svg)
 
-36 papers: 34 of the 91 included, 2 listed separately. Another 57 included papers have only the [short extraction](../../pipeline/06_extract/methods.md#short-extraction-for-the-other-indirect-studies) and are not shown here. Everything rests on the abstract.
+36 papers: 34 of the 91 included, 2 listed separately. Another 57 included papers have only the [short extraction](../../pipeline/04_extract/methods.md#short-extraction-for-the-other-indirect-studies) and are not shown here. Everything rests on the abstract.
 
 - **Marks:** ● yes, ◐ some groups, ○ no, ? not stated. The marks are not added up: this is a description, not a rating.
 - **One comparison per paper,** the one that bears most directly on the claim: training first, then a group without statin, then how the statin was assigned. The others are in [the comparisons](comparisons.md).
@@ -37,7 +37,7 @@ Drawn by `python pipeline/update.py`. Don't edit by hand.
 | [Ye 2014](https://pubmed.ncbi.nlm.nih.gov/24998653/) ([values corrected](corrections.md)) | atorvastatin vs placebo | randomised, parallel | ● | ● | ○ | ● | in words or p-value | 60 |
 | [Taylor 2015](https://pubmed.ncbi.nlm.nih.gov/25545331/) | simvastatin (confirmation phase) vs placebo (confirmation phase) | randomised, cross-over | ● | ● | ○ | ● | no | 120 |
 | [West 2011](https://pubmed.ncbi.nlm.nih.gov/21867844/) | simvastatin 40 mg vs ezetimibe 10 mg | cohort | ○ | ○ | ○ | ? | no | 68 |
-| [Ballard 2016](https://pubmed.ncbi.nlm.nih.gov/26738560/) ([screening corrected](../../data/03_screen_tiab/summary.md#corrections)) | statin users vs controls | cohort | ○ | ● | ○ | ? | in numbers | 35 |
+| [Ballard 2016](https://pubmed.ncbi.nlm.nih.gov/26738560/) ([sorting corrected](../../data/02_sort/summary.md#corrections)) | statin users vs controls | cohort | ○ | ● | ○ | ? | in numbers | 35 |
 | [Bahls 2017](https://pubmed.ncbi.nlm.nih.gov/28617869/) | statin males vs no statin males | cross-sectional | ○ | ● | ○ | ? | in numbers | 3,500 |
 | [Allard 2018](https://pubmed.ncbi.nlm.nih.gov/29040646/) | symptomatic statin users vs control | cross-sectional | ○ | ● | ○ | ? | in words or p-value | 30 |
 | [Morville 2019](https://pubmed.ncbi.nlm.nih.gov/31210648/) | M vs C | cross-sectional | ○ | ● | ○ | ? | in numbers | 82 |

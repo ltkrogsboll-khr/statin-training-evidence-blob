@@ -14,13 +14,13 @@ search:
       OR "cardiorespiratory fitness"[tiab] OR "aerobic fitness"[tiab] OR "physical fitness"[tiab] OR "aerobic capacity"[tiab] OR "exercise capacity"[tiab] OR "exercise performance"[tiab] OR "exercise tolerance"[tiab] OR VO2[tiab] OR VO2max[tiab] OR VO2peak[tiab] OR "oxygen uptake"[tiab] OR "oxygen consumption"[tiab]
       )
 
-# 03 Screening on title and abstract. Works on the references waiting for it. Changing anything here, in claim.yaml or in
-# the code of the rules that can change a result makes the references screened before the change due again. If only the
+# 02 Sorting on title and abstract. Works on the references waiting for it. Changing anything here, in claim.yaml or in
+# the code of the rules that can change a result makes the references sorted before the change due again. If only the
 # marks or the rules have changed, the answers come from the cache and cost nothing.
 prompts:
   task: describe
-  out_dir: prompts/03_screen_tiab/describe
-  cache: data/raw/03_prompts.jsonl
+  out_dir: prompts/02_sort/describe
+  cache: data/raw/02_prompts.jsonl
   max_attempts: 5        # fresh attempts per generator x framing before it is dropped
   max_tokens: 16000
   concurrency: 8
@@ -39,9 +39,9 @@ prompts:
       and unclear when no words do.
 
 screening:
-  cache: data/raw/03_screen_tiab.jsonl
-  batch_state: data/raw/03_screen_tiab_batches.json
-  out_dir: data/03_screen_tiab
+  cache: data/raw/02_sort.jsonl
+  batch_state: data/raw/02_sort_batches.json
+  out_dir: data/02_sort
   mode: direct           # direct (minutes), or batch: half price but can take hours, for large runs
   concurrency: 32        # direct mode only
   max_tokens: 8000
@@ -51,23 +51,23 @@ screening:
     - {id: haiku-5-5, model: claude-haiku-5-5, effort: medium}
     - {id: gpt-6-luna, model: gpt-6-luna, effort: medium}
 
-# 06 Extraction from abstracts: one call per abstract (pipeline/06_extract/methods.md).
+# 04 Extraction from abstracts: one call per abstract (pipeline/04_extract/methods.md).
 extraction:
   source: abstract
-  select:                # which references, by where screening put them. One line that fits is enough
+  select:                # which references, by where sorting put them. One line that fits is enough
     - {tiers: [direct, provisionally_direct, skipped]}
     - {tiers: [indirect], population: [people], comparison: [no statin], outcome: [cardiorespiratory fitness]}
-  prompt: prompts/06_extract/pilot-3/whole/opus-5-6.md
+  prompt: prompts/04_extract/pilot-3/whole/opus-5-6.md
   model: {id: opus-5-6, model: claude-opus-5-6, effort: medium}
   attempts: 2            # one reading; a second is asked for only if the answer has no rows
   mode: batch
   max_tokens: 40000
   est_output_tokens: 6000 # for the cost estimate; includes thinking
-  cache: data/raw/06_extract.jsonl
-  batch_state: data/raw/06_extract_batches.json
-  out_dir: data/06_extract
+  cache: data/raw/04_extract.jsonl
+  batch_state: data/raw/04_extract_batches.json
+  out_dir: data/04_extract
 
-# 06 Short extraction, for the indirect studies the one above does not take (pipeline/06_extract/methods.md).
+# 04 Short extraction, for the indirect studies the one above does not take (pipeline/04_extract/methods.md).
 short_extraction:
   select:
     - {tiers: [indirect]}
@@ -79,33 +79,33 @@ short_extraction:
   concurrency: 32
   max_tokens: 16000
   est_output_tokens: 3500 # for the cost estimate; includes thinking
-  cache: data/raw/06_extract_short.jsonl
-  batch_state: data/raw/06_extract_short_batches.json
-  out_dir: data/06_extract
+  cache: data/raw/04_extract_short.jsonl
+  batch_state: data/raw/04_extract_short_batches.json
+  out_dir: data/04_extract
 
-# 04 to 06 on full texts. Not yet run. One strong model extracts, and a small one checks it without seeing its values.
+# 02 to 04 on full texts: retrieving, sorting again and extracting. Not yet run. One strong model extracts, and a small one checks it without seeing its values.
 full_text:
-  select:                  # unresolved: only the title was known, so screening could not sort them
+  select:                  # unresolved: only the title was known, so the abstract could not settle them
     - {tiers: [direct, provisionally_direct, unresolved]}
-  files: data/raw/04_fulltext   # <reference id>.pdf, never committed
+  files: data/raw/03_fulltext   # <reference id>.pdf, never committed
   mode: batch              # half price; can take hours
   concurrency: 8
-  eligibility:
+  sorting:
     tiers: [provisionally_direct, unresolved]   # those the abstract could not settle
-    prompt: prompts/05_eligibility/reader.md
-    models:                # the same two as at screening
+    prompt: prompts/02_sort/full_text/reader.md
+    models:                # the same two as on the abstract
       - {id: haiku-5-5, model: claude-haiku-5-5, effort: medium}
       - {id: gpt-6-luna, model: gpt-6-luna, effort: medium}
     readings: 3            # by each
-    extract: [direct, provisionally_direct]     # where the full text must put a study for it to go on to 06
+    extract: [direct, provisionally_direct]     # where the full text must put a study for it to go on to 04
     max_tokens: 16000
     est_output_tokens: 4000   # for the cost estimate; includes thinking
     max_cost: 2            # dollars in all; stops before a step that could take the total above it
-    cache: data/raw/05_eligibility.jsonl
-    batch_state: data/raw/05_eligibility_batches.json
-    out_dir: data/05_eligibility
+    cache: data/raw/02_sort_fulltext.jsonl
+    batch_state: data/raw/02_sort_fulltext_batches.json
+    out_dir: data/02_sort
   extraction:
-    prompt: prompts/06_extract/full_text/reader.md
+    prompt: prompts/04_extract/full_text/reader.md
     model: {id: opus-5-6, model: claude-opus-5-6, effort: medium}
     # Outcomes taken in full are those marked target or accepted in claim.yaml. Also in full, by group:
     also_take:
@@ -115,29 +115,29 @@ full_text:
     max_tokens: 100000
     est_output_tokens: 28000   # as in the pilot; includes thinking
     checks:
-      look_up_prompt: prompts/06_extract/full_text/look_up.md
+      look_up_prompt: prompts/04_extract/full_text/look_up.md
       model: {id: gpt-6-luna, model: gpt-6-luna, effort: medium}   # from another company than the extractor
       readings: 3
       object_at: 3         # a row goes back to the extractor if this many give another answer
       figure_tolerance: 0.1   # values read off a figure count as the same within 10%
       max_tokens: 60000
       est_output_tokens: 6000
-    second_look_prompt: prompts/06_extract/full_text/second_look.md
+    second_look_prompt: prompts/04_extract/full_text/second_look.md
     est_second_look_tokens: 6000
     max_cost: 15           # dollars in all; stops before a step that could take the total above it
-    cache: data/raw/06_extract_fulltext.jsonl
-    batch_state: data/raw/06_extract_fulltext_batches.json
-    out_dir: data/06_extract
+    cache: data/raw/04_extract_fulltext.jsonl
+    batch_state: data/raw/04_extract_fulltext_batches.json
+    out_dir: data/04_extract
 
-# 06 and 07: what is specific to this claim. The general part is in the README of each stage. Draft, not yet run.
+# 04 and 05: what is specific to this claim. The general part is in the README of each stage. Draft, not yet run.
 quality_guide:
-  tags:                    # one set per comparison; the general tags are in prompts/06_extract/definitions.md
+  tags:                    # one set per comparison; the general tags are in prompts/04_extract/definitions.md
     tag_training: [all groups trained, some groups trained, none trained]
   tag_meaning:
     tag_training: >-
       Trained means a programme of repeated exercise sessions during the study, before the result being compared was
       measured. Single sessions, exercise tests and people's usual exercise don't count.
-  look_for:                # by domain (pipeline/07_risk_of_bias/README.md)
+  look_for:                # by domain (pipeline/05_risk_of_bias/README.md)
     randomisation:
       - Fitness, age and sex at the start, by group.
     confounding:

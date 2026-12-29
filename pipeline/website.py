@@ -127,10 +127,10 @@ def relation(ref: dict, claim: dict) -> str:
     head = ["", "In this paper", "What the claim is about?", "What a substitute can show"]
     if not any(r[-1] for r in rows):
         head, rows = head[:-1], [r[:-1] for r in rows]
-    fixed = "".join(f"<p class='note'>Corrected after screening. {escape(overview.HEADINGS.get(c['question'], c['question'].replace('_', ' ')))}: "
+    fixed = "".join(f"<p class='note'>Corrected after sorting. {escape(overview.HEADINGS.get(c['question'], c['question'].replace('_', ' ')))}: "
                     f"{escape(c['correct'])}, where the models said {escape(c['models_said'])}. {escape(c['reason'])} ({escape(c['by'])}, "
                     f"{c['date']})</p>" for c in s.get("corrected", []))
-    return (table(head, rows) + fixed + "<p class='quiet'>From screening. The extraction below is a separate reading and can differ.</p>"
+    return (table(head, rows) + fixed + "<p class='quiet'>From sorting. The extraction below is a separate reading and can differ.</p>"
             + (f"<p class='quiet'>The models that read the abstract differed on: {escape(', '.join(differ))}.</p>" if differ else ""))
 
 
@@ -229,8 +229,8 @@ def study(i: str, d: overview.Data, short: dict, claim: dict, question: str) -> 
             body += ["<h2>Added as corrections</h2>", extracted(added)]
     body.append(value_corrections([c for c in d.corrections.get(i, []) if corrected_values.is_short(c["id"]) != detailed]))
     body.append(f"<h2>Data</h2><p><a href='{GITHUB}/blob/main/references/{i}.yaml'>This paper's file</a>, with the abstract and how it was "
-                f"screened · <a href='{RAW}/data/06_extract/{file}'>All extracted values</a> "
-                f"(<a href='{GITHUB}/blob/main/prompts/06_extract/definitions.md'>format</a>)</p>")
+                f"screened · <a href='{RAW}/data/04_extract/{file}'>All extracted values</a> "
+                f"(<a href='{GITHUB}/blob/main/prompts/04_extract/definitions.md'>format</a>)</p>")
     what = "; ".join(f"{overview.HEADINGS[e].lower()}: {', '.join(m['what']) or 'unclear'}" for e, m in ref["steps"]["screening"]["marks"].items())
     return page(f"{name(ref)}: {ref['title'].rstrip('.')}", f"What this paper studied and reported. {what[0].upper()}{what[1:]}.",
                 f"studies/{i}/", "\n".join(body))
@@ -314,8 +314,8 @@ def analysis_list() -> str:
 def dataset() -> str:
     """CITATION.cff as schema.org markup, which dataset search engines read."""
     c = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
-    files = {"Papers": "data/03_screen_tiab/papers.csv", "Extracted values, in detail": "data/06_extract/values_corrected.csv",
-             "Extracted values, in short form": "data/06_extract/values_short_corrected.csv"}
+    files = {"Papers": "data/02_sort/papers.csv", "Extracted values, in detail": "data/04_extract/values_corrected.csv",
+             "Extracted values, in short form": "data/04_extract/values_short_corrected.csv"}
     data = {"@context": "https://schema.org/", "@type": "Dataset", "name": c["title"], "description": c["abstract"], "url": SITE,
             "sameAs": GITHUB, "keywords": c["keywords"], "license": "https://creativecommons.org/licenses/by/4.0/",
             "isAccessibleForFree": True,

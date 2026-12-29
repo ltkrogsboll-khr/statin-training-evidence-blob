@@ -19,7 +19,7 @@ from unittest import mock
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "pipeline" / "03_screen_tiab")]
+sys.path[:0] = [str(ROOT), str(ROOT / "pipeline" / "02_sort")]
 import screen  # noqa: E402
 import sort as sort_step  # noqa: E402
 import summarise  # noqa: E402
@@ -161,7 +161,7 @@ class Corrections(unittest.TestCase):
 
     def test_the_file_in_the_repository_can_be_used(self):
         refs = references.load_all(references.REFS)
-        rows = corrections.load(ROOT / "data" / "03_screen_tiab" / "corrections.csv", CLAIM, refs)
+        rows = corrections.load(ROOT / "data" / "02_sort" / "corrections.csv", CLAIM, refs)
         for i, mine in rows.items():
             self.assertTrue(corrections.current(refs[i]["steps"]["screening"], mine), f"{i}: run pipeline/update.py")
 

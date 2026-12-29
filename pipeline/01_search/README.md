@@ -1,13 +1,13 @@
 # 01 Search
 
-**Status, 2026-12-26:** the focused search is run and its hits are in [`references/`](../../references/) and screened. The
+**Status, 2026-12-26:** the focused search is run and its hits are in [`references/`](../../references/) and sorted. The
 full search is a draft: its hits have been counted, nothing is imported.
 
 Finds references that combine a statin with exercise, training or fitness. There is no limit on species, language, date
 or publication type.
 
 ## First step: a focused search
-A small first batch, so that a problem in screening shows up before the full search is paid for. PubMed only, with a
+A small first batch, so that a problem in sorting shows up before the full search is paid for. PubMed only, with a
 statin in the **title** and a training or fitness term in the title or abstract. It leaves out MeSH terms, the general word
 "exercise" and physical activity.
 

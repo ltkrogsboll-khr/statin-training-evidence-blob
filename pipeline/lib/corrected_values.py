@@ -1,6 +1,6 @@
-"""Corrections of extracted values: rows in data/06_extract/corrections.csv that change, remove or add a row. What the
+"""Corrections of extracted values: rows in data/04_extract/corrections.csv that change, remove or add a row. What the
 models extracted is never changed; the corrections are put in when the values are read. The format is in
-pipeline/06_extract/corrections.md. Calls no model."""
+pipeline/04_extract/corrections.md. Calls no model."""
 
 import csv
 import datetime as dt

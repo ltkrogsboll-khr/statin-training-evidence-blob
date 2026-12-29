@@ -7,7 +7,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-QUESTION = ROOT / "prompts" / "03_screen_tiab" / "pilot" / "question.yaml"
+QUESTION = ROOT / "prompts" / "02_sort" / "pilot" / "question.yaml"
 DECISIONS = ("include", "unsure", "exclude")
 
 ANSWER_SCHEMA = {

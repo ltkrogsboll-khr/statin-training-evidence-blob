@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
-cfg = yaml.safe_load((ROOT / "config/pilot-03_screen_tiab.yaml").read_text())
+cfg = yaml.safe_load((ROOT / "config/pilot-02_sort.yaml").read_text())
 sc = cfg["screening"]
 with (ROOT / sc["out_dir"] / "combined.csv").open() as f:
     rows = list(csv.DictReader(f))
