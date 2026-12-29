@@ -230,7 +230,7 @@ def study(i: str, d: overview.Data, short: dict, claim: dict, question: str) -> 
     body.append(value_corrections([c for c in d.corrections.get(i, []) if corrected_values.is_short(c["id"]) != detailed]))
     body.append(f"<h2>Data</h2><p><a href='{GITHUB}/blob/main/references/{i}.yaml'>This paper's file</a>, with the abstract and how it was "
                 f"screened · <a href='{RAW}/data/06_extract/{file}'>All extracted values</a> "
-                f"(<a href='{GITHUB}/blob/main/pipeline/06_extract/README.md'>format</a>)</p>")
+                f"(<a href='{GITHUB}/blob/main/prompts/06_extract/definitions.md'>format</a>)</p>")
     what = "; ".join(f"{overview.HEADINGS[e].lower()}: {', '.join(m['what']) or 'unclear'}" for e, m in ref["steps"]["screening"]["marks"].items())
     return page(f"{name(ref)}: {ref['title'].rstrip('.')}", f"What this paper studied and reported. {what[0].upper()}{what[1:]}.",
                 f"studies/{i}/", "\n".join(body))

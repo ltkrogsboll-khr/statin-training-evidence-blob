@@ -135,7 +135,7 @@ class Data:
         out += "".join(f", {n} {what}" for what, n in sorted(others.items())) + "."
         if rest & self.short:
             out += (f" Another {len(rest & self.short)} included papers have only the [short extraction]"
-                    "(../../pipeline/06_extract/README.md#short-extraction-for-the-other-indirect-studies) and are not shown here.")
+                    "(../../pipeline/06_extract/methods.md#short-extraction-for-the-other-indirect-studies) and are not shown here.")
         if rest - self.short:
             out += f" {len(rest - self.short)} included papers have nothing extracted for this table."
         return out
@@ -338,7 +338,7 @@ def comparisons(d: Data) -> str:
         "A paper is in every cell where it has a comparison, so it can appear more than once. "
         + d.basis(), "",
         f"{len(rows)} comparisons, sorted by who trained and then by how people came to be on the statin. The tags are "
-        "defined in [the extraction stage](../../pipeline/06_extract/README.md#design-tags).", "",
+        "defined in [the extraction stage](../../prompts/06_extract/definitions.md#design-tags).", "",
         *table(["Paper", "Comparison", "Statin", "Who trained", "Statin assignment", "Design"], rows)]) + "\n"
 
 

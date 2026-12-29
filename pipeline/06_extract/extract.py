@@ -1,7 +1,7 @@
 """Extract from abstracts: every record x model x prompt x repeat.
 
 The system prompt is a checked prompt from generate_prompts.py. The user message is fixed by code: the definitions word
-for word from this stage's README, the rules for the task, and the title and abstract.
+for word from prompts/06_extract/definitions.md, the rules for the task, and the title and abstract.
 
 Usage:
   python pipeline/06_extract/extract.py --config config/pilot-06_extract.yaml [--yes]

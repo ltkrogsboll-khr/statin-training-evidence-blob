@@ -1,5 +1,5 @@
-"""What the extraction scripts share: the definitions, read from the stage's README so that the text the models see is
-never a copy, the answer format, and finding a value's place in the text. Calls no model."""
+"""What the extraction scripts share: the definitions, read from
+prompts/06_extract/definitions.md, the answer format, and finding a value's place in the text. Calls no model."""
 
 import re
 from functools import lru_cache
@@ -8,7 +8,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-README = ROOT / "pipeline" / "06_extract" / "README.md"
+DEFINITIONS = ROOT / "prompts" / "06_extract" / "definitions.md"
 CLAIM_CONFIG = ROOT / "config" / "default.yaml"  # holds the tags only this claim needs
 SPREAD_TYPES = ["none", "SD", "SE", "CI95", "IQR", "range", "not stated"]
 # The work can be split in two steps that both see the whole text. These are the parts of the field table each step
@@ -37,15 +37,15 @@ def selected(ref: dict, select: list[dict]) -> bool:
 
 
 def _section(text: str, heading: str) -> str:
-    m = re.search(r"^## " + re.escape(heading) + r"$(.*?)(?=^## )", text, flags=re.S | re.M)
+    m = re.search(r"^## " + re.escape(heading) + r"$(.*?)(?=^## |^<!-- )", text, flags=re.S | re.M)
     if not m:
-        raise ValueError(f"section not found in {README}: {heading!r}")
+        raise ValueError(f"section not found in {DEFINITIONS}: {heading!r}")
     return f"## {heading}\n{m.group(1).strip()}"
 
 
 def definitions() -> dict:
     """The definitions sent to the models, the names allowed in `field`, and the values allowed for each tag."""
-    text = README.read_text(encoding="utf-8")
+    text = DEFINITIONS.read_text(encoding="utf-8")
     values, names, tags = (_section(text, h) for h in
                            ("One row per value: `values.csv`", "Names for `field`", "Design tags"))
     cells = lambda s: [[c.strip() for c in line.strip("|").split("|")]  # noqa: E731
@@ -59,7 +59,6 @@ def definitions() -> dict:
     own = yaml.safe_load(CLAIM_CONFIG.read_text(encoding="utf-8"))["quality_guide"]
     own, meaning = own["tags"], own["tag_meaning"]
     tag_values.update(own)
-    tags = tags[:tags.index("Tags only this claim needs")].strip()
     tags += "\n" + "\n".join(f"| `{k}` | {', '.join(v)} |" for k, v in own.items())
     tags += "\n\n" + "\n".join(f"- `{k}`: {v.strip()}" for k, v in meaning.items())
     return {"text": "\n\n".join([values, names, tags]), "fields": fields, "steps": steps, "tags": tag_values}

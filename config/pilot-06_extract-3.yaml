@@ -1,5 +1,5 @@
 # Pilot of three approaches to extraction, on abstracts drawn at random. Not extraction for the blob.
-# The definitions are read from pipeline/06_extract/README.md, not from here. Run with approaches.py.
+# The definitions are read from prompts/06_extract/definitions.md, not from here. Run with approaches.py.
 
 prompts:
   out_dir: prompts/06_extract/pilot-3

@@ -4,7 +4,7 @@ How to get a stage where models read abstracts to work, before its results are u
 blob, person or agent.
 
 **Status, 2026-12-26:** draft, written by Claude Opus 5.6 from one case, the
-[short extraction](../pipeline/06_extract/README.md#short-extraction-for-the-other-indirect-studies), with a few points from
+[short extraction](../pipeline/06_extract/methods.md#short-extraction-for-the-other-indirect-studies), with a few points from
 reading the 27 abstracts of the comprehensive one. It has not been tried on another claim, so we don't know which parts are
 general. Lessons from screening are not in it yet.
 

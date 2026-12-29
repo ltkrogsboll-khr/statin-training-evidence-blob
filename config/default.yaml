@@ -51,7 +51,7 @@ screening:
     - {id: haiku-5-5, model: claude-haiku-5-5, effort: medium}
     - {id: gpt-6-luna, model: gpt-6-luna, effort: medium}
 
-# 06 Extraction from abstracts: one call per abstract (pipeline/06_extract/README.md). Full texts are not
+# 06 Extraction from abstracts: one call per abstract (pipeline/06_extract/methods.md). Full texts are not
 # settled.
 extraction:
   source: abstract
@@ -68,7 +68,7 @@ extraction:
   batch_state: data/raw/06_extract_batches.json
   out_dir: data/06_extract
 
-# 06 Short extraction, for the indirect studies the one above does not take (pipeline/06_extract/README.md). Not yet run.
+# 06 Short extraction, for the indirect studies the one above does not take (pipeline/06_extract/methods.md).
 short_extraction:
   select:
     - {tiers: [indirect]}
@@ -86,7 +86,7 @@ short_extraction:
 
 # 06 and 07: what is specific to this claim. The general part is in the README of each stage. Draft, not yet run.
 quality_guide:
-  tags:                    # one set per comparison; the general tags are in pipeline/06_extract/README.md
+  tags:                    # one set per comparison; the general tags are in prompts/06_extract/definitions.md
     tag_training: [all groups trained, some groups trained, none trained]
   tag_meaning:
     tag_training: >-

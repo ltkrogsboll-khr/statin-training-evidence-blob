@@ -1,7 +1,6 @@
 # Do statins blunt the cardiorespiratory adaptation to aerobic training? Methods for an open-source evidence blob
 
-**Version 0.3 (draft), 2026-12-23.** The git history of this file shows every change; each reported run is a
-tagged release.
+**Early work, before the first release.** The git history of this file shows every change.
 
 **Author:** Lasse T. Krogsbøll. The work is done by large-language-model (LLM) agents under the author's supervision;
 the author is responsible for every judgement reported. Anyone may reproduce, fork, extend or improve the blob
@@ -40,7 +39,7 @@ It follows five principles:
    as suits the step, and the spread of the answers is measured and reported (section 3).
 4. **Methodological choices are varied, not hidden.** Choices that someone could reasonably make differently are
    parameters of the pipeline, and results are shown across them.
-5. **The blob is never finished.** Searches may be re-run; each run that changes the result is a tagged release.
+5. **The blob is never finished.** Searches may be re-run, and the data can change at any time ([releases](#6-open-source-workflow)).
    Others can run their own variants, and those merged here are shown alongside the main one.
 
 ### Why
@@ -172,7 +171,8 @@ Reported following PRISMA 2020 with the PRISMA-trAIce items for AI use. Planned 
   by pull request or keep it on their own fork. Variants merged here are shown alongside the others, labelled by who made
   them. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Analyses:** anyone can add their own, signed, in [`analyses/`](analyses/README.md). The website lists them.
-- **Releases:** each version of the data or an analysis that is reported is a tagged release, archived with a DOI.
+- **Releases:** the first release is version 1. Until then everything is early work, kept only in the git history. From
+  then on, each version of the data that is reported is a tagged release, archived with a DOI.
 - **Updates:** there is no schedule and no budget. Searches are re-run when the author or a contributor does it, and a
   new study can be added at any time. Whoever runs a step pays for its model calls.
 - **Corrections:** anyone can correct, remove or add a value by pull request, giving the reason and where in the paper it is found.

@@ -35,7 +35,7 @@ the tools ask, in our own words, so that a formal rating can be made without goi
 | `reporting` | all | registration or protocol; outcomes measured but not reported in full; several measures or analyses to choose from |
 | `can_show` | all | what the comparison can and can't show about the claim, even if done without bias: what was compared with what, and when; who was studied; whether it was large enough to detect a difference that matters |
 
-- Whether the exposure was randomised is read from the comparison's tag ([06 Extraction](../06_extract/README.md)), not
+- Whether the exposure was randomised is read from the comparison's tag ([06 Extraction](../../prompts/06_extract/definitions.md#design-tags)), not
   from the study's design: a trial that randomised something else is observational here.
 - In a cross-over trial, `deviations` also covers carry-over between periods.
 - For designs the tools were not made for (animals, cells, case reports), every domain still gets a row, with

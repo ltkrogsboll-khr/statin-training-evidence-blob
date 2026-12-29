@@ -7,7 +7,7 @@ unless a later step has found them out of scope. The other settings are there to
 definitions, the prompt or the model changes.
 
 Writes to data/06_extract/:
-  values.csv  one row per value, in the format of this stage's README; other references keep their rows
+  values.csv  one row per value, in the format of prompts/06_extract/definitions.md; other references keep their rows
   checks.csv  what the code could not confirm; the rows stay in values.csv
   calls.csv   public trace of the calls
 """

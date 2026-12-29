@@ -20,7 +20,7 @@ the same information.
 - **What the models read at screening:** add a row to
   [`corrections.csv`](pipeline/03_screen_tiab/README.md#corrections) and run `python pipeline/update.py`.
 - **An extracted value, or one that is missing:** the same, with
-  [the file for extraction](pipeline/06_extract/README.md#corrections).
+  [the file for extraction](pipeline/06_extract/corrections.md).
 - **Correct on top, never over:** don't edit the models' answers. They show how often the models are wrong.
 - **An error or a disagreement?** If the paper was read wrongly, correct it. If you think something else should count, that
   is a change to [`config/claim.yaml`](config/claim.yaml), and it applies to every paper.

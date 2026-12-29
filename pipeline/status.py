@@ -50,16 +50,13 @@ def block() -> str:
     searches = len(overview.read(ROOT / "data" / "01_search" / "searches.csv"))
     n = lambda k: counts.get(k, 0)  # noqa: E731
     waiting, read = n("screening_waiting"), n("included on full text")
-    fixed = sum(1 for r in d.refs.values() if r.get("steps", {}).get("screening", {}).get("corrected"))
     steps = [
         ["[Search](pipeline/01_search/README.md)", f"{n('total')} references: {n('first_database')} from {searches} database "
          f"search{'es' * (searches != 1)}, {n('first_other')} from other sources"],
         ["[Screening](data/03_screen_tiab/summary.md)", f"{n('total') - waiting} done on title and abstract, {waiting} "
-         f"waiting; {len(included)} papers included ([flow diagram](docs/prisma-flow.md))"
-         + f"; {fixed} [corrected](data/03_screen_tiab/summary.md#corrections)" * bool(fixed)],
+         f"waiting; {len(included)} papers included ([flow diagram](docs/prisma-flow.md))"],
         ["[Extraction](pipeline/06_extract/README.md)", f"{len(detailed) + len(short)} of the {len(included)} included papers: "
-         f"{len(detailed)} in detail, {len(short)} in short form"
-         + f"; {len(d.corrections)} with [corrected values](docs/overview/corrections.md)" * bool(d.corrections)],
+         f"{len(detailed)} in detail, {len(short)} in short form"],
         ["Full texts", f"{read} of {len(included)} read" if read else "not started"],
         *([name, f"[started](data/{stage}/)" if started(stage) else "not started"]
           for name, stage in (("Risk of bias", "07_risk_of_bias"), ("Synthesis", "08_synthesis")))]

@@ -1,5 +1,5 @@
 # Iteration 2 of the extraction pilot: new definitions, one prompt, the 12 abstracts of iteration 1 and four new ones.
-# Not extraction for the blob. The definitions are read from pipeline/06_extract/README.md, not from here.
+# Not extraction for the blob. The definitions are read from prompts/06_extract/definitions.md, not from here.
 
 prompts:
   out_dir: prompts/06_extract/pilot-2

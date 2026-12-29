@@ -1,5 +1,5 @@
 # Pilot of extraction on 12 abstracts from the scoping collection. It measures how much agents differ and is not
-# extraction for the blob. The definitions are read from pipeline/06_extract/README.md, not from here.
+# extraction for the blob. The definitions are read from prompts/06_extract/definitions.md, not from here.
 
 prompts:
   out_dir: prompts/06_extract/pilot

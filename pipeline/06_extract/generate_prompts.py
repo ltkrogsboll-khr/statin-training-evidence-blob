@@ -1,6 +1,6 @@
 """Write the extraction prompts, and check them.
 
-Each generator model writes one set of instructions from the definitions in this stage's README. A checker model reads
+Each generator model writes one set of instructions from the definitions in prompts/06_extract/definitions.md. A checker model reads
 it and answers pass or fail; it never rewrites. A failed prompt is set aside and the same generator writes a fresh one,
 without seeing the failure, up to max_attempts. Neither model is told the claim.
 
