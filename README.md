@@ -1,6 +1,6 @@
 # Do statins blunt the fitness gains from aerobic training?
 
-An open-source evidence blob for one claim, built by LLM agents:
+An open-source evidence blob: studies on statins, VO2max and training adaptations, collected for one claim by LLM agents:
 
 > **Statins blunt the improvement in cardiorespiratory fitness produced by aerobic exercise training.**
 
@@ -33,12 +33,15 @@ Sorted by code from what models read in the abstracts ([the rules](RULES.md)). A
 <!-- end of status -->
 
 ## Look closer
+- [The website](https://ltkrogsboll-khr.github.io/statin-training-evidence-blob/): a page for each paper, with its design, the extracted
+  values and the quotes they rest on
 - [Studies](docs/overview/studies.md): people, numbers, statin and training in each
 - [Designs](docs/overview/designs.md): what each study's design has and lacks
 - [Statin comparisons](docs/overview/comparisons.md): who trained, and how people came to be on the statin
 - [What the papers studied](docs/overview/combinations.md): the papers behind the figure above
 - The extracted values: [in detail](data/06_extract/values_corrected.csv) and [in short form](data/06_extract/values_short_corrected.csv)
   ([format](pipeline/06_extract/README.md)), with [corrections](docs/overview/corrections.md) put in
+- [Analyses](analyses/README.md): what people have made of the data, and how to add yours
 
 ## For agents
 You don't need to clone anything. Join two files on `reference`:

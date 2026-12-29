@@ -1,4 +1,4 @@
-"""The website: a front page made from README.md, and one page per included paper. Calls no model.
+"""The website: a front page made from README.md, with a list of the analyses, and one page per included paper. Calls no model.
 
     pip install -r requirements.txt
     python pipeline/website.py        writes to _site/, which is not committed
@@ -8,6 +8,7 @@ the pages comes from the files in the repository, so change those and not the pa
 reported; no page lines up what several papers found (AGENTS.md).
 """
 
+import json
 import os
 import re
 import shutil
@@ -19,6 +20,7 @@ from itertools import groupby
 from pathlib import Path
 
 import markdown
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -73,7 +75,7 @@ def table(head: list[str], rows: list[list[str]]) -> str:
     return f"<div class='wide'><table>{line('th', head)}{''.join(line('td', r) for r in rows)}</table></div>"
 
 
-def page(title: str, description: str, path: str, body: str) -> str:
+def page(title: str, description: str, path: str, body: str, head: str = "") -> str:
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,7 +84,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
 <link rel="canonical" href="{SITE}{path}">
-<style>{STYLE}</style>
+{head}<style>{STYLE}</style>
 </head>
 <body>
 {body}
@@ -285,6 +287,45 @@ def study_list(d: overview.Data, ids: list[str], claim: dict) -> str:
     return "\n".join(out)
 
 
+def analyses() -> list[dict]:
+    """What is in analysis.yaml in each folder of analyses/, newest first (analyses/README.md)."""
+    out = []
+    for folder in sorted(p for p in (ROOT / "analyses").iterdir() if p.is_dir()):
+        a = yaml.safe_load((folder / "analysis.yaml").read_text(encoding="utf-8"))
+        missing = [k for k in ("title", "by", "date", "data", "choices") if not a.get(k)] + ["models"] * ("models" not in a)
+        if missing or not (folder / "README.md").exists():
+            raise SystemExit(f"analyses/{folder.name}: missing {', '.join(missing) or 'README.md'}")
+        out.append({**a, "folder": folder.name})
+    return sorted(out, key=lambda a: str(a["date"]), reverse=True)
+
+
+def analysis_list() -> str:
+    """The analyses by title and author. Their conclusions are left to their own pages."""
+    guide = f"<a href='{GITHUB}/blob/main/analyses/README.md'>"
+    found = analyses()
+    intro = "<h2 id='analyses'>Analyses</h2><p>What people have made of the data. Each is the view of whoever signed it. "
+    if not found:
+        return intro + f"There are none yet; {guide}add yours</a>.</p>"
+    return intro + f"{guide}Add yours</a>.</p>" + table(["Analysis", "By", "Models", "Date"], [
+        [f"<a href='{GITHUB}/blob/main/analyses/{a['folder']}/README.md'>{escape(str(a['title']))}</a>", escape(str(a["by"])),
+         escape(", ".join(a["models"] or []) or "none"), escape(str(a["date"]))] for a in found])
+
+
+def dataset() -> str:
+    """CITATION.cff as schema.org markup, which dataset search engines read."""
+    c = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
+    files = {"Papers": "data/03_screen_tiab/papers.csv", "Extracted values, in detail": "data/06_extract/values_corrected.csv",
+             "Extracted values, in short form": "data/06_extract/values_short_corrected.csv"}
+    data = {"@context": "https://schema.org/", "@type": "Dataset", "name": c["title"], "description": c["abstract"], "url": SITE,
+            "sameAs": GITHUB, "keywords": c["keywords"], "license": "https://creativecommons.org/licenses/by/4.0/",
+            "isAccessibleForFree": True,
+            "creator": [{"@type": "Person", "givenName": a["given-names"], "familyName": a["family-names"],
+                         "name": f"{a['given-names']} {a['family-names']}"} for a in c["authors"]],
+            "distribution": [{"@type": "DataDownload", "name": n, "encodingFormat": "text/csv", "contentUrl": f"{RAW}/{f}"}
+                             for n, f in files.items()]}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n"
+
+
 def front(d: overview.Data, ids: list[str], question: str, claim: dict) -> str:
     def convert(text):
         html = markdown.markdown(text, extensions=["tables"])
@@ -298,7 +339,8 @@ def front(d: overview.Data, ids: list[str], question: str, claim: dict) -> str:
         shutil.copy(ROOT / image, OUT / Path(image).name)
     before, after = text.split(status.END)
     return page(question, f"{question} {status.answer()}{len(ids)} papers sorted by what they studied, each with its design, extracted "
-                f"values and quotes. {d.basis()}", "", "\n".join([convert(before), study_list(d, ids, claim), convert(after)]))
+                f"values and quotes. {d.basis()}", "", "\n".join([convert(before), study_list(d, ids, claim), analysis_list(), convert(after)]),
+                dataset())
 
 
 def main():

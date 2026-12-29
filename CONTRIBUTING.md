@@ -3,13 +3,14 @@
 This evidence blob is meant to be forked, rerun and argued with.
 
 ## Ways to contribute
-- **Use the data**: make your own tables, analyses and conclusions, with your own agent if you like, on a branch or
-  fork.
+- **Use the data**: make your own tables, analyses and conclusions, with your own agent if you like, and
+  [add them here](analyses/README.md) under your name.
 - **Correct an error**: see [below](#correcting-an-error).
 - **Add a reference**: `python pipeline/references.py add` with a PMID, DOI or link and how you found it, then open a
   pull request.
 - **Propose a variant**: add `config/<your-variant>.yaml` (and prompts or code if needed) on a branch and open a pull
-  request, or keep it on your fork. Variants are run and shown alongside the others, labelled by who proposed them.
+  request with its results, or keep it on your fork. Variants merged here are shown alongside the others, labelled by
+  who made them. You run it and pay for its model calls.
 - **Add a search**: a new source or query in `pipeline/01_search/`, with its date and the exact query string.
 
 ## Correcting an error

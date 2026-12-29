@@ -27,5 +27,5 @@ The same idea often has two names. This table maps them, so clinicians and engin
 | Sensitivity analysis | ablation / hyperparameter sweep | choices a reasonable reviewer could make differently, varied across runs |
 | Specification curve (multiverse) | results across the full config grid | every combination, sorted by estimate |
 | Certainty of evidence (GRADE) | calibrated confidence rating | high / moderate / low / very low |
-| Living review | continuously re-run pipeline | scheduled searches, tagged releases |
+| Living review | continuously re-run pipeline | not promised: searches are re-run when someone does it |
 | Vote counting | — (don't) | tallying studies by direction or p-value; not used |

@@ -3,6 +3,7 @@
     python -m unittest discover tests
 """
 
+import json
 import re
 import sys
 import tempfile
@@ -48,6 +49,24 @@ class Website(unittest.TestCase):
     def test_the_description_says_there_is_no_answer(self):
         description = re.search(r'name="description" content="([^"]+)"', self.pages[self.out / "index.html"])[1]
         self.assertIn(website.status.answer(), description)
+
+    def test_the_front_page_describes_the_dataset(self):
+        found = re.search(r'<script type="application/ld\+json">(.+?)</script>', self.pages[self.out / "index.html"])
+        data = json.loads(found[1])
+        self.assertEqual(data["@type"], "Dataset")
+        self.assertEqual(len(data["distribution"]), 3)
+
+    def test_an_analysis_is_listed_only_if_complete(self):
+        good = "title: A <b>\nby: Someone\nmodels: []\ndate: 2026-12-29\ndata: abc\nchoices: {studies: all}\n"
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(website, "ROOT", Path(tmp)):
+            folder = Path(tmp) / "analyses" / "one"
+            folder.mkdir(parents=True)
+            (folder / "README.md").write_text("")
+            (folder / "analysis.yaml").write_text(good)
+            self.assertIn("A &lt;b&gt;", website.analysis_list())
+            (folder / "analysis.yaml").write_text(good.replace("by: Someone\n", ""))
+            with self.assertRaisesRegex(SystemExit, "missing by"):
+                website.analysis_list()
 
     def test_every_value_is_on_its_page(self):
         d = overview.Data()

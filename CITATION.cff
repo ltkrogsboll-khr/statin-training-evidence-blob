@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: If you use this evidence blob, please cite it, with the commit or release you used.
+type: dataset
+title: "Do statins blunt the fitness gains from aerobic training? An open-source evidence blob"
+abstract: >-
+  Studies bearing on the claim that statins blunt the improvement in cardiorespiratory fitness (VO2max) produced by
+  aerobic exercise training. Each paper is sorted by how directly it addresses the claim, with its design, extracted
+  values and the quotes they rest on. Screened and extracted by large language models.
+authors:
+  - family-names: Krogsbøll
+    given-names: Lasse T.
+url: https://ltkrogsboll-khr.github.io/statin-training-evidence-blob/
+repository-code: https://github.com/ltkrogsboll-khr/statin-training-evidence-blob
+license: CC-BY-4.0
+keywords:
+  - statins
+  - aerobic exercise training
+  - training adaptations
+  - VO2max
+  - cardiorespiratory fitness
+  - evidence synthesis

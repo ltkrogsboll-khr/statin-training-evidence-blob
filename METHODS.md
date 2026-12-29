@@ -16,7 +16,7 @@ principles the work follows. Methods are documented next to the code as each sta
 ## 0. What this is
 
 This is not a systematic review. It is an **open-source evidence blob**: the evidence bearing on one claim, collected,
-extracted and described in a public repository, with analyses of it on branches. It keeps the systematic search and
+extracted and described in a public repository, with analyses of it kept apart from the data. It keeps the systematic search and
 the PRISMA order of a systematic review, but not the frozen protocol, the single answer or the claim to objectivity.
 
 **The main work is finding and collecting the evidence and presenting it as data that is easy to work with.** That
@@ -41,7 +41,7 @@ It follows five principles:
 4. **Methodological choices are varied, not hidden.** Choices that someone could reasonably make differently are
    parameters of the pipeline, and results are shown across them.
 5. **The blob is never finished.** Searches may be re-run; each run that changes the result is a tagged release.
-   Others can run their own variants on branches and forks, and those variants are as visible as the main one.
+   Others can run their own variants, and those merged here are shown alongside the main one.
 
 ### Why
 Conventional systematic reviews pay a high price striving for objectivity. Double screening, double extraction and a
@@ -91,7 +91,7 @@ good evidence. No restriction on language, date or publication status.
 **Weight is described, not decided.** For each piece of evidence the blob describes what determines how much it
 should count (for example design, comparison, size, risk of bias, and how directly it addresses the claim). The author
 will arrive at their own conclusion, weighting the various pieces of evidence subjectively; it is one take among
-possible others. Others might weight them differently, and they should add a branch with their take.
+possible others. Others might weight them differently, and they should [add their take](analyses/README.md).
 
 ### 1.2 Principles for the analysis
 These guide the author's own analyses.
@@ -168,11 +168,13 @@ Reported following PRISMA 2020 with the PRISMA-trAIce items for AI use. Planned 
 
 ## 6. Open-source workflow
 - **Repository:** everything lives in this public repository.
-- **Branches and forks:** anyone can run the pipeline with their own configuration, searches, criteria or analyses,
-  and propose it by pull request or publish it on their own fork. Variants proposed by others are run and shown
-  alongside the others, labelled as such. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Variants:** anyone can run the pipeline with their own configuration, searches or criteria, and propose the result
+  by pull request or keep it on their own fork. Variants merged here are shown alongside the others, labelled by who made
+  them. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Analyses:** anyone can add their own, signed, in [`analyses/`](analyses/README.md). The website lists them.
 - **Releases:** each version of the data or an analysis that is reported is a tagged release, archived with a DOI.
-- **Living updates:** searches are re-run on a schedule and when someone reports a new study.
+- **Updates:** there is no schedule and no budget. Searches are re-run when the author or a contributor does it, and a
+  new study can be added at any time. Whoever runs a step pays for its model calls.
 - **Corrections:** anyone can correct, remove or add a value by pull request, giving the reason and where in the paper it is found.
   The correction takes precedence and the original value stays visible. Errors that recur across studies are fixed in
   the pipeline, and the stage is re-run. At screening, what the models read is corrected and the rules then sort the study

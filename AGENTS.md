@@ -21,6 +21,10 @@ again, and after a correction the study it is about, which changes their files; 
      user asks; the commands are in [`pipeline/`](pipeline/README.md).
 3. Don't commit or push unless the user asks.
 
+## "Make my own analysis"
+Follow [`analyses/README.md`](analyses/README.md). The choices are the user's: ask about them, and write them down with
+the reasons. Use the data as described in the [README](README.md#for-agents).
+
 ## Correcting an error
 Follow [`CONTRIBUTING.md`](CONTRIBUTING.md#correcting-an-error). Add a correction only when the user agrees, and say in `by`
 that an agent found it. Tell the user which studies moved.
