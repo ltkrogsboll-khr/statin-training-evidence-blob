@@ -35,8 +35,8 @@ Follow [`docs/tuning-a-stage.md`](docs/tuning-a-stage.md), and add what was new 
 ## Results
 - The repository doesn't line up the studies' findings in a table or figure of its own. Side by side, a weak comparison
   looks as strong as a good one, and abstracts tend to give numbers for the striking results. Don't add one to
-  `docs/overview/`. The titles in `docs/overview/papers.md` are an exception: some state a finding, but papers are hard to
-  recognise without them.
+  `docs/overview/`. The titles in `docs/overview/papers.md` and on the website's front page are an exception: some
+  state a finding, but papers are hard to recognise without them.
 - When a user asks what the studies found, answer from [`values_corrected.csv`](data/04_extract/values_corrected.csv)
   ([format](prompts/04_extract/definitions.md)), for papers that aren't there from
   [`values_short_corrected.csv`](data/04_extract/values_short_corrected.csv), and for papers read in full from

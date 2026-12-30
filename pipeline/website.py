@@ -342,7 +342,7 @@ def plain_full(i: str, d: overview.Data, claim: dict, rows: list[dict], disputed
 
 
 def plain_list(d: overview.Data, ids: list[str], question: str, sizes: dict) -> str:
-    """The papers by tier, one line each. Titles are left out, as on the front page, since many state the finding."""
+    """The papers by tier, one line each. Titles are left out, since many state the finding."""
     best = {f["ref"]: f for f in overview.features(d, {})}
     out = [f"# {question} The papers", "",
            "What each paper studied, not what it found. Each link is one paper as text, with its size. Direct means close to the claim, "
@@ -401,11 +401,11 @@ def assigned(f: dict | None) -> list[str]:
 
 
 def study_list(d: overview.Data, ids: list[str], claim: dict) -> str:
-    """The papers by tier, with what each studied. Their titles are left out, since many state the finding."""
+    """The papers by tier, with their titles and what each studied."""
     out = ["<h2 id='papers'>The papers</h2>",
            "<p>Each has a page with its design, the values extracted and the words they rest on. To compare papers, look first "
            f"at who did the {claim['condition']['name']}, how people came to be on the {claim['exposure']['name']} and how many they were. Counting how many papers point each way "
-           "does not answer the question.</p>"]
+           "does not answer the question. Titles are the authors' own words, and some state a finding; they say nothing about how strong the study is.</p>"]
     best = {f["ref"]: f for f in overview.features(d, {})}  # the comparison closest to the claim; its fitness column isn't used
     explained = False
     for t in references.TIER_NAMES:
@@ -419,6 +419,7 @@ def study_list(d: overview.Data, ids: list[str], claim: dict) -> str:
             same = same_study(d, i, "studies/")
             rows.append([f"<a href='studies/{i}/'>{escape(d.label(i) if i in d.kind else name(d.refs[i]))}</a>"
                          + (f" ({d.kind[i]})" if d.kind.get(i) in ("review", "guideline") else "")
+                         + f"<br>{escape(d.refs[i]['title'].rstrip('.'))}"
                          + (f"<br><span class='quiet'>appears to be the same study as {same}</span>" if same else ""),
                          *(assigned(best.get(i)) if close else []),
                          *(escape(", ".join(marks[e]["what"]) or "unclear") for e in ELEMENTS),
@@ -436,8 +437,9 @@ def study_list(d: overview.Data, ids: list[str], claim: dict) -> str:
     apart = sorted((i for i, r in d.refs.items() if d.status[i] == "separate"), key=lambda i: (d.refs[i].get("year", ""), i))
     if apart:
         out += [f"<h3 id='{status.anchor('separate')}'>{references.TIER_NAMES['separate']}: {len(apart)}</h3>",
-                f"<p>{status.MEANING['separate']}. They have no page here: "
-                + ", ".join(f"<a href='{escape(link(d.refs[i]))}'>{escape(name(d.refs[i]))}</a>" for i in apart) + ".</p>"]
+                f"<p>{status.MEANING['separate']}. They have no page here, so the links go to the papers themselves.</p>",
+                table(["Paper"], [[f"<a href='{escape(link(d.refs[i]))}'>{escape(name(d.refs[i]))}</a><br>{escape(d.refs[i]['title'].rstrip('.'))}"]
+                                  for i in apart])]
     return "\n".join(out)
 
 

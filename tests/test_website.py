@@ -109,7 +109,13 @@ class Website(unittest.TestCase):
         for p in (self.out / "studies").rglob("*.md"):
             self.assertIn(website.AS_IS, p.read_text(encoding="utf-8"))
 
-    def test_the_list_of_papers_gives_no_titles(self):
+    def test_the_front_page_gives_the_titles(self):
+        d, html = overview.Data(), self.pages[self.out / "index.html"]
+        for i, r in d.refs.items():
+            if d.status[i] in ("included", "separate"):
+                self.assertIn(website.escape(r["title"].rstrip(".")), html, i)
+
+    def test_the_text_list_for_agents_gives_no_titles(self):
         papers = (self.out / "papers.md").read_text(encoding="utf-8")
         for r in overview.Data().refs.values():
             self.assertNotIn(r["title"].rstrip("."), papers)
