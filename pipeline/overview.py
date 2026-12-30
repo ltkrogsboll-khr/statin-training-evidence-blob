@@ -4,13 +4,13 @@
 
 Reads references/, the extracted values and their corrections in data/04_extract/, and config/outcome_names.csv. Writes to
 docs/overview/:
-  studies.md       one row per study: people, statin, training
   designs.md       one row per study paper: what its design has and lacks; with designs.svg
   combinations.md  which combinations of population, condition, comparator and outcome were studied, from
                    screening; with combinations.svg
   comparisons.md   one row per statin comparison: how the statin was assigned, who trained; with comparisons.svg
   corrections.md   every correction of an extracted value, with what the model said
-and to data/04_extract/ the values with the corrections put in: values_corrected.csv and values_short_corrected.csv.
+papers.md, the list of papers, is written by paper_list.py. It also writes
+to data/04_extract/ the values with the corrections put in: values_corrected.csv and values_short_corrected.csv.
 
 The overviews show what the studies are, not what they add up to (AGENTS.md). Nothing is pooled, converted or resolved.
 References found to be out of scope at a later step are left out.
@@ -24,12 +24,14 @@ from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pipeline import references  # noqa: E402
-from pipeline.lib import corrected_values, describe, extraction  # noqa: E402
+from pipeline.lib import corrected_values, describe  # noqa: E402
 from pipeline.lib.directness import ELEMENTS, TIERS  # noqa: E402
-from pipeline.run_figure import INK, MUTED, NEW, OLD, link, name  # noqa: E402
+from pipeline.run_figure import INK, MUTED, NEW, OLD, name  # noqa: E402
 
 VALUES = ROOT / "data" / "04_extract" / "values.csv"
 SHORT = VALUES.with_name("values_short.csv")
@@ -58,6 +60,7 @@ NOT_RESULTS = {"measurement", "primary_outcome"}
 SHOWN = [t for t in TIERS if t in ("direct", "provisionally_direct", "indirect", "separate")]
 HEADINGS = {"population": "Population", "condition": f"Population ({describe.load_claim()['condition']['name']})",
             "comparison": "Comparator", "outcome": "Outcome"}
+SITE = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))["url"]  # the website, with a page for each included paper
 HEAD = "Drawn by `python pipeline/update.py`. Don't edit by hand."
 
 
@@ -148,11 +151,18 @@ class Data:
 
     def label(self, i: str) -> str:
         """Name and year, marked if it is not an ordinary included study."""
-        marks = [self.kind[i]] * (self.kind[i] == "protocol") + ["unresolved"] * (self.status[i] == "unresolved")
+        marks = ["protocol"] * (self.kind.get(i) == "protocol") + ["unresolved"] * (self.status[i] == "unresolved")
         return name(self.refs[i]) + (f" ({', '.join(marks)})" if marks else "")
 
+    def home(self, i: str) -> str:
+        """Where to read what we have on a paper: its page on the website or, if it has none, its file."""
+        return f"{SITE}studies/{i}/" if self.status[i] == "included" else f"../../references/{i}.yaml"
+
+    def paper(self, i: str) -> str:
+        return f"[{md(name(self.refs[i]))}]({self.home(i)})"
+
     def linked(self, i: str) -> str:
-        return f"[{md(self.label(i))}]({link(self.refs[i])})" + corrected(self.refs[i]) \
+        return f"[{md(self.label(i))}]({self.home(i)})" + corrected(self.refs[i]) \
             + " ([values corrected](corrections.md))" * bool(self.corrections.get(i))
 
     def statin(self, i: str, arm: str) -> str:
@@ -184,56 +194,6 @@ def table(head: list[str], rows: list[list[str]]) -> list[str]:
 
 
 # ------------------------------------------------------------------ the pages
-def studies(d: Data) -> str:
-    def people(rows):
-        out = []
-        for r in rows:
-            if r["field"] in PEOPLE and r["origin"] == "own":
-                who = "" if r["arm"] == "all" else f"{r['arm']}: "
-                out.append(" ".join(f"{who}{r['value']} {PEOPLE[r['field']]}".split()))
-        return out
-
-    def by_group(rows, fields):
-        groups = {}
-        for f in fields:
-            for r in rows:
-                if r["field"] == f:
-                    groups.setdefault(r["arm"], []).append(show(r))
-        return [("" if arm == "all" else f"{arm}: ") + ", ".join(v) for arm, v in groups.items()]
-
-    def cell(items):
-        return "<br>".join(md(x) for x in items) or "not stated"
-
-    rows, others, shown = [], [], []
-    for i in d.order:
-        rs = d.rows[i]
-        if d.kind[i] not in ("study", "protocol"):
-            others.append([d.linked(i), d.kind[i], md(d.refs[i]["title"].rstrip("."))])
-            continue
-        population = [("" if r["arm"] == "all" else f"{r['arm']}: ") + show(r) for r in rs if r["field"] == "population"]
-        training = by_group(rs, ("training", "training_frequency", "session_length", "training_intensity", "duration"))
-        trained = {c["training"] for c in d.comparisons if c["ref"] == i}
-        shown.append(i)
-        rows.append([d.linked(i), cell(population), cell(people(rs)),
-                     cell(by_group(rs, ("statin", "dose", "statin_duration"))),
-                     "none" if trained == {"none trained"} and not training else cell(training)])
-    out = ["# Studies", "", HEAD, "",
-           d.coverage(shown), "",
-           f"In the order of [the comparisons](comparisons.md). {d.basis()} "
-           "A number without a word after it is one the paper doesn't explain (randomised, completed or analysed). "
-           "Two papers can report the same study.", "",
-           *table(["Paper", "People", "Number", "Statin, by group", "Training"], rows)]
-    if others:
-        out += ["", "## Reviews and guidelines", "", *table(["Paper", "Type", "Title"], others)]
-    select = extraction.selection()
-    missing = [i for i, s in d.status.items() if s != "waiting" and extraction.selected(d.refs[i], select) and i not in d.rows]
-    if missing:
-        out += ["", "## Nothing extracted yet", "",
-                *(f"- [{md(name(d.refs[i]))}]({link(d.refs[i])}): {md(d.refs[i]['title'].rstrip('.'))}"
-                  + (" (has no abstract)" if d.refs[i].get("abstract") == "none" else "") for i in missing)]
-    return "\n".join(out) + "\n"
-
-
 def number(s: str):
     """A count as an integer, also when it is written in words up to ninety-nine; None if it can't be read."""
     units = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
@@ -360,7 +320,7 @@ def corrections(d: Data) -> str:
     for i in sorted(d.corrections, key=lambda i: (d.refs[i].get("year", ""), i)):
         for c in d.corrections[i]:
             what = corrected_values.kind(c)
-            out.append([f"[{md(name(d.refs[i]))}]({link(d.refs[i])})", md(c["arm"]), md(" ".join(x for x in (c["field"].replace("_", " "),
+            out.append([d.paper(i), md(c["arm"]), md(" ".join(x for x in (c["field"].replace("_", " "),
                         f"of {c['outcome']}" * bool(c["outcome"])) if x)),
                         {"added": "nothing", "removed": md(c["replaces"])}.get(what) or md(was(by_id[c["id"]])),
                         "removed" if what == "removed" else md(show(c)), md(c["reason"]), f"{md(c['by'])}, {c['date']}"])
@@ -425,7 +385,7 @@ def combinations(d: Data, claim: dict) -> str:
         "Bold is the target:", "",
         *(f"- **{HEADINGS[e]}:** {claim[e]['question']}" for e in ELEMENTS), "",
         *table(head, [[references.TIER_NAMES[t], *(f"**{md(c)}**" if hit else md(c) for c, hit in zip(cells, target)),
-                       str(len(ids)), ", ".join(f"[{md(name(d.refs[i]))}]({link(d.refs[i])})" + corrected(d.refs[i]) for i in ids)]
+                       str(len(ids)), ", ".join(d.paper(i) + corrected(d.refs[i]) for i in ids)]
                       for t, cells, target, ids in rows])]) + "\n"
 
 
@@ -590,7 +550,7 @@ def main() -> list[str]:
     for path, rows in d.values.items():
         write_corrected(path, rows)
     OUT.mkdir(parents=True, exist_ok=True)
-    for file, content in {"studies.md": studies(d), "designs.md": designs(d, listed), "combinations.md": combinations(d, claim), "combinations.svg": combination_figure(d, claim),
+    for file, content in {"designs.md": designs(d, listed), "combinations.md": combinations(d, claim), "combinations.svg": combination_figure(d, claim),
                           "designs.svg": design_figure(d, listed), "comparisons.md": comparisons(d), "corrections.md": corrections(d),
                           "comparisons.svg": figure(d)}.items():
         (OUT / file).write_text(content, encoding="utf-8")

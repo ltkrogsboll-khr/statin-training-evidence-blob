@@ -41,6 +41,13 @@ class Website(unittest.TestCase):
             for path in re.findall(rf"{website.SITE}([^\"'#\s<]*)", html):
                 self.assertTrue((self.out / path).exists(), f"{p}: {website.SITE}{path}")
 
+    def test_the_categories_lead_to_the_lists_on_the_front_page(self):
+        html = self.pages[self.out / "index.html"]
+        for t in website.status.MEANING:
+            self.assertIn(f'href="#{website.status.anchor(t)}"', html)
+        for target in re.findall(r"""href=["']#([^"']+)["']""", html):
+            self.assertRegex(html, f"id=['\"]{target}['\"]")
+
     def test_papers_of_one_study_link_to_each_other(self):
         d = overview.Data()
         for i, r in d.refs.items():

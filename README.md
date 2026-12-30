@@ -10,14 +10,14 @@ It delivers the evidence as data that you, or your agent, can build your own tab
 papers one at a time, also those read only as abstracts.
 
 <!-- status: written by pipeline/update.py, don't edit by hand -->
-**Status, 2026-12-29.** There is no answer to the claim yet. The tables and figures rest on the abstracts. 3 papers have also been [read in full](docs/overview/reading-depth.md).
+**Status, 2026-12-30.** There is no answer to the claim yet. The tables and figures rest on the abstracts. 3 papers have also been [read in full](docs/overview/reading-depth.md).
 
 | Step | Status |
 |---|---|
 | [Search](pipeline/01_search/README.md) | 222 references: 182 from 1 database search, 40 from other sources |
 | [Sorting](data/02_sort/summary.md) | 221 done on title and abstract, 1 waiting; 91 papers included ([flow diagram](docs/prisma-flow.md)) |
 | [Extraction](pipeline/04_extract/README.md) | 91 of the 91 included papers: 34 in detail, 57 in short form |
-| [Full texts](docs/overview/reading-depth.md) | 3 PDFs; values extracted from 3 |
+| [Full texts](docs/overview/reading-depth.md) | 10 PDFs; values extracted from 3 |
 | Risk of bias | not started |
 | [Analyses](analyses/README.md) | none yet |
 
@@ -25,10 +25,10 @@ papers one at a time, also those read only as abstracts.
 
 |  | Papers | What they are |
 |---|---|---|
-| Direct | 11 | People, all of them training, on a statin or not, with cardiorespiratory fitness measured |
-| Provisionally direct | 7 | The same, but the abstract names no outcome in scope or leaves something unclear |
-| Indirect | 73 | Differs on at least one point: animals or cells, no training, another comparison or another outcome |
-| Listed separately | 5 | The groups differ in more than the statin |
+| [Direct](docs/overview/papers.md#direct) | 11 | People, all of them training, on a statin or not, with cardiorespiratory fitness measured |
+| [Provisionally direct](docs/overview/papers.md#provisionally-direct) | 7 | The same, but the abstract names no outcome in scope or leaves something unclear |
+| [Indirect](docs/overview/papers.md#indirect) | 73 | Differs on at least one point: animals or cells, no training, another comparison or another outcome |
+| [Listed separately](docs/overview/papers.md#listed-separately) | 5 | The groups differ in more than the statin |
 
 Sorted by code from what models read in the abstracts ([the rules](RULES.md)). A paper is sorted by its comparison closest to the claim, so it can also have groups that didn't train. Direct does not mean good evidence.
 
@@ -40,9 +40,9 @@ Sorted by code from what models read in the abstracts ([the rules](RULES.md)). A
 <!-- end of status -->
 
 ## Look closer
+- [The papers](docs/overview/papers.md): all of them by category, with their titles and what each is about
 - [The website](https://ltkrogsboll-khr.github.io/statin-training-evidence-blob/): a page for each paper, with its design, the extracted
   values and the quotes they rest on
-- [Studies](docs/overview/studies.md): people, numbers, statin and training in each
 - [How deeply each paper has been read](docs/overview/reading-depth.md): abstract, PDF and what was extracted from each
 - [Designs](docs/overview/designs.md): what each study's design has and lacks
 - [Statin comparisons](docs/overview/comparisons.md): who trained, and how people came to be on the statin

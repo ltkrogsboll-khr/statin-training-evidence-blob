@@ -24,28 +24,35 @@
 <rect x='210' y='134' width='16' height='16' rx='3' fill='#0b2e59'><title>Mikus 2013: extracted from the full text</title></rect>
 <rect x='230' y='134' width='16' height='16' rx='3' fill='#0b2e59'><title>Morales-Palomo 2020: extracted from the full text</title></rect>
 <rect x='250' y='134' width='16' height='16' rx='3' fill='#0b2e59'><title>Slade 2021: extracted from the full text</title></rect>
-<rect x='270' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Wittke 1999: extracted from the abstract, in detail</title></rect>
-<rect x='290' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Kelly 2016: extracted from the abstract, in detail</title></rect>
-<rect x='310' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Singla 2017: extracted from the abstract, in detail</title></rect>
-<rect x='330' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Zanetti 2020: extracted from the abstract, in detail</title></rect>
-<rect x='350' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Allard 2021: extracted from the abstract, in detail</title></rect>
-<rect x='370' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Kuhlman 2022: extracted from the abstract, in detail</title></rect>
-<rect x='390' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Alvarez-Jimenez 2023: extracted from the abstract, in detail</title></rect>
-<rect x='410' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Baptista 2026: extracted from the abstract, in detail</title></rect>
+<rect x='270' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Kelly 2016: extracted from the abstract, in detail</title></rect>
+<circle cx='278.0' cy='142.0' r='3.5' fill='#f47230'/>
+<rect x='290' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Allard 2021: extracted from the abstract, in detail</title></rect>
+<circle cx='298.0' cy='142.0' r='3.5' fill='#f47230'/>
+<rect x='310' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Kuhlman 2022: extracted from the abstract, in detail</title></rect>
+<circle cx='318.0' cy='142.0' r='3.5' fill='#f47230'/>
+<rect x='330' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Baptista 2026: extracted from the abstract, in detail</title></rect>
+<circle cx='338.0' cy='142.0' r='3.5' fill='#f47230'/>
+<rect x='350' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Wittke 1999: extracted from the abstract, in detail</title></rect>
+<rect x='370' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Singla 2017: extracted from the abstract, in detail</title></rect>
+<rect x='390' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Zanetti 2020: extracted from the abstract, in detail</title></rect>
+<rect x='410' y='134' width='16' height='16' rx='3' fill='#257de0'><title>Alvarez-Jimenez 2023: extracted from the abstract, in detail</title></rect>
 <text x='770' y='147' font-size='13' fill='#26323d' font-weight='normal'>11</text>
-<text x='850' y='147' font-size='13' fill='#26323d' font-weight='normal'>3</text>
+<text x='850' y='147' font-size='13' fill='#26323d' font-weight='normal'>7</text>
 <text x='910' y='147' font-size='13' fill='#26323d' font-weight='normal'>3</text>
 <path d='M20 158 H1050' stroke='#c9d0d6'/>
 <text x='20' y='181' font-size='13' fill='#26323d' font-weight='600'>Provisionally direct: 7</text>
 <rect x='210' y='168' width='16' height='16' rx='3' fill='#257de0'><title>König 2005: extracted from the abstract, in detail</title></rect>
+<circle cx='218.0' cy='176.0' r='3.5' fill='#f47230'/>
 <rect x='230' y='168' width='16' height='16' rx='3' fill='#257de0'><title>Shin 2006: extracted from the abstract, in detail</title></rect>
-<rect x='250' y='168' width='16' height='16' rx='3' fill='#257de0'><title>Jiang 2014: extracted from the abstract, in detail</title></rect>
-<rect x='270' y='168' width='16' height='16' rx='3' fill='#257de0'><title>Baptista 2018: extracted from the abstract, in detail</title></rect>
-<rect x='290' y='168' width='16' height='16' rx='3' fill='#257de0'><title>Zanetti 2020: extracted from the abstract, in detail</title></rect>
-<rect x='310' y='168' width='16' height='16' rx='3' fill='#257de0'><title>Saillant 2021: extracted from the abstract, in detail</title></rect>
-<rect x='330' y='168' width='16' height='16' rx='3' fill='#257de0'><title>Costa 2021: extracted from the abstract, in detail</title></rect>
+<circle cx='238.0' cy='176.0' r='3.5' fill='#f47230'/>
+<rect x='250' y='168' width='16' height='16' rx='3' fill='#257de0'><title>Costa 2021: extracted from the abstract, in detail</title></rect>
+<circle cx='258.0' cy='176.0' r='3.5' fill='#f47230'/>
+<rect x='270' y='168' width='16' height='16' rx='3' fill='#257de0'><title>Jiang 2014: extracted from the abstract, in detail</title></rect>
+<rect x='290' y='168' width='16' height='16' rx='3' fill='#257de0'><title>Baptista 2018: extracted from the abstract, in detail</title></rect>
+<rect x='310' y='168' width='16' height='16' rx='3' fill='#257de0'><title>Zanetti 2020: extracted from the abstract, in detail</title></rect>
+<rect x='330' y='168' width='16' height='16' rx='3' fill='#257de0'><title>Saillant 2021: extracted from the abstract, in detail</title></rect>
 <text x='770' y='181' font-size='13' fill='#26323d' font-weight='normal'>7</text>
-<text x='850' y='181' font-size='13' fill='#6b7783' font-weight='normal'>0</text>
+<text x='850' y='181' font-size='13' fill='#26323d' font-weight='normal'>3</text>
 <text x='910' y='181' font-size='13' fill='#6b7783' font-weight='normal'>0</text>
 <path d='M20 192 H1050' stroke='#c9d0d6'/>
 <text x='20' y='215' font-size='13' fill='#26323d' font-weight='600'>Unresolved: 5</text>

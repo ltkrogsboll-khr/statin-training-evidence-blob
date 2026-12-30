@@ -297,8 +297,9 @@ class WholeRun(unittest.TestCase):
         select = extraction.selection()
         self.assertEqual({i for i, r in refs.items() if extraction.selected(r, select)}, {"pmid-1", "pmid-2", "pmid-9"})
 
-        class D:
-            pass
+        class D(overview.Data):
+            def __init__(self):
+                pass
         d = D()
         d.refs, d.status = refs, {i: references.standing(r, r.get("steps", {}).get("screening", {}).get("settings"))[0]
                                   for i, r in refs.items()}

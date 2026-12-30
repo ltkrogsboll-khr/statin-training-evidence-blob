@@ -23,6 +23,11 @@ MEANING = {
     "separate": "The groups differ in more than the statin"}
 
 
+def anchor(tier: str) -> str:
+    """The end of a link to the part of docs/overview/papers.md about a category; its heading has no number, so that the link lasts."""
+    return references.TIER_NAMES[tier].lower().replace(" ", "-")
+
+
 def started(stage: str) -> bool:
     """Whether a stage has any output."""
     return any(not p.name.startswith(".") for p in (ROOT / "data" / stage).iterdir())
@@ -81,7 +86,7 @@ def block() -> str:
         *overview.table(["Step", "Status"], steps), "",
         "## What evidence there is", "",
         *overview.table(["", "Papers", "What they are"],
-                        [[references.TIER_NAMES[t], str(tiers[t]), MEANING[t]] for t in MEANING]), "",
+                        [[f"[{references.TIER_NAMES[t]}](docs/overview/papers.md#{anchor(t)})", str(tiers[t]), MEANING[t]] for t in MEANING]), "",
         "Sorted by code from what models read in the abstracts ([the rules](RULES.md)). A paper is sorted by its comparison closest "
         "to the claim, so it can also have groups that didn't train. Direct does not mean good evidence.", "",
         "[![What the papers studied](docs/overview/combinations.svg)](docs/overview/combinations.md)", "",

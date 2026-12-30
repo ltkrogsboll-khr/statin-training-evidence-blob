@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pipeline import overview, references  # noqa: E402
-from pipeline.run_figure import INK, MUTED, NEW, link, name  # noqa: E402
+from pipeline.run_figure import INK, MUTED, NEW, name  # noqa: E402
 
 PDFS = ROOT / "data" / "raw" / "03_fulltext"
 RETRIEVED = ROOT / "data" / "03_retrieve" / "fulltext.csv"
@@ -158,7 +158,7 @@ def page(d: overview.Data, groups: dict) -> str:
         if rows:
             out += [f"## {references.TIER_NAMES[g]}: {len(rows)}", "",
                     *overview.table(["Paper", "Abstract", "PDF", "From the abstract", "From the full text"],
-                                    [[f"[{overview.md(name(d.refs[p['id']]))}]({link(d.refs[p['id']])})", yes(p["abstract"]), "yes" if p["pdf"] else "no",
+                                    [[d.paper(p["id"]), yes(p["abstract"]), "yes" if p["pdf"] else "no",
                                       p["from_abstract"], p["from_full_text"]] for p in rows]), ""]
     return "\n".join(out)
 

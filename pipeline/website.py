@@ -425,7 +425,7 @@ def study_list(d: overview.Data, ids: list[str], claim: dict) -> str:
                          "detailed" if i in d.rows else "short" if i in d.short else "none yet"])
         head = ["Paper", *([f"How people came to be on the {claim['exposure']['name']}", "People in the paper"] if close else []),
                 *(overview.HEADINGS[e] for e in ELEMENTS), "Extraction"]
-        out.append(f"<h3>{references.TIER_NAMES[t]}: {len(of_tier)}</h3>")
+        out.append(f"<h3 id='{status.anchor(t)}'>{references.TIER_NAMES[t]}: {len(of_tier)}</h3>")
         if close:  # leave out what is the same for every paper, which the tier already says
             keep = [n for n in range(len(head)) if n < 3 or len({r[n] for r in rows}) > 1]
             head, rows = [head[n] for n in keep], [[r[n] for n in keep] for r in rows]
@@ -435,7 +435,7 @@ def study_list(d: overview.Data, ids: list[str], claim: dict) -> str:
         out.append(table(head, rows))
     apart = sorted((i for i, r in d.refs.items() if d.status[i] == "separate"), key=lambda i: (d.refs[i].get("year", ""), i))
     if apart:
-        out += [f"<h3>{references.TIER_NAMES['separate']}: {len(apart)}</h3>",
+        out += [f"<h3 id='{status.anchor('separate')}'>{references.TIER_NAMES['separate']}: {len(apart)}</h3>",
                 f"<p>{status.MEANING['separate']}. They have no page here: "
                 + ", ".join(f"<a href='{escape(link(d.refs[i]))}'>{escape(name(d.refs[i]))}</a>" for i in apart) + ".</p>"]
     return "\n".join(out)
@@ -484,6 +484,7 @@ def front(d: overview.Data, ids: list[str], question: str, claim: dict) -> str:
     def convert(text):
         html = markdown.markdown(text, extensions=["tables"])
         html = re.sub(r'src="(?!https?:)([^"]+)"', lambda m: f'src="{Path(m[1]).name}"', html)
+        html = re.sub(r'href="docs/overview/papers\.md(#[^"]+)?"', lambda m: f'href="{m[1] or "#papers"}"', html)  # the list is on this page
         html = re.sub(r'href="(?!https?:|#)([^"]+\.csv)"', rf'href="{RAW}/\1"', html)
         html = re.sub(r'href="(?!https?:|#)([^"]+)"', rf'href="{GITHUB}/blob/main/\1"', html)
         return html.replace("<table>", "<div class='wide'><table>").replace("</table>", "</table></div>")
